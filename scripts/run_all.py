@@ -9,6 +9,7 @@ import sys
 import time
 
 import analyze
+import export_ai_pack
 import feeds
 import lvr
 import reports
@@ -101,6 +102,7 @@ def main():
     write_json(OUT / "meta.json", {"updated": now_tw().isoformat(timespec="minutes"),
                                    "coverage": res["coverage"], "project": cfg["my_project"]["name"],
                                    "district": cfg["focus_district"]})
+    export_ai_pack.write_digest()
     print(f"done in {time.time() - t0:.0f}s")
 
 
