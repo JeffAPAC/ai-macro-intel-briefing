@@ -1,11 +1,11 @@
 // Auto-managed dataset for Global AI & Macro Intelligence Briefing
-// Last written: 2026-12-20 06:53 TST
+// Last written: 2026-12-20 06:57 TST
 window.INTEL_BRIEFING_DATA = {
   "meta": {
     "brand": "GLOBAL INTEL BRIEFING",
     "title": "全球 AI 前沿、權力核心與總體財經情報站",
     "subtitle": "跨維度週報深度檔案 × 每日自動更新跨資產行情與四維快訊雷達",
-    "lastUpdated": "2026-12-20 06:53 TST",
+    "lastUpdated": "2026-12-20 06:57 TST",
     "timezone": "Asia/Taipei (UTC+8)",
     "schedule": "每日 08:00 TST 自動執行（GitHub Actions）",
     "updateMode": "zero-key-live",
@@ -14,9 +14,9 @@ window.INTEL_BRIEFING_DATA = {
     "sourceShareUrl": "https://share.gemini.google/AwfSA32MlAtH"
   },
   "liveMarket": {
-    "updatedAt": "2026-12-20 06:53 TST",
+    "updatedAt": "2026-12-20 06:57 TST",
     "status": "live (12/12 quotes)",
-    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +3.21%（背離 +2.30 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。",
+    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +3.18%（背離 +2.33 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。",
     "indices": [
       {
         "symbol": "^GSPC",
@@ -118,13 +118,13 @@ window.INTEL_BRIEFING_DATA = {
         "symbol": "BTC-USD",
         "name": "比特幣 (BTC)",
         "category": "Crypto",
-        "price": 47163.46,
-        "priceDisplay": "$47,163",
-        "change1d": 3.2,
-        "change1dDisplay": "+3.20%",
-        "change5d": 3.21,
-        "change5dDisplay": "+3.21%",
-        "note": "近 5 日 +3.21%"
+        "price": 47149.99,
+        "priceDisplay": "$47,150",
+        "change1d": 3.17,
+        "change1dDisplay": "+3.17%",
+        "change5d": 3.18,
+        "change5dDisplay": "+3.18%",
+        "note": "近 5 日 +3.18%"
       },
       {
         "symbol": "^TNX",
@@ -179,17 +179,17 @@ window.INTEL_BRIEFING_DATA = {
       {
         "level": "warning",
         "label": "那指 vs. 比特幣 5 日背離",
-        "value": "+2.30 pp",
+        "value": "+2.33 pp",
         "detail": "追蹤科技股與高流動性敏感資產之間的跨市場定價裂口"
       }
     ]
   },
   "dailyWire": {
-    "updatedAt": "2026-12-20 06:53 TST",
+    "updatedAt": "2026-12-20 06:57 TST",
     "totalItems": 24,
     "items": [
       {
-        "id": "rss-8239392",
+        "id": "rss-7466219",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -200,7 +200,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Meet the new Gemini agent, built to stay steps ahead blog.google"
       },
       {
-        "id": "rss-7789966",
+        "id": "rss-8914244",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[市場預期管理]",
@@ -211,7 +211,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Pollution from Elon Musk’s data center can be seen from spac... AFRO News"
       },
       {
-        "id": "rss-3791077",
+        "id": "rss-1841316",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[市場預期管理]",
@@ -222,7 +222,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors. The Motley Fool"
       },
       {
-        "id": "rss-1017686",
+        "id": "rss-8832672",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
@@ -233,7 +233,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "台積電純晶圓代工市占衝近七成 2025年營收突破3.8兆元 Yahoo股市"
       },
       {
-        "id": "rss-8185730",
+        "id": "rss-395070",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
@@ -244,7 +244,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "誰用晶片？輝達要查客戶的客戶將要求AI雲端商審查供應鏈下游對象| 黃仁勳回歸輝達| 全球 UDN"
       },
       {
-        "id": "rss-3059052",
+        "id": "rss-3022148",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
@@ -255,7 +255,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "台積電穩供大陸車用晶片- 日報 工商時報"
       },
       {
-        "id": "rss-2922779",
+        "id": "rss-6653443",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
@@ -266,7 +266,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "輝達風波未歇！台積電獲利成長強勁 美媒點名AI股投資首選 自由財經"
       },
       {
-        "id": "rss-4455355",
+        "id": "rss-1580133",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[實質政策風向]",
@@ -277,7 +277,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "MOFA rebukes Trump chip quip Taipei Times"
       },
       {
-        "id": "rss-4888104",
+        "id": "rss-4819100",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -288,7 +288,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google Axios"
       },
       {
-        "id": "yt-6574289",
+        "id": "yt-4441470",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -299,7 +299,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-8790960",
+        "id": "rss-5410995",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -310,7 +310,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Former employees say OpenAI and Anthropic prioritized winning over safety NPR"
       },
       {
-        "id": "rss-5188901",
+        "id": "rss-6023930",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[實質政策風向]",
@@ -321,7 +321,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Trump Refers to China as Top Chipmaker in Slight to Taiwan Bloomberg.com"
       },
       {
-        "id": "rss-7406243",
+        "id": "rss-9808726",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[供應鏈動態]",
@@ -332,7 +332,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal Yahoo Finance"
       },
       {
-        "id": "rss-8589244",
+        "id": "rss-5866146",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -343,7 +343,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "December 18, 2026: 10Y US Treasury yield on Dec 21, 2026 Financial Prediction Market Robinhood"
       },
       {
-        "id": "rss-9088776",
+        "id": "rss-4752046",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -354,7 +354,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Expanding our safeguards on AI research Anthropic"
       },
       {
-        "id": "rss-432009",
+        "id": "rss-7419355",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[總經緊縮警報]",
@@ -365,7 +365,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates Politico"
       },
       {
-        "id": "rss-9443400",
+        "id": "rss-6503889",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -376,7 +376,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "I’m resigning from Google DeepMind. We must slow AI development – now | Neel Nanda The Guardian"
       },
       {
-        "id": "rss-1117815",
+        "id": "rss-132267",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -387,7 +387,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4% Bloomberg.com"
       },
       {
-        "id": "yt-6608538",
+        "id": "yt-7491535",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -398,7 +398,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-6204935",
+        "id": "rss-8009548",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -409,7 +409,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Will the Fed raise interest rates this year? Divided economists weigh in ABC News - Breaking News, Latest News and Videos"
       },
       {
-        "id": "rss-5189363",
+        "id": "rss-9009315",
         "pillar": "crossAxis",
         "pillarLabel": "跨維度推演",
         "signalTag": "[算力金融化]",
@@ -420,7 +420,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Meta pauses Class C share issuance, delaying $60 billion AI funding plan scanx.trade"
       },
       {
-        "id": "rss-2597852",
+        "id": "rss-7088735",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -431,7 +431,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Ultra 10-Year U.S. Treasury Note Futures CME Group"
       },
       {
-        "id": "yt-2975654",
+        "id": "yt-6472419",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -442,7 +442,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · AI Explained 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-3539666",
+        "id": "rss-4212897",
         "pillar": "crossAxis",
         "pillarLabel": "跨維度推演",
         "signalTag": "[跨維度訊號]",
@@ -462,7 +462,7 @@ window.INTEL_BRIEFING_DATA = {
       "tsmc": 2125.0,
       "taiex": 38437.38,
       "nvda": 141.22,
-      "btc": 47163.46,
+      "btc": 47149.99,
       "us10y": 4.979,
       "dxy": 106.441,
       "wireCount": 24

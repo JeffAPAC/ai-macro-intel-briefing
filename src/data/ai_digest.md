@@ -1,10 +1,10 @@
-# AI & Macro Intelligence Digest — 2026-12-20 06:53 TST
+# AI & Macro Intelligence Digest — 2026-12-20 06:57 TST
 
 > Compact AI-first summary (~4 KB). Read this file BEFORE opening `src/data/briefing.js`.
 
 ## 1. Live Cross-Asset Market Pulse
-- **Updated**: 2026-12-20 06:53 TST (live (12/12 quotes))
-- **Divergence Signal**: 近 5 日那斯達克 +5.51% vs. 比特幣 +3.21%（背離 +2.30 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。
+- **Updated**: 2026-12-20 06:57 TST (live (12/12 quotes))
+- **Divergence Signal**: 近 5 日那斯達克 +5.51% vs. 比特幣 +3.18%（背離 +2.33 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。
 
 | Asset | Symbol | Price | 1D % | 5D % | Note |
 | :--- | :--- | ---: | ---: | ---: | :--- |
@@ -16,7 +16,7 @@
 | 台積電 (2330) | `2330.TW` | NT$2,125 | +1.67% | +5.72% | 近 5 日 +5.72% |
 | 輝達 (NVDA) | `NVDA` | $141.22 | +2.50% | +10.73% | 近 5 日 +10.73% |
 | 美光 (MU) | `MU` | $806.37 | -6.22% | +6.56% | 近 5 日 +6.56% |
-| 比特幣 (BTC) | `BTC-USD` | $47,163 | +3.20% | +3.21% | 近 5 日 +3.21% |
+| 比特幣 (BTC) | `BTC-USD` | $47,150 | +3.17% | +3.18% | 近 5 日 +3.18% |
 | 美債 10 年殖利率 | `^TNX` | 4.98% | +1 bps | +10 bps | 近 5 日 +10 bps |
 | 美元指數 (DXY) | `DX-Y.NYB` | 106.44 | +0.37% | +0.88% | 近 5 日 +0.88% |
 | 美元／新台幣 | `TWD=X` | 33.071 | -0.08% | +0.08% | 近 5 日 +0.08% |
@@ -24,7 +24,7 @@
 ### Active Macro & Risk Alerts
 - **美國 10 年期公債殖利率**: `4.98%` — 高於 4.75% 緊縮警戒線，持續壓抑高估值成長股與長天期債市定價
 - **美元指數 (DXY)**: `106.44` — 強勢美元壓抑非美貨幣與加密風險資產流動性
-- **那指 vs. 比特幣 5 日背離**: `+2.30 pp` — 追蹤科技股與高流動性敏感資產之間的跨市場定價裂口
+- **那指 vs. 比特幣 5 日背離**: `+2.33 pp` — 追蹤科技股與高流動性敏感資產之間的跨市場定價裂口
 
 ## 2. Latest Deep Briefing Edition (2026-W51)
 - **Title**: 2026年末關鍵週情報簡報：AI 算力金融化、全球央行鷹派合圍與代理監督臨界點
@@ -41,7 +41,7 @@
 - **12/21（週一）開盤 & 12/22（週二）聯邦公報 — 台股消化兆元黑 K 與美國 BIS 實體清單（案號 2026-26009）正式刊登**: 台股月線 38,970 點；外資台指期淨空單 104,631 口；智邦（2345）承壓反應
 - **12/21 – 12/27 隨時觸發 — 馬斯克 Grok 4.8 實測評價 & 川普簽署《連網汽車安全法》後之北京表態**: 1.7 兆參數 Grok 4.8 實測表現；中國車輛 15 年禁令簽署後之稀土／貿易反制訊號
 
-## 3. Daily Auto-Fetched Intelligence Wire (24 items, updated 2026-12-20 06:53 TST)
+## 3. Daily Auto-Fetched Intelligence Wire (24 items, updated 2026-12-20 06:57 TST)
 - [AI 前沿突破] [AI前沿突破] **Meet the new Gemini agent, built to stay steps ahead - blog.google** (blog.google, 2026-12-20 06:30)
 - [權力核心與政策] [市場預期管理] **Pollution from Elon Musk’s data center can be seen from spac... - AFRO News** (AFRO News, 2026-12-20 05:58)
 - [權力核心與政策] [市場預期管理] **Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors. - The Motley Fool** (The Motley Fool, 2026-12-20 05:15)
