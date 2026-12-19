@@ -145,10 +145,14 @@
 
   // ---------- routing ----------
   function showView(name) {
-    const valid = ["overview", "project", "nangang", "market", "rates", "news", "reports", "method"];
+    const valid = ["overview", "project", "nangang", "market", "rates", "news", "reports", "research", "method"];
     const v = valid.includes(name) ? name : "overview";
     $$("section.view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
     $$("#tabs a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
+    if (v === "research") {
+      window.ResearchView?.onShow();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
     Object.values(charts).forEach((c) => c && c.resize && c.resize());
   }
 
