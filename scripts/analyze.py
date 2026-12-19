@@ -134,6 +134,15 @@ def _rec(r, name_fixes=None, notes_map=None):
     }
 
 
+def _zone(addr: str, proj: str, zones_cfg: dict) -> str:
+    txt = f"{addr or ''} {proj or ''}"
+    for z in ("core", "outer", "mid"):
+        kws = zones_cfg.get(z, {}).get("keywords", [])
+        if any(k in txt for k in kws):
+            return z
+    return "mid"
+
+
 # ------------------------------------------------------------------ main entry
 def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
             loans: dict | None = None, permits: dict | None = None,
@@ -147,6 +156,8 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
     proj_cfg = cfg["my_project"]
     aliases = set(proj_cfg["aliases"])
     near_kw = cfg["nearby_keywords"]
+    zones_cfg = cfg.get("nangang_zones", {})
+    border_kw = cfg.get("border_xizhi_keywords", [])
     name_fixes = cfg.get("name_fixes", {})
     notes_map = (extras or {}).get("notes", {})
     indoor_map = (extras or {}).get("indoor", {})
@@ -155,6 +166,7 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
     # ---- pass 1: dedupe (later sources override earlier) ----
     slim = {}      # serial -> (city, cls, ym, unit, valid)  for national stats
     taipei = {}    # serial -> full row (focus city only)
+    border_xz = {} # serial -> full row (New Taipei Xizhi-Hengke presales adjacent to 中研院)
     for r in records_iter:
         if r["project"] in name_fixes:
             r["project"] = name_fixes[r["project"]]
@@ -163,6 +175,9 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         slim[s] = (r["city"], classify(r), m, float(r["unit"]), _valid(r))
         if r["city"] == focus_city:
             taipei[s] = r
+        elif r["city"] == "f" and r["dist"] == "汐止區" and r["kind"] == "b" and border_kw:
+            if any(k in (r["addr"] or "") for k in border_kw):
+                border_xz[s] = r
 
     # ---- national monthly series ----
     from lvr import CITY
@@ -266,36 +281,63 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         return out
 
     near = [r for r in ng if any(k in (r["addr"] or "") for k in near_kw)]
-
-    # projects table (presale, last 36 months)
-    cutoff36 = (today - dt.timedelta(days=365 * 3)).strftime("%Y%m%d")
-    d90 = (today - dt.timedelta(days=90)).strftime("%Y%m%d")
-    proj_rows = defaultdict(list)
+    z_label = {k: v["label"] for k, v in zones_cfg.items()}
+    ng_by_zone = defaultdict(list)
     for r in ng:
-        if r["kind"] == "b" and r["date"] >= cutoff36 and r["project"]:
-            proj_rows[r["project"]].append(r)
-    projects = []
-    for name, rows in proj_rows.items():
-        valid = [r for r in rows if _valid(r)]
-        rows_sorted = sorted(valid, key=lambda r: r["date"])
-        half = len(rows_sorted) // 2
-        early = median([float(r["unit"]) for r in rows_sorted[:half]]) if half >= 2 else None
-        late = median([float(r["unit"]) for r in rows_sorted[half:]]) if half >= 2 else None
-        addr = Counter(r["addr"] for r in rows).most_common(1)[0][0]
-        projects.append({
-            "name": name, "addr": addr, "n": len(valid), "cancel": sum(1 for r in rows if r["cancel"]),
-            "n90": sum(1 for r in valid if r["date"] >= d90),
-            "median": r1(median([float(r["unit"]) for r in valid])),
-            "min": r1(min((float(r["unit"]) for r in valid), default=None)) if valid else None,
-            "max": r1(max((float(r["unit"]) for r in valid), default=None)) if valid else None,
-            "area": r1(median([float(r["area"]) for r in valid])),
-            "price": r1(median([float(r["price"]) for r in valid])),
-            "first": min(r["date"] for r in rows), "last": max(r["date"] for r in rows),
-            "trend": pct(late, early),
-            "near": any(k in addr for k in near_kw),
-            "mine": name in aliases,
-        })
-    projects.sort(key=lambda p: p["last"], reverse=True)
+        z = _zone(r["addr"], r["project"], zones_cfg)
+        r["_zone"] = z
+        ng_by_zone[z].append(r)
+
+    def mseries(rows, cls="presale"):
+        by_m = defaultdict(list)
+        for r in rows:
+            if classify(r) == cls and _valid(r):
+                by_m[f"{r['date'][:4]}-{r['date'][4:6]}"].append(float(r["unit"]))
+        return {"median": [r1(median(by_m.get(m, []))) if by_m.get(m) else None for m in months],
+                "count": [len(by_m.get(m, [])) for m in months]}
+
+    # projects table (presale, last 36 months; keep 60 months for outer peers so 中研首席 2024 is included)
+    cutoff36 = (today - dt.timedelta(days=365 * 3)).strftime("%Y%m%d")
+    cutoff60 = (today - dt.timedelta(days=365 * 5)).strftime("%Y%m%d")
+    d90 = (today - dt.timedelta(days=90)).strftime("%Y%m%d")
+
+    def summarize_projects(rows_src, cutoff, default_zone=None, default_zlabel=None):
+        p_map = defaultdict(list)
+        for r in rows_src:
+            if r["kind"] == "b" and r["date"] >= cutoff and r["project"]:
+                p_map[r["project"]].append(r)
+        out = []
+        for name, rows in p_map.items():
+            valid = [r for r in rows if _valid(r)]
+            if not valid:
+                continue
+            rows_sorted = sorted(valid, key=lambda r: r["date"])
+            half = len(rows_sorted) // 2
+            early = median([float(r["unit"]) for r in rows_sorted[:half]]) if half >= 2 else None
+            late = median([float(r["unit"]) for r in rows_sorted[half:]]) if half >= 2 else None
+            addr = Counter(r["addr"] for r in rows).most_common(1)[0][0]
+            z = default_zone or _zone(addr, name, zones_cfg)
+            out.append({
+                "name": name, "addr": addr, "zone": z,
+                "zone_label": default_zlabel or z_label.get(z, "其他"),
+                "n": len(valid), "cancel": sum(1 for r in rows if r["cancel"]),
+                "n90": sum(1 for r in valid if r["date"] >= d90),
+                "median": r1(median([float(r["unit"]) for r in valid])),
+                "min": r1(min((float(r["unit"]) for r in valid), default=None)),
+                "max": r1(max((float(r["unit"]) for r in valid), default=None)),
+                "area": r1(median([float(r["area"]) for r in valid])),
+                "price": r1(median([float(r["price"]) for r in valid])),
+                "first": min(r["date"] for r in rows), "last": max(r["date"] for r in rows),
+                "trend": pct(late, early),
+                "near": any(k in addr for k in near_kw),
+                "mine": name in aliases,
+            })
+        out.sort(key=lambda p: p["last"], reverse=True)
+        return out
+
+    projects = summarize_projects(ng, cutoff36)
+    outer_ng_projects = summarize_projects(ng_by_zone["outer"], cutoff60, "outer", z_label.get("outer", "南港外圍"))
+    border_projects = summarize_projects(list(border_xz.values()), cutoff36, "border", "跨溪新北・橫科")
 
     ng_recent = sorted((r for r in ng if r["kind"] == "b"), key=lambda r: r["date"], reverse=True)[:250]
     ng_cancels = sorted((r for r in ng if r["cancel"]), key=lambda r: r["date"], reverse=True)[:100]
@@ -324,6 +366,27 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         m12, n12 = win_median(near, cls, 12)
         cm12, cn12 = win_median(near, cls, 12, clean=True)
         near_kpi[cls] = {"m12": m12, "n12": n12, "clean_m12": cm12, "clean_n12": cn12}
+
+    # Per-zone KPIs & trends (outer / mid / core)
+    zones_data = {}
+    for zk in ("outer", "mid", "core"):
+        zrows = ng_by_zone[zk]
+        zkpi = {}
+        for cls in ("presale", "new", "used"):
+            m12, n12 = win_median(zrows, cls, 12)
+            cm12, cn12 = win_median(zrows, cls, 12, clean=True)
+            prev = [float(r["unit"]) for r in zrows if classify(r) == cls and _valid(r) and lo24 <= r["date"] < lo12]
+            zkpi[cls] = {"m12": m12, "n12": n12, "clean_m12": cm12, "clean_n12": cn12,
+                         "yoy": pct(m12, median(prev)), "n_yoy": pct(n12, len(prev))}
+        zones_data[zk] = {
+            "label": zones_cfg.get(zk, {}).get("label", zk),
+            "sub": zones_cfg.get(zk, {}).get("sub", ""),
+            "kpi": zkpi,
+            "quarterly": qseries(zrows),
+            "monthly_presale": mseries(zrows, "presale"),
+            "cancel_12m": sum(1 for r in zrows if r["kind"] == "b" and r["cancel"] and r["date"] >= lo12),
+        }
+    border_m12, border_n12 = win_median(list(border_xz.values()), "presale", 12)
 
     # ---- Indoor real-ping & actual public ratio (for Taipei resale with main_area) ----
     def indoor_stats(rows, cls):
@@ -515,9 +578,22 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
             + (f"（{days_since} 天前）" if days_since is not None else "") + "。實登有申報時間差，實際去化可能更高。")
     sig("good" if n_cancel == 0 else ("warn" if n_cancel <= 2 else "bad"), "解約紀錄",
         f"實登揭露的解約筆數：{n_cancel} 筆。" + ("目前無解約紀錄。" if n_cancel == 0 else "請留意是否集中於特定期間或樓層。"))
+    outer_m12 = zones_data["outer"]["kpi"]["presale"]["m12"]
+    mid_m12 = zones_data["mid"]["kpi"]["presale"]["m12"]
+    core_m12 = zones_data["core"]["kpi"]["presale"]["m12"]
+    if ref_price and outer_m12:
+        gap_o = pct(ref_price, outer_m12)
+        gap_c = pct(ref_price, core_m12) if core_m12 else None
+        sig("good" if gap_o is not None and -12 <= gap_o <= 8 else "info", "同級對標：南港外圍預售行情",
+            f"本案參考價 {ref_price:.1f} 萬/坪，南港外圍（中研・舊莊・成福・中南）近 12 月預售中位數 {outer_m12:.1f} 萬/坪（差 {gap_o:+.1f}%）。"
+            + (f"南港車站／經貿核心區均價 {core_m12:.1f} 萬/坪（本案低 {abs(gap_c):.1f}%），屬不同產品層級。" if core_m12 and gap_c is not None else ""))
+    if ref_price and border_m12:
+        gap_b = pct(ref_price, border_m12)
+        sig("info", "跨溪對照：新北汐止橫科預售",
+            f"一橋之隔的新北汐止橫科預售近 12 月中位數 {border_m12:.1f} 萬/坪（{border_n12} 筆），本案台北市門牌溢價 {gap_b:+.1f}%（約 +{ref_price - border_m12:.1f} 萬/坪）。")
     if rental_summary["yield_project"]:
         sig("info", "租金支撐與投報率",
-            f"中研院/南港周邊大樓租金中位約 {rent_near_ping:.0f} 元/坪/月，推估中研硯毛租金投報率約 {rental_summary['yield_project']:.2f}%（房價租金比 {rental_summary['price_to_rent_project']:.0f} 年）。")
+            f"中研院周邊大樓租金中位約 {rent_near_ping:.0f} 元/坪/月，推估中研硯毛租金投報率約 {rental_summary['yield_project']:.2f}%（房價租金比 {rental_summary['price_to_rent_project']:.0f} 年）。")
     if loan_c_yoy is not None:
         sig("warn" if loan_c_yoy < 0 else "info", "建商推案與土建融水位",
             f"央行 {loan_month} 建築貸款餘額年增率 {loan_c_yoy:+.2f}%、購置住宅貸款餘額年增率 {loan_h_yoy:+.2f}%。"
@@ -531,13 +607,33 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         p = pols[-1]
         sig("info", f"最新政策：{p['title']}", f"{p['date']}　{p['detail']}")
 
+    outer_peers = []
+    for p in outer_ng_projects + border_projects:
+        outer_peers.append({**p, "vs_mine": pct(p["median"], ref_price) if (ref_price and p.get("median")) else None})
+
+    def _rec_z(r):
+        rec = _rec(r, name_fixes, notes_map)
+        z = r.get("_zone") or _zone(r["addr"], r["project"], zones_cfg)
+        rec["zone"] = z
+        rec["zone_label"] = z_label.get(z, "其他")
+        return rec
+
     nangang = {
         "months": months, "monthly": ng_monthly, "quarters": quarters,
         "quarterly": qseries(ng), "near_quarterly": qseries(near),
         "kpi": ng_kpi, "near_kpi": near_kpi, "indoor": ng_indoor,
+        "zones": zones_data,
+        "zone_gaps": {
+            "outer_vs_core": pct(outer_m12, core_m12),
+            "outer_vs_mid": pct(outer_m12, mid_m12),
+            "mid_vs_core": pct(mid_m12, core_m12),
+            "border_presale_12m": border_m12,
+            "border_presale_n12": border_n12,
+        },
+        "outer_peers": outer_peers,
         "rental": rental_summary, "projects": projects,
-        "recent": [_rec(r, name_fixes, notes_map) for r in ng_recent],
-        "cancels": [_rec(r, name_fixes, notes_map) for r in ng_cancels],
+        "recent": [_rec_z(r) for r in ng_recent],
+        "cancels": [_rec_z(r) for r in ng_cancels],
         "premium_presale_vs_used": pct(ng_kpi["presale"]["m12"], ng_kpi["used"]["m12"]),
         "cancel_12m": ng_cancel_12, "cancel_rate_12m": ng_cancel_rate,
         "incomplete_from": national["incomplete_from"],
@@ -548,13 +644,17 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         "ref_price": ref_price, "ref_clean": ref_clean, "real_ping_unit": real_ping_unit,
         "sold": sold, "cancel": n_cancel,
         "sold_ratio": r1(sold / proj_cfg["residential_units"] * 100) if sold else 0,
-        "records": mine_recs, "matrix": matrix,
+        "records": mine_recs, "matrix": matrix, "outer_peers": outer_peers,
         "by_floor": [{"floor": f, "median": r1(median(v)), "n": len(v)} for f, v in sorted(by_floor.items())],
         "by_rooms": [{"rooms": k, "n": len(v), "unit": r1(median([float(r["unit"]) for r in v])),
                       "area": r1(median([float(r["area"]) for r in v])),
                       "price": r1(median([float(r["price"]) for r in v]))} for k, v in sorted(by_rooms.items())],
         "by_month": [{"month": m, "median": r1(median(v)), "n": len(v)} for m, v in sorted(by_month.items())],
         "compare": {
+            "outer_presale_12m": outer_m12,
+            "mid_presale_12m": mid_m12,
+            "core_presale_12m": core_m12,
+            "border_presale_12m": border_m12,
             "nangang_presale_12m": ng_kpi["presale"]["m12"],
             "nangang_used_12m": ng_kpi["used"]["m12"],
             "nangang_used_clean_12m": ng_kpi["used"]["clean_m12"],

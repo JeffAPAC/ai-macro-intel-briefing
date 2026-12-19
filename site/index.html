@@ -69,7 +69,7 @@
 
     <div class="grid g2 mt">
       <div class="card">
-        <h3>南港區單價走勢 <small>季中位數，萬/坪</small></h3>
+        <h3>南港三大生活圈單價走勢 <small>核心・中段・外圍季中位數，萬/坪</small></h3>
         <div class="chart-box"><canvas id="ov-ng-chart"></canvas></div>
       </div>
       <div class="card">
@@ -84,6 +84,14 @@
     <h2 class="title" id="pj-title">中研硯</h2>
     <p class="lede" id="pj-lede"></p>
     <div class="grid g4" id="pj-kpis"></div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>南港外圍同級預售案對標 <small>排除車站核心蛋黃案，只看外圍同級＋跨溪新北橫科參考</small></h3>
+      </div>
+      <div class="tbl-wrap mt"><table id="pj-outer-peers"></table></div>
+      <p class="note">南港車站／經貿核心案（如南港之星 163.8 萬、衡岄 143.6 萬）與中研院外圍屬不同產品層級；上表專注比較南港外圍同級案與一橋之隔的新北橫科門牌價差。</p>
+    </div>
 
     <div class="card mt">
       <div class="row between">
@@ -102,9 +110,9 @@
 
     <div class="grid g3 mt align-start">
       <div class="card span2">
-        <h3>每筆成交單價 vs 南港預售行情 <small>萬/坪（扣車位）</small></h3>
+        <h3>每筆成交單價 vs 南港外圍預售行情 <small>萬/坪（扣車位）</small></h3>
         <div class="chart-box tall"><canvas id="pj-scatter"></canvas></div>
-        <p class="note">圓點為中研硯每筆實登成交（×為解約）；虛線帶為建案開價區間；折線為南港區預售屋月中位數。</p>
+        <p class="note">圓點為中研硯每筆實登成交（×為解約）；實線為南港外圍預售月中位數（已排除車站核心大案），虛線為南港中段預售參考線。</p>
       </div>
       <div class="card">
         <h3>健康檢查</h3>
@@ -160,14 +168,25 @@
 
   <!-- ================= 南港 ================= -->
   <section class="view" id="view-nangang">
-    <h2 class="title">南港區預售屋</h2>
-    <p class="lede">南港區預售、新成屋（屋齡 ≤ 3 年）與中古屋價量走勢、純住宅大樓淨化口徑（排除一樓與特殊戶）、實登租金投報與解約追蹤。◆ 表示中研院生活圈建案。</p>
-    <div class="grid g4" id="ng-kpis"></div>
+    <h2 class="title">南港區分層與外圍預售</h2>
+    <p class="lede">南港車站／經貿園區與中研院外圍價差逾三成，本站將南港拆分為「南港外圍」「中段・重陽」「核心蛋黃」三層獨立追蹤，避免外圍被核心大案拉偏。</p>
+
+    <div class="grid g3" id="ng-zones"></div>
+
+    <div class="grid g4 mt" id="ng-kpis"></div>
 
     <div class="card mt">
       <div class="row between">
         <h3>價量走勢</h3>
-        <div class="seg" id="ng-gran"><button data-v="q" class="on">季</button><button data-v="m">月</button></div>
+        <div class="row">
+          <div class="seg" id="ng-zscope">
+            <button data-v="outer" class="on">南港外圍</button>
+            <button data-v="mid">中段・重陽</button>
+            <button data-v="core">核心蛋黃</button>
+            <button data-v="all">全南港</button>
+          </div>
+          <div class="seg" id="ng-gran"><button data-v="q" class="on">季</button><button data-v="m">月</button></div>
+        </div>
       </div>
       <div class="chart-box tall"><canvas id="ng-chart"></canvas></div>
       <p class="note" id="ng-note"></p>
@@ -175,7 +194,7 @@
 
     <div class="grid g2 mt">
       <div class="card">
-        <h3>中研院生活圈 vs 南港全區 <small>季中位數</small></h3>
+        <h3>南港三大生活圈預售走勢對比 <small>季中位數，觀察補漲或拉大價差</small></h3>
         <div class="chart-box"><canvas id="ng-near"></canvas></div>
       </div>
       <div class="card">
@@ -198,16 +217,27 @@
     </div>
 
     <div class="card mt">
-      <h3>南港預售建案比較 <small>近 3 年有實登的建案（罕見字已自動還原）</small></h3>
-      <div class="tbl-wrap"><table id="ng-projects"></table></div>
+      <div class="row between">
+        <h3>南港預售建案比較 <small>可一鍵只看南港外圍（含跨溪橫科參考）</small></h3>
+        <div class="seg" id="ng-proj-z">
+          <button data-v="outer_plus" class="on">南港外圍＋橫科</button>
+          <button data-v="all">全部南港</button>
+          <button data-v="mid">中段・重陽</button>
+          <button data-v="core">核心蛋黃</button>
+        </div>
+      </div>
+      <div class="tbl-wrap mt"><table id="ng-projects"></table></div>
     </div>
 
     <div class="card mt">
       <div class="row between">
         <h3>最新預售成交</h3>
-        <select id="ng-filter"><option value="">全部建案</option></select>
+        <div class="row">
+          <select id="ng-zfilter"><option value="">全部生活圈</option><option value="outer">只看南港外圍</option><option value="mid">只看中段・重陽</option><option value="core">只看核心蛋黃</option></select>
+          <select id="ng-filter"><option value="">全部建案</option></select>
+        </div>
       </div>
-      <div class="tbl-wrap"><table id="ng-recent"></table></div>
+      <div class="tbl-wrap mt"><table id="ng-recent"></table></div>
     </div>
 
     <div class="card mt">

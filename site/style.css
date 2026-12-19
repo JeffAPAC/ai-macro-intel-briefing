@@ -275,5 +275,18 @@ select:focus, input:focus { outline: none; border-color: var(--teal); box-shadow
 .matrix-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--ink-3); margin-top: 10px; align-items: center; }
 .matrix-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
 
+/* ---------- Nangang 3-tier zone cards ---------- */
+.zone-card { position: relative; }
+.zone-card.outer { border-color: hsl(14 60% 72%); background: linear-gradient(180deg, hsl(14 80% 98%), hsl(0 0% 100% / .92)); }
+.zone-card .zh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.zone-card .zsub { font-size: .78rem; color: var(--ink-3); margin-bottom: 10px; }
+.zone-card .zprice { font-family: var(--num); font-size: 1.8rem; font-weight: 700; line-height: 1.15; }
+.zone-card .zprice small { font-family: var(--sans); font-size: .82rem; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+.zone-card .zmeta { font-size: .8rem; color: var(--ink-2); margin-top: 6px; display: grid; gap: 2px; }
+.tag.z-outer { background: var(--terra-2); color: var(--terra); font-weight: 600; }
+.tag.z-mid { background: var(--teal-2); color: var(--teal); }
+.tag.z-core { background: hsl(210 20% 92%); color: hsl(210 25% 32%); }
+.tag.z-border { background: hsl(40 60% 92%); color: hsl(34 70% 34%); }
+
 .skeleton { color: var(--ink-3); font-size: .9rem; padding: 20px 0; }
 footer { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 30px 20px 50px; }

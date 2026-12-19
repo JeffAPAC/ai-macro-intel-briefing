@@ -5,7 +5,8 @@
   const charts = {};
   const state = {
     data: {}, repKind: "daily", repId: null, newsCat: null,
-    ngGran: "q", mkCity: "臺北市", mkCls: "presale",
+    ngGran: "q", ngZScope: "outer", ngProjZ: "outer_plus",
+    mkCity: "臺北市", mkCls: "presale",
     pjCmpMode: "gross", mkQMode: "city", rtPMode: "all",
   };
 
@@ -177,10 +178,12 @@
 
     const lastRate = rates?.rate?.filter((x) => x != null).slice(-1)[0];
     const lastRateM = rates?.months?.slice(-1)[0] || "";
+    const zOut = ng.zones?.outer?.kpi?.presale || ng.kpi.presale;
+    const zCore = ng.zones?.core?.kpi?.presale;
     $("#hero-kpis").innerHTML = [
       { k: "實登有效成交", v: `${int(pj.sold)} 戶`, d: `約佔住家 ${num(pj.sold_ratio, 0)}%（開價 ${info.list_price_low}–${info.list_price_high} 萬）` },
       { k: "本案解約 / 租金投報", v: `${int(pj.cancel)} 筆 / ${pj.rental?.yield_project ? num(pj.rental.yield_project, 2) + "%" : "—"}`, d: pj.last_date ? `最近實登 ${fmtDate(pj.last_date)}` : "尚無實登" },
-      { k: "南港預售 12 月均價", v: `${num(ng.kpi.presale.m12, 1)} 萬`, d: `共 ${int(ng.kpi.presale.n12)} 筆 · 年變動 ${ng.kpi.presale.yoy != null ? (ng.kpi.presale.yoy > 0 ? "+" : "") + num(ng.kpi.presale.yoy, 1) + "%" : "—"}` },
+      { k: "南港外圍預售均價（同級）", v: `${num(zOut.m12, 1)} 萬`, d: `${int(zOut.n12)} 筆 · 年變動 ${zOut.yoy != null ? (zOut.yoy > 0 ? "+" : "") + num(zOut.yoy, 1) + "%" : "—"}（車站核心 ${num(zCore?.m12, 1)} 萬）` },
       { k: "五大銀行房貸利率", v: lastRate != null ? `${num(lastRate, 3)}%` : "—", d: `${lastRateM} 新承做購屋貸款` },
     ].map((x) => `<div><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
@@ -196,14 +199,19 @@
     }
     renderSignals($("#ov-signals"), (pj.signals || []).slice(0, 5));
 
+    const zs = ng.zones;
     makeChart("ov-ng-chart", {
       type: "line",
       data: {
         labels: ng.quarters,
-        datasets: [
-          { label: "南港預售", data: ng.quarterly.presale.median, borderColor: COLORS.terra, backgroundColor: COLORS.terraFill, tension: 0.25, spanGaps: true, borderWidth: 2.4 },
-          { label: "南港中古", data: ng.quarterly.used.median, borderColor: COLORS.teal, backgroundColor: COLORS.tealFill, tension: 0.25, spanGaps: true, borderWidth: 2 },
-          { label: "中研院周邊中古", data: ng.near_quarterly.used.median, borderColor: COLORS.gold, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 2 },
+        datasets: zs ? [
+          { label: "核心蛋黃預售（車站/經貿）", data: zs.core.quarterly.presale.median, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+          { label: "中段・重陽預售", data: zs.mid.quarterly.presale.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { label: "南港外圍預售（中研/舊莊/成福）", data: zs.outer.quarterly.presale.median, borderColor: COLORS.terra, backgroundColor: COLORS.terraFill, tension: 0.25, spanGaps: true, borderWidth: 2.6 },
+          { label: "南港外圍中古", data: zs.outer.quarterly.used.median, borderColor: COLORS.gold, borderDash: [3, 3], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+        ] : [
+          { label: "南港預售", data: ng.quarterly.presale.median, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.4 },
+          { label: "南港中古", data: ng.quarterly.used.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
         ],
       },
       options: baseLineOpts("萬/坪"),
@@ -266,15 +274,33 @@
       { k: "推估租金投報", v: pj.rental?.yield_project ? `${num(pj.rental.yield_project, 2)}<small>%</small>` : "—", d: pj.rental?.near_ping ? `周邊租金約 ${int(pj.rental.near_ping)} 元/坪/月` : "—" },
     ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
+    // Dedicated outer-Nangang peer table (including cross-border Xizhi-Hengke)
+    renderTable($("#pj-outer-peers"), [
+      { key: "zone_label", label: "層級", render: (r) => `<span class="tag z-${esc(r.zone || "outer")}">${esc(r.zone_label)}</span>` },
+      { key: "name", label: "建案", render: (r) => `<b>${esc(r.name)}</b>${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
+      { key: "addr", label: "路段位置", render: (r) => esc((r.addr || "").replace(/^臺北市南港區|^新北市汐止區/, "")) },
+      { key: "median", label: "全期中位(萬)", num: true, render: (r) => `<b>${num(r.median, 1)}</b>` },
+      { key: "vs_mine", label: "相對中研硯", num: true, render: (r) => (r.mine ? `<span class="tag teal">基準</span>` : fmtPct(r.vs_mine)) },
+      { key: "min", label: "單價區間", num: true, render: (r) => `${num(r.min, 0)}–${num(r.max, 0)}` },
+      { key: "n", label: "筆數", num: true, render: (r) => int(r.n) },
+      { key: "area", label: "坪數中位", num: true, render: (r) => num(r.area, 1) },
+      { key: "price", label: "總價中位(萬)", num: true, render: (r) => int(r.price) },
+      { key: "last", label: "最新成交", render: (r) => fmtDate(r.last) },
+    ], pj.outer_peers || ng.outer_peers || [], {
+      defaultSort: "last",
+      rowClass: (r) => (r.mine ? "mine" : ""),
+    });
+
     renderProjectMatrix(pj);
     renderSignals($("#pj-signals"), pj.signals);
 
-    // Scatter + Nangang monthly median line
+    // Scatter vs Outer-Nangang & Mid-Nangang monthly medians (no longer distorted by 164萬 南港之星)
     const recs = pj.records || [];
     const firstM = recs.length ? recs[0].date.slice(0, 7) : ng.months.slice(-18)[0];
     const startIdx = Math.max(0, ng.months.indexOf(firstM) - 2);
     const months = ng.months.slice(startIdx);
-    const ngPre = ng.monthly.presale.median.slice(startIdx);
+    const outerPre = ng.zones?.outer?.monthly_presale?.median?.slice(startIdx) || ng.monthly.presale.median.slice(startIdx);
+    const midPre = ng.zones?.mid?.monthly_presale?.median?.slice(startIdx);
 
     const validPts = recs.filter((r) => !r.cancel).map((r) => ({ x: r.date.slice(0, 7), y: r.unit, rec: r }));
     const cancelPts = recs.filter((r) => r.cancel).map((r) => ({ x: r.date.slice(0, 7), y: r.unit, rec: r }));
@@ -293,9 +319,13 @@
             backgroundColor: COLORS.bad, pointStyle: "crossRot", pointRadius: 8, borderWidth: 2, borderColor: COLORS.bad,
           }] : []),
           {
-            label: "南港區預售月中位數", data: ngPre, borderColor: COLORS.teal, backgroundColor: "transparent",
-            tension: 0.25, spanGaps: true, borderWidth: 2, pointRadius: 2,
+            label: "南港外圍預售月中位數", data: outerPre, borderColor: COLORS.teal, backgroundColor: "transparent",
+            tension: 0.25, spanGaps: true, borderWidth: 2.4, pointRadius: 3,
           },
+          ...(midPre ? [{
+            label: "南港中段預售參考線", data: midPre, borderColor: COLORS.slate, borderDash: [5, 4],
+            backgroundColor: "transparent", tension: 0.25, spanGaps: true, borderWidth: 1.6, pointRadius: 0,
+          }] : []),
           {
             label: `開價下緣 (${info.list_price_low}萬)`, data: months.map(() => info.list_price_low),
             borderColor: COLORS.gold, borderDash: [6, 4], borderWidth: 1.4, pointRadius: 0, fill: false,
@@ -337,7 +367,7 @@
       options: baseBarOpts("萬/坪"),
     });
 
-    // Compare chart with Gross vs Real-Ping toggle
+    // Compare chart with Gross vs Real-Ping toggle (now tiered!)
     const drawCompare = () => {
       const c = pj.compare || {};
       const isReal = state.pjCmpMode === "real";
@@ -348,11 +378,12 @@
         { l: "南港全區中古大樓實坪", v: c.real_ping_ng_used, col: "#244d5c" },
       ] : [
         { l: info.name, v: pj.ref_price, col: COLORS.terra },
-        { l: "開價中值", v: c.list_mid, col: COLORS.gold },
-        { l: "中研院周邊預售", v: c.near_presale_12m, col: COLORS.teal },
+        { l: "南港外圍預售（同級）", v: c.outer_presale_12m, col: COLORS.teal },
+        { l: "跨溪橫科預售（新北）", v: c.border_presale_12m, col: COLORS.gold },
         { l: "中研院周邊新成屋", v: c.near_new_12m, col: "#3d8b8c" },
         { l: "中研院周邊中古大樓", v: c.near_used_clean_12m || c.near_used_12m, col: COLORS.slate },
-        { l: "南港全區預售", v: c.nangang_presale_12m, col: "#244d5c" },
+        { l: "南港中段預售（參考）", v: c.mid_presale_12m, col: "#4a7380" },
+        { l: "南港核心蛋黃（跨級參考）", v: c.core_presale_12m, col: "#244d5c" },
       ];
       const filtered = items.filter((x) => x.v != null);
       makeChart("pj-compare", {
@@ -372,7 +403,7 @@
       });
       $("#pj-cmp-note").textContent = isReal
         ? "實坪單價 = 扣車位房價 ÷（主建物＋附屬建物含陽台）；中研硯依公設比 37% 換算。"
-        : "權狀單價皆扣除車位；周邊中古採純住宅大樓淨化口徑（排除一樓、透天與公寓）。";
+        : "將南港外圍同級、跨溪新北橫科、中段與車站核心蛋黃明確分層，避免跨級誤判。";
     };
     drawCompare();
     $$("#pj-cmp-mode button").forEach((b) => b.addEventListener("click", () => {
@@ -467,48 +498,96 @@
     const ng = state.data.nangang;
     const k = ng.kpi;
     const r = ng.rental || {};
+    const zs = ng.zones || {};
+    const gaps = ng.zone_gaps || {};
+
+    // 3-tier Nangang zone cards
+    const zoneOrder = [
+      { key: "outer", badge: "中研硯所屬", gapText: gaps.outer_vs_core != null ? `比核心蛋黃便宜 ${Math.abs(gaps.outer_vs_core).toFixed(1)}%` : "" },
+      { key: "mid", badge: "中段次核心", gapText: gaps.mid_vs_core != null ? `比核心蛋黃便宜 ${Math.abs(gaps.mid_vs_core).toFixed(1)}%` : "" },
+      { key: "core", badge: "車站・經貿", gapText: "南港最高價帶（南港之星／衡岄等）" },
+    ];
+    $("#ng-zones").innerHTML = zoneOrder.map(({ key, badge, gapText }) => {
+      const z = zs[key];
+      if (!z) return "";
+      const p = z.kpi.presale, u = z.kpi.used;
+      return `<div class="card zone-card ${key}">
+        <div class="zh"><h3 style="margin:0">${esc(z.label)}</h3><span class="tag z-${key}">${badge}</span></div>
+        <div class="zsub">${esc(z.sub)}</div>
+        <div class="zprice">${num(p.m12, 1)}<small>萬/坪（預售近12月）</small></div>
+        <div class="zmeta">
+          <div>預售 ${int(p.n12)} 筆 · 價年增 ${fmtPct(p.yoy)} · 量年增 ${fmtPct(p.n_yoy)}</div>
+          <div>純中古大樓 <b>${num(u.clean_m12 || u.m12, 1)} 萬/坪</b>（${int(u.clean_n12 || u.n12)} 筆）</div>
+          <div style="color:var(--ink-3)">${esc(gapText)}</div>
+        </div>
+      </div>`;
+    }).join("");
+
+    const zOut = zs.outer?.kpi?.presale || k.presale;
     $("#ng-kpis").innerHTML = [
-      { k: "南港預售近 12 月中位數", v: `${num(k.presale.m12, 1)}<small>萬/坪</small>`, d: `${int(k.presale.n12)} 筆 · 年變動 ${fmtPct(k.presale.yoy)}` },
-      { k: "南港中古純大樓中位數", v: `${num(k.used.clean_m12 || k.used.m12, 1)}<small>萬/坪</small>`, d: `全中古 ${num(k.used.m12, 1)} 萬 · 年變動 ${fmtPct(k.used.yoy)}` },
-      { k: "南港大樓租金 / 投報", v: r.nangang_ping ? `${int(r.nangang_ping)}<small>元/坪</small>` : "—", d: `中古毛投報 ${num(r.yield_ng_used, 2)}% · 預售 ${num(r.yield_ng_presale, 2)}%` },
+      { k: "南港外圍預售（同級）", v: `${num(zOut.m12, 1)}<small>萬/坪</small>`, d: `${int(zOut.n12)} 筆 · 跨溪新北橫科 ${num(gaps.border_presale_12m, 1)} 萬` },
+      { k: "南港全區預售（含核心）", v: `${num(k.presale.m12, 1)}<small>萬/坪</small>`, d: `${int(k.presale.n12)} 筆 · 年變動 ${fmtPct(k.presale.yoy)}` },
+      { k: "南港大樓租金 / 投報", v: r.nangang_ping ? `${int(r.nangang_ping)}<small>元/坪</small>` : "—", d: `中研院周邊 ${int(r.near_ping)} 元/坪 · 中研硯投報 ${num(r.yield_project, 2)}%` },
       { k: "南港近 12 月解約", v: `${int(ng.cancel_12m)}<small>筆</small>`, d: `解約率 ${num(ng.cancel_rate_12m, 1)}%（歷年共 ${int((ng.cancels || []).length)} 筆）` },
     ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
     const drawMain = () => {
       const isQ = state.ngGran === "q";
+      const scope = state.ngZScope;
       const labels = isQ ? ng.quarters : ng.months;
-      const src = isQ ? ng.quarterly : ng.monthly;
-      makeChart("ng-chart", {
-        data: {
-          labels,
-          datasets: [
-            { type: "line", label: "預售中位數", data: src.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
-            { type: "line", label: "新成屋中位數", data: src.new.median, borderColor: COLORS.gold, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 1.8 },
-            { type: "line", label: "中古中位數", data: src.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
-            { type: "bar", label: "預售成交筆數", data: src.presale.count, backgroundColor: "rgba(209, 84, 46, 0.22)", yAxisID: "y1", borderRadius: 4 },
-          ],
-        },
-        options: dualAxisOpts("萬/坪", "筆數"),
-      });
-      $("#ng-note").textContent = isQ
-        ? "每季中位數較穩定；最新一季因尚未結束及申報時間差，筆數不完整。"
-        : `月資料自 ${ng.incomplete_from} 起受 30 日申報期與 10 天發布期影響，筆數會明顯偏低。`;
+      let datasets = [];
+      if (scope === "all") {
+        const src = isQ ? ng.quarterly : ng.monthly;
+        datasets = [
+          { type: "line", label: "全南港預售", data: src.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
+          { type: "line", label: "全南港新成屋", data: src.new.median, borderColor: COLORS.gold, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+          { type: "line", label: "全南港中古", data: src.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { type: "bar", label: "預售成交筆數", data: src.presale.count, backgroundColor: "rgba(209, 84, 46, 0.22)", yAxisID: "y1", borderRadius: 4 },
+        ];
+      } else {
+        const z = zs[scope];
+        if (isQ) {
+          datasets = [
+            { type: "line", label: `${z.label}預售`, data: z.quarterly.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.6 },
+            { type: "line", label: `${z.label}新成屋`, data: z.quarterly.new.median, borderColor: COLORS.gold, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+            { type: "line", label: `${z.label}中古`, data: z.quarterly.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
+            { type: "bar", label: `${z.label}預售筆數`, data: z.quarterly.presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
+          ];
+        } else {
+          datasets = [
+            { type: "line", label: `${z.label}預售月中位數`, data: z.monthly_presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
+            { type: "bar", label: `${z.label}預售筆數`, data: z.monthly_presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
+          ];
+        }
+      }
+      makeChart("ng-chart", { data: { labels, datasets }, options: dualAxisOpts("萬/坪", "筆數") });
+      const scopeName = scope === "all" ? "全南港" : `${zs[scope].label}（${zs[scope].sub}）`;
+      $("#ng-note").textContent = `${scopeName} · ` + (isQ
+        ? "季中位數可平滑單月案量波動；最新一季因申報時間差筆數尚未完整。"
+        : `月資料自 ${ng.incomplete_from} 起受 30 日申報期影響，筆數偏低屬正常現象。`);
     };
     drawMain();
+    $$("#ng-zscope button").forEach((b) => b.addEventListener("click", () => {
+      state.ngZScope = b.dataset.v;
+      $$("#ng-zscope button").forEach((x) => x.classList.toggle("on", x === b));
+      drawMain();
+    }));
     $$("#ng-gran button").forEach((b) => b.addEventListener("click", () => {
       state.ngGran = b.dataset.v;
       $$("#ng-gran button").forEach((x) => x.classList.toggle("on", x === b));
       drawMain();
     }));
 
+    // 3-tier quarterly comparison chart
     makeChart("ng-near", {
       type: "line",
       data: {
         labels: ng.quarters,
         datasets: [
-          { label: "中研院周邊預售", data: ng.near_quarterly.presale.median, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.2 },
-          { label: "中研院周邊中古", data: ng.near_quarterly.used.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
-          { label: "南港全區預售", data: ng.quarterly.presale.median, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+          { label: "核心蛋黃預售（車站/經貿）", data: zs.core?.quarterly.presale.median, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { label: "中段・重陽預售", data: zs.mid?.quarterly.presale.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { label: "南港外圍預售（中研/舊莊/成福）", data: zs.outer?.quarterly.presale.median, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.6 },
+          { label: "南港外圍中古", data: zs.outer?.quarterly.used.median, borderColor: COLORS.gold, borderDash: [3, 3], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
         ],
       },
       options: baseLineOpts("萬/坪"),
@@ -533,7 +612,7 @@
       { area: "台北市大樓（整戶）", ping: r.taipei_ping, yield: null, n: r.n_taipei },
       { area: "南港區大樓（中古計）", ping: r.nangang_ping, yield: r.yield_ng_used, n: r.n_nangang_elev },
       { area: "南港區大樓（預售計）", ping: r.nangang_ping, yield: r.yield_ng_presale, n: r.n_nangang_elev },
-      { area: "中研院周邊（中研硯計）", ping: r.near_ping, yield: r.yield_project, n: r.n_near },
+      { area: "中研院周邊大樓（中研硯計）", ping: r.near_ping, yield: r.yield_project, n: r.n_near },
     ]);
 
     const ind = ng.indoor || {};
@@ -551,30 +630,46 @@
       { seg: "南港全區中古大樓", real: ind.nangang_used?.real_unit, pub: ind.nangang_used?.pub_ratio, n: ind.nangang_used?.n },
     ]);
 
-    renderTable($("#ng-projects"), [
-      { key: "name", label: "建案", render: (r) => `${esc(r.name)}${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
-      { key: "n", label: "有效筆", num: true, render: (r) => int(r.n) },
-      { key: "n90", label: "近90日", num: true, render: (r) => int(r.n90) },
-      { key: "cancel", label: "解約", num: true, render: (r) => (r.cancel ? `<span class="tag bad">${int(r.cancel)}</span>` : "0") },
-      { key: "median", label: "中位單價", num: true, render: (r) => `<b>${num(r.median, 1)}</b>` },
-      { key: "min", label: "區間", num: true, render: (r) => `${num(r.min, 0)}–${num(r.max, 0)}` },
-      { key: "trend", label: "後期vs前期", num: true, render: (r) => fmtPct(r.trend) },
-      { key: "area", label: "坪數中位", num: true, render: (r) => num(r.area, 1) },
-      { key: "price", label: "總價中位(萬)", num: true, render: (r) => int(r.price) },
-      { key: "last", label: "最新成交", render: (r) => fmtDate(r.last) },
-    ], ng.projects || [], {
-      defaultSort: "last",
-      rowClass: (r) => [r.mine ? "mine" : "", r.near ? "near" : ""].filter(Boolean).join(" "),
-    });
+    // Projects table with 1-click zone filter (defaults to 南港外圍＋橫科!)
+    const drawProjects = () => {
+      let rows = [];
+      if (state.ngProjZ === "outer_plus") rows = ng.outer_peers || [];
+      else if (state.ngProjZ === "all") rows = ng.projects || [];
+      else rows = (ng.projects || []).filter((p) => p.zone === state.ngProjZ);
+      renderTable($("#ng-projects"), [
+        { key: "zone_label", label: "生活圈", render: (r) => `<span class="tag z-${esc(r.zone || "mid")}">${esc(r.zone_label || "—")}</span>` },
+        { key: "name", label: "建案", render: (r) => `${esc(r.name)}${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
+        { key: "n", label: "有效筆", num: true, render: (r) => int(r.n) },
+        { key: "n90", label: "近90日", num: true, render: (r) => int(r.n90) },
+        { key: "cancel", label: "解約", num: true, render: (r) => (r.cancel ? `<span class="tag bad">${int(r.cancel)}</span>` : "0") },
+        { key: "median", label: "中位單價", num: true, render: (r) => `<b>${num(r.median, 1)}</b>` },
+        { key: "min", label: "區間", num: true, render: (r) => `${num(r.min, 0)}–${num(r.max, 0)}` },
+        { key: "trend", label: "後期vs前期", num: true, render: (r) => fmtPct(r.trend) },
+        { key: "area", label: "坪數中位", num: true, render: (r) => num(r.area, 1) },
+        { key: "price", label: "總價中位(萬)", num: true, render: (r) => int(r.price) },
+        { key: "last", label: "最新成交", render: (r) => fmtDate(r.last) },
+      ], rows, {
+        defaultSort: "last",
+        rowClass: (r) => [r.mine ? "mine" : "", r.near ? "near" : ""].filter(Boolean).join(" "),
+      });
+    };
+    drawProjects();
+    $$("#ng-proj-z button").forEach((b) => b.addEventListener("click", () => {
+      state.ngProjZ = b.dataset.v;
+      $$("#ng-proj-z button").forEach((x) => x.classList.toggle("on", x === b));
+      drawProjects();
+    }));
 
     const projNames = [...new Set((ng.recent || []).map((r) => r.project).filter(Boolean))].sort();
     const sel = $("#ng-filter");
+    const zsel = $("#ng-zfilter");
     sel.innerHTML = `<option value="">全部建案（${ng.recent.length} 筆）</option>` + projNames.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     const drawRecent = () => {
-      const f = sel.value;
-      const rows = f ? ng.recent.filter((r) => r.project === f) : ng.recent;
+      const f = sel.value, zf = zsel.value;
+      const rows = (ng.recent || []).filter((r) => (!f || r.project === f) && (!zf || r.zone === zf));
       renderTable($("#ng-recent"), [
         { key: "date", label: "交易日" },
+        { key: "zone_label", label: "生活圈", render: (r) => `<span class="tag z-${esc(r.zone || "mid")}">${esc(r.zone_label || "—")}</span>` },
         { key: "project", label: "建案" },
         { key: "unitno", label: "棟/戶" },
         { key: "floor", label: "樓層", num: true, render: (r) => (r.floor ? `${r.floor}F` : "—") },
@@ -585,10 +680,12 @@
       ], rows, { defaultSort: "date", rowClass: (r) => (r.project === state.data.project.info.name ? "mine" : "") });
     };
     sel.addEventListener("change", drawRecent);
+    zsel.addEventListener("change", drawRecent);
     drawRecent();
 
     renderTable($("#ng-cancels"), [
       { key: "date", label: "原交易日" },
+      { key: "zone_label", label: "生活圈", render: (r) => `<span class="tag z-${esc(r.zone || "mid")}">${esc(r.zone_label || "—")}</span>` },
       { key: "project", label: "建案" },
       { key: "unitno", label: "棟/戶" },
       { key: "area", label: "坪數", num: true, render: (r) => num(r.area, 1) },
