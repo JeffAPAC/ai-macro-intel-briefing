@@ -13,6 +13,7 @@
     "floors": "地上10層 / 地下4層",
     "unit_sizes": "18–26 坪（2–3 房）",
     "public_ratio": "37%",
+    "public_ratio_num": 0.37,
     "list_price_low": 105,
     "list_price_high": 110,
     "expected_completion": "2027 Q4",
@@ -21,6 +22,11 @@
       {"title": "內政部實價登錄查詢", "url": "https://lvr.land.moi.gov.tw/"},
       {"title": "建案官網（家河廣告）", "url": "https://jia-he.com.tw/future_foresight/"}
     ]
+  },
+  "name_fixes": {
+    "衡?": "衡岄",
+    "豐?": "豐琙",
+    "首泰大?": "首泰大喆"
   },
   "nearby_keywords": ["舊莊街", "研究院路", "中研", "四分", "南深路", "研究院", "胡適"],
   "news_queries": {

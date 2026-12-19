@@ -214,5 +214,66 @@ select:focus, input:focus { outline: none; border-color: var(--teal); box-shadow
 .method li { margin-bottom: 6px; }
 .method li b { color: var(--ink); }
 
+/* ---------- watchlist alerts ---------- */
+.alerts { display: grid; gap: 10px; margin-bottom: 18px; }
+.alert {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--info-bg); color: var(--ink); font-size: .9rem;
+  transition: transform .15s;
+}
+.alert:hover { transform: translateY(-1px); text-decoration: none; }
+.alert .pill { font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--info); color: #fff; white-space: nowrap; }
+.alert.good { background: var(--good-bg); border-color: hsl(152 40% 80%); } .alert.good .pill { background: var(--good); }
+.alert.warn { background: var(--warn-bg); border-color: hsl(34 65% 80%); } .alert.warn .pill { background: var(--warn); }
+.alert.bad { background: var(--bad-bg); border-color: hsl(356 60% 82%); } .alert.bad .pill { background: var(--bad); }
+
+/* ---------- market thermometer (風向球燈號) ---------- */
+.thermo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.thermo-score { display: flex; align-items: baseline; gap: 10px; }
+.thermo-score .num { font-family: var(--num); font-size: 2.1rem; font-weight: 700; line-height: 1; }
+.thermo-score .lbl { font-weight: 700; font-size: 1rem; padding: 2px 10px; border-radius: 99px; }
+.lamps { display: flex; gap: 6px; align-items: center; }
+.lamps span { width: 14px; height: 14px; border-radius: 50%; opacity: .22; transition: opacity .2s, transform .2s; }
+.lamps span.on { opacity: 1; transform: scale(1.18); box-shadow: 0 0 0 3px hsl(0 0% 0% / .08); }
+.lamp-blue { background: #2b7bbb; }
+.lamp-yellow-blue { background: #3b9c9c; }
+.lamp-green { background: #2f9461; }
+.lamp-yellow-red { background: #e38c26; }
+.lamp-red { background: #c9383f; }
+.lbl.blue { background: hsl(207 70% 93%); color: #1f5f94; }
+.lbl.yellow-blue { background: hsl(180 50% 92%); color: #246b6b; }
+.lbl.green { background: var(--good-bg); color: var(--good); }
+.lbl.yellow-red { background: var(--warn-bg); color: var(--warn); }
+.lbl.red { background: var(--bad-bg); color: var(--bad); }
+.factors { display: grid; gap: 8px; margin-top: 14px; }
+.factor { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .82rem; }
+.factor .fv { font-family: var(--num); color: var(--ink-2); }
+.factor .bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--bg-2); overflow: hidden; }
+.factor .bar i { display: block; height: 100%; border-radius: 99px; background: var(--teal); }
+
+/* ---------- 2D architectural sales matrix (立體銷控表) ---------- */
+.matrix-wrap { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: separate; border-spacing: 5px; table-layout: fixed; min-width: 640px; }
+.matrix th { position: static; background: transparent; border: 0; text-align: center; cursor: default; font-size: .84rem; color: var(--ink-2); padding: 4px; }
+.matrix td { border: 0; padding: 0; background: transparent !important; white-space: normal; }
+.matrix .fl-lbl { font-family: var(--num); font-weight: 600; color: var(--ink-3); text-align: right; padding-right: 6px; width: 38px; font-size: .8rem; }
+.cell {
+  border-radius: 9px; padding: 7px 8px; min-height: 64px; border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2px;
+  transition: transform .15s, box-shadow .15s;
+}
+.cell.empty { background: hsl(38 25% 95% / .7); border-style: dashed; color: var(--ink-3); align-items: center; justify-content: center; font-size: .76rem; }
+.cell.sold { cursor: default; }
+.cell.sold:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -8px hsl(190 40% 20% / .35); }
+.cell.cancel { background: var(--bad-bg) !important; border-color: hsl(356 60% 78%); }
+.cell .cu { font-family: var(--num); font-size: 1.04rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.cell .cu small { font-family: var(--sans); font-size: .7rem; font-weight: 400; color: var(--ink-2); margin-left: 2px; }
+.cell .cm { font-size: .74rem; color: var(--ink-2); font-family: var(--num); }
+.cell .ct { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.cell .ct span { font-size: .66rem; padding: 0 5px; border-radius: 4px; background: hsl(0 0% 100% / .75); color: var(--ink-2); border: 1px solid hsl(0 0% 0% / .08); }
+.matrix-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--ink-3); margin-top: 10px; align-items: center; }
+.matrix-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+
 .skeleton { color: var(--ink-3); font-size: .9rem; padding: 20px 0; }
 footer { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 30px 20px 50px; }

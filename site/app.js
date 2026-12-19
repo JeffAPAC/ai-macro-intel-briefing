@@ -3,7 +3,11 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const charts = {};
-  const state = { data: {}, repKind: "daily", repId: null, newsCat: null, ngGran: "q", mkCity: "臺北市", mkCls: "presale" };
+  const state = {
+    data: {}, repKind: "daily", repId: null, newsCat: null,
+    ngGran: "q", mkCity: "臺北市", mkCls: "presale",
+    pjCmpMode: "gross", mkQMode: "city", rtPMode: "all",
+  };
 
   const COLORS = {
     teal: "#1e6b73",
@@ -109,13 +113,39 @@
     }).join("");
   }
 
+  function renderThermoCard(el, title, t) {
+    if (!el || !t) return;
+    const lamps = ["blue", "yellow-blue", "green", "yellow-red", "red"];
+    el.innerHTML = `
+      <div class="thermo-head">
+        <div>
+          <h3 style="margin:0">${esc(title)} <small>0–100 綜合燈號</small></h3>
+          <div class="note" style="margin:2px 0 0">${esc(t.desc)}</div>
+        </div>
+        <div class="thermo-score">
+          <span class="num">${int(t.score)}</span>
+          <span class="lbl ${esc(t.lamp)}">${esc(t.label)}</span>
+          <div class="lamps" title="藍(冷卻) → 黃藍(偏冷) → 綠(盤整) → 黃紅(偏熱) → 紅(過熱)">
+            ${lamps.map((l) => `<span class="lamp-${l}${l === t.lamp ? " on" : ""}"></span>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="factors">
+        ${(t.factors || []).map((f) => `
+          <div class="factor">
+            <span>${esc(f.name)}</span>
+            <span class="fv">${esc(f.val)}（${int(f.score)}分）</span>
+            <div class="bar"><i style="width:${Math.max(4, f.score)}%"></i></div>
+          </div>`).join("")}
+      </div>`;
+  }
+
   // ---------- routing ----------
   function showView(name) {
     const valid = ["overview", "project", "nangang", "market", "rates", "news", "reports", "method"];
     const v = valid.includes(name) ? name : "overview";
     $$("section.view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
     $$("#tabs a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
-    // resize charts cleanly when tab becomes visible
     Object.values(charts).forEach((c) => c && c.resize && c.resize());
   }
 
@@ -123,32 +153,49 @@
 
   // ---------- views ----------
   function renderOverview() {
-    const { meta, project: pj, nangang: ng, rates, news, latestDaily } = state.data;
+    const { meta, project: pj, nangang: ng, rates, news, latestDaily, thermometer, alerts } = state.data;
     const todayStr = (meta.updated || "").slice(0, 10);
     $("#updated").textContent = `最後更新：${fmtPub(meta.updated)}（實登至 ${meta.coverage?.latest_presale_trade || "—"}）`;
+
+    // Watchlist alert banners
+    const alEl = $("#ov-alerts");
+    if (alerts && alerts.length) {
+      alEl.innerHTML = alerts.map((a) => `
+        <a class="alert ${esc(a.level || "info")}" href="${esc(a.href || "#overview")}">
+          <span class="pill">${esc(a.tag)}</span>
+          <span>${esc(a.text)}</span>
+        </a>`).join("");
+    } else {
+      alEl.innerHTML = "";
+    }
 
     const info = pj.info;
     $("#hero-name").textContent = info.name;
     $("#hero-meta").textContent = `${info.district} ${info.address_hint} · ${info.floors} · 住家 ${info.residential_units} 戶 · ${info.unit_sizes} · 預計 ${info.expected_completion} 完工`;
     $("#hero-ref").innerHTML = `${num(pj.ref_price, 1)}<small>萬/坪</small>`;
+    $("#hero-hint").textContent = `近 12 月扣車位中位數（扣公設 ${info.public_ratio} 約 ${num(pj.real_ping_unit, 1)} 萬/實坪）`;
 
     const lastRate = rates?.rate?.filter((x) => x != null).slice(-1)[0];
     const lastRateM = rates?.months?.slice(-1)[0] || "";
     $("#hero-kpis").innerHTML = [
       { k: "實登有效成交", v: `${int(pj.sold)} 戶`, d: `約佔住家 ${num(pj.sold_ratio, 0)}%（開價 ${info.list_price_low}–${info.list_price_high} 萬）` },
-      { k: "本案解約筆數", v: `${int(pj.cancel)} 筆`, d: pj.last_date ? `最近成交日 ${fmtDate(pj.last_date)}` : "尚無實登" },
+      { k: "本案解約 / 租金投報", v: `${int(pj.cancel)} 筆 / ${pj.rental?.yield_project ? num(pj.rental.yield_project, 2) + "%" : "—"}`, d: pj.last_date ? `最近實登 ${fmtDate(pj.last_date)}` : "尚無實登" },
       { k: "南港預售 12 月均價", v: `${num(ng.kpi.presale.m12, 1)} 萬`, d: `共 ${int(ng.kpi.presale.n12)} 筆 · 年變動 ${ng.kpi.presale.yoy != null ? (ng.kpi.presale.yoy > 0 ? "+" : "") + num(ng.kpi.presale.yoy, 1) + "%" : "—"}` },
       { k: "五大銀行房貸利率", v: lastRate != null ? `${num(lastRate, 3)}%` : "—", d: `${lastRateM} 新承做購屋貸款` },
     ].map((x) => `<div><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
-    // today headline
+    // Market Thermometer cards
+    if (thermometer) {
+      renderThermoCard($("#thermo-ng"), "南港房市溫度計", thermometer.nangang);
+      renderThermoCard($("#thermo-nat"), "全台房市溫度計", thermometer.national);
+    }
+
     if (latestDaily) {
       $("#today-date").textContent = latestDaily.id;
       $("#today-heads").innerHTML = (latestDaily.headline || []).map((h) => `<li>${esc(h)}</li>`).join("");
     }
     renderSignals($("#ov-signals"), (pj.signals || []).slice(0, 5));
 
-    // Nangang quarterly trend
     makeChart("ov-ng-chart", {
       type: "line",
       data: {
@@ -162,7 +209,6 @@
       options: baseLineOpts("萬/坪"),
     });
 
-    // combined top news (deduplicated by title)
     const seenNews = new Set();
     const combined = [...(news["中研硯"] || []).slice(0, 6), ...(news["南港房市"] || []).slice(0, 10)]
       .filter((i) => {
@@ -175,6 +221,37 @@
     renderNewsList($("#ov-news"), combined, todayStr);
   }
 
+  function renderProjectMatrix(pj) {
+    const mx = pj.matrix;
+    const box = $("#pj-matrix");
+    if (!mx || !mx.wings?.length) {
+      box.innerHTML = `<div class="skeleton">尚無棟別資料</div>`;
+      return;
+    }
+    const vals = Object.values(mx.cells || {}).filter((c) => !c.cancel).map((c) => c.unit);
+    const p25 = vals.length ? [...vals].sort((a, b) => a - b)[Math.floor(vals.length * 0.25)] : 95;
+    const p75 = vals.length ? [...vals].sort((a, b) => a - b)[Math.floor(vals.length * 0.75)] : 105;
+    const bgFor = (u) => u >= p75 ? "hsl(14 75% 91%)" : u <= p25 ? "hsl(184 45% 93%)" : "hsl(36 72% 92%)";
+
+    $("#pj-matrix-sub").textContent = `已揭露 ${Object.keys(mx.cells).length} 格（共 ${mx.wings.length} 棟 × ${mx.floors.length} 樓層）`;
+    const head = `<tr><th></th>${mx.wings.map((w) => `<th>${esc(w)} 棟</th>`).join("")}</tr>`;
+    const body = mx.floors.map((fl) => {
+      const tds = mx.wings.map((w) => {
+        const c = mx.cells[`${w}-${fl}`];
+        if (!c) return `<td><div class="cell empty">未揭露</div></td>`;
+        const tags = [...(c.tags || []), ...(c.cancel ? ["解約"] : [])];
+        const tip = `${c.unitno}｜${c.date}｜${c.rooms}房 ${num(c.area, 1)}坪｜總價 ${int(c.price)}萬${c.park ? `（含車位${int(c.park)}萬）` : ""}${c.note ? `｜${c.note}` : ""}`;
+        return `<td><div class="cell sold${c.cancel ? " cancel" : ""}" style="background:${bgFor(c.unit)}" title="${esc(tip)}">
+          <div class="cu">${num(c.unit, 1)}<small>萬</small></div>
+          <div class="cm">${int(c.price)}萬 · ${num(c.area, 1)}坪 · ${c.date.slice(2, 7).replace("-", "/")}</div>
+          ${tags.length ? `<div class="ct">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        </div></td>`;
+      }).join("");
+      return `<tr><td class="fl-lbl">${fl}F</td>${tds}</tr>`;
+    }).join("");
+    box.innerHTML = `<table class="matrix"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  }
+
   function renderProject() {
     const { project: pj, nangang: ng, rates } = state.data;
     const info = pj.info;
@@ -183,12 +260,13 @@
     $("#pj-lede").textContent = `基地規劃 ${info.floors}、共 ${info.total_units} 戶（住家 ${info.residential_units} 戶）、公設比 ${info.public_ratio}、坪數 ${info.unit_sizes}，預計完工 ${info.expected_completion}。`;
 
     $("#pj-kpis").innerHTML = [
-      { k: "近 12 月中位數", v: `${num(pj.ref_price, 1)}<small>萬/坪</small>`, d: `全期中位數 ${num(st.median, 1)} 萬/坪` },
-      { k: "價格區間", v: `${num(st.min, 1)}–${num(st.max, 1)}<small>萬/坪</small>`, d: `四分位 ${num(st.p25, 1)}–${num(st.p75, 1)} 萬` },
-      { k: "實登有效戶數", v: `${int(pj.sold)}<small>/ ${info.residential_units} 戶</small>`, d: `去化率推估 ${num(pj.sold_ratio, 0)}%` },
-      { k: "解約筆數", v: `${int(pj.cancel)}<small>筆</small>`, d: pj.last_date ? `最新成交 ${fmtDate(pj.last_date)}` : "—" },
+      { k: "權狀參考價（近12月）", v: `${num(pj.ref_price, 1)}<small>萬/坪</small>`, d: `純住宅淨化 ${num(pj.ref_clean, 1)} · 全期 ${num(st.median, 1)} 萬` },
+      { k: `室內實坪單價（扣${info.public_ratio}公設）`, v: `${num(pj.real_ping_unit, 1)}<small>萬/實坪</small>`, d: `區間 ${num(st.min, 1)}–${num(st.max, 1)} 萬/權狀坪` },
+      { k: "實登有效戶數", v: `${int(pj.sold)}<small>/ ${info.residential_units} 戶</small>`, d: `去化率推估 ${num(pj.sold_ratio, 0)}% · 解約 ${int(pj.cancel)} 筆` },
+      { k: "推估租金投報", v: pj.rental?.yield_project ? `${num(pj.rental.yield_project, 2)}<small>%</small>` : "—", d: pj.rental?.near_ping ? `周邊租金約 ${int(pj.rental.near_ping)} 元/坪/月` : "—" },
     ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
+    renderProjectMatrix(pj);
     renderSignals($("#pj-signals"), pj.signals);
 
     // Scatter + Nangang monthly median line
@@ -197,7 +275,6 @@
     const startIdx = Math.max(0, ng.months.indexOf(firstM) - 2);
     const months = ng.months.slice(startIdx);
     const ngPre = ng.monthly.presale.median.slice(startIdx);
-    const mapX = (d) => months.indexOf(d.slice(0, 7));
 
     const validPts = recs.filter((r) => !r.cancel).map((r) => ({ x: r.date.slice(0, 7), y: r.unit, rec: r }));
     const cancelPts = recs.filter((r) => r.cancel).map((r) => ({ x: r.date.slice(0, 7), y: r.unit, rec: r }));
@@ -240,7 +317,8 @@
                 const raw = ctx.raw;
                 if (raw && raw.rec) {
                   const r = raw.rec;
-                  return `${r.date} ${r.unitno || ""} ${r.floor ? r.floor + "F" : ""} · ${num(r.unit, 1)} 萬/坪（總價 ${num(r.price, 0)} 萬 / ${num(r.area, 1)} 坪）`;
+                  const t = r.tags?.length ? ` [${r.tags.join("/")}]` : "";
+                  return `${r.date} ${r.unitno || ""} · ${num(r.unit, 1)} 萬/坪（總價 ${num(r.price, 0)} 萬 / ${num(r.area, 1)} 坪）${t}`;
                 }
                 return `${ctx.dataset.label}: ${num(ctx.parsed.y, 1)} 萬/坪`;
               },
@@ -250,7 +328,6 @@
       },
     });
 
-    // Floor chart
     makeChart("pj-floor", {
       type: "bar",
       data: {
@@ -260,33 +337,50 @@
       options: baseBarOpts("萬/坪"),
     });
 
-    // Compare chart
-    const c = pj.compare || {};
-    const cmpItems = [
-      { l: info.name, v: pj.ref_price, col: COLORS.terra },
-      { l: "開價中值", v: c.list_mid, col: COLORS.gold },
-      { l: "中研院周邊預售", v: c.near_presale_12m, col: COLORS.teal },
-      { l: "中研院周邊新成屋", v: c.near_new_12m, col: "#3d8b8c" },
-      { l: "中研院周邊中古", v: c.near_used_12m, col: COLORS.slate },
-      { l: "南港全區預售", v: c.nangang_presale_12m, col: "#244d5c" },
-    ].filter((x) => x.v != null);
-    makeChart("pj-compare", {
-      type: "bar",
-      data: {
-        labels: cmpItems.map((x) => x.l),
-        datasets: [{ label: "萬/坪", data: cmpItems.map((x) => x.v), backgroundColor: cmpItems.map((x) => x.col), borderRadius: 6 }],
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, indexAxis: "y",
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { color: COLORS.grid }, title: { display: true, text: "萬/坪" } },
-          y: { grid: { display: false } },
+    // Compare chart with Gross vs Real-Ping toggle
+    const drawCompare = () => {
+      const c = pj.compare || {};
+      const isReal = state.pjCmpMode === "real";
+      const items = isReal ? [
+        { l: `${info.name}（扣37%公設）`, v: c.real_ping_project, col: COLORS.terra },
+        { l: "中研院周邊新成屋實坪", v: c.real_ping_near_new, col: "#3d8b8c" },
+        { l: "中研院周邊中古大樓實坪", v: c.real_ping_near_used, col: COLORS.slate },
+        { l: "南港全區中古大樓實坪", v: c.real_ping_ng_used, col: "#244d5c" },
+      ] : [
+        { l: info.name, v: pj.ref_price, col: COLORS.terra },
+        { l: "開價中值", v: c.list_mid, col: COLORS.gold },
+        { l: "中研院周邊預售", v: c.near_presale_12m, col: COLORS.teal },
+        { l: "中研院周邊新成屋", v: c.near_new_12m, col: "#3d8b8c" },
+        { l: "中研院周邊中古大樓", v: c.near_used_clean_12m || c.near_used_12m, col: COLORS.slate },
+        { l: "南港全區預售", v: c.nangang_presale_12m, col: "#244d5c" },
+      ];
+      const filtered = items.filter((x) => x.v != null);
+      makeChart("pj-compare", {
+        type: "bar",
+        data: {
+          labels: filtered.map((x) => x.l),
+          datasets: [{ label: isReal ? "萬/實坪" : "萬/坪", data: filtered.map((x) => x.v), backgroundColor: filtered.map((x) => x.col), borderRadius: 6 }],
         },
-      },
-    });
+        options: {
+          responsive: true, maintainAspectRatio: false, indexAxis: "y",
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: COLORS.grid }, title: { display: true, text: isReal ? "萬/室內實坪" : "萬/權狀坪" } },
+            y: { grid: { display: false } },
+          },
+        },
+      });
+      $("#pj-cmp-note").textContent = isReal
+        ? "實坪單價 = 扣車位房價 ÷（主建物＋附屬建物含陽台）；中研硯依公設比 37% 換算。"
+        : "權狀單價皆扣除車位；周邊中古採純住宅大樓淨化口徑（排除一樓、透天與公寓）。";
+    };
+    drawCompare();
+    $$("#pj-cmp-mode button").forEach((b) => b.addEventListener("click", () => {
+      state.pjCmpMode = b.dataset.v;
+      $$("#pj-cmp-mode button").forEach((x) => x.classList.toggle("on", x === b));
+      drawCompare();
+    }));
 
-    // Rooms table
     renderTable($("#pj-rooms"), [
       { key: "rooms", label: "房數", render: (r) => `${esc(r.rooms)} 房` },
       { key: "n", label: "筆數", num: true, render: (r) => int(r.n) },
@@ -295,7 +389,6 @@
       { key: "price", label: "總價中位", num: true, render: (r) => `${num(r.price, 0)} 萬` },
     ], pj.by_rooms || []);
 
-    // Info card
     $("#pj-info").innerHTML = `
       <table style="width:100%">
         <tr><td>位置</td><td>${esc(info.district)} ${esc(info.address_hint)}</td></tr>
@@ -306,7 +399,6 @@
       </table>
       <p class="note">${(info.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>`).join("　·　")}</p>`;
 
-    // Unit records table
     renderTable($("#pj-records"), [
       { key: "date", label: "交易日" },
       { key: "unitno", label: "棟/戶" },
@@ -316,10 +408,10 @@
       { key: "unit", label: "單價(萬/坪)", num: true, render: (r) => `<b>${num(r.unit, 1)}</b>` },
       { key: "price", label: "總價(萬)", num: true, render: (r) => int(r.price) },
       { key: "park", label: "車位(萬)", num: true, render: (r) => (r.park ? int(r.park) : "—") },
+      { key: "note", label: "備註標籤", render: (r) => (r.tags?.length ? r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(" ") : "—") },
       { key: "cancel", label: "狀態", render: (r) => (r.cancel ? `<span class="tag bad">${esc(r.cancel)}</span>` : `<span class="tag teal">有效</span>`) },
     ], recs, { defaultSort: "date", asc: false });
 
-    // Personal unit calculator (localStorage only)
     setupCalculator(pj, rates);
   }
 
@@ -330,15 +422,14 @@
       price: 2150, area: 21.5, park: 0, ltv: 75, years: 30, rate: Number(lastRate.toFixed(3)),
     };
     const ids = ["price", "area", "park", "ltv", "years", "rate"];
-    ids.forEach((k) => {
-      const inp = $(`#c-${k}`);
-      if (inp) inp.value = saved[k];
-    });
+    ids.forEach((k) => { const inp = $(`#c-${k}`); if (inp) inp.value = saved[k]; });
     const calc = () => {
       const v = Object.fromEntries(ids.map((k) => [k, parseFloat($(`#c-${k}`).value) || 0]));
       localStorage.setItem(key, JSON.stringify(v));
       const total = v.price + v.park;
       const myUnit = v.area > 0 ? v.price / v.area : 0;
+      const pubRatio = pj.info?.public_ratio_num || 0.37;
+      const myRealUnit = myUnit ? myUnit / (1 - pubRatio) : 0;
       const ref = pj.ref_price || myUnit;
       const est = v.area * ref + v.park;
       const pnl = est - total;
@@ -351,15 +442,21 @@
       const rUp = (v.rate + 0.25) / 100 / 12;
       const pmtUp = rUp > 0 && n > 0 ? (loan * 10000 * rUp * Math.pow(1 + rUp, n)) / (Math.pow(1 + rUp, n) - 1) : 0;
 
-      const bench = pj.compare?.near_new_12m || pj.compare?.near_used_12m;
+      const bench = pj.compare?.near_new_12m || pj.compare?.near_used_clean_12m || pj.compare?.near_used_12m;
       const appr = bench ? v.area * bench + v.park : null;
       const gap = appr != null ? Math.max(0, loan - appr * (v.ltv / 100)) : null;
 
+      const rentPing = pj.rental?.near_ping || pj.rental?.nangang_ping;
+      const estRent = rentPing && v.area > 0 ? Math.round(rentPing * v.area) : null;
+      const grossYield = estRent && total > 0 ? (estRent * 12) / (total * 10000) * 100 : null;
+      const rentCover = estRent && pmt > 0 ? (estRent / pmt) * 100 : null;
+
       $("#calc-out").innerHTML = [
-        { k: "我的買進單價", v: `${num(myUnit, 1)} 萬/坪`, d: `總價 ${int(total)} 萬（vs 參考價 ${fmtPct(myUnit ? (ref / myUnit - 1) * 100 : null)}）` },
+        { k: "我的買進單價", v: `${num(myUnit, 1)} 萬/坪`, d: `實坪約 ${num(myRealUnit, 1)} 萬（vs 參考價 ${fmtPct(myUnit ? (ref / myUnit - 1) * 100 : null)}）` },
         { k: "估計帳面損益", v: `${pnl >= 0 ? "+" : ""}${int(pnl)} 萬`, d: `估計市值 ${int(est)} 萬（${fmtPct(pnlPct)}）` },
-        { k: `月付金（貸 ${int(loan)} 萬）`, v: `${int(pmt)} 元/月`, d: `若再升息 1 碼（+0.25%）：${int(pmtUp)} 元（+${int(pmtUp - pmt)}）` },
-        { k: "鑑價不足壓力測試", v: gap != null ? (gap > 0 ? `可能補 ${int(gap)} 萬` : "無明顯缺口") : "—", d: bench ? `假設銀行以周邊成屋 ${num(bench, 1)} 萬/坪鑑價` : "周邊成屋樣本不足" },
+        { k: `月付金（貸 ${int(loan)} 萬）`, v: `${int(pmt)} 元/月`, d: `若再升息 1 碼：${int(pmtUp)} 元（+${int(pmtUp - pmt)}）` },
+        { k: "鑑價不足壓力測試", v: gap != null ? (gap > 0 ? `可能補 ${int(gap)} 萬` : "無明顯缺口") : "—", d: bench ? `以周邊成屋 ${num(bench, 1)} 萬/坪鑑價` : "樣本不足" },
+        { k: "預估出租行情", v: estRent ? `${int(estRent)} 元/月` : "—", d: grossYield ? `毛投報 ${num(grossYield, 2)}% · 可抵 ${num(rentCover, 0)}% 月付金` : "無周邊租金樣本" },
       ].map((x) => `<div><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
     };
     ids.forEach((k) => $(`#c-${k}`).addEventListener("input", calc));
@@ -369,12 +466,12 @@
   function renderNangang() {
     const ng = state.data.nangang;
     const k = ng.kpi;
-    const totalCancel = (ng.cancels || []).length;
+    const r = ng.rental || {};
     $("#ng-kpis").innerHTML = [
       { k: "南港預售近 12 月中位數", v: `${num(k.presale.m12, 1)}<small>萬/坪</small>`, d: `${int(k.presale.n12)} 筆 · 年變動 ${fmtPct(k.presale.yoy)}` },
-      { k: "南港中古近 12 月中位數", v: `${num(k.used.m12, 1)}<small>萬/坪</small>`, d: `${int(k.used.n12)} 筆 · 年變動 ${fmtPct(k.used.yoy)}` },
-      { k: "預售 vs 中古溢價", v: `${k.presale.m12 && k.used.m12 ? "+" + num(ng.premium_presale_vs_used, 1) + "%" : "—"}`, d: `中研院周邊中古 ${num(ng.near_kpi.used.m12, 1)} 萬/坪` },
-      { k: "南港預售解約紀錄", v: `${int(totalCancel)}<small>筆</small>`, d: `含歷年實登揭露之全部解約` },
+      { k: "南港中古純大樓中位數", v: `${num(k.used.clean_m12 || k.used.m12, 1)}<small>萬/坪</small>`, d: `全中古 ${num(k.used.m12, 1)} 萬 · 年變動 ${fmtPct(k.used.yoy)}` },
+      { k: "南港大樓租金 / 投報", v: r.nangang_ping ? `${int(r.nangang_ping)}<small>元/坪</small>` : "—", d: `中古毛投報 ${num(r.yield_ng_used, 2)}% · 預售 ${num(r.yield_ng_presale, 2)}%` },
+      { k: "南港近 12 月解約", v: `${int(ng.cancel_12m)}<small>筆</small>`, d: `解約率 ${num(ng.cancel_rate_12m, 1)}%（歷年共 ${int((ng.cancels || []).length)} 筆）` },
     ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
     const drawMain = () => {
@@ -417,18 +514,43 @@
       options: baseLineOpts("萬/坪"),
     });
 
-    const cancelM = ng.months.slice(-24);
-    const cancelC = ng.monthly.presale.cancel.slice(-24);
     makeChart("ng-cancel", {
       type: "bar",
       data: {
-        labels: cancelM,
-        datasets: [{ label: "解約筆數", data: cancelC, backgroundColor: COLORS.bad, borderRadius: 4 }],
+        labels: ng.months.slice(-24),
+        datasets: [{ label: "解約筆數", data: ng.monthly.presale.cancel.slice(-24), backgroundColor: COLORS.bad, borderRadius: 4 }],
       },
       options: baseBarOpts("筆"),
     });
 
-    // Projects table
+    // Rental & Indoor tables
+    renderTable($("#ng-rental-tbl"), [
+      { key: "area", label: "區域 / 類型" },
+      { key: "ping", label: "月租單價(元/坪)", num: true, render: (x) => `<b>${int(x.ping)}</b>` },
+      { key: "yield", label: "毛租金投報率", num: true, render: (x) => (x.yield != null ? `${num(x.yield, 2)}%` : "—") },
+      { key: "n", label: "實登樣本", num: true, render: (x) => int(x.n) },
+    ], [
+      { area: "台北市大樓（整戶）", ping: r.taipei_ping, yield: null, n: r.n_taipei },
+      { area: "南港區大樓（中古計）", ping: r.nangang_ping, yield: r.yield_ng_used, n: r.n_nangang_elev },
+      { area: "南港區大樓（預售計）", ping: r.nangang_ping, yield: r.yield_ng_presale, n: r.n_nangang_elev },
+      { area: "中研院周邊（中研硯計）", ping: r.near_ping, yield: r.yield_project, n: r.n_near },
+    ]);
+
+    const ind = ng.indoor || {};
+    const pj = state.data.project;
+    renderTable($("#ng-indoor-tbl"), [
+      { key: "seg", label: "類型" },
+      { key: "real", label: "室內實坪單價(萬)", num: true, render: (x) => `<b>${num(x.real, 1)}</b>` },
+      { key: "pub", label: "平均公設比", num: true, render: (x) => (x.pub != null ? `${num(x.pub, 1)}%` : "—") },
+      { key: "n", label: "樣本數", num: true, render: (x) => int(x.n) },
+    ], [
+      { seg: `${pj.info.name}（預售推估）`, real: pj.real_ping_unit, pub: (pj.info.public_ratio_num || 0.37) * 100, n: pj.sold },
+      { seg: "中研院周邊新成屋大樓", real: ind.near_new?.real_unit, pub: ind.near_new?.pub_ratio, n: ind.near_new?.n },
+      { seg: "中研院周邊中古大樓", real: ind.near_used?.real_unit, pub: ind.near_used?.pub_ratio, n: ind.near_used?.n },
+      { seg: "南港全區新成屋大樓", real: ind.nangang_new?.real_unit, pub: ind.nangang_new?.pub_ratio, n: ind.nangang_new?.n },
+      { seg: "南港全區中古大樓", real: ind.nangang_used?.real_unit, pub: ind.nangang_used?.pub_ratio, n: ind.nangang_used?.n },
+    ]);
+
     renderTable($("#ng-projects"), [
       { key: "name", label: "建案", render: (r) => `${esc(r.name)}${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
       { key: "n", label: "有效筆", num: true, render: (r) => int(r.n) },
@@ -445,7 +567,6 @@
       rowClass: (r) => [r.mine ? "mine" : "", r.near ? "near" : ""].filter(Boolean).join(" "),
     });
 
-    // Recent transactions + filter
     const projNames = [...new Set((ng.recent || []).map((r) => r.project).filter(Boolean))].sort();
     const sel = $("#ng-filter");
     sel.innerHTML = `<option value="">全部建案（${ng.recent.length} 筆）</option>` + projNames.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
@@ -460,7 +581,7 @@
         { key: "area", label: "坪數", num: true, render: (r) => num(r.area, 1) },
         { key: "unit", label: "單價", num: true, render: (r) => `<b>${num(r.unit, 1)}</b>` },
         { key: "price", label: "總價(萬)", num: true, render: (r) => int(r.price) },
-        { key: "cancel", label: "備註", render: (r) => (r.cancel ? `<span class="tag bad">${esc(r.cancel)}</span>` : "") },
+        { key: "cancel", label: "備註", render: (r) => (r.cancel ? `<span class="tag bad">${esc(r.cancel)}</span>` : (r.tags?.length ? r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(" ") : "")) },
       ], rows, { defaultSort: "date", rowClass: (r) => (r.project === state.data.project.info.name ? "mine" : "") });
     };
     sel.addEventListener("change", drawRecent);
@@ -480,6 +601,123 @@
   function renderMarket() {
     const nat = state.data.national;
     const dist = state.data.districts;
+
+    // 4-Quadrant scatter chart plugin (0% crosshairs + point labels + quadrant labels)
+    const quadPlugin = {
+      id: "quadPlugin",
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+        const x0 = x.getPixelForValue(0), y0 = y.getPixelForValue(0);
+        ctx.save();
+        ctx.strokeStyle = "rgba(120,110,95,0.45)";
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.2;
+        if (x0 >= left && x0 <= right) { ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x0, bottom); ctx.stroke(); }
+        if (y0 >= top && y0 <= bottom) { ctx.beginPath(); ctx.moveTo(left, y0); ctx.lineTo(right, y0); ctx.stroke(); }
+        ctx.setLineDash([]);
+        // Quadrant captions
+        ctx.font = "600 12px 'Noto Sans TC', sans-serif";
+        ctx.fillStyle = "rgba(100,95,85,0.55)";
+        ctx.textAlign = "right"; ctx.fillText("價量齊揚（多頭）", right - 8, top + 16);
+        ctx.textAlign = "left"; ctx.fillText("價漲量縮（高檔盤整）", left + 8, top + 16);
+        ctx.textAlign = "left"; ctx.fillText("價跌量縮（降溫）", left + 8, bottom - 8);
+        ctx.textAlign = "right"; ctx.fillText("價跌量增（修正築底）", right - 8, bottom - 8);
+        // Point labels with edge-flip + simple collision avoidance (focus points always placed first)
+        ctx.font = "500 11px 'Noto Sans TC', sans-serif";
+        const allPts = [];
+        chart.data.datasets.forEach((ds, di) => {
+          const meta = chart.getDatasetMeta(di);
+          meta.data.forEach((pt, idx) => {
+            const raw = ds.data[idx];
+            if (raw?.name) allPts.push({ x: pt.x, y: pt.y, name: raw.name, focus: !!raw.focus });
+          });
+        });
+        allPts.sort((a, b) => Number(b.focus) - Number(a.focus));
+        const placed = [
+          { x1: left, y1: top, x2: left + 140, y2: top + 24 },
+          { x1: right - 140, y1: top, x2: right, y2: top + 24 },
+          { x1: left, y1: bottom - 22, x2: left + 120, y2: bottom },
+          { x1: right - 140, y1: bottom - 22, x2: right, y2: bottom },
+        ];
+        const hits = (b) => placed.some((p) => !(b.x2 < p.x1 || b.x1 > p.x2 || b.y2 < p.y1 || b.y1 > p.y2));
+        for (const p of allPts) {
+          const w = ctx.measureText(p.name).width + 4;
+          const h = 13;
+          const candidates = [
+            { dx: 8, dy: 4, align: "left" },
+            { dx: -8, dy: 4, align: "right" },
+            { dx: 8, dy: -8, align: "left" },
+            { dx: 8, dy: 15, align: "left" },
+            { dx: -8, dy: -8, align: "right" },
+          ];
+          for (const c of candidates) {
+            const tx = p.x + c.dx, ty = p.y + c.dy;
+            const x1 = c.align === "left" ? tx : tx - w;
+            const box = { x1, y1: ty - h + 2, x2: x1 + w, y2: ty + 2 };
+            if (box.x1 < left + 2 || box.x2 > right - 2 || box.y1 < top + 2 || box.y2 > bottom - 2) continue;
+            if (!hits(box) || p.focus) {
+              ctx.fillStyle = p.focus ? COLORS.terra : "#2c3d42";
+              ctx.textAlign = c.align;
+              ctx.fillText(p.name, tx, ty);
+              placed.push(box);
+              break;
+            }
+          }
+        }
+        ctx.restore();
+      },
+    };
+
+    const drawQuad = () => {
+      let pts = [];
+      if (state.mkQMode === "city") {
+        pts = (nat.league || [])
+          .filter((r) => r.presale.n >= 30 && r.presale.yoy != null && r.presale.n_yoy != null)
+          .map((r) => ({ x: Math.max(-80, Math.min(120, r.presale.n_yoy)), y: r.presale.yoy, realX: r.presale.n_yoy,
+                         name: r.city, med: r.presale.median, n: r.presale.n, focus: r.city === "臺北市" || r.city === "全國" }));
+      } else {
+        const cls = state.mkQMode === "dist_used" ? "used" : "presale";
+        pts = (dist.rows || [])
+          .filter((r) => r[cls].n >= 10 && r[cls].yoy != null && r[cls].n_yoy != null)
+          .map((r) => ({ x: Math.max(-80, Math.min(120, r[cls].n_yoy)), y: r[cls].yoy, realX: r[cls].n_yoy,
+                         name: r.dist, med: r[cls].median, n: r[cls].n, focus: r.dist === state.data.meta.district }));
+      }
+      makeChart("mk-quad", {
+        type: "scatter",
+        data: {
+          datasets: [
+            { label: "其他區域", data: pts.filter((p) => !p.focus), backgroundColor: COLORS.teal, pointRadius: 6, pointHoverRadius: 8 },
+            { label: "關注區域", data: pts.filter((p) => p.focus), backgroundColor: COLORS.terra, borderColor: "#fff", borderWidth: 2, pointRadius: 9, pointHoverRadius: 11 },
+          ],
+        },
+        plugins: [quadPlugin],
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "bottom" },
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const p = ctx.raw;
+                  return `${p.name}：單價 ${num(p.med, 1)} 萬（年增 ${p.y > 0 ? "+" : ""}${num(p.y, 1)}%）、量 ${int(p.n)} 筆（年增 ${p.realX > 0 ? "+" : ""}${num(p.realX, 1)}%）`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: { grid: { color: COLORS.grid }, title: { display: true, text: "成交量年增率 (%)" } },
+            y: { grid: { color: COLORS.grid }, title: { display: true, text: "單價中位數年增率 (%)" } },
+          },
+        },
+      });
+    };
+    drawQuad();
+    $$("#mk-qmode button").forEach((b) => b.addEventListener("click", () => {
+      state.mkQMode = b.dataset.v;
+      $$("#mk-qmode button").forEach((x) => x.classList.toggle("on", x === b));
+      drawQuad();
+    }));
+
     const cities = Object.keys(nat.cities || {});
     const sel = $("#mk-city");
     sel.innerHTML = cities.map((c) => `<option value="${esc(c)}" ${c === state.mkCity ? "selected" : ""}>${esc(c)}</option>`).join("");
@@ -526,36 +764,32 @@
     $("#mk-dwindow").textContent = `${dist.window?.[0]} ~ ${dist.window?.[1]}`;
     const flatDist = (dist.rows || []).map((r) => ({
       dist: r.dist,
-      p_med: r.presale.median, p_yoy: r.presale.yoy, p_n: r.presale.n,
+      p_med: r.presale.median, p_yoy: r.presale.yoy, p_n: r.presale.n, p_nyoy: r.presale.n_yoy,
       n_med: r.new.median, u_med: r.used.median, u_yoy: r.used.yoy, premium: r.premium,
     }));
     renderTable($("#mk-dist"), [
       { key: "dist", label: "行政區" },
       { key: "p_med", label: "預售中位", num: true, render: (r) => `<b>${num(r.p_med, 1)}</b>` },
-      { key: "p_yoy", label: "預售年增", num: true, render: (r) => fmtPct(r.p_yoy) },
+      { key: "p_yoy", label: "預售價年增", num: true, render: (r) => fmtPct(r.p_yoy) },
       { key: "p_n", label: "預售筆數", num: true, render: (r) => int(r.p_n) },
+      { key: "p_nyoy", label: "預售量年增", num: true, render: (r) => fmtPct(r.p_nyoy) },
       { key: "n_med", label: "新成屋中位", num: true, render: (r) => num(r.n_med, 1) },
       { key: "u_med", label: "中古中位", num: true, render: (r) => num(r.u_med, 1) },
-      { key: "u_yoy", label: "中古年增", num: true, render: (r) => fmtPct(r.u_yoy) },
       { key: "premium", label: "預售溢價", num: true, render: (r) => fmtPct(r.premium) },
     ], flatDist, { defaultSort: "p_med", rowClass: (r) => (r.dist === state.data.meta.district ? "mine" : "") });
   }
 
   function renderRates() {
-    const rt = state.data.rates;
-    const pol = state.data.policies || [];
+    const { rates: rt, loans, permits, policies: pol } = state.data;
+    const kpis = [];
     if (rt && rt.months?.length) {
       const n = rt.months.length;
-      const lastR = rt.rate[n - 1], prevR = rt.rate[n - 2], yoyR = rt.rate[n - 13];
+      const lastR = rt.rate[n - 1], prevR = rt.rate[n - 2];
       const lastA = rt.amount[n - 1], yoyA = rt.amount[n - 13];
-      const base2022 = rt.rate[rt.months.indexOf("2022-02")] ?? rt.rate[0];
-      $("#rt-kpis").innerHTML = [
-        { k: `最新房貸利率 (${rt.months[n - 1]})`, v: `${num(lastR, 3)}<small>%</small>`, d: `較前月 ${(lastR - prevR) >= 0 ? "+" : ""}${num(lastR - prevR, 3)} 個百分點` },
-        { k: "近一年利率變動", v: `${(lastR - yoyR) >= 0 ? "+" : ""}${num(lastR - yoyR, 3)}<small>%</small>`, d: `一年前 ${num(yoyR, 3)}%` },
-        { k: "較 2022 升息前", v: `+${num(lastR - base2022, 3)}<small>%</small>`, d: `2022-02 低點 ${num(base2022, 3)}%` },
-        { k: "單月新承做房貸", v: `${num(lastA, 0)}<small>億元</small>`, d: `年變動 ${fmtPct(yoyA ? (lastA / yoyA - 1) * 100 : null)}` },
-      ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
-
+      kpis.push(
+        { k: `五大銀行房貸利率 (${rt.months[n - 1]})`, v: `${num(lastR, 3)}<small>%</small>`, d: `較前月 ${(lastR - prevR) >= 0 ? "+" : ""}${num(lastR - prevR, 3)} 個百分點` },
+        { k: "五大銀行新承做房貸", v: `${num(lastA, 0)}<small>億元</small>`, d: `年變動 ${fmtPct(yoyA ? (lastA / yoyA - 1) * 100 : null)}` }
+      );
       const slice = Math.max(0, rt.months.indexOf("2018-01"));
       makeChart("rt-chart", {
         data: {
@@ -568,8 +802,51 @@
         options: dualAxisOpts("%", "億元"),
       });
     }
+    if (loans && loans.months?.length) {
+      const n = loans.months.length;
+      kpis.push(
+        { k: `購置住宅貸款餘額 (${loans.months[n - 1]})`, v: `${num(loans.housing_tril[n - 1], 2)}<small>兆元</small>`, d: `年增率 ${fmtPct(loans.housing_yoy[n - 1])}` },
+        { k: `建築貸款(土建融)餘額`, v: `${num(loans.construction_tril[n - 1], 2)}<small>兆元</small>`, d: `年增率 ${fmtPct(loans.construction_yoy[n - 1])}` }
+      );
+      makeChart("rt-loans", {
+        type: "line",
+        data: {
+          labels: loans.months,
+          datasets: [
+            { label: "購置住宅貸款餘額年增率 (%)", data: loans.housing_yoy, borderColor: COLORS.teal, tension: 0.2, borderWidth: 2.4, pointRadius: 1.5 },
+            { label: "建築貸款（土建融）年增率 (%)", data: loans.construction_yoy, borderColor: COLORS.terra, tension: 0.2, borderWidth: 2.4, pointRadius: 1.5 },
+            { label: "0% 榮枯線", data: loans.months.map(() => 0), borderColor: COLORS.slate, borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0 },
+          ],
+        },
+        options: baseLineOpts("年增率 (%)"),
+      });
+    }
+    $("#rt-kpis").innerHTML = kpis.map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
-    $("#policy-tl").innerHTML = pol.map((p) => `
+    if (permits && permits.months?.length) {
+      const drawPermits = () => {
+        const isTP = state.rtPMode === "tp";
+        makeChart("rt-permits", {
+          type: "line",
+          data: {
+            labels: permits.months,
+            datasets: [
+              { label: `${isTP ? "臺北市" : "全國"}建造執照面積（未來供給）`, data: isTP ? permits.build_tp_area : permits.build_all_area, borderColor: COLORS.teal, backgroundColor: COLORS.tealFill, fill: true, tension: 0.25, borderWidth: 2, pointRadius: 1.5 },
+              { label: `${isTP ? "臺北市" : "全國"}使用執照面積（交屋潮）`, data: isTP ? permits.use_tp_area : permits.use_all_area, borderColor: COLORS.terra, backgroundColor: COLORS.terraFill, fill: false, tension: 0.25, borderWidth: 2.2, pointRadius: 1.5 },
+            ],
+          },
+          options: baseLineOpts("萬 m²"),
+        });
+      };
+      drawPermits();
+      $$("#rt-pmode button").forEach((b) => b.addEventListener("click", () => {
+        state.rtPMode = b.dataset.v;
+        $$("#rt-pmode button").forEach((x) => x.classList.toggle("on", x === b));
+        drawPermits();
+      }));
+    }
+
+    $("#policy-tl").innerHTML = (pol || []).map((p) => `
       <div class="tl-item">
         <div class="date">${esc(p.date)} <span class="tag">${esc(p.tag || "")}</span></div>
         <b>${esc(p.title)}</b>
@@ -703,19 +980,23 @@
   // ---------- boot ----------
   async function boot() {
     try {
-      const [meta, project, nangang, national, districts, rates, news, policies, repIndex] = await Promise.all([
+      const [meta, project, nangang, national, districts, rates, loans, permits, thermometer, alerts, news, policies, repIndex] = await Promise.all([
         getJSON("data/meta.json"),
         getJSON("data/project.json"),
         getJSON("data/nangang.json"),
         getJSON("data/national.json"),
         getJSON("data/districts.json"),
         getJSON("data/rates.json").catch(() => null),
+        getJSON("data/loans.json").catch(() => null),
+        getJSON("data/permits.json").catch(() => null),
+        getJSON("data/thermometer.json").catch(() => null),
+        getJSON("data/alerts.json").catch(() => []),
         getJSON("data/news.json"),
         getJSON("data/policies.json"),
         getJSON("data/reports/index.json"),
       ]);
       const latestDaily = repIndex.daily?.[0] ? await getJSON(`data/reports/daily/${repIndex.daily[0]}.json`).catch(() => null) : null;
-      state.data = { meta, project, nangang, national, districts, rates, news, policies, repIndex, latestDaily };
+      state.data = { meta, project, nangang, national, districts, rates, loans, permits, thermometer, alerts, news, policies, repIndex, latestDaily };
 
       renderOverview();
       renderProject();

@@ -1,4 +1,4 @@
-"""Turn compact 實價登錄 records into the JSON the dashboard reads."""
+"""Turn compact 實價登錄 + Taipei extras + CBC loans + MOI permits into dashboard JSON."""
 from __future__ import annotations
 
 import datetime as dt
@@ -38,6 +38,47 @@ def _valid(r) -> bool:
     return not r["cancel"] and r["special"] in ("0", 0)
 
 
+def _clean_elevator(r, note: str = "") -> bool:
+    """樂居/永慶純住宅大樓淨化口徑：排除一樓、透天、公寓、套房、特殊交易、露台戶與解約。"""
+    if not _valid(r):
+        return False
+    if r["btype"] not in ("大樓", "華廈"):
+        return False
+    fl = cn_floor(r["floor"])
+    if fl == 1:
+        return False
+    if "露台" in note or "毛胚" in note:
+        return False
+    return True
+
+
+def _note_tags(note: str) -> list[str]:
+    if not note:
+        return []
+    tags = []
+    if "露台" in note:
+        tags.append("露台戶")
+    if "家電" in note:
+        tags.append("含家電")
+    if "裝潢" in note or "裝修" in note:
+        tags.append("含裝潢")
+    if "毛胚" in note:
+        tags.append("毛胚")
+    if "優惠" in note or "折讓" in note:
+        tags.append("含折讓")
+    return tags
+
+
+def _parse_wing(unitno: str) -> str:
+    if not unitno:
+        return "?"
+    m = re.match(r"([A-Za-z0-9]+)\s*棟", unitno)
+    if m:
+        return m.group(1).upper()
+    m2 = re.match(r"([A-Za-z])[-_]", unitno)
+    return m2.group(1).upper() if m2 else "?"
+
+
 def _stats(rows, key="unit"):
     v = [float(r[key]) for r in rows]
     if not v:
@@ -51,19 +92,52 @@ def _date(s):
     return dt.date(int(s[:4]), int(s[4:6]), int(s[6:8]))
 
 
-def _rec(r, cfg_names=()):
+def _clamp(v, lo=0.0, hi=100.0):
+    return max(lo, min(hi, v))
+
+
+def _lin(val, lo_val, hi_val):
+    """Linearly map [lo_val, hi_val] -> [0, 100], clamped."""
+    if val is None or hi_val == lo_val:
+        return 50.0
+    return _clamp((val - lo_val) / (hi_val - lo_val) * 100.0)
+
+
+def _lamp(score: float) -> dict:
+    if score <= 30:
+        return {"label": "冷卻", "lamp": "blue", "desc": "買氣明顯降溫、融資偏緊，議價與觀望氣氛濃"}
+    if score <= 45:
+        return {"label": "偏冷", "lamp": "yellow-blue", "desc": "量能偏弱或資金收縮，價格趨於盤整"}
+    if score <= 60:
+        return {"label": "盤整", "lamp": "green", "desc": "價量與資金相對均衡，屬穩健整理格局"}
+    if score <= 75:
+        return {"label": "偏熱", "lamp": "yellow-red", "desc": "需求與價格動能偏強，留意追價風險"}
+    return {"label": "過熱", "lamp": "red", "desc": "價量與融資皆處高檔，政策干預風險高"}
+
+
+def _fmt(d):
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else None
+
+
+def _rec(r, name_fixes=None, notes_map=None):
+    proj = (name_fixes or {}).get(r["project"], r["project"])
+    note = (notes_map or {}).get(r["serial"], "")
     return {
         "date": f"{r['date'][:4]}-{r['date'][4:6]}-{r['date'][6:]}",
-        "project": r["project"], "unitno": r["unitno"], "floor": cn_floor(r["floor"]),
-        "tfloor": r["tfloor"], "area": float(r["area"]), "rooms": r["rooms"],
+        "project": proj, "unitno": r["unitno"], "wing": _parse_wing(r["unitno"]),
+        "floor": cn_floor(r["floor"]), "tfloor": r["tfloor"],
+        "area": float(r["area"]), "rooms": r["rooms"],
         "price": float(r["price"]), "park": float(r["park"]), "unit": float(r["unit"]),
         "cancel": r["cancel"], "special": int(r["special"]), "btype": r["btype"],
         "addr": r["addr"], "kind": classify(r), "age": r["age"],
+        "note": note, "tags": _note_tags(note),
     }
 
 
 # ------------------------------------------------------------------ main entry
-def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dict:
+def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
+            loans: dict | None = None, permits: dict | None = None,
+            extras: dict | None = None) -> dict:
     today = today_tw()
     start_month = "2021-07"
     end_month = ym(today)
@@ -73,11 +147,17 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
     proj_cfg = cfg["my_project"]
     aliases = set(proj_cfg["aliases"])
     near_kw = cfg["nearby_keywords"]
+    name_fixes = cfg.get("name_fixes", {})
+    notes_map = (extras or {}).get("notes", {})
+    indoor_map = (extras or {}).get("indoor", {})
+    rentals_all = (extras or {}).get("rentals", [])
 
     # ---- pass 1: dedupe (later sources override earlier) ----
     slim = {}      # serial -> (city, cls, ym, unit, valid)  for national stats
     taipei = {}    # serial -> full row (focus city only)
     for r in records_iter:
+        if r["project"] in name_fixes:
+            r["project"] = name_fixes[r["project"]]
         s = r["serial"] or f"{r['src']}-{r['date']}-{r['addr']}-{r['price']}"
         m = f"{r['date'][:4]}-{r['date'][4:6]}"
         slim[s] = (r["city"], classify(r), m, float(r["unit"]), _valid(r))
@@ -105,7 +185,6 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
             entry[cls] = {"median": med, "count": cnt}
         if sum(entry["presale"]["count"]) + sum(entry["used"]["count"]) > 0:
             national["cities"][name] = entry
-    # last 2 months are always under-reported (30-day filing + 10-day publication cycle)
     national["incomplete_from"] = add_months(end_month, -1)
 
     # city league table: last 12 complete months vs previous 12
@@ -125,7 +204,7 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
     national["league_window"] = [last12[0], last12[-1]]
     del buckets
 
-    # ---- Taipei districts ----
+    # ---- Taipei districts (with price & volume YoY for 4-quadrant chart) ----
     tp = list(taipei.values())
     dist_rows = defaultdict(lambda: defaultdict(list))
     for r in tp:
@@ -140,7 +219,8 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
         row = {"dist": d}
         for cls in ("presale", "new", "used"):
             a, b = g.get((cls, "a"), []), g.get((cls, "b"), [])
-            row[cls] = {"median": r1(median(a)), "n": len(a), "yoy": pct(median(a), median(b))}
+            row[cls] = {"median": r1(median(a)), "n": len(a),
+                        "yoy": pct(median(a), median(b)), "n_yoy": pct(len(a), len(b))}
         pm, um = row["presale"]["median"], row["used"]["median"]
         row["premium"] = pct(pm, um)
         districts.append(row)
@@ -220,65 +300,197 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
     ng_recent = sorted((r for r in ng if r["kind"] == "b"), key=lambda r: r["date"], reverse=True)[:250]
     ng_cancels = sorted((r for r in ng if r["cancel"]), key=lambda r: r["date"], reverse=True)[:100]
 
-    def win_median(rows, cls, months_back):
+    def win_median(rows, cls, months_back, clean=False):
         lo = (today - dt.timedelta(days=30 * months_back)).strftime("%Y%m%d")
-        v = [float(r["unit"]) for r in rows if classify(r) == cls and _valid(r) and r["date"] >= lo]
+        v = [float(r["unit"]) for r in rows
+             if classify(r) == cls and r["date"] >= lo
+             and (_clean_elevator(r, notes_map.get(r["serial"], "")) if clean else _valid(r))]
         return r1(median(v)), len(v)
 
     ng_kpi = {}
     for cls in ("presale", "new", "used"):
         m6, n6 = win_median(ng, cls, 6)
         m12, n12 = win_median(ng, cls, 12)
-        ng_kpi[cls] = {"m6": m6, "n6": n6, "m12": m12, "n12": n12}
-    # yoy of 12m window
+        cm12, cn12 = win_median(ng, cls, 12, clean=True)
+        ng_kpi[cls] = {"m6": m6, "n6": n6, "m12": m12, "n12": n12, "clean_m12": cm12, "clean_n12": cn12}
     lo24 = (today - dt.timedelta(days=730)).strftime("%Y%m%d")
     lo12 = (today - dt.timedelta(days=365)).strftime("%Y%m%d")
     for cls in ("presale", "used"):
         prev = [float(r["unit"]) for r in ng if classify(r) == cls and _valid(r) and lo24 <= r["date"] < lo12]
         ng_kpi[cls]["yoy"] = pct(ng_kpi[cls]["m12"], median(prev))
-    near_kpi = {cls: dict(zip(("m12", "n12"), win_median(near, cls, 12))) for cls in ("presale", "new", "used")}
+        ng_kpi[cls]["n_yoy"] = pct(ng_kpi[cls]["n12"], len(prev))
+    near_kpi = {}
+    for cls in ("presale", "new", "used"):
+        m12, n12 = win_median(near, cls, 12)
+        cm12, cn12 = win_median(near, cls, 12, clean=True)
+        near_kpi[cls] = {"m12": m12, "n12": n12, "clean_m12": cm12, "clean_n12": cn12}
 
-    nangang = {
-        "months": months, "monthly": ng_monthly, "quarters": quarters,
-        "quarterly": qseries(ng), "near_quarterly": qseries(near),
-        "kpi": ng_kpi, "near_kpi": near_kpi, "projects": projects,
-        "recent": [_rec(r) for r in ng_recent], "cancels": [_rec(r) for r in ng_cancels],
-        "premium_presale_vs_used": pct(ng_kpi["presale"]["m12"], ng_kpi["used"]["m12"]),
-        "incomplete_from": national["incomplete_from"],
+    # ---- Indoor real-ping & actual public ratio (for Taipei resale with main_area) ----
+    def indoor_stats(rows, cls):
+        real_units, pub_ratios = [], []
+        for r in rows:
+            if classify(r) != cls or not _clean_elevator(r):
+                continue
+            if r["date"] < lo24:
+                continue
+            ind = indoor_map.get(r["serial"])
+            if not ind:
+                continue
+            main_p, sub_p = ind
+            indoor_p = main_p + sub_p
+            area_p = float(r["area"])
+            if indoor_p <= 5 or area_p <= indoor_p or indoor_p / area_p < 0.45:
+                continue
+            house_price = float(r["price"]) - float(r["park"])
+            if house_price <= 0:
+                continue
+            ru = house_price / indoor_p
+            if 20 <= ru <= 400:
+                real_units.append(ru)
+                pub_ratios.append((1 - indoor_p / area_p) * 100)
+        return {"real_unit": r1(median(real_units)), "pub_ratio": r1(median(pub_ratios)), "n": len(real_units)}
+
+    ng_indoor = {
+        "nangang_new": indoor_stats(ng, "new"),
+        "nangang_used": indoor_stats(ng, "used"),
+        "near_new": indoor_stats(near, "new"),
+        "near_used": indoor_stats(near, "used"),
     }
+
+    # ---- Rental market & gross yield (from a_lvr_land_c.csv) ----
+    lo24_r = (today - dt.timedelta(days=730)).strftime("%Y%m%d")
+    r_tp = [x for x in rentals_all if x["date"] >= lo24_r]
+    r_ng = [x for x in r_tp if x["dist"] == focus_dist]
+    r_ng_elev = [x for x in r_ng if x["btype"] in ("大樓", "華廈")]
+    r_near = [x for x in r_ng if any(k in (x.get("addr") or "") for k in near_kw)]
+    r_near_elev = [x for x in r_near if x["btype"] in ("大樓", "華廈")]
+    r_ng_23 = [x for x in r_ng_elev if str(x.get("rooms", "")) in ("2", "3")]
+
+    def _yield(rent_ping, price_wan):
+        if not rent_ping or not price_wan:
+            return None
+        return round((rent_ping * 12) / (price_wan * 10000) * 100, 2)
+
+    rent_ng_ping = r1(median([x["unit_rent"] for x in r_ng_elev])) or r1(median([x["unit_rent"] for x in r_ng]))
+    rent_near_ping = r1(median([x["unit_rent"] for x in r_near_elev])) if len(r_near_elev) >= 5 else (
+        r1(median([x["unit_rent"] for x in r_near])) if len(r_near) >= 5 else rent_ng_ping)
+    rent_tp_ping = r1(median([x["unit_rent"] for x in r_tp if x["btype"] in ("大樓", "華廈")]))
 
     # ---- my project ----
     mine = sorted((r for r in tp if r["kind"] == "b" and (r["project"] in aliases)),
                   key=lambda r: r["date"])
+    mine_recs = [_rec(r, name_fixes, notes_map) for r in mine]
     valid = [r for r in mine if _valid(r)]
+    valid_clean = [r for r in mine if _clean_elevator(r, notes_map.get(r["serial"], ""))]
     units = [float(r["unit"]) for r in valid]
     st = _stats(valid)
+    st_clean = _stats(valid_clean)
     list_mid = (proj_cfg["list_price_low"] + proj_cfg["list_price_high"]) / 2
+    pub_ratio = proj_cfg.get("public_ratio_num", 0.37)
+
     by_floor = defaultdict(list)
     by_rooms = defaultdict(list)
+    by_month = defaultdict(list)
     for r in valid:
         f = cn_floor(r["floor"])
         if f:
             by_floor[f].append(float(r["unit"]))
         by_rooms[r["rooms"] or "?"].append(r)
-    by_month = defaultdict(list)
-    for r in valid:
         by_month[f"{r['date'][:4]}-{r['date'][4:6]}"].append(float(r["unit"]))
+
+    # 2D building matrix (wings x floors) like 591 / 樂居 銷控表
+    wings = sorted({x["wing"] for x in mine_recs if x["wing"] != "?"})
+    max_fl = max((x["floor"] for x in mine_recs if x["floor"]), default=10)
+    min_fl = min((x["floor"] for x in mine_recs if x["floor"]), default=2)
+    floors_desc = list(range(max(max_fl, 10), min(min_fl, 2) - 1, -1))
+    cells = {}
+    for x in mine_recs:
+        if x["wing"] != "?" and x["floor"]:
+            k = f"{x['wing']}-{x['floor']}"
+            # if multiple records on same wing+floor (e.g. cancelled then resold), prefer valid/latest
+            if k not in cells or (cells[k]["cancel"] and not x["cancel"]) or x["date"] >= cells[k]["date"]:
+                cells[k] = x
+    matrix = {"wings": wings, "floors": floors_desc, "cells": cells}
+
     first5 = median(units[:5]) if len(units) >= 6 else None
     last5 = median(units[-5:]) if len(units) >= 6 else None
     recent12 = [float(r["unit"]) for r in valid if r["date"] >= lo12]
     ref_price = r1(median(recent12)) if len(recent12) >= 3 else st.get("median")
+    ref_clean = r1(median([float(r["unit"]) for r in valid_clean if r["date"] >= lo12])) or st_clean.get("median") or ref_price
+    real_ping_unit = r1(ref_price / (1 - pub_ratio)) if ref_price else None
     sold = len(valid)
     n_cancel = sum(1 for r in mine if r["cancel"])
     last_date = mine[-1]["date"] if mine else None
     days_since = (today - _date(last_date)).days if last_date else None
 
+    # Rental metrics tying into Nangang & 中研硯
+    rental_summary = {
+        "n_taipei": len(r_tp), "n_nangang": len(r_ng), "n_nangang_elev": len(r_ng_elev), "n_near": len(r_near_elev) if len(r_near_elev) >= 5 else len(r_near),
+        "taipei_ping": rent_tp_ping,
+        "nangang_ping": rent_ng_ping,
+        "near_ping": rent_near_ping,
+        "nangang_23_monthly": int(median([x["rent"] for x in r_ng_23])) if r_ng_23 else None,
+        "yield_ng_used": _yield(rent_ng_ping, ng_kpi["used"]["clean_m12"] or ng_kpi["used"]["m12"]),
+        "yield_ng_presale": _yield(rent_ng_ping, ng_kpi["presale"]["m12"]),
+        "yield_near_used": _yield(rent_near_ping, near_kpi["used"]["clean_m12"] or near_kpi["used"]["m12"]),
+        "yield_project": _yield(rent_near_ping, ref_price),
+        "price_to_rent_project": r1(100 / _yield(rent_near_ping, ref_price)) if _yield(rent_near_ping, ref_price) else None,
+    }
+
+    # ---- Latest macro figures (rates, loans, permits) ----
     rate_now = rate_prev = None
     if rates and rates.get("rate"):
         rr = [x for x in rates["rate"] if x is not None]
         if len(rr) >= 13:
             rate_now, rate_prev = rr[-1], rr[-13]
+    loan_h_yoy = loan_c_yoy = loan_month = None
+    if loans and loans.get("months"):
+        loan_month = loans["months"][-1]
+        loan_h_yoy = next((x for x in reversed(loans["housing_yoy"]) if x is not None), None)
+        loan_c_yoy = next((x for x in reversed(loans["construction_yoy"]) if x is not None), None)
 
+    # ---- Market Thermometer (仿住展風向球 + 景氣燈號) ----
+    ng_dist_row = next((d for d in districts if d["dist"] == focus_dist), None)
+    all_row = next((x for x in league if x["city"] == "全國"), None)
+
+    ng_presale_12_total = ng_kpi["presale"]["n12"]
+    ng_cancel_12 = sum(1 for r in ng if r["kind"] == "b" and r["cancel"] and r["date"] >= lo12)
+    ng_cancel_rate = round(ng_cancel_12 / max(1, ng_presale_12_total + ng_cancel_12) * 100, 1)
+
+    def build_thermo(items):
+        total_w = sum(w for _, w, _, _ in items)
+        score = round(sum(sc * w for _, w, sc, _ in items) / total_w)
+        meta = _lamp(score)
+        return {
+            "score": score, **meta,
+            "factors": [{"name": n, "weight": w, "score": round(sc), "val": v} for n, w, sc, v in items],
+        }
+
+    ng_p_yoy = ng_dist_row["presale"]["yoy"] if ng_dist_row else ng_kpi["presale"]["yoy"]
+    ng_v_yoy = ng_dist_row["presale"]["n_yoy"] if ng_dist_row else ng_kpi["presale"]["n_yoy"]
+    proj_trend = pct(last5, first5) if (first5 and last5) else 0
+    thermo_ng = build_thermo([
+        ("南港預售交易量年增", 20, _lin(ng_v_yoy, -40, 40), f"{ng_v_yoy:+.1f}%" if ng_v_yoy is not None else "—"),
+        ("南港預售單價年增", 20, _lin(ng_p_yoy, -10, 15), f"{ng_p_yoy:+.1f}%" if ng_p_yoy is not None else "—"),
+        ("南港預售解約率", 15, _lin(5 - ng_cancel_rate, 0, 5), f"{ng_cancel_rate:.1f}%（近12月 {ng_cancel_12} 筆）"),
+        ("中研硯後期價勢", 15, _lin(proj_trend, -10, 10), f"{proj_trend:+.1f}%" if proj_trend is not None else "—"),
+        ("央行建築貸款年增", 15, _lin(loan_c_yoy, -5, 10), f"{loan_c_yoy:+.2f}%" if loan_c_yoy is not None else "—"),
+        ("房貸利率資金成本", 15, _lin(2.8 - (rate_now or 2.3), 0, 1.3), f"{rate_now:.3f}%" if rate_now is not None else "—"),
+    ])
+
+    nat_p_yoy = all_row["presale"]["yoy"] if all_row else None
+    nat_v_yoy = all_row["presale"]["n_yoy"] if all_row else None
+    nat_uv_yoy = all_row["used"]["n_yoy"] if all_row else None
+    thermo_nat = build_thermo([
+        ("全國預售交易量年增", 20, _lin(nat_v_yoy, -45, 35), f"{nat_v_yoy:+.1f}%" if nat_v_yoy is not None else "—"),
+        ("全國預售單價年增", 20, _lin(nat_p_yoy, -8, 15), f"{nat_p_yoy:+.1f}%" if nat_p_yoy is not None else "—"),
+        ("全國中古交易量年增", 15, _lin(nat_uv_yoy, -35, 25), f"{nat_uv_yoy:+.1f}%" if nat_uv_yoy is not None else "—"),
+        ("購置住宅貸款年增", 15, _lin(loan_h_yoy, 2, 12), f"{loan_h_yoy:+.2f}%" if loan_h_yoy is not None else "—"),
+        ("建築貸款(土建融)年增", 15, _lin(loan_c_yoy, -5, 10), f"{loan_c_yoy:+.2f}%" if loan_c_yoy is not None else "—"),
+        ("房貸利率資金成本", 15, _lin(2.8 - (rate_now or 2.3), 0, 1.3), f"{rate_now:.3f}%" if rate_now is not None else "—"),
+    ])
+
+    # ---- Health check signals for 中研硯 ----
     signals = []
 
     def sig(level, title, detail):
@@ -291,7 +503,11 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
     if st.get("median"):
         disc = pct(st["median"], list_mid)
         sig("info", "開價 vs 實際成交",
-            f"開價 {proj_cfg['list_price_low']}–{proj_cfg['list_price_high']} 萬/坪，實登中位數 {st['median']:.1f} 萬/坪（與開價中值差 {disc:+.1f}%）。")
+            f"開價 {proj_cfg['list_price_low']}–{proj_cfg['list_price_high']} 萬/坪，實登中位數 {st['median']:.1f} 萬/坪（與開價中值差 {disc:+.1f}%）；純住宅淨化中位數 {ref_clean:.1f} 萬/坪。")
+    if real_ping_unit and ng_indoor["near_used"]["real_unit"]:
+        rp_gap = pct(real_ping_unit, ng_indoor["near_used"]["real_unit"])
+        sig("warn" if rp_gap and rp_gap > 50 else "info", "室內實坪單價對照（扣公設）",
+            f"中研硯公設比 {int(pub_ratio*100)}%，參考實坪單價約 {real_ping_unit:.1f} 萬/實坪；中研院周邊中古大樓平均公設約 {ng_indoor['near_used']['pub_ratio']}%、實坪單價 {ng_indoor['near_used']['real_unit']:.1f} 萬/實坪（溢價 {rp_gap:+.1f}%）。")
     if sold:
         ratio = sold / proj_cfg["residential_units"] * 100
         sig("good" if ratio >= 60 else ("info" if ratio >= 30 else "warn"), "銷售進度（依實登推估）",
@@ -299,16 +515,13 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
             + (f"（{days_since} 天前）" if days_since is not None else "") + "。實登有申報時間差，實際去化可能更高。")
     sig("good" if n_cancel == 0 else ("warn" if n_cancel <= 2 else "bad"), "解約紀錄",
         f"實登揭露的解約筆數：{n_cancel} 筆。" + ("目前無解約紀錄。" if n_cancel == 0 else "請留意是否集中於特定期間或樓層。"))
-    if ref_price and ng_kpi["presale"]["m12"]:
-        gap = pct(ref_price, ng_kpi["presale"]["m12"])
-        sig("info", "與南港預售行情比較",
-            f"本案參考價 {ref_price:.1f} 萬/坪，南港近 12 月預售中位數 {ng_kpi['presale']['m12']:.1f} 萬/坪（本案 {gap:+.1f}%）。"
-            "南港車站/經貿區新案拉高全區均價，中研院生活圈本來就較低，宜同時參考周邊行情。")
-    if ref_price and near_kpi["used"]["m12"]:
-        prem = pct(ref_price, near_kpi["used"]["m12"])
-        sig("warn" if prem and prem > 45 else "info", "與周邊中古屋價差（交屋風險指標）",
-            f"中研院周邊近 12 月中古/成屋中位數 {near_kpi['used']['m12']:.1f} 萬/坪，本案溢價 {prem:+.1f}%。"
-            "預售與中古價差越大，交屋時銀行鑑價不足、需補自備款的風險越高。")
+    if rental_summary["yield_project"]:
+        sig("info", "租金支撐與投報率",
+            f"中研院/南港周邊大樓租金中位約 {rent_near_ping:.0f} 元/坪/月，推估中研硯毛租金投報率約 {rental_summary['yield_project']:.2f}%（房價租金比 {rental_summary['price_to_rent_project']:.0f} 年）。")
+    if loan_c_yoy is not None:
+        sig("warn" if loan_c_yoy < 0 else "info", "建商推案與土建融水位",
+            f"央行 {loan_month} 建築貸款餘額年增率 {loan_c_yoy:+.2f}%、購置住宅貸款餘額年增率 {loan_h_yoy:+.2f}%。"
+            + ("土建融轉負代表建商縮手推案、銀行控管不動產放款。" if loan_c_yoy < 0 else "土建融維持正成長。"))
     if rate_now is not None:
         d = rate_now - rate_prev
         sig("warn" if d > 0.05 else ("good" if d < -0.05 else "info"), "房貸利率",
@@ -318,34 +531,65 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None) -> dic
         p = pols[-1]
         sig("info", f"最新政策：{p['title']}", f"{p['date']}　{p['detail']}")
 
+    nangang = {
+        "months": months, "monthly": ng_monthly, "quarters": quarters,
+        "quarterly": qseries(ng), "near_quarterly": qseries(near),
+        "kpi": ng_kpi, "near_kpi": near_kpi, "indoor": ng_indoor,
+        "rental": rental_summary, "projects": projects,
+        "recent": [_rec(r, name_fixes, notes_map) for r in ng_recent],
+        "cancels": [_rec(r, name_fixes, notes_map) for r in ng_cancels],
+        "premium_presale_vs_used": pct(ng_kpi["presale"]["m12"], ng_kpi["used"]["m12"]),
+        "cancel_12m": ng_cancel_12, "cancel_rate_12m": ng_cancel_rate,
+        "incomplete_from": national["incomplete_from"],
+    }
+
     project = {
-        "info": proj_cfg, "stats": st, "ref_price": ref_price, "sold": sold,
-        "cancel": n_cancel, "sold_ratio": r1(sold / proj_cfg["residential_units"] * 100) if sold else 0,
-        "records": [_rec(r) for r in mine],
+        "info": proj_cfg, "stats": st, "stats_clean": st_clean,
+        "ref_price": ref_price, "ref_clean": ref_clean, "real_ping_unit": real_ping_unit,
+        "sold": sold, "cancel": n_cancel,
+        "sold_ratio": r1(sold / proj_cfg["residential_units"] * 100) if sold else 0,
+        "records": mine_recs, "matrix": matrix,
         "by_floor": [{"floor": f, "median": r1(median(v)), "n": len(v)} for f, v in sorted(by_floor.items())],
         "by_rooms": [{"rooms": k, "n": len(v), "unit": r1(median([float(r["unit"]) for r in v])),
                       "area": r1(median([float(r["area"]) for r in v])),
                       "price": r1(median([float(r["price"]) for r in v]))} for k, v in sorted(by_rooms.items())],
         "by_month": [{"month": m, "median": r1(median(v)), "n": len(v)} for m, v in sorted(by_month.items())],
-        "compare": {"nangang_presale_12m": ng_kpi["presale"]["m12"], "nangang_used_12m": ng_kpi["used"]["m12"],
-                    "near_presale_12m": near_kpi["presale"]["m12"], "near_new_12m": near_kpi["new"]["m12"],
-                    "near_used_12m": near_kpi["used"]["m12"], "list_mid": list_mid},
+        "compare": {
+            "nangang_presale_12m": ng_kpi["presale"]["m12"],
+            "nangang_used_12m": ng_kpi["used"]["m12"],
+            "nangang_used_clean_12m": ng_kpi["used"]["clean_m12"],
+            "near_presale_12m": near_kpi["presale"]["m12"],
+            "near_new_12m": near_kpi["new"]["m12"],
+            "near_used_12m": near_kpi["used"]["m12"],
+            "near_used_clean_12m": near_kpi["used"]["clean_m12"],
+            "list_mid": list_mid,
+            "real_ping_project": real_ping_unit,
+            "real_ping_near_new": ng_indoor["near_new"]["real_unit"],
+            "real_ping_near_used": ng_indoor["near_used"]["real_unit"],
+            "real_ping_ng_used": ng_indoor["nangang_used"]["real_unit"],
+        },
+        "rental": rental_summary,
         "signals": signals, "last_date": last_date,
     }
 
-    # latest data coverage
     presale_dates = [r["date"] for r in tp if r["kind"] == "b"]
     coverage = {"latest_presale_trade": _fmt(max(presale_dates)) if presale_dates else None,
                 "current_build": lvr_state.get("current_build", ""),
                 "latest_season": lvr_state.get("latest_season"),
                 "sources": len(lvr_state.get("sources", {}))}
 
-    return {"national": national, "districts": {"rows": districts, "window": [last12[0], last12[-1]]},
-            "nangang": nangang, "project": project, "coverage": coverage,
-            "_ng_serials": {s: r["cancel"] for s, r in taipei.items() if r["dist"] == focus_dist and r["kind"] == "b"},
-            "_ng_lookup": {s: {**_rec(r), "serial": s, "src": r["src"]}
-                           for s, r in taipei.items() if r["dist"] == focus_dist and r["kind"] == "b"}}
+    return {
+        "national": national,
+        "districts": {"rows": districts, "window": [last12[0], last12[-1]]},
+        "nangang": nangang,
+        "project": project,
+        "thermometer": {"nangang": thermo_ng, "national": thermo_nat},
+        "coverage": coverage,
+        "_ng_serials": {s: r["cancel"] for s, r in taipei.items() if r["dist"] == focus_dist and r["kind"] == "b"},
+        "_ng_lookup": {s: {**_rec(r, name_fixes, notes_map), "serial": s, "src": r["src"]}
+                       for s, r in taipei.items() if r["dist"] == focus_dist and r["kind"] == "b"},
+    }
 
 
-def _fmt(d):
-    return f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else None
+def nat_uv_yoy_ok(v):
+    return v is not None
