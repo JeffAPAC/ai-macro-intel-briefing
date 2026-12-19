@@ -35,8 +35,10 @@
   };
   const fmtDate = (s) => (s && s.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s || "—");
   const fmtPub = (s) => (s ? s.slice(0, 16).replace("T", " ") : "");
+  const BOOT_TS = Date.now();
   const getJSON = async (path) => {
-    const r = await fetch(path, { cache: "no-store" });
+    const sep = path.includes("?") ? "&" : "?";
+    const r = await fetch(`${path}${sep}v=${BOOT_TS}`, { cache: "no-store" });
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
   };
@@ -534,9 +536,10 @@
     const drawMain = () => {
       const isQ = state.ngGran === "q";
       const scope = state.ngZScope;
+      const z = scope === "all" ? null : zs[scope];
       const labels = isQ ? ng.quarters : ng.months;
       let datasets = [];
-      if (scope === "all") {
+      if (!z) {
         const src = isQ ? ng.quarterly : ng.monthly;
         datasets = [
           { type: "line", label: "全南港預售", data: src.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
@@ -544,24 +547,21 @@
           { type: "line", label: "全南港中古", data: src.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
           { type: "bar", label: "預售成交筆數", data: src.presale.count, backgroundColor: "rgba(209, 84, 46, 0.22)", yAxisID: "y1", borderRadius: 4 },
         ];
+      } else if (isQ) {
+        datasets = [
+          { type: "line", label: `${z.label}預售`, data: z.quarterly.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.6 },
+          { type: "line", label: `${z.label}新成屋`, data: z.quarterly.new.median, borderColor: COLORS.gold, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+          { type: "line", label: `${z.label}中古`, data: z.quarterly.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { type: "bar", label: `${z.label}預售筆數`, data: z.quarterly.presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
+        ];
       } else {
-        const z = zs[scope];
-        if (isQ) {
-          datasets = [
-            { type: "line", label: `${z.label}預售`, data: z.quarterly.presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.6 },
-            { type: "line", label: `${z.label}新成屋`, data: z.quarterly.new.median, borderColor: COLORS.gold, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 1.8 },
-            { type: "line", label: `${z.label}中古`, data: z.quarterly.used.median, borderColor: COLORS.teal, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2 },
-            { type: "bar", label: `${z.label}預售筆數`, data: z.quarterly.presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
-          ];
-        } else {
-          datasets = [
-            { type: "line", label: `${z.label}預售月中位數`, data: z.monthly_presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
-            { type: "bar", label: `${z.label}預售筆數`, data: z.monthly_presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
-          ];
-        }
+        datasets = [
+          { type: "line", label: `${z.label}預售月中位數`, data: z.monthly_presale.median, borderColor: COLORS.terra, yAxisID: "y", tension: 0.25, spanGaps: true, borderWidth: 2.4 },
+          { type: "bar", label: `${z.label}預售筆數`, data: z.monthly_presale.count, backgroundColor: "rgba(209, 84, 46, 0.24)", yAxisID: "y1", borderRadius: 4 },
+        ];
       }
       makeChart("ng-chart", { data: { labels, datasets }, options: dualAxisOpts("萬/坪", "筆數") });
-      const scopeName = scope === "all" ? "全南港" : `${zs[scope].label}（${zs[scope].sub}）`;
+      const scopeName = !z ? "全南港" : `${z.label}（${z.sub}）`;
       $("#ng-note").textContent = `${scopeName} · ` + (isQ
         ? "季中位數可平滑單月案量波動；最新一季因申報時間差筆數尚未完整。"
         : `月資料自 ${ng.incomplete_from} 起受 30 日申報期影響，筆數偏低屬正常現象。`);
