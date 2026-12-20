@@ -67,7 +67,7 @@ def generate_ai_digest(data: dict[str, Any], path: Path = DIGEST_MD_PATH) -> str
     ]
 
     for item in live.get("indices", []):
-        age = "沿用舊值 · " if item.get("quoteStatus") == "cached" else ""
+        age = {"cached": "沿用舊值 · ", "unchanged": "來源時間未變 · ", "unknown": "來源時間未確認 · "}.get(item.get("quoteStatus"), "")
         as_of = item.get("quoteAsOf") or "未知"
         lines.append(
             f"| {item.get('name')} | `{item.get('symbol')}` | {item.get('priceDisplay')} | "

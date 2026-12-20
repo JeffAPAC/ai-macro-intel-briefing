@@ -242,6 +242,16 @@ def fetch_coingecko_btc() -> dict[str, Any] | None:
         return None
 
 
+def source_time(value: Any) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        timestamp = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return timestamp if timestamp.tzinfo is not None else None
+
+
 def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], int]:
     existing_by_sym = {item["symbol"]: item for item in existing_live.get("indices", [])}
     updated_indices: list[dict[str, Any]] = []
@@ -252,11 +262,17 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
         if quote is None and spec["symbol"] == "BTC-USD":
             quote = fetch_coingecko_btc()
 
-        if quote is not None:
+        previous = existing_by_sym.get(spec["symbol"])
+        current_at = source_time((quote or {}).get("quoteAsOf"))
+        previous_at = source_time((previous or {}).get("quoteAsOf"))
+        if quote is not None and current_at is not None and (previous_at is None or current_at > previous_at):
             live_hits += 1
             updated_indices.append({**quote, "quoteStatus": "fetched"})
-        elif spec["symbol"] in existing_by_sym:
-            updated_indices.append({**existing_by_sym[spec["symbol"]], "quoteStatus": "cached"})
+        elif previous is not None:
+            status = "unchanged" if current_at is not None and current_at == previous_at else "cached"
+            updated_indices.append({**previous, "quoteStatus": status})
+        elif quote is not None:
+            updated_indices.append({**quote, "quoteStatus": "unknown"})
 
     by_sym = {item["symbol"]: item for item in updated_indices if item["quoteStatus"] == "fetched"}
     nasdaq_5d = by_sym.get("^IXIC", {}).get("change5d")
@@ -523,19 +539,27 @@ def append_daily_history(
     wire_count: int,
 ) -> list[dict[str, Any]]:
     today = today_tst()
-    by_sym = {i["symbol"]: i.get("price") for i in live_market.get("indices", []) if i.get("quoteStatus") != "cached"}
-    entry = {
-        "date": today,
-        "sp500": by_sym.get("^GSPC"),
-        "nasdaq": by_sym.get("^IXIC"),
-        "tsmc": by_sym.get("2330.TW"),
-        "taiex": by_sym.get("^TWII"),
-        "nvda": by_sym.get("NVDA"),
-        "btc": by_sym.get("BTC-USD"),
-        "us10y": by_sym.get("^TNX"),
-        "dxy": by_sym.get("DX-Y.NYB"),
-        "wireCount": wire_count,
+    by_sym = {i["symbol"]: i for i in live_market.get("indices", []) if i.get("quoteStatus") == "fetched"}
+    fields = {
+        "sp500": "^GSPC", "nasdaq": "^IXIC", "tsmc": "2330.TW", "taiex": "^TWII",
+        "nvda": "NVDA", "btc": "BTC-USD", "us10y": "^TNX", "dxy": "DX-Y.NYB",
     }
+    entry = {**next((h for h in history if h.get("date") == today), {}), "date": today}
+    as_of = dict(entry.get("quoteAsOf") or {})
+    updated = False
+    for key, symbol in fields.items():
+        quote = by_sym.get(symbol, {})
+        candidate = source_time(quote.get("quoteAsOf"))
+        saved = source_time(as_of.get(key))
+        if quote.get("price") is not None and candidate is not None and (saved is None or candidate > saved):
+            entry[key] = quote["price"]
+            as_of[key] = quote["quoteAsOf"]
+            updated = True
+    if not updated:
+        return history
+    entry["quoteAsOf"] = as_of
+    if wire_count or "wireCount" not in entry:
+        entry["wireCount"] = wire_count
     filtered = [h for h in history if h.get("date") != today]
     filtered.append(entry)
     filtered.sort(key=lambda x: x["date"])

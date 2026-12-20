@@ -181,6 +181,7 @@
         const val = item[field];
         const cls = val > 0 ? "change-up" : val < 0 ? "change-down" : "change-flat";
         const label = field === "change1d" ? "1D" : "5D";
+        const quoteLabel = { cached: "沿用舊值 · ", unchanged: "來源時間未變 · ", unknown: "來源時間未確認 · " }[item.quoteStatus] || "";
         return `
           <div class="market-tile">
             <div class="market-tile-top">
@@ -189,7 +190,7 @@
             </div>
             <div class="market-price">${escapeHtml(item.priceDisplay)}</div>
             <span class="market-change ${cls}">${label} ${escapeHtml(val == null ? "—" : item[displayField] || "—")}</span>
-            <div class="market-note">${escapeHtml(`${item.quoteStatus === "cached" ? "沿用舊值 · " : ""}報價時間：${item.quoteAsOf || "未知"}`)}</div>
+            <div class="market-note">${escapeHtml(`${quoteLabel}報價時間：${item.quoteAsOf || "未知"}`)}</div>
             <div class="market-note">${escapeHtml(item.note || "")}</div>
           </div>`;
       })
