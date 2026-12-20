@@ -1,11 +1,11 @@
 // Auto-managed dataset for Global AI & Macro Intelligence Briefing
-// Last written: 2026-12-20 06:57 TST
+// Last written: 2026-12-20 12:09 TST
 window.INTEL_BRIEFING_DATA = {
   "meta": {
     "brand": "GLOBAL INTEL BRIEFING",
     "title": "全球 AI 前沿、權力核心與總體財經情報站",
     "subtitle": "跨維度週報深度檔案 × 每日自動更新跨資產行情與四維快訊雷達",
-    "lastUpdated": "2026-12-20 06:57 TST",
+    "lastUpdated": "2026-12-20 12:09 TST",
     "timezone": "Asia/Taipei (UTC+8)",
     "schedule": "每日 08:00 TST 自動執行（GitHub Actions）",
     "updateMode": "zero-key-live",
@@ -14,9 +14,9 @@ window.INTEL_BRIEFING_DATA = {
     "sourceShareUrl": "https://share.gemini.google/AwfSA32MlAtH"
   },
   "liveMarket": {
-    "updatedAt": "2026-12-20 06:57 TST",
+    "updatedAt": "2026-12-20 12:09 TST",
     "status": "live (12/12 quotes)",
-    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +3.18%（背離 +2.33 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。",
+    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +1.60%（背離 +3.91 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。",
     "indices": [
       {
         "symbol": "^GSPC",
@@ -118,13 +118,13 @@ window.INTEL_BRIEFING_DATA = {
         "symbol": "BTC-USD",
         "name": "比特幣 (BTC)",
         "category": "Crypto",
-        "price": 47149.99,
-        "priceDisplay": "$47,150",
-        "change1d": 3.17,
-        "change1dDisplay": "+3.17%",
-        "change5d": 3.18,
-        "change5dDisplay": "+3.18%",
-        "note": "近 5 日 +3.18%"
+        "price": 46430.01,
+        "priceDisplay": "$46,430",
+        "change1d": 1.59,
+        "change1dDisplay": "+1.59%",
+        "change5d": 1.6,
+        "change5dDisplay": "+1.60%",
+        "note": "近 5 日 +1.60%"
       },
       {
         "symbol": "^TNX",
@@ -179,94 +179,149 @@ window.INTEL_BRIEFING_DATA = {
       {
         "level": "warning",
         "label": "那指 vs. 比特幣 5 日背離",
-        "value": "+2.33 pp",
+        "value": "+3.91 pp",
         "detail": "追蹤科技股與高流動性敏感資產之間的跨市場定價裂口"
       }
     ]
   },
   "dailyWire": {
-    "updatedAt": "2026-12-20 06:57 TST",
+    "updatedAt": "2026-12-20 12:09 TST",
     "totalItems": 24,
     "items": [
       {
-        "id": "rss-7466219",
+        "id": "rss-9384161",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
         "title": "Meet the new Gemini agent, built to stay steps ahead - blog.google",
         "source": "blog.google",
-        "publishedAt": "2026-12-20 06:30",
+        "publishedAt": "2026-12-20 11:59",
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb1gycjdPWU5SLVdDcFpweHgxV3BwYldZTTZtdENtRGM1Y3MtOF9RY3otcTN2SmFPbWhxV1NQWUlEdDlFZTN5MWtHNkxTWkRGQ3lwUGNIdUJUblE1R1ZaY1RmSGVfOXdoRVJSRDZDQkhvamh4UEMwZ1NoeDNZZXRuQQ?oc=5",
         "summary": "Meet the new Gemini agent, built to stay steps ahead blog.google"
       },
       {
-        "id": "rss-8914244",
+        "id": "rss-8609945",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[實質政策風向]",
+        "title": "Trump Posts Arch AI Slop as Melania Battles Epstein Claims - The Daily Beast",
+        "source": "The Daily Beast",
+        "publishedAt": "2026-12-20 11:01",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTlhZYkpMaUdhZm9pS0FBbHJaRGVHcENFRjBPa2tSZEF3R3pJdTg0SWFYMmNHd2w1S0RmNVQ2VjE5aFdvYWFxaHdTbFFoZmlPcUNHZDJIemV2QzIzRTZrNkRHbWYybTBQS01XOE5BMTJJeDNDV1RNRUlZa1ZLVjFGRFB5NGE4WkRMZWlLa3ZZeDdOUQ?oc=5",
+        "summary": "Trump Posts Arch AI Slop as Melania Battles Epstein Claims The Daily Beast"
+      },
+      {
+        "id": "rss-5367699",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[市場預期管理]",
-        "title": "Pollution from Elon Musk’s data center can be seen from spac... - AFRO News",
+        "title": "Pollution from Elon Musk’s data center can be seen from space - AFRO News",
         "source": "AFRO News",
-        "publishedAt": "2026-12-20 05:58",
+        "publishedAt": "2026-12-20 10:50",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcmMtVHd3eXdmc1FQdHF1QjdiYy1qWDhkOVFsS293eU9seTdDUWQxM29YSW91VDVsaE55RVpLSFc1czA1clh4UC0yUlZ5WTgyeEd1UTRFT1VJREdUZTVrbkVkdUFjZnd4cndJNlY5MzU5a0psN0VrQ19FNWF1SFVqRFVVWFMxcXF0bkh3SWJENE8wbzRwYWFEZDJiVGIwejdJN01z?oc=5",
-        "summary": "Pollution from Elon Musk’s data center can be seen from spac... AFRO News"
+        "summary": "Pollution from Elon Musk’s data center can be seen from space AFRO News"
       },
       {
-        "id": "rss-1841316",
+        "id": "rss-2088698",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "NVIDIA 的 GPU 出口限制越嚴，為什麼有人擔心華為反而追得更快？-下午先生 - CMoney投資網誌",
+        "source": "CMoney投資網誌",
+        "publishedAt": "2026-12-20 10:39",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBmMW1lYzR6Sjl4WlUyODl3eDNhekxoUDZUeWJpbkt5aGh3Z015VEwyOWd4dnZ5NmJwQjk3T0ZSYVh3N29oMHBZeG5TbHJxV3dGQXRLMERQbVJtcFR4S3ZIMlF1ek1JSXNzT1V1X05qeXI5bE5uXy1TWEFjWQ?oc=5",
+        "summary": "NVIDIA 的 GPU 出口限制越嚴，為什麼有人擔心華為反而追得更快？-下午先生 CMoney投資網誌"
+      },
+      {
+        "id": "rss-2698289",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[總經緊縮警報]",
+        "title": "US 10-year Treasury yield nears 5% as European bond rates surge after ECB hike - 헤럴드경제",
+        "source": "헤럴드경제",
+        "publishedAt": "2026-12-20 10:35",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE03ZXNTcG5ocGh2Q0Vsd0RvNFpabkJYdTl1N1pXWThtZUUwbkdqVHVKTzdhTXI3N1VidUNSRFpwMmp3ck9iLVdDWVQxNXBaSGFSSllobk51MA?oc=5",
+        "summary": "US 10-year Treasury yield nears 5% as European bond rates surge after ECB hike 헤럴드경제"
+      },
+      {
+        "id": "rss-8284144",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "潛在漲幅68%！美媒點名台積電「AI投資首選」 曝輝達正面臨1隱憂 - Yahoo股市",
+        "source": "Yahoo股市",
+        "publishedAt": "2026-12-20 10:31",
+        "url": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxQbWZkR2VFdEczdzhCOW1GQk8zeVAyOVduX21mSEY4RlI3bC0xNlJqWC1FaHNkSDhMc1VQUTZQRmR6bi1tWkpyWW12WGFhTUJhWkh2cVVHSEY1VEJIV2lLUEE1RjhObHMxaDF6QnExRmlHeURqajF2eXp2RHM5YkpCMXJlQVNEVHl3RGZDUl9aaVJxTG8yTVlGRXFkZDdiai1peWpFSjRlVkJvcFVZdEhKYk40YW1LTTJKUmZ2MVNhWEwzV3JONUZKRUM5Sk02NzdRb3k5X1FRUjhTRm1jaUxOSDNUMDloYUQyem5RZ2hkcWRsOXdhSThMMDhxbGlvcDc1OE5DRXhGSUozaktOME4wM2NSNFhERGhKRXhSOS12d2d0RXlJb09sRjFEeDNKbWZVRFdKRVBRU3Zrb0dvUkZraHpBV3JWQnB2a0xVZkxXUDBKWVI0X3BENDItRS1nbVZ6dmE3NGZ0aUltdDFuMkpfd2Z2a1FSNlZaZGc?oc=5",
+        "summary": "潛在漲幅68%！美媒點名台積電「AI投資首選」 曝輝達正面臨1隱憂 Yahoo股市"
+      },
+      {
+        "id": "rss-5862316",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[市場預期管理]",
-        "title": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors. - The Motley Fool",
-        "source": "The Motley Fool",
-        "publishedAt": "2026-12-20 05:15",
-        "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNNkMyV0daLVdvRkw5LUh5ZlVRaTFOeWRPRjZKYjdoVVlMY1p5Rjk2VDRqeDAzeUpmXzhSUkpYc2tfWHJhUy1aOXAwN1RHd1A3MWZKZGZTc09meC1qMWJlZDNJTUx1dnVPVld4SHFqMWFHTUtBU0N3UXhPNEhvdHFOYWtjbkYtZ2MzcWtVbGJ3clBVMGU5TnBhZFJRVTlUZXRLMVB0SHlqNFhjQTdaeUl6Rk1rVFh4cjc5WkU3Q3pPSmVMNDVGa0NvZFZEMU0wb2NIQlNJeFE1WTQtRF9OWmhMeFB0NWt0V3lzUGFCUjk5dFExeDB4MUJOb205cy1WLVhWS3VyckpVTWk?oc=5",
-        "summary": "Elon Musk Predicts SpaceX Could Have up to $1 Trillion in Annual Recurring Revenue in 2027. Here’s What That Would Mean for Investors. The Motley Fool"
+        "title": "Grok Predicts Cardano ADA Rally to $4.75 by 2027 - Cryptonews",
+        "source": "Cryptonews",
+        "publishedAt": "2026-12-20 07:09",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOS19OeGI3SGZLbXV6X1lkaTZnc09HclBrdjUxQkZMcUQ0eG5xOFVEdkctS3Z6Mk5STTd3RzdXSDFWajlEcWg0UkptM0xVd1AxN2xwMjNxbmZxbzJiTDg0VVRhRFNYR3JFX01lS0dnY09YVFdFSXZ1QzNLSlNiTFJzUA?oc=5",
+        "summary": "Grok Predicts Cardano ADA Rally to $4.75 by 2027 Cryptonews"
       },
       {
-        "id": "rss-8832672",
+        "id": "rss-6479461",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[AI前沿突破]",
+        "title": "Former OpenAI and Anthropic staff allege in sworn filings that safety was bent - CASRAI",
+        "source": "CASRAI",
+        "publishedAt": "2026-12-20 07:00",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPS1NsWU9lMUJoWUdjM20tTWxubXB5Q3FfYWs4c21iNFlLWHJqSzJpWVRyLTFpTzl0Q0c3bXJuWXhXZ1BNaUh3ZERzOEtpTzlDMFhFeFZxVkdTX1hUNG5ma29ySTh2cVFYRHB3UExEeGlQcXBpUVhDbUVTbHU3cl82ZWRlTU1YVTByeFE?oc=5",
+        "summary": "Former OpenAI and Anthropic staff allege in sworn filings that safety was bent CASRAI"
+      },
+      {
+        "id": "rss-6030224",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[實質政策風向]",
+        "title": "Deutsche Bank Questions Wall Street’s Favourite Recession Indicator as the Yield Curve Flirts With Inversion - The Dark Side Of The Boom",
+        "source": "The Dark Side Of The Boom",
+        "publishedAt": "2026-12-20 07:00",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdHlaYlFkWG54OTBUV2VMS0RXaklJWGZhRmEwYUVBWk1LaE1MWnhxS1dZTFkxSUZlMTZQblMwMnBHeVNkdkxNYnktWDJTLVNfM04zNmRnYlI4SDViVllTUFVxMEg3VXNURFV2RENKVzVjVzE2SDNBOHVMREdMQktYTlRnQWFGYW8?oc=5",
+        "summary": "Deutsche Bank Questions Wall Street’s Favourite Recession Indicator as the Yield Curve Flirts With Inversion The Dark Side Of The Boom"
+      },
+      {
+        "id": "rss-291325",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[算力金融化]",
+        "title": "‘We’re Super Bullish’: Elon Musk’s SpaceX Wins Major Vote of Confidence From Apollo as $44 Billion AI Financing Deal Takes Shape - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "publishedAt": "2026-12-20 05:30",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMFk1dmV6Xzc5bkJtczJWZ3RTTDVzbmEyMHpTTzJZNkdidkluNHkyaWhrNy1YajhCWlZLVGkxbGpaZlZIVkUxanF0Ql9sYWw4Vk5CcEZ4WGVjYjBFVUtzV3U2RDl1Rl9JbFUzVWdRdWVxREtLWjdmc2ExNXBVbUxyT1dORFdHQjdRRDh4WW9wWG9kdTV2QlMyekpB?oc=5",
+        "summary": "‘We’re Super Bullish’: Elon Musk’s SpaceX Wins Major Vote of Confidence From Apollo as $44 Billion AI Financing Deal Takes Shape Yahoo Finance"
+      },
+      {
+        "id": "rss-6869062",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
-        "title": "台積電純晶圓代工市占衝近七成 2025年營收突破3.8兆元 - Yahoo股市",
-        "source": "Yahoo股市",
-        "publishedAt": "2026-12-20 04:13",
-        "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxPdHNqdGFMRHFUQnlHbk5vSGFELV9xTmx5dWpmdVhoU0ozOHVzWGJibnJmZXMxa2pjbURrYWNOMGNvaWxkdzQ0Mzc1S21ianNJNXliU29VUWtGMGpOWGV5bFZIaDJtYmc1TWprSVgxZDBKSjF4WEFxdVRXR0xBenBUcmc3d3FBMFVZSzhfQnVPbnB0RXZYbmhfYzRudEpWaWJCTTA2al9mOGEyaHhCRVdTbDlYTWJ4MXJmRGttREMyOXZWa1UyU3pySDZHTGQ0c05nVndDZktDcmdkT2Q0TldWRXRaWnZlNi1SVnRZbXRBTDRnb2s0Mm5XMFVWRlh0RlVxUk02WkFWbmhfQ2NuTm0tX3VCU19wamVTVDFOa05NM0R6TmZtemxOUUZMSDJ4bnFpZk45RmNMdURSQVhqOHFEb1ZBcmpJSkhLTDVWcXBTczViX3l3STJfYVNNdEltR1pzSkE?oc=5",
-        "summary": "台積電純晶圓代工市占衝近七成 2025年營收突破3.8兆元 Yahoo股市"
-      },
-      {
-        "id": "rss-395070",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "誰用晶片？輝達要查客戶的客戶將要求AI雲端商審查供應鏈下游對象| 黃仁勳回歸輝達| 全球 - UDN",
-        "source": "UDN",
-        "publishedAt": "2026-12-20 03:06",
-        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBvY2JiVlZ0RGRVaVo5aVpWVzQ3ZE9IaVNJZkhhOVV0MUNBQmFJNlhITi03SzFCejU5Z0tuaXYxNzdkNkJubXd6QkZ0YTNjU2ZYUUhV?oc=5",
-        "summary": "誰用晶片？輝達要查客戶的客戶將要求AI雲端商審查供應鏈下游對象| 黃仁勳回歸輝達| 全球 UDN"
-      },
-      {
-        "id": "rss-3022148",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "台積電穩供大陸車用晶片- 日報 - 工商時報",
+        "title": "輝達傳升高AI晶片出口管控- 日報 - 工商時報",
         "source": "工商時報",
         "publishedAt": "2026-12-20 03:00",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1CV01HQ2hUcmtmZXN0bUpkcl9FQm1jb3RPdkFITUxJSm9mdjVhV1pydTRPS2hkbnBnSmVUb1ZJdGk3amRFLXg1X2dMcDZQbndMM2UtWEtlN0lybXNHRnRV?oc=5",
-        "summary": "台積電穩供大陸車用晶片- 日報 工商時報"
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9vaEFSQUJIV1pOdGZQWmUybzJ3VVZka1p1cHp6aEZFcVExWlAzLUxZMndUQWdRVS1wQlJGbE5IQmRNUnppVkhjTXJQTjFLWm1OTk9lai15dnplbFJmTkl3?oc=5",
+        "summary": "輝達傳升高AI晶片出口管控- 日報 工商時報"
       },
       {
-        "id": "rss-6653443",
+        "id": "rss-3052135",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[供應鏈動態]",
         "title": "輝達風波未歇！台積電獲利成長強勁 美媒點名AI股投資首選 - 自由財經",
         "source": "自由財經",
-        "publishedAt": "2026-12-20 00:30",
+        "publishedAt": "2026-12-20 00:35",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04X2N3VEFUdGNrUml1MllWVFpCaVZpUlNWYkNOcWh2bGVORWJ2bWNVY2lZa1p5b1VqUXlrRXBFeE1yQW5rRUcwOENvVEhMVkE0c1IyQnVpVHFGSzdzQ3RZ0gFkQVVfeXFMTllNNVkxTTZZT2JuY0tVR1NpN1dRcjZCNkRXbnFTLXpzdk5HMXRzajF2ZnEzdmZXbm5aM3RId3NJTHY1bGlpUUItNk13LVVEM2lSaXRJc0RRQTI3UWU0NkdJZ184dg?oc=5",
         "summary": "輝達風波未歇！台積電獲利成長強勁 美媒點名AI股投資首選 自由財經"
       },
       {
-        "id": "rss-1580133",
+        "id": "rss-8459167",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[實質政策風向]",
@@ -277,7 +332,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "MOFA rebukes Trump chip quip Taipei Times"
       },
       {
-        "id": "rss-4819100",
+        "id": "rss-2868143",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -288,7 +343,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google Axios"
       },
       {
-        "id": "yt-4441470",
+        "id": "yt-1408676",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -299,7 +354,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-5410995",
+        "id": "rss-1785116",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -310,7 +365,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Former employees say OpenAI and Anthropic prioritized winning over safety NPR"
       },
       {
-        "id": "rss-6023930",
+        "id": "rss-6295820",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[實質政策風向]",
@@ -321,29 +376,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Trump Refers to China as Top Chipmaker in Slight to Taiwan Bloomberg.com"
       },
       {
-        "id": "rss-9808726",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[供應鏈動態]",
-        "title": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal - Yahoo Finance",
-        "source": "Yahoo Finance",
-        "publishedAt": "2026-12-19 12:30",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNanROZnNXMFRYdjE4S0RDaHJya1BEcFZDVE1iYUpzMXBjMmRlX1FFdGZPV3dpN2ZoNUtYWktoOEZRNGFSRHZmamRxT3ItQmNCNWRIeDcxUjZkWDlQdEdSb29tR3AzeHlsUVVSdTd6LWppX1c1czJ2MjJHRENCbXJsenByZXNrX01VMjUxeGZyc1BCZw?oc=5",
-        "summary": "‘Not True’: Elon Musk Shuts Down Report of SpaceX-Broadcom AI Chip Deal Yahoo Finance"
-      },
-      {
-        "id": "rss-5866146",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[總經緊縮警報]",
-        "title": "December 18, 2026: 10Y US Treasury yield on Dec 21, 2026 Financial Prediction Market - Robinhood",
-        "source": "Robinhood",
-        "publishedAt": "2026-12-19 11:54",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOaEYwdXU5UWpiNkZ5d1ZYNU9tUnVHYnZtR3dKU0dvVWR0RFFiVFpBOHVXSUlDZ29COWE1OFlwY3lSWHR5dERVczlFX1dfV0JzOF9Lejdsc1dlU3VGVWxOYnNRaS1pVjYtOGVfQjA0dVdqWW1FTmJ5WmY2WGZfTWF5ckRRT01RLThROUczWlB5QllpMlBtRnA0MlhZWWI2dnJ3aFBjdTdGUWJiUnA1aVRRejF2SQ?oc=5",
-        "summary": "December 18, 2026: 10Y US Treasury yield on Dec 21, 2026 Financial Prediction Market Robinhood"
-      },
-      {
-        "id": "rss-4752046",
+        "id": "rss-4081870",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
@@ -354,29 +387,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Expanding our safeguards on AI research Anthropic"
       },
       {
-        "id": "rss-7419355",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[總經緊縮警報]",
-        "title": "Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates - Politico",
-        "source": "Politico",
-        "publishedAt": "2026-12-19 08:15",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORC1yZEx1M05kX0ZkcGtFWHQ2c2dsVWx0RXRBS1BNbk1RYVlnLXRIUzY0dDMwT3A2eFVNelphMmZ2NE9wX3VUMDg1b2M1ZW1SNU9iaktEeUxNT243TXZQZEdiSDctenRRVkZGbV9lTFVDazNaTVpRTURMQ0o0ZV9ndGFITjRjeFZFZ0txUQ?oc=5",
-        "summary": "Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates Politico"
-      },
-      {
-        "id": "rss-6503889",
-        "pillar": "aiFrontier",
-        "pillarLabel": "AI 前沿突破",
-        "signalTag": "[AI前沿突破]",
-        "title": "I’m resigning from Google DeepMind. We must slow AI development – now | Neel Nanda - The Guardian",
-        "source": "The Guardian",
-        "publishedAt": "2026-12-19 06:22",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMS03eEV3YUpQYnRGNDJ2cGh2bWVrNllpamdod19tWUZSZUNjUUtmc2YyWi1RX3BMSlpWVF9jOUEtSzZuZUlCV09OY3cwN3poRC1CNjdqYTV4ZTF4RWhfbTNUNTNnWGVIVXc3MFBYWmxRQ3FwOUh1bWxCbFVVNC1UcjdOR2NrRmE0VEl5bw?oc=5",
-        "summary": "I’m resigning from Google DeepMind. We must slow AI development – now | Neel Nanda The Guardian"
-      },
-      {
-        "id": "rss-132267",
+        "id": "rss-2478873",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -387,7 +398,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4% Bloomberg.com"
       },
       {
-        "id": "yt-7491535",
+        "id": "yt-3634283",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -398,18 +409,29 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-8009548",
+        "id": "rss-4074061",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
-        "title": "Will the Fed raise interest rates this year? Divided economists weigh in - ABC News - Breaking News, Latest News and Videos",
-        "source": "ABC News - Breaking News, Latest News and Videos",
-        "publishedAt": "2026-12-19 01:48",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNX3NMLXhhYU1lOVVLWU9sY0k0SDUyQnEwMG9SZ1RzNHZobTIyYk9KWGJlOGhic3FKdlQ2NXlIVDF6SW1oRlNWZlY2NHlNLWlnNGoybzAwLWlkV3V1Q1ZtM21KS2FLTy02NEF6VjY4UmFNc2hYa21mRURlSkJYZWxtc1R3VmRYZFlKNUU3NzZiMkZGNGJZcG1xZUNCN0RQNkRndEVPb9IBqgFBVV95cUxOU1FSZ3pWOURaQUxBS296TzBtRFFGclJXTnpLYWwzZXU1Q01kcVZUczBxUDAwR3FaYmFZdzlXUWM2T0Q3TDVldm9nSVY4OERYRUtkdm5sdndPSU1ETU1yc3BuMEpXLTd2VFFZRTVQcWdMZFdEZ0EzYjhTS200RFBkZy1jbE01WVhVbEgyX1Z2dXc4MWxmbXd6cl9pSlp2TDRldkdkS2hwOVE0Zw?oc=5",
-        "summary": "Will the Fed raise interest rates this year? Divided economists weigh in ABC News - Breaking News, Latest News and Videos"
+        "title": "Treasury Yields Snapshot: December 18, 2026 - Advisor Perspectives",
+        "source": "Advisor Perspectives",
+        "publishedAt": "2026-12-18 16:00",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRWcxR3Frd0JDaWNkNEpRZmNwYTI2MGFsWUdieUhUQWNWZnVZbk4tUW1Yb2duT3hZcXNTWkRoSTNPaTB0YXFkcVotX1AzdnVPRVp0SUdrYm0tcmJCVnpnSHlVUERDQWlYQk93Y2xWbWxWejlEOTNnTkJ5TnlPX2dLYjYyblBVSzIyQWFoRTNFMnBTcmMtMENBaVA5Um04RV9Ma3R4a01n?oc=5",
+        "summary": "Treasury Yields Snapshot: December 18, 2026 Advisor Perspectives"
       },
       {
-        "id": "rss-9009315",
+        "id": "rss-1567117",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[實質政策風向]",
+        "title": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain - Reuters",
+        "source": "Reuters",
+        "publishedAt": "2026-12-18 11:24",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
+        "summary": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain Reuters"
+      },
+      {
+        "id": "rss-4126856",
         "pillar": "crossAxis",
         "pillarLabel": "跨維度推演",
         "signalTag": "[算力金融化]",
@@ -420,18 +442,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Meta pauses Class C share issuance, delaying $60 billion AI funding plan scanx.trade"
       },
       {
-        "id": "rss-7088735",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[總經緊縮警報]",
-        "title": "Ultra 10-Year U.S. Treasury Note Futures - CME Group",
-        "source": "CME Group",
-        "publishedAt": "2026-12-18 08:00",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVTlTLTZBYWhkNnRqUEg1VE5pS09SVDZQU3AtQjhzNlh2Sy0tQnYtQzNyVVdtdV9vWHgzU29HZldWTlNudTg1MlN3WVNpSGxYcTktY0lGbkg0OVFOVTRrZzVBOEFNbTBiV1duVE5hTXZ3ZTl1OTdQTmgycTZNdkZUN21ETVBpOENURUJ4My13NHVDNEV0?oc=5",
-        "summary": "Ultra 10-Year U.S. Treasury Note Futures CME Group"
-      },
-      {
-        "id": "yt-6472419",
+        "id": "yt-3947764",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -440,17 +451,6 @@ window.INTEL_BRIEFING_DATA = {
         "publishedAt": "2026-12-18 02:39",
         "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
         "summary": "YouTube · AI Explained 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
-      },
-      {
-        "id": "rss-4212897",
-        "pillar": "crossAxis",
-        "pillarLabel": "跨維度推演",
-        "signalTag": "[跨維度訊號]",
-        "title": "The Latest: Commerce Secretary Lutnick says he expects Alice Huang will soon be indicted - 104.5 WOKV",
-        "source": "104.5 WOKV",
-        "publishedAt": "2026-12-18 01:33",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBiNEJiX3pyazBBbFUzM0FDbWRMdnNrYWhQQ1J2UWdGZ0JVVENTNWRack9ac0I4aU1SRUNTTzhUNl9ydUlSMGUta1dqREtpVVk0TWxqR0FGQTMyanEwZGEtZzc4Zl9BUDdtbHlZY3NwUXRaVDBjdDdCZtIBjAFBVV95cUxOMzlUNk1jNmpsLUlaSHhrakVKTXlTaHRCaWpabUFHbTdnTXNCR3YzWkMxc3NMZnN0R2w0eEJXcG5wQlhrOWNUWFJaN1dRQTBBbXhIdE1GTmQwcFk4VEVZS1ZUeEtpV0NnOHRKTTdvdDZUdnJ2RExRbk5Fei05WjdxU3dPUFZkNVEwSXNwcw?oc=5",
-        "summary": "The Latest: Commerce Secretary Lutnick says he expects Alice Huang will soon be indicted 104.5 WOKV"
       }
     ]
   },
@@ -462,7 +462,7 @@ window.INTEL_BRIEFING_DATA = {
       "tsmc": 2125.0,
       "taiex": 38437.38,
       "nvda": 141.22,
-      "btc": 47149.99,
+      "btc": 46430.01,
       "us10y": 4.979,
       "dxy": 106.441,
       "wireCount": 24
