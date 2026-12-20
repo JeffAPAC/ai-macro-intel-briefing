@@ -592,13 +592,13 @@
       data: {
         labels: ng.quarters,
         datasets: [
-          { label: "核心蛋黃預售（車站/經貿）", data: zs.core?.quarterly.presale.median, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 2 },
-          { label: "中段・重陽預售", data: zs.mid?.quarterly.presale.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
-          { label: "南港外圍預售（中研/舊莊/成福）", data: zs.outer?.quarterly.presale.median, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.6 },
-          { label: "南港外圍中古", data: zs.outer?.quarterly.used.median, borderColor: COLORS.gold, borderDash: [3, 3], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
+          { label: "核心蛋黃預售（車站/經貿）", data: zs.core?.quarterly.presale.median, sampleCounts: zs.core?.quarterly.presale.count, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { label: "中段・重陽預售", data: zs.mid?.quarterly.presale.median, sampleCounts: zs.mid?.quarterly.presale.count, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
+          { label: "南港外圍預售（中研/舊莊/成福）", data: zs.outer?.quarterly.presale.median, sampleCounts: zs.outer?.quarterly.presale.count, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.6 },
+          { label: "南港外圍中古", data: zs.outer?.quarterly.used.median, sampleCounts: zs.outer?.quarterly.used.count, borderColor: COLORS.gold, borderDash: [3, 3], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
         ],
       },
-      options: baseLineOpts("萬/坪"),
+      options: baseLineOpts("萬/坪", zoneSampleNote),
     });
 
     makeChart("ng-cancel", {
@@ -1048,11 +1048,19 @@
   }
 
   // ---------- chart presets ----------
-  function baseLineOpts(unit) {
+  function zoneSampleNote(context) {
+    const n = context.dataset.sampleCounts?.[context.dataIndex];
+    if (!Number.isInteger(n) || n < 0) return "";
+    if (n === 0) return "本季無有效成交樣本";
+    return `${int(n)} 筆有效成交${n < 5 ? "（樣本少，請勿單看中位數）" : ""}`;
+  }
+
+  function baseLineOpts(unit, afterLabel) {
+    const legend = { position: "bottom", labels: { boxWidth: 12, usePointStyle: true } };
     return {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
-      plugins: { legend: { position: "bottom", labels: { boxWidth: 12, usePointStyle: true } } },
+      plugins: afterLabel ? { legend, tooltip: { callbacks: { afterLabel } } } : { legend },
       scales: {
         x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
         y: { grid: { color: COLORS.grid }, title: { display: true, text: unit } },
