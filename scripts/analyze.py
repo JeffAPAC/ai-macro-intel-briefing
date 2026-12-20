@@ -135,11 +135,11 @@ def _rec(r, name_fixes=None, notes_map=None):
 
 
 def _zone(addr: str, proj: str, zones_cfg: dict) -> str:
-    txt = f"{addr or ''} {proj or ''}"
-    for z in ("core", "outer", "mid"):
-        kws = zones_cfg.get(z, {}).get("keywords", [])
-        if any(k in txt for k in kws):
-            return z
+    for text in (addr or "", proj or ""):
+        for z in ("core", "outer", "mid"):
+            kws = zones_cfg.get(z, {}).get("keywords", [])
+            if any(k and k in text for k in kws):
+                return z
     return "mid"
 
 
