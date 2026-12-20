@@ -164,6 +164,12 @@ def format_change(value: float, is_bps: bool = False) -> str:
     return f"{value:+.2f}%"
 
 
+def quote_timestamp(value: Any) -> str | None:
+    if isinstance(value, (int, float)) and value > 0:
+        return datetime.fromtimestamp(value, TST).isoformat(timespec="seconds")
+    return None
+
+
 def fetch_yahoo_quote(spec: dict[str, str]) -> dict[str, Any] | None:
     symbol = spec["symbol"]
     encoded = urllib.parse.quote(symbol, safe="")
@@ -181,15 +187,17 @@ def fetch_yahoo_quote(spec: dict[str, str]) -> dict[str, Any] | None:
 
         price = float(meta.get("regularMarketPrice") or closes[-1])
         prev_close = float(closes[-2]) if len(closes) >= 2 else float(meta.get("chartPreviousClose") or price)
-        ref_5d = float(closes[-6]) if len(closes) >= 6 else float(closes[0])
+        ref_5d = float(closes[-6]) if len(closes) >= 6 else None
 
         is_rate = spec["fmt"] == "pct"
         if is_rate:
             change_1d = round(price - prev_close, 4)
-            change_5d = round(price - ref_5d, 4)
+            change_5d = round(price - ref_5d, 4) if ref_5d is not None else None
         else:
             change_1d = round(((price - prev_close) / prev_close) * 100, 2) if prev_close else 0.0
-            change_5d = round(((price - ref_5d) / ref_5d) * 100, 2) if ref_5d else 0.0
+            change_5d = round(((price - ref_5d) / ref_5d) * 100, 2) if ref_5d else None
+
+        display_5d = format_change(change_5d, is_bps=is_rate) if change_5d is not None else "—"
 
         return {
             "symbol": symbol,
@@ -200,8 +208,9 @@ def fetch_yahoo_quote(spec: dict[str, str]) -> dict[str, Any] | None:
             "change1d": change_1d,
             "change1dDisplay": format_change(change_1d, is_bps=is_rate),
             "change5d": change_5d,
-            "change5dDisplay": format_change(change_5d, is_bps=is_rate),
-            "note": f"近 5 日 {format_change(change_5d, is_bps=is_rate)}",
+            "change5dDisplay": display_5d,
+            "quoteAsOf": quote_timestamp(meta.get("regularMarketTime")),
+            "note": f"近 5 日 {display_5d}" if change_5d is not None else "5 日資料不足",
         }
     except Exception as exc:
         print(f"  [warn] Yahoo quote failed for {symbol}: {exc}", file=sys.stderr)
@@ -209,7 +218,7 @@ def fetch_yahoo_quote(spec: dict[str, str]) -> dict[str, Any] | None:
 
 
 def fetch_coingecko_btc() -> dict[str, Any] | None:
-    url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true"
+    url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true"
     try:
         raw = json.loads(http_get(url, timeout=10).decode("utf-8"))
         btc = raw.get("bitcoin", {})
@@ -223,8 +232,9 @@ def fetch_coingecko_btc() -> dict[str, Any] | None:
             "priceDisplay": f"${price:,.0f}",
             "change1d": chg,
             "change1dDisplay": f"{chg:+.2f}%",
-            "change5d": chg,
-            "change5dDisplay": f"{chg:+.2f}%",
+            "change5d": None,
+            "change5dDisplay": "—",
+            "quoteAsOf": quote_timestamp(btc.get("last_updated_at")),
             "note": "CoinGecko 即時現貨（24h）",
         }
     except Exception as exc:
@@ -244,29 +254,33 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
 
         if quote is not None:
             live_hits += 1
-            prev = existing_by_sym.get(spec["symbol"], {})
-            if prev.get("note") and "近 5 日" not in prev["note"] and live_hits <= 0:
-                quote["note"] = prev["note"]
-            updated_indices.append(quote)
+            updated_indices.append({**quote, "quoteStatus": "fetched"})
         elif spec["symbol"] in existing_by_sym:
-            updated_indices.append(existing_by_sym[spec["symbol"]])
+            updated_indices.append({**existing_by_sym[spec["symbol"]], "quoteStatus": "cached"})
 
-    by_sym = {item["symbol"]: item for item in updated_indices}
-    nasdaq_5d = float(by_sym.get("^IXIC", {}).get("change5d", 0.0))
-    btc_5d = float(by_sym.get("BTC-USD", {}).get("change5d", 0.0))
-    spread = round(nasdaq_5d - btc_5d, 2)
+    by_sym = {item["symbol"]: item for item in updated_indices if item["quoteStatus"] == "fetched"}
+    nasdaq_5d = by_sym.get("^IXIC", {}).get("change5d")
+    btc_5d = by_sym.get("BTC-USD", {}).get("change5d")
+    spread = round(nasdaq_5d - btc_5d, 2) if nasdaq_5d is not None and btc_5d is not None else None
 
-    us10y = float(by_sym.get("^TNX", {}).get("price", 0.0))
-    dxy = float(by_sym.get("DX-Y.NYB", {}).get("price", 0.0))
-    nvda_1d = float(by_sym.get("NVDA", {}).get("change1d", 0.0))
-    tsmc_1d = float(by_sym.get("2330.TW", {}).get("change1d", 0.0))
+    us10y = by_sym.get("^TNX", {}).get("price")
+    dxy = by_sym.get("DX-Y.NYB", {}).get("price")
+    nvda_1d = by_sym.get("NVDA", {}).get("change1d")
+    tsmc_1d = by_sym.get("2330.TW", {}).get("change1d")
 
-    if live_hits > 0:
-        divergence_note = (
-            f"近 5 日那斯達克 {nasdaq_5d:+.2f}% vs. 比特幣 {btc_5d:+.2f}%（背離 {spread:+.2f} 個百分點）；"
-            f"美債 10Y 報 {us10y:.2f}%、美元指數 {dxy:.2f}、輝達單日 {nvda_1d:+.2f}%、台積電 {tsmc_1d:+.2f}%。"
-        )
-        alerts = []
+    if spread is None:
+        notes = ["本次缺少可比較的 5 日報價，暫不計算那斯達克與比特幣背離。"]
+    else:
+        notes = [f"近 5 日那斯達克 {nasdaq_5d:+.2f}% vs. 比特幣 {btc_5d:+.2f}%（背離 {spread:+.2f} 個百分點）。"]
+    for value, label, fmt, unit in (
+        (us10y, "美債 10Y", ".2f", "%"), (dxy, "美元指數", ".2f", ""),
+        (nvda_1d, "輝達單日", "+.2f", "%"), (tsmc_1d, "台積電單日", "+.2f", "%"),
+    ):
+        if value is not None:
+            notes.append(f"{label} {value:{fmt}}{unit}。")
+
+    alerts = []
+    if us10y is not None:
         if us10y >= 4.75:
             alerts.append({
                 "level": "critical" if us10y >= 4.95 else "warning",
@@ -282,6 +296,7 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
                 "detail": "低於 4.75% 警戒水位，長債利率壓力暫緩",
             })
 
+    if dxy is not None:
         if dxy >= 105.0:
             alerts.append({
                 "level": "warning",
@@ -297,6 +312,7 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
                 "detail": "美元指數回穩，新興市場匯率壓力減輕",
             })
 
+    if spread is not None:
         alerts.append({
             "level": "critical" if abs(spread) >= 5.0 else "warning",
             "label": "那指 vs. 比特幣 5 日背離",
@@ -304,18 +320,16 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
             "detail": "追蹤科技股與高流動性敏感資產之間的跨市場定價裂口",
         })
 
-        return (
-            {
-                "updatedAt": now_tst_iso(),
-                "status": f"live ({live_hits}/{len(MARKET_UNIVERSE)} quotes)",
-                "divergenceNote": divergence_note,
-                "indices": updated_indices,
-                "alerts": alerts,
-            },
-            live_hits,
-        )
-
-    return existing_live, 0
+    return (
+        {
+            "updatedAt": now_tst_iso() if live_hits else existing_live.get("updatedAt"),
+            "status": f"{'fetched' if live_hits else 'cached'} ({live_hits}/{len(MARKET_UNIVERSE)} quotes)",
+            "divergenceNote": "".join(notes),
+            "indices": updated_indices,
+            "alerts": alerts,
+        },
+        live_hits,
+    )
 
 
 def clean_text(raw: str | None) -> str:
@@ -509,7 +523,7 @@ def append_daily_history(
     wire_count: int,
 ) -> list[dict[str, Any]]:
     today = today_tst()
-    by_sym = {i["symbol"]: i.get("price") for i in live_market.get("indices", [])}
+    by_sym = {i["symbol"]: i.get("price") for i in live_market.get("indices", []) if i.get("quoteStatus") != "cached"}
     entry = {
         "date": today,
         "sp500": by_sym.get("^GSPC"),
@@ -553,11 +567,13 @@ def main() -> int:
 
     gemini_key = "" if args.no_gemini else os.environ.get("GEMINI_API_KEY", "").strip()
     gemini_pulse = None
-    if gemini_key:
+    if gemini_key and market_hits == len(MARKET_UNIVERSE) and wire_hits:
         print("[3/3] GEMINI_API_KEY detected — generating AI daily synthesis...")
         gemini_pulse = maybe_synthesize_gemini_daily(live_market, daily_wire, gemini_key)
         if gemini_pulse:
             print(f"      Synthesized daily headline: {gemini_pulse['headline']}")
+    elif gemini_key:
+        print("[3/3] Skipping Gemini synthesis because today's source refresh is incomplete.")
     else:
         print("[3/3] Running in Zero-Key Mode (set GEMINI_API_KEY secret to enable AI daily synthesis).")
 
@@ -565,11 +581,12 @@ def main() -> int:
     data["dailyWire"] = daily_wire
     if gemini_pulse:
         data["dailySynthesis"] = gemini_pulse
-    data["dailyHistory"] = append_daily_history(
-        data.get("dailyHistory", []),
-        live_market,
-        daily_wire.get("totalItems", 0),
-    )
+    else:
+        data.pop("dailySynthesis", None)
+    if market_hits:
+        data["dailyHistory"] = append_daily_history(
+            data.get("dailyHistory", []), live_market, wire_hits,
+        )
     data["meta"]["lastUpdated"] = now_tst_iso()
     data["meta"]["totalEditions"] = len(data.get("editions", []))
     data["meta"]["updateMode"] = "gemini-enhanced-live" if gemini_pulse else "zero-key-live"

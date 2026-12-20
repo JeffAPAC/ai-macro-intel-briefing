@@ -128,7 +128,7 @@
   /* ---------------- Live Daily Pulse & Wire ---------------- */
   function renderLivePulse() {
     const live = DATA.liveMarket || {};
-    document.getElementById("live-market-stamp").textContent = `報價更新：${live.updatedAt || DATA.meta.lastUpdated}`;
+    document.getElementById("live-market-stamp").textContent = `最後成功取樣：${live.updatedAt || "未知"}`;
     document.getElementById("live-divergence-note").innerHTML = `<strong>跨資產定價脈動：</strong>${escapeHtml(live.divergenceNote || "")}`;
 
     // Optional Gemini Daily Synthesis Banner
@@ -178,7 +178,7 @@
 
     grid.innerHTML = (live.indices || [])
       .map((item) => {
-        const val = Number(item[field] ?? 0);
+        const val = item[field];
         const cls = val > 0 ? "change-up" : val < 0 ? "change-down" : "change-flat";
         const label = field === "change1d" ? "1D" : "5D";
         return `
@@ -188,7 +188,8 @@
               <span class="market-sym">${escapeHtml(item.symbol)}</span>
             </div>
             <div class="market-price">${escapeHtml(item.priceDisplay)}</div>
-            <span class="market-change ${cls}">${label} ${escapeHtml(item[displayField] || "0.00%")}</span>
+            <span class="market-change ${cls}">${label} ${escapeHtml(val == null ? "—" : item[displayField] || "—")}</span>
+            <div class="market-note">${escapeHtml(`${item.quoteStatus === "cached" ? "沿用舊值 · " : ""}報價時間：${item.quoteAsOf || "未知"}`)}</div>
             <div class="market-note">${escapeHtml(item.note || "")}</div>
           </div>`;
       })
