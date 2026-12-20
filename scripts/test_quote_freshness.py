@@ -1,5 +1,6 @@
 import json
 import runpy
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -65,3 +66,26 @@ class QuoteFreshnessTests(unittest.TestCase):
             self.assertEqual(append(history, quotes, 0), history)
         self.assertEqual(len(history), 1)
         self.assertEqual((history[0]["nasdaq"], history[0]["btc"], history[0]["wireCount"]), (101, 92, 24))
+
+    def test_coverage_distinguishes_unchanged_cached_unknown_and_missing_quotes(self):
+        refresh = self.script["refresh_live_market"]
+        previous = {"indices": [
+            {"symbol": "^TNX", "price": 5.0, "quoteAsOf": "2026-12-18T16:00:00-05:00"},
+            {"symbol": "NVDA", "price": 101, "quoteAsOf": "2026-12-18T16:00:00-05:00"},
+        ]}
+        fetched = {
+            "^IXIC": {"symbol": "^IXIC", "quoteAsOf": "2026-12-19T05:00:00+08:00"},
+            "^TNX": {"symbol": "^TNX", "quoteAsOf": "2026-12-19T05:00:00+08:00"},
+            "2330.TW": {"symbol": "2330.TW", "quoteAsOf": None},
+        }
+        symbols = [*fetched, "NVDA", "missing"]
+        with patch.dict(refresh.__globals__, {
+            "MARKET_UNIVERSE": [{"symbol": name} for name in symbols],
+            "fetch_yahoo_quote": lambda spec: fetched.get(spec["symbol"]),
+        }):
+            market, hits = refresh(previous)
+        self.assertEqual(hits, 1)
+        self.assertEqual(market["quoteCoverage"], dict.fromkeys(("fetched", "unchanged", "cached", "unknown", "missing"), 1))
+        with tempfile.TemporaryDirectory() as directory:
+            digest = self.script["generate_ai_digest"]({"liveMarket": market}, Path(directory) / "digest.md")
+        self.assertIn("新報價 1 · 時間未變 1 · 沿用 1 · 時間未確認 1 · 缺項 1", digest)

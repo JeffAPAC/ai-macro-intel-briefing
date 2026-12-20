@@ -61,10 +61,18 @@ def generate_ai_digest(data: dict[str, Any], path: Path = DIGEST_MD_PATH) -> str
         "## 1. Live Cross-Asset Market Pulse",
         f"- **Updated**: {live.get('updatedAt', 'N/A')} ({live.get('status', 'cached')})",
         f"- **Divergence Signal**: {live.get('divergenceNote', 'N/A')}",
+    ]
+    coverage = live.get("quoteCoverage")
+    if coverage:
+        labels = (("fetched", "新報價"), ("unchanged", "時間未變"), ("cached", "沿用"),
+                  ("unknown", "時間未確認"), ("missing", "缺項"))
+        parts = " · ".join(f"{label} {coverage[key]}" for key, label in labels)
+        lines.append(f"- **報價覆蓋**：{parts}。時間未變不等於抓取失敗。")
+    lines.extend([
         "",
         "| Asset | Symbol | Price | 1D % | 5D % | Note |",
         "| :--- | :--- | ---: | ---: | ---: | :--- |",
-    ]
+    ])
 
     for item in live.get("indices", []):
         age = {"cached": "沿用舊值 · ", "unchanged": "來源時間未變 · ", "unknown": "來源時間未確認 · "}.get(item.get("quoteStatus"), "")

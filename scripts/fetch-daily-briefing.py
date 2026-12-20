@@ -336,10 +336,15 @@ def refresh_live_market(existing_live: dict[str, Any]) -> tuple[dict[str, Any], 
             "detail": "追蹤科技股與高流動性敏感資產之間的跨市場定價裂口",
         })
 
+    coverage = dict.fromkeys(("fetched", "unchanged", "cached", "unknown", "missing"), 0)
+    for item in updated_indices:
+        coverage[item["quoteStatus"]] += 1
+    coverage["missing"] = len(MARKET_UNIVERSE) - len(updated_indices)
     return (
         {
             "updatedAt": now_tst_iso() if live_hits else existing_live.get("updatedAt"),
             "status": f"{'fetched' if live_hits else 'cached'} ({live_hits}/{len(MARKET_UNIVERSE)} quotes)",
+            "quoteCoverage": coverage,
             "divergenceNote": "".join(notes),
             "indices": updated_indices,
             "alerts": alerts,

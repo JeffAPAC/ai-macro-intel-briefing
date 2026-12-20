@@ -129,6 +129,12 @@
   function renderLivePulse() {
     const live = DATA.liveMarket || {};
     document.getElementById("live-market-stamp").textContent = `最後成功取樣：${live.updatedAt || "未知"}`;
+    const coverageEl = document.getElementById("live-quote-coverage");
+    const coverage = live.quoteCoverage;
+    coverageEl.hidden = !coverage;
+    if (coverage) {
+      coverageEl.textContent = `報價覆蓋：新報價 ${coverage.fetched} · 時間未變 ${coverage.unchanged} · 沿用 ${coverage.cached} · 時間未確認 ${coverage.unknown} · 缺項 ${coverage.missing}。時間未變不等於抓取失敗。`;
+    }
     document.getElementById("live-divergence-note").innerHTML = `<strong>跨資產定價脈動：</strong>${escapeHtml(live.divergenceNote || "")}`;
 
     // Optional Gemini Daily Synthesis Banner
