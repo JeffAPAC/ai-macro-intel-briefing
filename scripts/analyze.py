@@ -140,7 +140,7 @@ def _zone(addr: str, proj: str, zones_cfg: dict) -> str:
             kws = zones_cfg.get(z, {}).get("keywords", [])
             if any(k and k in text for k in kws):
                 return z
-    return "mid"
+    return "unknown"
 
 
 # ------------------------------------------------------------------ main entry
@@ -282,6 +282,7 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
 
     near = [r for r in ng if any(k in (r["addr"] or "") for k in near_kw)]
     z_label = {k: v["label"] for k, v in zones_cfg.items()}
+    z_label["unknown"] = "未分類"
     ng_by_zone = defaultdict(list)
     for r in ng:
         z = _zone(r["addr"], r["project"], zones_cfg)
@@ -387,6 +388,7 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
             "cancel_12m": sum(1 for r in zrows if r["kind"] == "b" and r["cancel"] and r["date"] >= lo12),
         }
     border_m12, border_n12 = win_median(list(border_xz.values()), "presale", 12)
+    _, unknown_presale_n12 = win_median(ng_by_zone["unknown"], "presale", 12)
 
     # ---- Indoor real-ping & actual public ratio (for Taipei resale with main_area) ----
     def indoor_stats(rows, cls):
@@ -623,6 +625,10 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         "quarterly": qseries(ng), "near_quarterly": qseries(near),
         "kpi": ng_kpi, "near_kpi": near_kpi, "indoor": ng_indoor,
         "zones": zones_data,
+        "zone_coverage": {
+            "presale_n12": ng_kpi["presale"]["n12"],
+            "unknown_presale_n12": unknown_presale_n12,
+        },
         "zone_gaps": {
             "outer_vs_core": pct(outer_m12, core_m12),
             "outer_vs_mid": pct(outer_m12, mid_m12),

@@ -566,9 +566,13 @@
       }
       makeChart("ng-chart", { data: { labels, datasets }, options: dualAxisOpts("萬/坪", "筆數") });
       const scopeName = !z ? "全南港" : `${z.label}（${z.sub}）`;
+      const coverage = ng.zone_coverage;
+      const coverageNote = coverage?.presale_n12 > 0
+        ? ` 近 12 月全區預售 ${int(coverage.presale_n12)} 筆，其中 ${int(coverage.unknown_presale_n12)} 筆未分類；未分類只計入全區。`
+        : "";
       $("#ng-note").textContent = `${scopeName} · ` + (isQ
         ? "季中位數可平滑單月案量波動；最新一季因申報時間差筆數尚未完整。"
-        : `月資料自 ${ng.incomplete_from} 起受 30 日申報期影響，筆數偏低屬正常現象。`);
+        : `月資料自 ${ng.incomplete_from} 起受 30 日申報期影響，筆數偏低屬正常現象。`) + coverageNote;
     };
     drawMain();
     $$("#ng-zscope button").forEach((b) => b.addEventListener("click", () => {
