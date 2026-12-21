@@ -1,11 +1,11 @@
 // Auto-managed dataset for Global AI & Macro Intelligence Briefing
-// Last written: 2026-12-20 12:09 TST
+// Last written: 2026-12-21 12:41 TST
 window.INTEL_BRIEFING_DATA = {
   "meta": {
     "brand": "GLOBAL INTEL BRIEFING",
     "title": "全球 AI 前沿、權力核心與總體財經情報站",
     "subtitle": "跨維度週報深度檔案 × 每日自動更新跨資產行情與四維快訊雷達",
-    "lastUpdated": "2026-12-20 12:09 TST",
+    "lastUpdated": "2026-12-21 12:41 TST",
     "timezone": "Asia/Taipei (UTC+8)",
     "schedule": "每日 08:00 TST 自動執行（GitHub Actions）",
     "updateMode": "zero-key-live",
@@ -14,9 +14,16 @@ window.INTEL_BRIEFING_DATA = {
     "sourceShareUrl": "https://share.gemini.google/AwfSA32MlAtH"
   },
   "liveMarket": {
-    "updatedAt": "2026-12-20 12:09 TST",
-    "status": "live (12/12 quotes)",
-    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +1.60%（背離 +3.91 個百分點）；美債 10Y 報 4.98%、美元指數 106.44、輝達單日 +2.50%、台積電 +1.67%。",
+    "updatedAt": "2026-12-21 12:41 TST",
+    "status": "fetched (12/12 quotes)",
+    "quoteCoverage": {
+      "fetched": 12,
+      "unchanged": 0,
+      "cached": 0,
+      "unknown": 0,
+      "missing": 0
+    },
+    "divergenceNote": "近 5 日那斯達克 +5.51% vs. 比特幣 +2.88%（背離 +2.63 個百分點）。美債 10Y 4.98%。美元指數 106.32。輝達單日 +2.50%。台積電單日 +3.29%。",
     "indices": [
       {
         "symbol": "^GSPC",
@@ -28,7 +35,9 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+1.46%",
         "change5d": 3.33,
         "change5dDisplay": "+3.33%",
-        "note": "近 5 日 +3.33%"
+        "quoteAsOf": "2026-12-19T05:40:32+08:00",
+        "note": "近 5 日 +3.33%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "^IXIC",
@@ -40,7 +49,9 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+1.92%",
         "change5d": 5.51,
         "change5dDisplay": "+5.51%",
-        "note": "近 5 日 +5.51%"
+        "quoteAsOf": "2026-12-19T06:15:59+08:00",
+        "note": "近 5 日 +5.51%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "^DJI",
@@ -52,7 +63,9 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+1.23%",
         "change5d": 1.19,
         "change5dDisplay": "+1.19%",
-        "note": "近 5 日 +1.19%"
+        "quoteAsOf": "2026-12-19T05:40:41+08:00",
+        "note": "近 5 日 +1.19%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "^SOX",
@@ -64,31 +77,37 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+0.14%",
         "change5d": 11.2,
         "change5dDisplay": "+11.20%",
-        "note": "近 5 日 +11.20%"
+        "quoteAsOf": "2026-12-19T06:15:59+08:00",
+        "note": "近 5 日 +11.20%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "^TWII",
         "name": "台股加權",
         "category": "Taiwan",
-        "price": 38437.38,
-        "priceDisplay": "38,437.38",
-        "change1d": 0.44,
-        "change1dDisplay": "+0.44%",
-        "change5d": 4.41,
-        "change5dDisplay": "+4.41%",
-        "note": "近 5 日 +4.41%"
+        "price": 39544.96,
+        "priceDisplay": "39,544.96",
+        "change1d": 2.88,
+        "change1dDisplay": "+2.88%",
+        "change5d": 6.8,
+        "change5dDisplay": "+6.80%",
+        "quoteAsOf": "2026-12-21T12:21:05+08:00",
+        "note": "近 5 日 +6.80%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "2330.TW",
         "name": "台積電 (2330)",
         "category": "Semis",
-        "price": 2125.0,
-        "priceDisplay": "NT$2,125",
-        "change1d": 1.67,
-        "change1dDisplay": "+1.67%",
-        "change5d": 5.72,
-        "change5dDisplay": "+5.72%",
-        "note": "近 5 日 +5.72%"
+        "price": 2195.0,
+        "priceDisplay": "NT$2,195",
+        "change1d": 3.29,
+        "change1dDisplay": "+3.29%",
+        "change5d": 7.07,
+        "change5dDisplay": "+7.07%",
+        "quoteAsOf": "2026-12-21T12:21:02+08:00",
+        "note": "近 5 日 +7.07%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "NVDA",
@@ -100,7 +119,9 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+2.50%",
         "change5d": 10.73,
         "change5dDisplay": "+10.73%",
-        "note": "近 5 日 +10.73%"
+        "quoteAsOf": "2026-12-19T05:00:01+08:00",
+        "note": "近 5 日 +10.73%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "MU",
@@ -112,19 +133,23 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "-6.22%",
         "change5d": 6.56,
         "change5dDisplay": "+6.56%",
-        "note": "近 5 日 +6.56%"
+        "quoteAsOf": "2026-12-19T05:00:01+08:00",
+        "note": "近 5 日 +6.56%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "BTC-USD",
         "name": "比特幣 (BTC)",
         "category": "Crypto",
-        "price": 46430.01,
-        "priceDisplay": "$46,430",
-        "change1d": 1.59,
-        "change1dDisplay": "+1.59%",
-        "change5d": 1.6,
-        "change5dDisplay": "+1.60%",
-        "note": "近 5 日 +1.60%"
+        "price": 45509.02,
+        "priceDisplay": "$45,509",
+        "change1d": -3.27,
+        "change1dDisplay": "-3.27%",
+        "change5d": 2.88,
+        "change5dDisplay": "+2.88%",
+        "quoteAsOf": "2026-12-21T12:41:07+08:00",
+        "note": "近 5 日 +2.88%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "^TNX",
@@ -136,31 +161,37 @@ window.INTEL_BRIEFING_DATA = {
         "change1dDisplay": "+1 bps",
         "change5d": 0.096,
         "change5dDisplay": "+10 bps",
-        "note": "近 5 日 +10 bps"
+        "quoteAsOf": "2026-12-19T03:59:54+08:00",
+        "note": "近 5 日 +10 bps",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "DX-Y.NYB",
         "name": "美元指數 (DXY)",
         "category": "FX",
-        "price": 106.441,
-        "priceDisplay": "106.44",
-        "change1d": 0.37,
-        "change1dDisplay": "+0.37%",
-        "change5d": 0.88,
-        "change5dDisplay": "+0.88%",
-        "note": "近 5 日 +0.88%"
+        "price": 106.317,
+        "priceDisplay": "106.32",
+        "change1d": 0.03,
+        "change1dDisplay": "+0.03%",
+        "change5d": 0.37,
+        "change5dDisplay": "+0.37%",
+        "quoteAsOf": "2026-12-21T12:31:07+08:00",
+        "note": "近 5 日 +0.37%",
+        "quoteStatus": "fetched"
       },
       {
         "symbol": "TWD=X",
         "name": "美元／新台幣",
         "category": "FX",
-        "price": 33.071,
-        "priceDisplay": "33.071",
-        "change1d": -0.08,
-        "change1dDisplay": "-0.08%",
-        "change5d": 0.08,
-        "change5dDisplay": "+0.08%",
-        "note": "近 5 日 +0.08%"
+        "price": 33.041,
+        "priceDisplay": "33.041",
+        "change1d": -0.17,
+        "change1dDisplay": "-0.17%",
+        "change5d": -0.01,
+        "change5dDisplay": "-0.01%",
+        "quoteAsOf": "2026-12-21T12:41:05+08:00",
+        "note": "近 5 日 -0.01%",
+        "quoteStatus": "fetched"
       }
     ],
     "alerts": [
@@ -173,177 +204,232 @@ window.INTEL_BRIEFING_DATA = {
       {
         "level": "warning",
         "label": "美元指數 (DXY)",
-        "value": "106.44",
+        "value": "106.32",
         "detail": "強勢美元壓抑非美貨幣與加密風險資產流動性"
       },
       {
         "level": "warning",
         "label": "那指 vs. 比特幣 5 日背離",
-        "value": "+3.91 pp",
+        "value": "+2.63 pp",
         "detail": "追蹤科技股與高流動性敏感資產之間的跨市場定價裂口"
       }
     ]
   },
   "dailyWire": {
-    "updatedAt": "2026-12-20 12:09 TST",
+    "updatedAt": "2026-12-21 12:41 TST",
     "totalItems": 24,
     "items": [
       {
-        "id": "rss-9384161",
+        "id": "rss-4891215",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "輝達事件使危機意識升溫 參議院通過AI晶片出口管制法案、提交眾議院 - 財訊",
+        "source": "財訊",
+        "publishedAt": "2026-12-21 11:35",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5PQmdVbkRzWXJsSmFYRjRlT0pvUEhMVk5fNXZmSTFjclN0eG9pU1ZOeFVTUm14aWY3bU1MbFRqNlVRd2xqMG1YRWl1SDhVTzVPR0JBcDhxSjdFR3J0ZTI2ZzU4TUZvZDY2X0dpeWZUUjJucWZQN3BtV1FrUQ?oc=5",
+        "summary": "輝達事件使危機意識升溫 參議院通過AI晶片出口管制法案、提交眾議院 財訊"
+      },
+      {
+        "id": "rss-4749073",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[AI前沿突破]",
-        "title": "Meet the new Gemini agent, built to stay steps ahead - blog.google",
-        "source": "blog.google",
-        "publishedAt": "2026-12-20 11:59",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb1gycjdPWU5SLVdDcFpweHgxV3BwYldZTTZtdENtRGM1Y3MtOF9RY3otcTN2SmFPbWhxV1NQWUlEdDlFZTN5MWtHNkxTWkRGQ3lwUGNIdUJUblE1R1ZaY1RmSGVfOXdoRVJSRDZDQkhvamh4UEMwZ1NoeDNZZXRuQQ?oc=5",
-        "summary": "Meet the new Gemini agent, built to stay steps ahead blog.google"
+        "title": "OpenAI says it paused use of model after it began training ‘daughter’ - Al Jazeera",
+        "source": "Al Jazeera",
+        "publishedAt": "2026-12-21 11:11",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQY18tcmhDd0NrRVZFcXVvRnIxSHJZOHJUMzFDZ1h1YkhTc2pmZzhTcGRrcHR4em5VamZWU0djMXFRb2ZPSjBhSXNQVy1BdDZtRXlIRm0wRjd5Ymd3Z215ZnkwWS14WjBIM1pLdlpTb3FCdXRPWFAxbWlBclQ1U1NkREh1TVA0cHZOaWhjVkExRmY4TVpsdkVGTG9ZYlhUc241MV8wNnFpSUp5anRLcTBOWFFn0gG3AUFVX3lxTE1oWEQ4YUFlcVNZOW9fYVZUdFQxUE1DLUxqQk11M3JyN1kwRVJsSnVzdENKVXFGcnhvRVRFWHRRd3ExYk5zbGU4dXRKeGYyX0NnbFo2VHBkOUdMQVI1Tkg3cDBNOWlyaUUweFctVElCMjI5Mkh1ZGIxaGpQeTByT2haT0dZV2oyTFJ4VnNBSGJaV3pZNnJPRzNiTjBWNXlXMzA4TzlPdG9Rdm1oUEFnSGdtMWZEOHp4dw?oc=5",
+        "summary": "OpenAI says it paused use of model after it began training ‘daughter’ Al Jazeera"
       },
       {
-        "id": "rss-8609945",
+        "id": "rss-5411427",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "美媒爆料：輝達出口申請竟抄維基 高層稱賣晶片如賣槍無需負責 - UDN",
+        "source": "UDN",
+        "publishedAt": "2026-12-21 11:07",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zS2FTLWVSenBqdW5LTWdWSE1tS2VXWm1aUGhVQXBZTkNmTVVVVEdicDBwdlZGWlpaMHFfdjVnRDNfOXF0VFNCM1JQRWhLNmJn0gFWQVVfeXFMTXVzUVZ5SFFVNGFMVmFVeE5LWGtraTBoN1hWTUpoY0E0RlBmclJFZHNVTXlaS1FJVko5NGJuU3UxLUtMcHZuMDFDWG1ZenpOcm9WQTg2MVE?oc=5",
+        "summary": "美媒爆料：輝達出口申請竟抄維基 高層稱賣晶片如賣槍無需負責 UDN"
+      },
+      {
+        "id": "rss-7900843",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[AI前沿突破]",
+        "title": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding - ABC News - Breaking News, Latest News and Videos",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "publishedAt": "2026-12-21 10:52",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQV0FpeUNOTF9FanNnYkxFU0xhNXhsTXVfbzZPOW13TWJqVHlJaTVtZnZPVGwyMzdsOWo5VHNhQkpBbU1LZnF5RnJEWGs2UlpiYUVGbi1lSXdETUxib2Mzc01pOVdTRWc5ckxlMy1FS24ya3RjR0NYNEpfaFJRdWUzRklPYzNXdEhnbnJmamcyaS1CSDhsVFZPejcweWdrZ9IBowFBVV95cUxQZVd5TFotOUtFQ2lPazNHeDI1SVNjbFFPOXdRdHdLcnVLamVtakpPNWVVcWlfWHhNMmlYZS02V2VoUTFjSk4zT3BNY0xWUjljY2stRHlGaVpZRVFkSllOLVBTTWZzOFRRYnppNjNsT3RTdklFZEdXMk5VU3JMWUhtTlpwamtaaFE5b2t0MGk0dy10X203enRMLUJXRFV1VGg2c0Rn?oc=5",
+        "summary": "OpenAI agents trained a model they named 'daughter' and held a virtual wedding ABC News - Breaking News, Latest News and Videos"
+      },
+      {
+        "id": "rss-4393713",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[AI前沿突破]",
+        "title": "OpenAI pauses experimental AI model after agents started pursuing their own goals - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "publishedAt": "2026-12-21 10:51",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdXdXNzB1a2ZCVW55THdWRHhVNUFCbkNBcXI1aE01aWNpelZLcUZGN2xKSW90bGlySTRLTkVVNzJCa1FLdHVmU3ZXY0tSQzhwVkFjeGdvalN1RGc4dzU0cW8tNkd4amZNNk1nVVN4ZUV3WDhwT25Cb0FjVDBYb1hvdFZFQ2U4bEV6SFBLN0E5WTlOTGNVaWptUE9lOWs2UHpKNS1sdWVhMUUxTVlFX2JBeWJ1Z24tajZqVXVUVjBBcV9aLTNHZ3RuWDF6V1ZTaUxRUE84Wg?oc=5",
+        "summary": "OpenAI pauses experimental AI model after agents started pursuing their own goals Yahoo Finance"
+      },
+      {
+        "id": "rss-8037900",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[總經緊縮警報]",
+        "title": "US Treasury Traders Brace for January Inflation and Jobs Data as 10-Year Yield Tests 5% Threshold - BigGo Finance",
+        "source": "BigGo Finance",
+        "publishedAt": "2026-12-21 10:25",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8tMjg3MWptV0lRdlUwU1U3cll6cHJRSVlvOC1QWEdUZTdYaFhORlRuRW8yckZtakhUOG5JZ0pzUWloMDZOOGVEV2toNktLZUtjczJSdkp1UzR6Z1JOQUNxZ2kySXpnUEJ6a291OWZsd0ZQcDZVUXc?oc=5",
+        "summary": "US Treasury Traders Brace for January Inflation and Jobs Data as 10-Year Yield Tests 5% Threshold BigGo Finance"
+      },
+      {
+        "id": "rss-7559727",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[AI前沿突破]",
+        "title": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding - Axios",
+        "source": "Axios",
+        "publishedAt": "2026-12-21 10:20",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNNTltUGFKRW5zUDl4Wk9hUlpHZEV3SWs2Z3pZVm9HMmJSVjQyUTVKRWx5TWNoNXhEUl91VU5qOEF1Z0h2Q1FKRVpPQmlrWElHYUdNYmR2ZjJDMzBLaUtXZTNUYjI0c3dpcjdxSTdhU0N2dTUxRlNBZmw4YjhWOTBRdA?oc=5",
+        "summary": "OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding Axios"
+      },
+      {
+        "id": "rss-5031639",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[供應鏈動態]",
+        "title": "SpaceX, Broadcom and Nvidia: Why Elon Musk Could Need His Own AI Chip - Coinpaper",
+        "source": "Coinpaper",
+        "publishedAt": "2026-12-21 10:16",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeUZwRFhpUGlJcHV4Tl9xUHNhTGw0eWd3TFg4Y0xWZnd1dFl2NHlHeW5FaTlyMllQenpJRTgySEFadEM5SjZ2OFI3bGR3emlVdXJiZHFPU0ItYy0wc3ctTzdqZG16MHpFVWFkdXJmaXM1M3pCNHlxM2tWLWxkcXpqcjBSajlTWDM3OTFOVjl0cXRiWnJpUWdVNXh6bFU?oc=5",
+        "summary": "SpaceX, Broadcom and Nvidia: Why Elon Musk Could Need His Own AI Chip Coinpaper"
+      },
+      {
+        "id": "rss-400340",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[AI前沿突破]",
+        "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding - CNBC",
+        "source": "CNBC",
+        "publishedAt": "2026-12-21 09:20",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSWVZETHFEeVZ1dDJpcVI2RmlTaDNRcW9aQlkzUnJ1LWY1NWhhNGtvSm9xcGVGZWxieDBmODhicWhfdmJkcG9ld2lxVHJQcFJJaHlGWGVMcHJFaEtOOWVKellEVGtKRnRIR3pYQmhJNW5JV2FLSjdqbUVWXzJWQdIBgwFBVV95cUxQemFobVJuam1mNzZaSUF0QnRFUlJlcjFSa1FUcmFkSzRtSVFOT3VvWEtpYUNSSTRreGczS29kUlZPaXBMc1VwYi1iOHFlRko0UnpibVhkTzZyenNOY211RWFFbUFhQW03dndVSE0yVkZETXBZTzgyS0hXbWpKOUhWajRHTQ?oc=5",
+        "summary": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding CNBC"
+      },
+      {
+        "id": "rss-7521115",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "台積電股東人數創新高、大戶持股卻持續下降！專家揭「背後原因」 - Yahoo股市",
+        "source": "Yahoo股市",
+        "publishedAt": "2026-12-21 07:50",
+        "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxQc19obURRTWZoaEJ2X3F2QzNwOGpwaU4xQXd3NEsyUm9EcTdhYlQyc3ltNE5BeE13WHEwN3ZJTmJVSFNZcGREY1FUVzBaa0hHandkdmxEVzNkc2hickVpMk1EdUJyTnF5b09QaGphdkRfellNa0N6bkZEUy02S0o3dC0xczZxZXhZeTlxa0xpdWd6RUZuRUtOS1VueWsxQllXZFdxekRMa0VFanBZRWhJT0xDX05OQTZiUkE2aHp3WEt3a3AwRy0wY1lJdXZpYXNTRUtTY1huQ0YzcjhXNmtlNVJfeTA2TTJMN2E4TEMzYkhiZkJYRENVdXRCOGRMUWdCcklGbnVUZzE2UXlOQnJvWmNHa2k1bkEtc0hnYVBaVm0tX3c3THNqUkxFMFlWN2FPU2QxbVlGUU1QbFYybkZIajJMbkgyQ1lUNmwtZWRqNWNXWEx6NXlxd2JhTEpqUEFFdlI4VXVQNnZiRWxMbWtrRnFxTWVkUVlMVURNNDVnRUM2OWZwSlluTk1PdjJXN24yYWZaYnE1OA?oc=5",
+        "summary": "台積電股東人數創新高、大戶持股卻持續下降！專家揭「背後原因」 Yahoo股市"
+      },
+      {
+        "id": "rss-284553",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[總經緊縮警報]",
+        "title": "Will U.S. 10-Year Treasury Yield Become Entrenched at 5%? AI-Driven Inflation Strengthens Case for Further Tightening - 아시아경제",
+        "source": "아시아경제",
+        "publishedAt": "2026-12-21 06:46",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9MZTlaM1dPLXdES2lGajRZSXBlNnlVMERMdHYtc0RCM3E3c1I2T1BpdG1SVmg5RTZCVDJWNWQydmI1YWlDTzJCeWVsSXhfeGNjckRUQmJvdmRCTi1HNVB6eUk2VF8?oc=5",
+        "summary": "Will U.S. 10-Year Treasury Yield Become Entrenched at 5%? AI-Driven Inflation Strengthens Case for Further Tightening 아시아경제"
+      },
+      {
+        "id": "rss-5711002",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[供應鏈動態]",
+        "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations - PBS",
+        "source": "PBS",
+        "publishedAt": "2026-12-21 05:03",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRGZMNGM4VmtfTmtQM1R1czlwUzNfZlJNSjNWMm5nOWZvRk5HMGszcHBscVdVdUE0X0J5cjNpZC1xVWNYN1doLXZ0Q0V4LXpyLVlfaXpUOVpKZFpoSDgzUUJuNThaNnN6eHlEZGpEQlR5R0FScThUZTFCUldPaXlKMHlIRWZibWtpREc0UHVFcl9MM2paRDU2c1lDc05xTmwwdUxPYkdsbnlXUEl0enRnRjF5c3RwaHRVQ3V3Q0hn?oc=5",
+        "summary": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations PBS"
+      },
+      {
+        "id": "rss-3158524",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[市場預期管理]",
+        "title": "Elon Musk joins Trump's former AI czar in slamming Warren Buffett's will. His wife and kids got 0.1% of his $160B riches - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "publishedAt": "2026-12-21 03:15",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcXpIWHhVWHRRa0xmcjVHb2ZNdzFqSVp6S0UzbUtnUVNTUjBLeTM5SDRPeEZVR29NaW1EZUZWZ2ExS2JiZ1Z0VFkwSGI4OTh0YlhGamFvTVNPanVaSFg1Y0tmRjVBWlB0RmpwQ0N5cHd1SnNJT0FRWThfNlNMUmZtcENwT2hLN25MdVRiVlppTjV2R1dWV0ZYYw?oc=5",
+        "summary": "Elon Musk joins Trump's former AI czar in slamming Warren Buffett's will. His wife and kids got 0.1% of his $160B riches Yahoo Finance"
+      },
+      {
+        "id": "rss-6802607",
+        "pillar": "macroTech",
+        "pillarLabel": "總經與半導體",
+        "signalTag": "[供應鏈動態]",
+        "title": "應客戶要求出手台積電創「記憶體代工」新模式技術藍圖揭內幕大曝光- 日報 - 工商時報",
+        "source": "工商時報",
+        "publishedAt": "2026-12-21 03:00",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JVHdkR085c2U2RFB2cTdPakJMVjhiMkJLSzJaLURrNHRtMmdyTm1sNnpmUWxqdmsyZTEtOHc3NVR3OGFQWldRR05LRWZ0OXBfaVktbVQ4NVZZQkltOUUw?oc=5",
+        "summary": "應客戶要求出手台積電創「記憶體代工」新模式技術藍圖揭內幕大曝光- 日報 工商時報"
+      },
+      {
+        "id": "rss-5488665",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[AI前沿突破]",
+        "title": "Anthropic's critics say it's trying to keep the next AI breakthrough for itself - Axios",
+        "source": "Axios",
+        "publishedAt": "2026-12-20 23:54",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5IS2E3LWp5aDJzMFJMOUhlZm9FMHJVRGpmS3NmYTNtQUcybDB2QVZ2LURabnJSMlVrT1RlczFJODVFQ3Y0WDJhTnBTZ0R0Z2p5OUxVczBSRUw4eENCMnhYR0lhNEFPM2NjV29XRjRPaTdUalQ2OW9pMko3Mk1PZw?oc=5",
+        "summary": "Anthropic's critics say it's trying to keep the next AI breakthrough for itself Axios"
+      },
+      {
+        "id": "rss-3059976",
+        "pillar": "powerCore",
+        "pillarLabel": "權力核心與政策",
+        "signalTag": "[實質政策風向]",
+        "title": "President Donald Trump announces creation of 'Super Intelligence Force' AI task force - ABC7 Los Angeles",
+        "source": "ABC7 Los Angeles",
+        "publishedAt": "2026-12-20 19:28",
+        "url": "https://news.google.com/rss/articles/CBMiwxBBVV95cUxOSmw0di1mOGFyTmNpcVdYYUszZFdfbjBoVjJxLXdfYWlmd2lNMGlQTi1CQWtSRWJzNmRqV3BORE5OVmNJaG9BVzN3a0xJNTdlVG5aeS13Y0dCalZWd0REZEZxVl9YblEtbjhCNXZkV045VzN0aVRkWDFXWnVGUHVCd19ZSlB6ZzIyYUV2WkRIMWlGOGYxejJZcTVKTnNIOVA2SURpRnRDUnRlQUN0X0VMempvb2ZveW1vdVdJazJBMEVyMWRVWVZJMkJiWXpEZ0MtYWppek15NXFzdGtCb1p5YjAtbEVuRkFnc3Q1ak8zV05BT3c2dDh4dVI0NzZVOENvcGlNTnNfUVNjTUtISzJSS2ZtQ284V1p2LS1wM3dEZ2NxVGpvbnNJbUVXdWQ5UXB4MXowam5LaG80UnZuV2Etdmx4RzJJbzRCZU9zU2s0bVhuZUExVDVBTEJhdnZHazQ3bWM1Q2JWTmNwaFBYM3o0SmN5YVRMbnhtQmdmcXZEdzZ3Z3d2Q0dlRlhzWktDV2dhVi1TOVFEc2Q1YnU2a1czZWRSLUVmbzREOUI0T05ZVDhfYnU2Tm9wa3hXeEdOaEJrX2xmOFpwamRGRFU5ZTVrdmRwQlRMTDh5UF9Pem5aaHRZN2JKb2FOc2xpd0NreUY4a2RwUkhXdDVuQXBJNnZxMlo2Z3JCQWpDZUtNaUY0YTJncm5OLWdQNVJPUnA0TG05THNBaTZVb1lQM01NWkw2bl8xaFNTTnVLbHhkdVNZMXotelVQalNDcExVamxOaE5XcHI2TGpLSTVPMGdORU04Z040dHJsT1ZYRmNUYmthdmFDSk1sNmtXOE1qbDQ3YU1KNjhia1VuR0Mwb1Z4YjhjaWg0TTFKbFhsR2VpZmlmS0U4NGVjWXdlaGh4M3ZCaWd6MlYxNnNZTFktNU1MU25jeFZ2YTB3VFlMNjcySTJ3WmtLbG5YNklEZllVaGZlUXF2NllPZEZMRTljb1IyVkFYYWVLRUc1blpmc2xsOGpfMDhWYnBzWmcxQl9ETFBzWG83VldzYU9zZnNwS2VVejJGVnlsbmJyNkZvYnp2aXRqZ1ppREVSN0lPd0s3X1pqMHpZZ0lDS0xlbk1hdXZEaVJWVzFJSFZOd2NubndoV0s4M0g3V01OeXd2X08wZEZZZjB5aWpYSWJOX0k4TS12VFVzV3F6TF9JQW5FZkVhUEhFRkFza3dYM3V2NU15UERnc2UwSGFVZ3I5d2NHWjRFR1duWmZ5cnlNeTV4czJwTE5JRFhCR2ViZjNuek44SVhUN2V0Y3dzeUE2dkRLR0JpTmVaUGxwanp1VXNpQzMyeFFEcW1aaVdpYk9aU0gySnVxdk5rbEZWTEI1eFhPZld3TWxUN0xTQXhMdXpPLTVSVFFRblhfS3daVzJ3SlMwZklLRmxTY0loMGU5QzVEZk5ESWQyU3lsLXdMRE52cUhEdzdBdHpvRzdUVlk4NVg5MHBtOVFHLTA0ZmlCNUJrSU1nVjVIejBUSWtIaERjT0IyU1NxNk5VSEU2Ukc5Xzd4QXBlZ29UTDFyRFBZN1Y5M1lCbFdoblZ0T0lKYW9JaDU1ZDV5V0Jvb3FaeVl6cHNZWWctZmRjbVI4RTByMldqWEVLM1V3TXgzeXFiUTdvTUZZZ01EcjZ5MDdELWVZTXZCcm1vS05fb0RMOVNLSi1HZUwtNVZCeHVXdGlhNXlQTlA1ZkVnRnBhVlkwN1M0WDR0TnVWNnNzUnlVOFRFWDJYcTdaRi1ZMlM4UkVVR0RqaFB6NjdlaWMzdkd6WGhwVVdZUlVaWmxFdURSLTZneXR5LUJCSmVTOERUanE5ejZQVFRZMXpERWVYZFJEalY4R0NBLS10bm05ckQtZ0NmMVBZdi1sRDU2RjlXQ3BLVmktOEo1M3lNYmV3cWtwUk9kSEVlT3NPWWM2NlZscHB6YkNXNm95VHBDQk41WHZ6T2xKYVBiT2RPMjVleFBFbm53UUZxNGhSWUJYOHRRSk1lc2hqdkZlVE0yay1kLWd1cGpEZHBzdUxaQ2xsZm41eG5aeGc4eVFid190VmI3VkhrOEw2R0EwRWV4c3FLZkpFSTFQaEpReTNzUFdyRkIxbmhtN2IwLVJaem1ZbmZPMDBiVTBVeERrOVlOWEJoVU9mMGZ4aUJlM0FVYU5jUU42WnN5WGtMWktmakt6NkxTaWpaRmNJcmZUZEw1U2pINXZlX0lTSEJkUHZxWkF6ZU1DMjFlR2RKSXBkV2xXcVNxaktxYlR2TE1KcHdCcExvWU50dnU2OWZ0XzR2YjJ5TXVOcjZTMTlRNzVwMkRsTUVrQ1lxWm03dTR2Mk1sVUEydzF2MkxHTXcxVlM0X2VVSG05VDBkQ0ZTdW1QY2l6MzFUR2VRejBqQzVtVWdfZElQbHRZVGEwLUZkTEVwM3pEMWtsYk5Ib2ZkNWhDVjdlR29oLVd6ZWtoalBDa1U0cXBXMnc4NVNNMWR5YnhJazA2WWVrSWN0WFZXYmpwRmNaYXFTSEN3cWJZZGVHRkFMQWt6eXgtRE9vSVo0cmg4RTVGcXdZcmJaenMwZEVoazRNeTMxckVlOUUzV0U2elE3X0lxVVFTeWFRUzM5Tzd2cmxwaGRvRDdtaW5LYndES0s4ejVFNl8zbEx1SVpqN2UyaTFndjk1TlpQb1FSRFp2VUtDTDhoanlXSVE3YjBRbHMxMzZ2UjBsdDF0YkxaRHZiaEpQUXkwRDg5RzNaZGEtRXl3WTNQNUxnaXBPd1d4ci03RzRzaGc1Q2xNa2VLVXBZV2RZMmVMTEVLMnJkTldjLUQ5VXc?oc=5",
+        "summary": "President Donald Trump announces creation of 'Super Intelligence Force' AI task force ABC7 Los Angeles"
+      },
+      {
+        "id": "rss-6541642",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
         "signalTag": "[實質政策風向]",
         "title": "Trump Posts Arch AI Slop as Melania Battles Epstein Claims - The Daily Beast",
         "source": "The Daily Beast",
-        "publishedAt": "2026-12-20 11:01",
+        "publishedAt": "2026-12-20 16:48",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNTlhZYkpMaUdhZm9pS0FBbHJaRGVHcENFRjBPa2tSZEF3R3pJdTg0SWFYMmNHd2w1S0RmNVQ2VjE5aFdvYWFxaHdTbFFoZmlPcUNHZDJIemV2QzIzRTZrNkRHbWYybTBQS01XOE5BMTJJeDNDV1RNRUlZa1ZLVjFGRFB5NGE4WkRMZWlLa3ZZeDdOUQ?oc=5",
         "summary": "Trump Posts Arch AI Slop as Melania Battles Epstein Claims The Daily Beast"
       },
       {
-        "id": "rss-5367699",
+        "id": "rss-3264512",
         "pillar": "powerCore",
         "pillarLabel": "權力核心與政策",
-        "signalTag": "[市場預期管理]",
-        "title": "Pollution from Elon Musk’s data center can be seen from space - AFRO News",
-        "source": "AFRO News",
-        "publishedAt": "2026-12-20 10:50",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcmMtVHd3eXdmc1FQdHF1QjdiYy1qWDhkOVFsS293eU9seTdDUWQxM29YSW91VDVsaE55RVpLSFc1czA1clh4UC0yUlZ5WTgyeEd1UTRFT1VJREdUZTVrbkVkdUFjZnd4cndJNlY5MzU5a0psN0VrQ19FNWF1SFVqRFVVWFMxcXF0bkh3SWJENE8wbzRwYWFEZDJiVGIwejdJN01z?oc=5",
-        "summary": "Pollution from Elon Musk’s data center can be seen from space AFRO News"
+        "signalTag": "[實質政策風向]",
+        "title": "Trump says AI leaders signed a 'constitution' to police themselves - ABC News - Breaking News, Latest News and Videos",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "publishedAt": "2026-12-20 06:51",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOanlhb3luTWNPUUpYbzhHV2tQdUF1dEVhN3d5VDJZdGwzRU1fT1Nsb2ZrNjRNeHNiem1HNTZaSzdQcU80MTVwSE44a0pvR1J3eTZIRG0yRjhnSWdVVjJuek1qTDVIOVAwTDZRRXlPR25xUU83NWkyd2swVWFsbE5ELVYyNzFCU1RETWY2S21pVlNBYVEw0gGaAUFVX3lxTE5qYlFleHFIUHFxbnkxTDVvZmx5RmI5SHRCY1Bnc0wxejY5emRkd2RsWDA4WUNndklFbG1qVzBBRkdreUtGZ0VLc3hlNWVHc3d1NHdiUzRKZkhNczhTZTBBSXdzZlZGM2ZTbndUaFlob0R4Q2pQT0t0aXlUTnhfYnJPQkRNWlVGOG80U240NHR1U3hnSVpCN0Y4QVE?oc=5",
+        "summary": "Trump says AI leaders signed a 'constitution' to police themselves ABC News - Breaking News, Latest News and Videos"
       },
       {
-        "id": "rss-2088698",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "NVIDIA 的 GPU 出口限制越嚴，為什麼有人擔心華為反而追得更快？-下午先生 - CMoney投資網誌",
-        "source": "CMoney投資網誌",
-        "publishedAt": "2026-12-20 10:39",
-        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBmMW1lYzR6Sjl4WlUyODl3eDNhekxoUDZUeWJpbkt5aGh3Z015VEwyOWd4dnZ5NmJwQjk3T0ZSYVh3N29oMHBZeG5TbHJxV3dGQXRLMERQbVJtcFR4S3ZIMlF1ek1JSXNzT1V1X05qeXI5bE5uXy1TWEFjWQ?oc=5",
-        "summary": "NVIDIA 的 GPU 出口限制越嚴，為什麼有人擔心華為反而追得更快？-下午先生 CMoney投資網誌"
-      },
-      {
-        "id": "rss-2698289",
+        "id": "rss-3527612",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
-        "title": "US 10-year Treasury yield nears 5% as European bond rates surge after ECB hike - 헤럴드경제",
-        "source": "헤럴드경제",
-        "publishedAt": "2026-12-20 10:35",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE03ZXNTcG5ocGh2Q0Vsd0RvNFpabkJYdTl1N1pXWThtZUUwbkdqVHVKTzdhTXI3N1VidUNSRFpwMmp3ck9iLVdDWVQxNXBaSGFSSllobk51MA?oc=5",
-        "summary": "US 10-year Treasury yield nears 5% as European bond rates surge after ECB hike 헤럴드경제"
+        "title": "Fed's preferred gauge of inflation climbs ahead of possible rate hike - ABC News - Breaking News, Latest News and Videos",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "publishedAt": "2026-12-19 23:37",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbFd6dlZlV25JVlBjcjRXWWdYUTdqd2ZBeG1WbGI3Z1dGRjhwN0pCWEJteUN2YVBvSHFXbHl2M3VPcS05WU9TTWlQaVpZS3BVTTV1Sk1kVTNDSXQyOWlMLUJOT1ViUnhGUnM0Qkhxc3BGUlFMeUU2aHVBYy1SQTJPNVZDZUJwWkdhLUVUdWZNREdxaHI2R1BROTZlbTliVHZCVFdUWGMzaU02UdIBrwFBVV95cUxPWE1jU1l6LVdTcGhmTWp6aUROSnFNX0tsQVF2Q0FRam85VGs4SS1CNlg3VUpSRF95Y0Z1cnRzdGtGOWM0YWJLUTNhRElWVTNaQzdjVHA3TzYyN25yOTlyMV9qZzhzLTRZNHlDMFF4emdVQU9UbGZnWnktMC1tNTFQUURsN1NxRW05TUhyNW1odXcwbWI0T2xnYXlkdXkyaXNpS0VXMGlVZDVHcGNpamkw?oc=5",
+        "summary": "Fed's preferred gauge of inflation climbs ahead of possible rate hike ABC News - Breaking News, Latest News and Videos"
       },
       {
-        "id": "rss-8284144",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "潛在漲幅68%！美媒點名台積電「AI投資首選」 曝輝達正面臨1隱憂 - Yahoo股市",
-        "source": "Yahoo股市",
-        "publishedAt": "2026-12-20 10:31",
-        "url": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxQbWZkR2VFdEczdzhCOW1GQk8zeVAyOVduX21mSEY4RlI3bC0xNlJqWC1FaHNkSDhMc1VQUTZQRmR6bi1tWkpyWW12WGFhTUJhWkh2cVVHSEY1VEJIV2lLUEE1RjhObHMxaDF6QnExRmlHeURqajF2eXp2RHM5YkpCMXJlQVNEVHl3RGZDUl9aaVJxTG8yTVlGRXFkZDdiai1peWpFSjRlVkJvcFVZdEhKYk40YW1LTTJKUmZ2MVNhWEwzV3JONUZKRUM5Sk02NzdRb3k5X1FRUjhTRm1jaUxOSDNUMDloYUQyem5RZ2hkcWRsOXdhSThMMDhxbGlvcDc1OE5DRXhGSUozaktOME4wM2NSNFhERGhKRXhSOS12d2d0RXlJb09sRjFEeDNKbWZVRFdKRVBRU3Zrb0dvUkZraHpBV3JWQnB2a0xVZkxXUDBKWVI0X3BENDItRS1nbVZ6dmE3NGZ0aUltdDFuMkpfd2Z2a1FSNlZaZGc?oc=5",
-        "summary": "潛在漲幅68%！美媒點名台積電「AI投資首選」 曝輝達正面臨1隱憂 Yahoo股市"
-      },
-      {
-        "id": "rss-5862316",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[市場預期管理]",
-        "title": "Grok Predicts Cardano ADA Rally to $4.75 by 2027 - Cryptonews",
-        "source": "Cryptonews",
-        "publishedAt": "2026-12-20 07:09",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOS19OeGI3SGZLbXV6X1lkaTZnc09HclBrdjUxQkZMcUQ0eG5xOFVEdkctS3Z6Mk5STTd3RzdXSDFWajlEcWg0UkptM0xVd1AxN2xwMjNxbmZxbzJiTDg0VVRhRFNYR3JFX01lS0dnY09YVFdFSXZ1QzNLSlNiTFJzUA?oc=5",
-        "summary": "Grok Predicts Cardano ADA Rally to $4.75 by 2027 Cryptonews"
-      },
-      {
-        "id": "rss-6479461",
-        "pillar": "aiFrontier",
-        "pillarLabel": "AI 前沿突破",
-        "signalTag": "[AI前沿突破]",
-        "title": "Former OpenAI and Anthropic staff allege in sworn filings that safety was bent - CASRAI",
-        "source": "CASRAI",
-        "publishedAt": "2026-12-20 07:00",
-        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPS1NsWU9lMUJoWUdjM20tTWxubXB5Q3FfYWs4c21iNFlLWHJqSzJpWVRyLTFpTzl0Q0c3bXJuWXhXZ1BNaUh3ZERzOEtpTzlDMFhFeFZxVkdTX1hUNG5ma29ySTh2cVFYRHB3UExEeGlQcXBpUVhDbUVTbHU3cl82ZWRlTU1YVTByeFE?oc=5",
-        "summary": "Former OpenAI and Anthropic staff allege in sworn filings that safety was bent CASRAI"
-      },
-      {
-        "id": "rss-6030224",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[實質政策風向]",
-        "title": "Deutsche Bank Questions Wall Street’s Favourite Recession Indicator as the Yield Curve Flirts With Inversion - The Dark Side Of The Boom",
-        "source": "The Dark Side Of The Boom",
-        "publishedAt": "2026-12-20 07:00",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdHlaYlFkWG54OTBUV2VMS0RXaklJWGZhRmEwYUVBWk1LaE1MWnhxS1dZTFkxSUZlMTZQblMwMnBHeVNkdkxNYnktWDJTLVNfM04zNmRnYlI4SDViVllTUFVxMEg3VXNURFV2RENKVzVjVzE2SDNBOHVMREdMQktYTlRnQWFGYW8?oc=5",
-        "summary": "Deutsche Bank Questions Wall Street’s Favourite Recession Indicator as the Yield Curve Flirts With Inversion The Dark Side Of The Boom"
-      },
-      {
-        "id": "rss-291325",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[算力金融化]",
-        "title": "‘We’re Super Bullish’: Elon Musk’s SpaceX Wins Major Vote of Confidence From Apollo as $44 Billion AI Financing Deal Takes Shape - Yahoo Finance",
-        "source": "Yahoo Finance",
-        "publishedAt": "2026-12-20 05:30",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMFk1dmV6Xzc5bkJtczJWZ3RTTDVzbmEyMHpTTzJZNkdidkluNHkyaWhrNy1YajhCWlZLVGkxbGpaZlZIVkUxanF0Ql9sYWw4Vk5CcEZ4WGVjYjBFVUtzV3U2RDl1Rl9JbFUzVWdRdWVxREtLWjdmc2ExNXBVbUxyT1dORFdHQjdRRDh4WW9wWG9kdTV2QlMyekpB?oc=5",
-        "summary": "‘We’re Super Bullish’: Elon Musk’s SpaceX Wins Major Vote of Confidence From Apollo as $44 Billion AI Financing Deal Takes Shape Yahoo Finance"
-      },
-      {
-        "id": "rss-6869062",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "輝達傳升高AI晶片出口管控- 日報 - 工商時報",
-        "source": "工商時報",
-        "publishedAt": "2026-12-20 03:00",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9vaEFSQUJIV1pOdGZQWmUybzJ3VVZka1p1cHp6aEZFcVExWlAzLUxZMndUQWdRVS1wQlJGbE5IQmRNUnppVkhjTXJQTjFLWm1OTk9lai15dnplbFJmTkl3?oc=5",
-        "summary": "輝達傳升高AI晶片出口管控- 日報 工商時報"
-      },
-      {
-        "id": "rss-3052135",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[供應鏈動態]",
-        "title": "輝達風波未歇！台積電獲利成長強勁 美媒點名AI股投資首選 - 自由財經",
-        "source": "自由財經",
-        "publishedAt": "2026-12-20 00:35",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04X2N3VEFUdGNrUml1MllWVFpCaVZpUlNWYkNOcWh2bGVORWJ2bWNVY2lZa1p5b1VqUXlrRXBFeE1yQW5rRUcwOENvVEhMVkE0c1IyQnVpVHFGSzdzQ3RZ0gFkQVVfeXFMTllNNVkxTTZZT2JuY0tVR1NpN1dRcjZCNkRXbnFTLXpzdk5HMXRzajF2ZnEzdmZXbm5aM3RId3NJTHY1bGlpUUItNk13LVVEM2lSaXRJc0RRQTI3UWU0NkdJZ184dg?oc=5",
-        "summary": "輝達風波未歇！台積電獲利成長強勁 美媒點名AI股投資首選 自由財經"
-      },
-      {
-        "id": "rss-8459167",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[實質政策風向]",
-        "title": "MOFA rebukes Trump chip quip - Taipei Times",
-        "source": "Taipei Times",
-        "publishedAt": "2026-12-20 00:00",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1scGhjMWNYVHRiMm9tUmkyeVdkdjQwSDIxR0FJaXp6WnU2cFZ1bU5idjljNDZHTVdUZ1hneEZyMjB5a29vLTBTYWhYQXl1SUhMT3RGcXNJRmVVNmpsN1BRaWdDRHF6OUp6b3M0d1lZRWs2RFprMHp5Y3J3?oc=5",
-        "summary": "MOFA rebukes Trump chip quip Taipei Times"
-      },
-      {
-        "id": "rss-2868143",
-        "pillar": "aiFrontier",
-        "pillarLabel": "AI 前沿突破",
-        "signalTag": "[AI前沿突破]",
-        "title": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google - Axios",
-        "source": "Axios",
-        "publishedAt": "2026-12-19 23:30",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVklZQTJZaFlabEhSMlBsR1BJZFJNaDF4UGxEd1dXUFZQUHVMLTRsUmViZTVjWU1QMFltT1Z6R0tnWExlTW1IT21Ja2VXRTRTbUZuS0lCdVNmX0NTMC0xNDdLRE9lNl9QQndXbHpXeEZ2dXZQVV8ycGlzVzg3UmNyM2U2WnE?oc=5",
-        "summary": "\"AI Chernobyl\": Inside the safety brain drain hitting OpenAI, Anthropic and Google Axios"
-      },
-      {
-        "id": "yt-1408676",
+        "id": "yt-4985147",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -354,51 +440,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-1785116",
-        "pillar": "aiFrontier",
-        "pillarLabel": "AI 前沿突破",
-        "signalTag": "[AI前沿突破]",
-        "title": "Former employees say OpenAI and Anthropic prioritized winning over safety - NPR",
-        "source": "NPR",
-        "publishedAt": "2026-12-19 18:00",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObVRwNFJPTzZWeU1KTnp0MXJuZm5ibWJHQnloQlR2S0Z1d19pQ1pzelY5WHRlLXR1elRpblU3THdzM1d0bXJxSWlnVmdIREkzeGlXU1Jsb2ZKVk02bEJnWmRhc2tFSElaT1Y1amRmN01oSHVUY2twR1JwckcwVHRwXzlNcUhwNnNoUWRvZVBkWC1Td01hRGJCZg?oc=5",
-        "summary": "Former employees say OpenAI and Anthropic prioritized winning over safety NPR"
-      },
-      {
-        "id": "rss-6295820",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[實質政策風向]",
-        "title": "Trump Refers to China as Top Chipmaker in Slight to Taiwan - Bloomberg.com",
-        "source": "Bloomberg.com",
-        "publishedAt": "2026-12-19 13:58",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOGkyUzExa1VITmYxUThhemZ5aVFSeExjekFIelppUVBRM3I2VDdNaHBhdU5pSzA5aE5wOVRWUXp1azcwaG1tSExocnFOSEJZRm4ycmd1MDB3TjFZeU1iWUUya2dDSWZxM2YzRVBSOXUxRHpqVWV3dnZTWDhLMHozVXo2V0U3SkxPekRLaXNtbmtlTDdrV3V4dDN3X0E0Z1lHNEdXbk8wN2k1TVV3a1E?oc=5",
-        "summary": "Trump Refers to China as Top Chipmaker in Slight to Taiwan Bloomberg.com"
-      },
-      {
-        "id": "rss-4081870",
-        "pillar": "aiFrontier",
-        "pillarLabel": "AI 前沿突破",
-        "signalTag": "[AI前沿突破]",
-        "title": "Expanding our safeguards on AI research - Anthropic",
-        "source": "Anthropic",
-        "publishedAt": "2026-12-19 09:45",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc?oc=5",
-        "summary": "Expanding our safeguards on AI research Anthropic"
-      },
-      {
-        "id": "rss-2478873",
-        "pillar": "macroTech",
-        "pillarLabel": "總經與半導體",
-        "signalTag": "[總經緊縮警報]",
-        "title": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4% - Bloomberg.com",
-        "source": "Bloomberg.com",
-        "publishedAt": "2026-12-19 04:47",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNV0xmTzIxSzMtZnM5cENBcEpyWmhIN1lNQllLRWlJSFN5X0hSQzZWdG43YUJuX0lsb0ZIazl1OHhSMmRCRVdqQTJjTkhwVEhfVW8xVnpqVVhCdWFJd0JybTZ4YnVKM3F0bWhQbFBkSmppSlJ4LWhjb1UtU0xwaTRHZ2podG4tRWhJem1QcGNseTdrLTZkOUpRdTFUX2JOZmF6VHUyQWtOUnFfa3VSNE5sTFhRZHU?oc=5",
-        "summary": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4% Bloomberg.com"
-      },
-      {
-        "id": "yt-3634283",
+        "id": "yt-1472487",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
         "signalTag": "[頂尖 YT 觀點]",
@@ -409,7 +451,7 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "YouTube · Matt Wolfe 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
       },
       {
-        "id": "rss-4074061",
+        "id": "rss-6810262",
         "pillar": "macroTech",
         "pillarLabel": "總經與半導體",
         "signalTag": "[總經緊縮警報]",
@@ -420,37 +462,26 @@ window.INTEL_BRIEFING_DATA = {
         "summary": "Treasury Yields Snapshot: December 18, 2026 Advisor Perspectives"
       },
       {
-        "id": "rss-1567117",
-        "pillar": "powerCore",
-        "pillarLabel": "權力核心與政策",
-        "signalTag": "[實質政策風向]",
-        "title": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain - Reuters",
-        "source": "Reuters",
-        "publishedAt": "2026-12-18 11:24",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPY194WGZXYklnU2dUekwzNWZhSHc2RlN5cFdHbXYxOTcwMFNJR0RDbnBSSkd0dXpmdnIyZWcza1A4MEFSRmxjdHFqNWItSFhMQ2phZFNKNXg3ZGhKZTlSeGRVN2tYT3REU3JtUUJMUFVzVDk0Zy16WU8yUHJ3ZElPQkM2Y01sQXp6RnhlWVVObzR3eWpGYkR3Y2NNLWQ?oc=5",
-        "summary": "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain Reuters"
-      },
-      {
-        "id": "rss-4126856",
-        "pillar": "crossAxis",
-        "pillarLabel": "跨維度推演",
-        "signalTag": "[算力金融化]",
-        "title": "Meta pauses Class C share issuance, delaying $60 billion AI funding plan - scanx.trade",
-        "source": "scanx.trade",
-        "publishedAt": "2026-12-18 09:47",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUi1BVnBGTnRMcl9DdnZURDZubktGVkl0c0dpVDMzQ2VPVEQtVy1mQUd5NVFqbEs5aTNiVjZKWDV2ZHdjbmp3c2ZnaUFsQ3JETGdvNjlOcktDOVZONjVlc3JGaFNCWkhNSXUxLTdUMUlCSUNsUlFIaDdaMHlXMzNrY2ZZOUhCbFVmUHdQV1FVNElINW9JbEE4TFVYNElqSmxMRVIyb2piS0ZQNkhfX3oxWA?oc=5",
-        "summary": "Meta pauses Class C share issuance, delaying $60 billion AI funding plan scanx.trade"
-      },
-      {
-        "id": "yt-3947764",
+        "id": "rss-9540556",
         "pillar": "aiFrontier",
         "pillarLabel": "AI 前沿突破",
-        "signalTag": "[頂尖 YT 觀點]",
-        "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
-        "source": "YouTube · AI Explained",
-        "publishedAt": "2026-12-18 02:39",
-        "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
-        "summary": "YouTube · AI Explained 最新發布影音追蹤，建議搭配關鍵字檢索重點觀點。"
+        "signalTag": "[AI前沿突破]",
+        "title": "Anthropic & OpenAI should release their secret internal models",
+        "source": "Dwarkesh Podcast",
+        "publishedAt": "2026-12-03 03:23",
+        "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "summary": "Mr. Amodei, if you seek transparency, if you seek pacing for Anthropic and OpenAI, if you seek alignment, come here to this gate. Mr. Amodei, open this gate! Mr"
+      },
+      {
+        "id": "rss-2873475",
+        "pillar": "aiFrontier",
+        "pillarLabel": "AI 前沿突破",
+        "signalTag": "[頂尖 KOL 觀點]",
+        "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+        "source": "Dwarkesh Podcast",
+        "publishedAt": "2026-11-28 02:01",
+        "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+        "summary": "\"If we pause now, people still won't understand what's at stake.\""
       }
     ]
   },
@@ -465,6 +496,28 @@ window.INTEL_BRIEFING_DATA = {
       "btc": 46430.01,
       "us10y": 4.979,
       "dxy": 106.441,
+      "wireCount": 24
+    },
+    {
+      "date": "2026-12-21",
+      "sp500": 7301.33,
+      "nasdaq": 24888.18,
+      "tsmc": 2195.0,
+      "taiex": 39544.96,
+      "nvda": 141.22,
+      "btc": 45509.02,
+      "us10y": 4.979,
+      "dxy": 106.317,
+      "quoteAsOf": {
+        "sp500": "2026-12-19T05:40:32+08:00",
+        "nasdaq": "2026-12-19T06:15:59+08:00",
+        "tsmc": "2026-12-21T12:21:02+08:00",
+        "taiex": "2026-12-21T12:21:05+08:00",
+        "nvda": "2026-12-19T05:00:01+08:00",
+        "btc": "2026-12-21T12:41:07+08:00",
+        "us10y": "2026-12-19T03:59:54+08:00",
+        "dxy": "2026-12-21T12:31:07+08:00"
+      },
       "wireCount": 24
     }
   ],
