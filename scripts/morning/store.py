@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config"
 DAILY_JS = ROOT / "src" / "data" / "daily.js"
 EDITIONS_JS = ROOT / "src" / "data" / "editions.js"
+TW_KOLS_JS = ROOT / "src" / "data" / "tw-kols.js"
 HISTORY_JSON = ROOT / "src" / "data" / "history.json"
 DIGEST_MD = ROOT / "src" / "data" / "ai_digest.md"
 ARCHIVE_DIR = ROOT / "archive"
@@ -63,6 +64,10 @@ def load_daily() -> dict[str, Any]:
 
 def load_editions() -> dict[str, Any]:
     return read_js(EDITIONS_JS)
+
+
+def load_tw_kols() -> dict[str, Any]:
+    return read_js(TW_KOLS_JS) if TW_KOLS_JS.exists() else {}
 
 
 def load_history() -> list[dict[str, Any]]:

@@ -15,7 +15,7 @@ import os
 from datetime import datetime
 from typing import Any
 
-from morning import compose, market, news, publish, store
+from morning import compose, market, news, publish, store, tw_kols
 
 # The Nasdaq composite prints its final value about 75 minutes after the winter close (05:00 in Taiwan).
 READY_AT = (6, 20)
@@ -40,10 +40,10 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     feeds = store.load_config("feeds")
     markets = store.load_config("markets")
 
-    print("[1/3] Quotes")
+    print("[1/4] Quotes")
     board = market.refresh(markets["assets"], previous.get("market", {}).get("quotes", []))
     print(f"      {board['coverage']}")
-    print("[2/3] Voices and stories")
+    print("[2/4] Voices and stories")
     voices, voices_ok, voices_total = news.fetch_voices(people["people"], feeds, now)
     stories, stories_ok, stories_total = news.fetch_stories(feeds, people["people"], now)
     feeds_ok, feeds_total = voices_ok + stories_ok, voices_total + stories_total
@@ -67,7 +67,7 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
         "health": {"feedsOk": feeds_ok, "feedsTotal": feeds_total},
     }
 
-    print("[3/3] Summary")
+    print("[3/4] Summary")
     written = compose.synthesize(board, voices, stories, api_key) if api_key else None
     if written:
         day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=written["brief"], watch=written["watch"], writtenBy=written["model"])
@@ -86,19 +86,33 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--skip-if-ready", action="store_true")
     parser.add_argument("--no-gemini", action="store_true")
+    parser.add_argument("--kols-only", action="store_true", help="Refresh only Taiwan finance YouTubers RSS feed")
     args = parser.parse_args()
 
     now, previous = store.now_tst(), store.load_daily()
+    if args.kols_only:
+        print("[1/1] Taiwan finance YouTubers")
+        tw_payload, ok, total = tw_kols.refresh(store.load_config("tw-kols"), store.load_tw_kols(), now)
+        print(f"      {ok}/{total} channels, {len(tw_payload['recentVideos'])} archived videos")
+        if not args.dry_run:
+            tw_kols.write(tw_payload)
+            print(f"Wrote {store.TW_KOLS_JS.relative_to(store.ROOT)}")
+        return 0
+
     if args.skip_if_ready and is_ready(previous, now):
         print("Today's brief is already complete.")
         return 0
     api_key = "" if args.no_gemini else os.environ.get("GEMINI_API_KEY", "").strip()
     day = build(now, previous, api_key)
+    print("[4/4] Taiwan finance YouTubers")
+    tw_payload, ok, total = tw_kols.refresh(store.load_config("tw-kols"), store.load_tw_kols(), now)
+    print(f"      {ok}/{total} channels, {len(tw_payload['recentVideos'])} archived videos")
     if args.dry_run:
         print("\n" + publish.digest(day))
         return 0
     publish.write_all(day, store.load_history())
-    print(f"Wrote {store.DAILY_JS.relative_to(store.ROOT)} and archive/{day['date']}.md")
+    tw_kols.write(tw_payload)
+    print(f"Wrote {store.DAILY_JS.relative_to(store.ROOT)}, {store.TW_KOLS_JS.relative_to(store.ROOT)} and archive/{day['date']}.md")
     return 0
 
 
