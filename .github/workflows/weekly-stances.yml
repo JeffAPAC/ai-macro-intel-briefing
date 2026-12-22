@@ -1,0 +1,55 @@
+name: Weekly YouTuber stances
+
+on:
+  schedule:
+    # Sunday in Taiwan: after that day's brief, before the free Gemini quota resets at 16:00.
+    # Later starts only take the channels the earlier ones could not finish.
+    - cron: "37 0,2,4 * * 0" # 08:37, 10:37, 12:37 Taiwan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-stances
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review the stances
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 scripts/update-stances.py
+      - name: Check the result
+        run: python3 -m unittest discover -s scripts
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/tw-kols.json src/data/tw-kols.js
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "chore(stances): weekly YouTuber stances $(TZ=Asia/Taipei date +%F)"
+          for attempt in 1 2 3; do # the brief or the housing data may push at the same moment
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+  deploy:
+    needs: update-data
+    uses: ./.github/workflows/deploy.yml

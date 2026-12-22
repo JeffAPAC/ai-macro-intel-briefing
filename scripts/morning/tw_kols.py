@@ -139,6 +139,7 @@ def refresh(config: dict[str, Any], previous: dict[str, Any], now: datetime) -> 
     payload = {
         "updatedAt": now.strftime("%Y-%m-%d %H:%M TST"),
         "periodNote": config.get("periodNote", ""),
+        "stanceReview": config.get("stanceReview", {}),
         "consensusSummary": config.get("consensusSummary", {}),
         "profiles": profiles,
         "recentVideos": merged,

@@ -47,6 +47,10 @@ def load_config(name: str) -> dict[str, Any]:
     return json.loads((CONFIG / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def save_config(name: str, data: dict[str, Any]) -> None:
+    (CONFIG / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def read_js(path: Path) -> dict[str, Any]:
     """Read a `window.NAME = {...};` data file."""
     match = re.search(r"window\.\w+\s*=\s*(\{.*\})\s*;?\s*$", path.read_text(encoding="utf-8"), re.DOTALL)
