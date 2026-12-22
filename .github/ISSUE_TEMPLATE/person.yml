@@ -1,0 +1,19 @@
+name: 建議追蹤的人物
+description: 誰的發言會影響 AI 或市場，但名單裡還沒有？
+title: "追蹤："
+labels: [people]
+body:
+  - type: input
+    id: person
+    attributes:
+      label: 人物與現職
+      placeholder: 例如：某某某，某公司執行長
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 為什麼該追蹤？
+      description: 最好附一則他發言後影響市場或產業的新聞。
+    validations:
+      required: true

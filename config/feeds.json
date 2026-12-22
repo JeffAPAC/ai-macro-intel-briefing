@@ -1,0 +1,28 @@
+{
+  "topics": [
+    { "id": "policy", "label": "政策與地緣" },
+    { "id": "ai", "label": "AI" },
+    { "id": "macro", "label": "總經" },
+    { "id": "chips", "label": "半導體" },
+    { "id": "creators", "label": "值得看的長內容" }
+  ],
+  "feeds": [
+    { "topic": "policy", "lang": "zh", "query": "(白宮 OR 關稅 OR 出口管制 OR 實體清單) (晶片 OR AI OR 半導體 OR 台灣)" },
+    { "topic": "policy", "lang": "en", "query": "(White House OR tariff OR \"export controls\") (chip OR semiconductor OR AI)" },
+    { "topic": "ai", "lang": "zh", "query": "OpenAI OR Anthropic OR Gemini OR DeepSeek OR ChatGPT OR Claude" },
+    { "topic": "ai", "lang": "en", "query": "(OpenAI OR Anthropic OR DeepMind OR DeepSeek OR xAI) (model OR agent OR launch OR safety)" },
+    { "topic": "macro", "lang": "zh", "query": "聯準會 OR 美債殖利率 OR 升息 OR 降息 OR 日銀 OR PCE OR CPI" },
+    { "topic": "macro", "lang": "zh", "query": "美股 收盤" },
+    { "topic": "macro", "lang": "en", "query": "\"Federal Reserve\" OR \"Treasury yields\" OR ECB OR \"Bank of Japan\"" },
+    { "topic": "chips", "lang": "zh", "query": "台積電 OR 輝達 OR 美光 OR 博通 OR HBM OR CoWoS" },
+    { "topic": "chips", "lang": "en", "query": "TSMC OR Nvidia OR Micron OR Broadcom" },
+    { "topic": "ai", "lang": "en", "url": "https://openai.com/news/rss.xml", "source": "OpenAI 官網" },
+    { "topic": "macro", "lang": "en", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml", "source": "聯準會官網" },
+    { "topic": "creators", "lang": "en", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw", "source": "AI Explained（YouTube）" },
+    { "topic": "creators", "lang": "en", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g", "source": "Matt Wolfe（YouTube）" },
+    { "topic": "creators", "lang": "en", "url": "https://www.dwarkesh.com/feed", "source": "Dwarkesh Podcast" }
+  ],
+  "preferredSources": ["中央社", "中央通訊社", "經濟日報", "工商時報", "鉅亨網", "聯合新聞網", "udn", "TechNews 科技新報", "DIGITIMES", "數位時代", "中時新聞網", "自由財經", "公視新聞網", "Reuters", "Bloomberg.com", "Bloomberg", "Financial Times", "WSJ", "The Wall Street Journal", "CNBC", "The New York Times", "The Washington Post", "AP News", "Axios", "BBC", "The Verge", "TechCrunch", "The Information"],
+  "blockedSources": ["FourWeekMBA", "TIKR.com", "Celebplanes", "Billionaires.Africa", "The Motley Fool", "24/7 Wall St.", "Howl.link", "Education Times", "BigGo Finance", "BigGo 財經", "Martin Cid Magazine", "NewsBreak: Local News & Alerts", "ClashReport", "Digg", "聚財網", "鉅亨號", "TipRanks", "Simply Wall St"],
+  "blockedPhrases": ["stock a buy", "stocks to buy", "millionaire-maker", "stocks that could", "shareholders be worried", "best ai stock", "買進清單", "必買"]
+}

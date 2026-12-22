@@ -1,0 +1,171 @@
+"""Run with: python3 -m unittest discover -s scripts"""
+
+import json
+import re
+import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import patch
+
+from morning import compose, market, news, publish, store
+
+ROOT = Path(__file__).resolve().parents[1]
+NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
+OLD = "2026-12-18T16:00:00-05:00"
+NEW = "2026-12-22T05:43:54+08:00"
+
+
+def quote(symbol, price=100.0, day=1.0, as_of=NEW, status="fetched", name="標的"):
+    return {"symbol": symbol, "name": name, "group": "g", "price": price, "priceDisplay": str(price), "change1d": day,
+            "change1dDisplay": f"{day:+.2f}%", "change5d": None, "change5dDisplay": "—", "quoteAsOf": as_of, "status": status, "closes": []}
+
+
+def item(title, source="A", url=None, at="2026-12-22T05:00:00+08:00", lang="zh"):
+    return news.make_item(title, url or f"https://example.com/{source}/{title}", source, at, lang)
+
+
+class MarketTests(unittest.TestCase):
+    def test_newer_source_time_wins(self):
+        self.assertEqual(market.merge_quote(quote("X", 2), quote("X", 1, as_of=OLD))["price"], 2)
+        kept = market.merge_quote(quote("X", 2, as_of=OLD), quote("X", 1))
+        self.assertEqual((kept["price"], kept["status"]), (1, "cached"))
+
+    def test_same_instant_in_another_zone_is_unchanged(self):
+        merged = market.merge_quote(quote("X", 6, as_of="2026-12-19T05:00:00+08:00"), quote("X", 5, as_of=OLD))
+        self.assertEqual((merged["price"], merged["status"]), (5, "unchanged"))
+
+    def test_coverage_counts_every_asset(self):
+        assets = [{"symbol": s} for s in ("new", "same", "failed", "undated", "gone")]
+        answers = {"new": quote("new"), "same": quote("same"), "undated": quote("undated", as_of=None)}
+        with patch.object(market, "fetch_quote", lambda spec: answers.get(spec["symbol"])):
+            board = market.refresh(assets, [quote("same"), quote("failed", as_of=OLD)])
+        self.assertEqual(board["coverage"], dict.fromkeys(market.STATUSES, 1))
+
+    def test_kept_values_are_shown_but_never_interpreted(self):
+        board = {"quotes": [quote("^TNX", 5.2, status="cached"), quote("^GSPC", name="標普 500")]}
+        text = json.dumps(compose.thirty_seconds(board, [], [], NOW, 4.75), ensure_ascii=False)
+        self.assertNotIn("警戒線", text)
+        self.assertIn("標普 500 漲 1.00%", text)
+
+    def test_yields_move_in_points(self):
+        self.assertEqual(market.change(5.01, 4.98, "pct"), 0.03)
+        self.assertEqual(market.format_change(0.03, "pct"), "+3 bps")
+
+
+class NewsTests(unittest.TestCase):
+    def test_statement_needs_a_verb_after_the_name(self):
+        self.assertEqual(news.classify("黃仁勳表示需求強勁", ["黃仁勳"]), "statement")
+        self.assertEqual(news.classify("Congress moves to curb Trump’s power", ["Trump"]), "coverage")
+        self.assertEqual(news.classify("Fed's Warsh says rates may rise", ["Warsh"]), "statement")
+        self.assertIsNone(news.classify("Trumpet sales rise", ["Trump"]))
+
+    def test_speaker_is_not_confused_with_other_speakers(self):
+        for title, aliases in (
+            ("眾議院通過法案、送交川普簽署 中國呼籲美國停止", ["川普"]), ("還得靠楊金龍「貸」一程", ["楊金龍"]),
+            ("Inside Sam Altman’s compound with a ‘hidden bunker’", ["Altman"]), ("MIT校長對談哈薩比斯 座無虛席", ["哈薩比斯"]),
+        ):
+            self.assertEqual(news.classify(title, aliases), "coverage", title)
+        for title, aliases in (
+            ("黃仁勳年終信再向輝達員工致歉", ["黃仁勳"]), ("蘇姿丰：AMD在台投資逾100億美元", ["蘇姿丰"]),
+            ("'We should not', Says Microsoft AI CEO Mustafa Suleyman", ["Suleyman"]), ("微軟執行長納德拉籲按成本價提供", ["納德拉"]),
+        ):
+            self.assertEqual(news.classify(title, aliases), "statement", title)
+
+    def test_blocked_sources_and_phrases(self):
+        rules = {"blockedSources": ["Farm"], "blockedPhrases": ["stock a buy"]}
+        kept = news.allowed([item("a", "farm"), item("Is X Stock a Buy?"), item("b")], rules)
+        self.assertEqual([i["title"] for i in kept], ["b"])
+
+    def test_group_leads_with_the_preferred_outlet(self):
+        merged = news.merge_coverage([item("日銀升息一碼", "甲", at="2026-12-22T06:00:00+08:00"), item("日銀升息一碼", "中央社")], ["中央社"])
+        self.assertEqual(merged[0]["outlets"], ["中央社", "甲"])
+
+    def test_publisher_suffix_is_removed(self):
+        self.assertEqual(item("House passes bill - NBC News", "NBC News")["title"], "House passes bill")
+
+    def test_unsafe_links_and_undated_items_are_dropped(self):
+        self.assertIsNone(item("x", url="javascript:alert(1)"))
+        self.assertIsNone(item("x", at=None))
+
+    def test_same_event_is_merged_and_outlets_counted(self):
+        merged = news.merge_coverage([item("黃仁勳年終信向員工致歉", "甲"), item("黃仁勳年終信再向員工致歉", "乙"), item("日銀升息一碼", "丙")])
+        self.assertEqual(sorted(len(m["outlets"]) for m in merged), [1, 2])
+
+    def test_untitled_posts_use_their_body(self):
+        raw = b"""<rss><channel><item><title>[No Title] - Post from December 21</title><link>https://t.example/1</link>
+        <pubDate>Mon, 21 Dec 2026 20:00:00 +0000</pubDate><description>&lt;p&gt;Rates should be LOWER&lt;/p&gt;</description></item></channel></rss>"""
+        found = news.parse_feed(raw, "Truth Social")
+        self.assertEqual((found[0]["title"], found[0]["publishedAt"]), ("Rates should be LOWER", "2026-12-22T04:00:00+08:00"))
+
+    def test_original_posts_are_kept_only_when_relevant(self):
+        person = next(p for p in store.load_config("people")["people"] if p["id"] == "trump")
+        posts = [item("Tariffs are making us RICH", "T", lang="en"), item("The new Ballroom is beautiful, said everyone", "T", lang="en")]
+        with patch.object(news, "fetch_feed", lambda url, *_: posts if url == person["primaryFeed"] else []):
+            voice, _, _ = news.fetch_voice(person, {}, NOW)
+        self.assertEqual([(i["title"], i["kind"]) for i in voice["items"]], [("Tariffs are making us RICH", "primary")])
+
+    def test_old_news_is_ignored(self):
+        self.assertEqual(news.recent([item("x", at="2026-12-20T05:00:00+08:00")], NOW, news.LOOKBACK["stories"]), [])
+
+
+class ComposeTests(unittest.TestCase):
+    def test_adr_converts_to_taipei_price(self):
+        quotes = {"TSM": quote("TSM", 358.04, name="台積電 ADR"), "2330.TW": quote("2330.TW", 2145), "TWD=X": quote("TWD=X", 33.095)}
+        self.assertIn("NT$2,370，比台北收盤高 10.5%", compose.adr_line(quotes))
+
+    def test_holiday_is_named(self):
+        board = {"quotes": [quote("^GSPC", as_of=OLD)]}
+        self.assertIn("昨夜沒有交易，12/18 收盤", compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"])
+
+    def test_us_hours_in_taiwan_time(self):
+        session = compose.us_session(NOW, {"^GSPC": quote("^GSPC")})
+        self.assertEqual((session["open"][11:16], session["close"][11:16]), ("22:30", "05:00"))
+
+    def test_headline_is_the_biggest_story_and_the_next_line_is_a_different_one(self):
+        def story(title, outlets):
+            return {**item(title), "topic": "ai", "outlets": list(range(outlets)), "people": []}
+        stories = [story("國會通過晶片出口管制法案", 9), story("晶片出口管制法案國會通過", 5), story("日銀升息一碼", 3)]
+        board = {"quotes": []}
+        self.assertEqual(compose.headline(board, stories)[0], "國會通過晶片出口管制法案")
+        self.assertIn("日銀升息一碼", compose.thirty_seconds(board, [], stories, NOW, 4.75)[0]["text"])
+        self.assertEqual(compose.headline({"quotes": [quote("^IXIC", name="那斯達克")]}, [story("小新聞", 1)])[0], "那斯達克漲 1.00%")
+
+    def test_malformed_model_output_is_rejected(self):
+        for raw in (None, [], {"headline": 1}, {"headline": "x", "brief": "y"}):
+            self.assertIsNone(compose.validate_synthesis(raw))
+
+
+class PublishTests(unittest.TestCase):
+    def day(self, quotes):
+        return {"date": "2026-12-22", "generatedAt": NOW.isoformat(), "headline": "a & b", "watch": "",
+                "brief": [{"label": "美股", "text": "<漲>"}], "voices": [], "stories": [], "market": {"quotes": quotes}}
+
+    def test_rerun_never_replaces_a_newer_value(self):
+        first = publish.update_history([], self.day([quote("^IXIC", 101), quote("BTC-USD", 91, as_of=OLD)]))
+        second = publish.update_history(first, self.day([quote("^IXIC", 1, as_of=OLD), quote("BTC-USD", 92)]))
+        self.assertEqual((len(second), second[0]["nasdaq"], second[0]["btc"]), (1, 101, 92))
+
+    def test_rss_is_well_formed(self):
+        from xml.etree import ElementTree
+        root = ElementTree.fromstring(publish.rss(publish.update_history([], self.day([]))))
+        self.assertEqual(root.findtext(".//item/title"), "2026-12-22｜a & b")
+
+
+class ConfigTests(unittest.TestCase):
+    def test_people_are_complete_and_unique(self):
+        config = store.load_config("people")
+        groups = {g["id"] for g in config["groups"]}
+        ids = [p["id"] for p in config["people"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        for person in config["people"]:
+            self.assertIn(person["group"], groups)
+            self.assertTrue(person["aliases"] and person["queryZh"] and person["role"] and person["why"], person["id"])
+
+    def test_docs_quote_the_real_number_of_people(self):
+        count = len(store.load_config("people")["people"])
+        for name in ("README.md", "index.html"):
+            self.assertEqual(set(re.findall(r"(\d+) 位", (ROOT / name).read_text(encoding="utf-8"))), {str(count)}, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

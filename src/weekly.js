@@ -1,16 +1,14 @@
 (() => {
   "use strict";
 
-  const DATA = window.INTEL_BRIEFING_DATA;
+  const DATA = window.INTEL_EDITIONS;
   if (!DATA || !Array.isArray(DATA.editions) || DATA.editions.length === 0) {
-    document.body.innerHTML = "<main style='padding:40px;font-family:sans-serif'>無法載入情報簡報資料集（src/data/briefing.js）。</main>";
+    document.body.innerHTML = "<main style='padding:40px;font-family:sans-serif'>無法載入情報簡報資料集（src/data/editions.js）。</main>";
     return;
   }
 
   const state = {
     editionId: DATA.meta.latestEditionId || DATA.editions[0].id,
-    marketHorizon: "change5d",
-    wirePillar: "all",
     powerSpeaker: "all",
     powerTag: "all",
     kolView: "all",
@@ -59,7 +57,7 @@
   /* ---------------- Theme & Navigation ---------------- */
   function initTheme() {
     const saved = localStorage.getItem("intel_theme");
-    const theme = saved === "dark" ? "dark" : "light";
+    const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
     updateThemeLabel(theme);
 
@@ -74,7 +72,7 @@
 
   function updateThemeLabel(theme) {
     const lbl = document.getElementById("theme-label");
-    if (lbl) lbl.textContent = theme === "dark" ? "紙本淺色" : "深色終端";
+    if (lbl) lbl.textContent = theme === "dark" ? "淺色" : "深色";
   }
 
   function initScrollTracking() {
@@ -105,10 +103,6 @@
 
   /* ---------------- Masthead & Edition Picker ---------------- */
   function renderMasthead() {
-    document.getElementById("brand-kicker").textContent = DATA.meta.brand || "GLOBAL INTEL BRIEFING";
-    document.getElementById("brand-schedule").textContent = DATA.meta.schedule || "每日 08:00 TST 自動更新";
-    document.getElementById("meta-last-updated").textContent = `最後自動同步：${DATA.meta.lastUpdated}`;
-
     const shareLink = document.getElementById("footer-share-link");
     if (shareLink && DATA.meta.sourceShareUrl) {
       shareLink.href = DATA.meta.sourceShareUrl;
@@ -123,118 +117,6 @@
       state.editionId = e.target.value;
       renderEdition();
     });
-  }
-
-  /* ---------------- Live Daily Pulse & Wire ---------------- */
-  function renderLivePulse() {
-    const live = DATA.liveMarket || {};
-    document.getElementById("live-market-stamp").textContent = `最後成功取樣：${live.updatedAt || "未知"}`;
-    const coverageEl = document.getElementById("live-quote-coverage");
-    const coverage = live.quoteCoverage;
-    coverageEl.hidden = !coverage;
-    if (coverage) {
-      coverageEl.textContent = `報價覆蓋：新報價 ${coverage.fetched} · 時間未變 ${coverage.unchanged} · 沿用 ${coverage.cached} · 時間未確認 ${coverage.unknown} · 缺項 ${coverage.missing}。時間未變不等於抓取失敗。`;
-    }
-    document.getElementById("live-divergence-note").innerHTML = `<strong>跨資產定價脈動：</strong>${escapeHtml(live.divergenceNote || "")}`;
-
-    // Optional Gemini Daily Synthesis Banner
-    const synthEl = document.getElementById("gemini-synthesis-banner");
-    const synth = DATA.dailySynthesis;
-    if (synth && synth.headline) {
-      synthEl.hidden = false;
-      synthEl.innerHTML = `
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-          <span class="tag-pill tag-amber">AI 每日即時綜述 · ${escapeHtml(synth.riskMeter || "即時評估")}</span>
-          <span class="sync-stamp">${escapeHtml(synth.generatedAt || "")} (${escapeHtml(synth.model || "Gemini")})</span>
-        </div>
-        <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.12rem;">${escapeHtml(synth.headline)}</h3>
-        <ul style="margin:0 0 8px;padding-left:20px;font-size:0.88rem;color:var(--ink-secondary);">
-          ${(synth.takeaways || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
-        </ul>
-        <p style="margin:0;font-size:0.82rem;color:var(--crimson);font-weight:600;">下一個 24–48h 驗證指標：${escapeHtml(synth.watchNext || "")}</p>
-      `;
-    } else {
-      synthEl.hidden = true;
-    }
-
-    // Active Macro Alerts
-    const alertsGrid = document.getElementById("live-alerts-grid");
-    alertsGrid.innerHTML = (live.alerts || [])
-      .map(
-        (a) => `
-        <div class="alert-card level-${escapeHtml(a.level || "info")}">
-          <div class="alert-head">
-            <span class="alert-label">${escapeHtml(a.label)}</span>
-            <span class="alert-value">${escapeHtml(a.value)}</span>
-          </div>
-          <p class="alert-detail">${escapeHtml(a.detail)}</p>
-        </div>`
-      )
-      .join("");
-
-    renderMarketGrid();
-    renderDailyWire();
-  }
-
-  function renderMarketGrid() {
-    const live = DATA.liveMarket || {};
-    const field = state.marketHorizon;
-    const displayField = field === "change1d" ? "change1dDisplay" : "change5dDisplay";
-    const grid = document.getElementById("live-market-grid");
-
-    grid.innerHTML = (live.indices || [])
-      .map((item) => {
-        const val = item[field];
-        const cls = val > 0 ? "change-up" : val < 0 ? "change-down" : "change-flat";
-        const label = field === "change1d" ? "1D" : "5D";
-        const quoteLabel = { cached: "沿用舊值 · ", unchanged: "來源時間未變 · ", unknown: "來源時間未確認 · " }[item.quoteStatus] || "";
-        return `
-          <div class="market-tile">
-            <div class="market-tile-top">
-              <span class="market-name">${escapeHtml(item.name)}</span>
-              <span class="market-sym">${escapeHtml(item.symbol)}</span>
-            </div>
-            <div class="market-price">${escapeHtml(item.priceDisplay)}</div>
-            <span class="market-change ${cls}">${label} ${escapeHtml(val == null ? "—" : item[displayField] || "—")}</span>
-            <div class="market-note">${escapeHtml(`${quoteLabel}報價時間：${item.quoteAsOf || "未知"}`)}</div>
-            <div class="market-note">${escapeHtml(item.note || "")}</div>
-          </div>`;
-      })
-      .join("");
-  }
-
-  function renderDailyWire() {
-    const wire = DATA.dailyWire || { items: [] };
-    document.getElementById("wire-updated-note").textContent =
-      `收錄 ${wire.items.length} 則最新跨維度快訊與 YouTube 追蹤（更新於 ${wire.updatedAt || DATA.meta.lastUpdated}）`;
-
-    const filtered = wire.items.filter(
-      (item) => state.wirePillar === "all" || item.pillar === state.wirePillar
-    );
-
-    const grid = document.getElementById("daily-wire-grid");
-    if (!filtered.length) {
-      grid.innerHTML = `<p class="subsection-note">此分類目前無快訊條目。</p>`;
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map(
-        (item) => `
-        <article class="wire-card">
-          <div class="wire-meta">
-            <span class="tag-pill">${escapeHtml(item.pillarLabel || item.pillar)}</span>
-            <span class="tag-pill ${tagToneClass(item.signalTag || "")}">${escapeHtml(item.signalTag || "")}</span>
-            <span class="wire-date">${escapeHtml(item.publishedAt || "")}</span>
-          </div>
-          <h4 class="wire-title">
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-          </h4>
-          <p class="wire-summary">${escapeHtml(item.summary || "")}</p>
-          <span class="wire-source">來源：${escapeHtml(item.source || "")}</span>
-        </article>`
-      )
-      .join("");
   }
 
   /* ---------------- Edition Content Renderer ---------------- */
@@ -709,26 +591,6 @@
 
   /* ---------------- Event Listeners ---------------- */
   function bindInteractiveControls() {
-    // Market 1D / 5D toggle
-    document.querySelectorAll("[data-horizon]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-horizon]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.marketHorizon = btn.dataset.horizon;
-        renderMarketGrid();
-      });
-    });
-
-    // Wire pillar chips
-    document.querySelectorAll("#wire-pillar-filters .chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#wire-pillar-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.wirePillar = btn.dataset.pillar;
-        renderDailyWire();
-      });
-    });
-
     // Power speaker & tag filters
     document.querySelectorAll("#power-speaker-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -787,7 +649,6 @@
   /* ---------------- Boot ---------------- */
   initTheme();
   renderMasthead();
-  renderLivePulse();
   renderEdition();
   bindInteractiveControls();
   initScrollTracking();
