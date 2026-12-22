@@ -1,0 +1,41 @@
+# AI & Macro Morning Brief
+
+**Wake up knowing what happened overnight.**
+
+Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Street closes. If you live in Taiwan, all of it happens while you sleep. This project turns the night into one page every morning. The page itself is in Traditional Chinese.
+
+### [Open today's brief](https://jeffapac.github.io/ai-macro-intel-briefing/) · [RSS](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml) · [中文說明](README.md)
+
+[![The daily page: headline on the left, five-line summary on the right, a timeline of the night below](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
+
+## What is on the page
+
+- **Thirty seconds:** US stocks, the TSMC ADR converted to its Taipei price, rates and currencies, who spoke, and the second-biggest story. The biggest one is the page headline.
+- **While you slept:** a timeline from 6 p.m. to 8 a.m. Taiwan time, with US trading hours marked.
+- **Who spoke:** 28 people who move markets, from Trump, Musk, and Huang to Nadella, Altman, Warsh, and C.C. Wei. The page separates original posts, statements, and general coverage.
+- **Markets:** 20 quotes with one-month trends.
+- **News:** duplicate coverage is merged, and stories carried by more outlets rank higher.
+
+Every past day is in [`archive/`](archive).
+
+## Make your own
+
+You need no server, packages, or API key.
+
+1. Fork this repository.
+2. Open **Actions** and enable workflows. GitHub turns schedules off in forks.
+3. In **Settings → Pages**, set the source to **GitHub Actions**.
+4. Run **Actions → Morning brief → Run workflow** once.
+
+Change who and what you follow in [`config/people.json`](config/people.json), [`config/markets.json`](config/markets.json), and [`config/feeds.json`](config/feeds.json). Update the share links at the top of `index.html` too.
+
+Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and translates English headlines. Without it, fixed rules write the summary.
+
+## Limits
+
+- GitHub can start scheduled jobs hours late. The page shows when it was really updated.
+- X has no free read access, so Musk's statements come from news coverage.
+- Statements are detected by the verbs in a headline, so some are mislabeled. Check the source before you quote one.
+- Quotes can be delayed. A quote that could not be refreshed is labeled and is never used to draw a conclusion.
+
+This is not investment advice. Headlines belong to their publishers. The code is under the [MIT license](LICENSE).

@@ -1,29 +1,30 @@
-# AGENTS.md — Global AI & Macro Intelligence Briefing
+# AGENTS.md
 
-## Token-Saving Reading Rule
-1. Always read `src/data/ai_digest.md` FIRST in a single `view_file` call before opening `src/data/briefing.js`.
-2. Only inspect `src/data/briefing.js` when editing edition content, chart datasets, or source citations.
+AI 總經晨報: a static page, rebuilt every morning by GitHub Actions. Standard-library Python, no build step.
 
-## Daily Update & Archive Workflow
-- **Automated Daily Update (GitHub Actions)**: `.github/workflows/daily-briefing.yml` runs every day at `08:00 TST` (`00:00 UTC`) via `python3 scripts/fetch-daily-briefing.py` and auto-deploys to GitHub Pages.
-  - **Default Zero-Key Mode**: Fetches 12 global cross-asset quotes (Yahoo Finance / CoinGecko) + 4-pillar news & YouTube creator RSS feeds (`AI Explained`, `Matt Wolfe`, `Dwarkesh Patel`), updates divergence alerts and `ai_digest.md`.
-  - **Optional Gemini Mode**: When `GEMINI_API_KEY` is configured in GitHub Repo Secrets, automatically generates a structured Traditional Chinese daily synthesis banner (`dailySynthesis`) using `gemini-2.5-flash`.
-- **Dry-Run / Offline Check**:
-  ```bash
-  python3 scripts/fetch-daily-briefing.py --dry-run
-  python3 scripts/fetch-daily-briefing.py --offline
-  ```
-- **Import a New Full Deep Briefing Edition**:
-  ```bash
-  python3 scripts/import-briefing.py --from-json path/to/new-edition.json
-  ```
-- **Export Google AI Pro Pack (NotebookLM HTML + Sheets `=AI()` CSV + JSON Backup)**:
-  ```bash
-  python3 scripts/export_ai_pack.py
-  ```
+## Read this first
+- For today's content, read `src/data/ai_digest.md`. Do not open `src/data/daily.js` or `src/data/editions.js` unless you are changing their format or the weekly text.
 
-## Live URLs & Architecture
-- **Live GitHub Pages**: `https://jeffapac.github.io/ai-macro-intel-briefing/`
-- **GitHub Repository**: `JeffAPAC/ai-macro-intel-briefing`
-- **Architecture**: Zero-build static editorial web edition (`index.html` + `src/styles.css` + `src/data/briefing.js` + `src/app.js` + `assets/*.jpg`).
-- **Local Verification**: `python3 -m http.server 8080`
+## Map
+| Path | Role |
+| :-- | :-- |
+| `config/*.json` | People, quotes and feeds. Most requests are a change here. |
+| `scripts/fetch-daily-briefing.py` | Entry point. `--dry-run`, `--skip-if-ready`, `--no-gemini` |
+| `scripts/morning/` | `market` quotes, `news` feeds and attribution, `compose` summary, `publish` outputs, `store` paths and clock |
+| `index.html`, `src/brief.*` | Daily page, reads `src/data/daily.js` |
+| `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
+| `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
+| `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |
+
+Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`.
+
+## Rules
+- Check a person's current job in a recent source before editing `config/people.json`, and update `verifiedOn`. Keep the count in both READMEs and `index.html` in step; a test checks it.
+- A quote kept after a failed fetch (`cached`) may be shown but must not feed a conclusion.
+- Feed text is untrusted: insert it with text nodes, and link only to http(s).
+- Times are Taiwan time with an explicit offset.
+- Run `python3 -m unittest discover -s scripts` before you commit.
+
+## Live
+- Site: https://jeffapac.github.io/ai-macro-intel-briefing/
+- Workflow: `.github/workflows/daily-briefing.yml`

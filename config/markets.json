@@ -1,0 +1,25 @@
+{
+  "assets": [
+    { "symbol": "^GSPC", "name": "標普 500", "group": "美股", "fmt": "num" },
+    { "symbol": "^IXIC", "name": "那斯達克", "group": "美股", "fmt": "num" },
+    { "symbol": "^DJI", "name": "道瓊工業", "group": "美股", "fmt": "num" },
+    { "symbol": "^VIX", "name": "VIX 波動率", "group": "美股", "fmt": "num" },
+    { "symbol": "^TWII", "name": "台股加權", "group": "台股", "fmt": "num" },
+    { "symbol": "2330.TW", "name": "台積電", "group": "台股", "fmt": "twd" },
+    { "symbol": "TSM", "name": "台積電 ADR", "group": "台股", "fmt": "usd" },
+    { "symbol": "^SOX", "name": "費城半導體", "group": "晶片與 AI", "fmt": "num" },
+    { "symbol": "NVDA", "name": "輝達", "group": "晶片與 AI", "fmt": "usd" },
+    { "symbol": "AMD", "name": "超微", "group": "晶片與 AI", "fmt": "usd" },
+    { "symbol": "MU", "name": "美光", "group": "晶片與 AI", "fmt": "usd" },
+    { "symbol": "MSFT", "name": "微軟", "group": "晶片與 AI", "fmt": "usd" },
+    { "symbol": "TSLA", "name": "特斯拉", "group": "晶片與 AI", "fmt": "usd" },
+    { "symbol": "^TNX", "name": "美債 10 年殖利率", "group": "利率與匯率", "fmt": "pct" },
+    { "symbol": "DX-Y.NYB", "name": "美元指數", "group": "利率與匯率", "fmt": "num" },
+    { "symbol": "TWD=X", "name": "美元兌新台幣", "group": "利率與匯率", "fmt": "num3" },
+    { "symbol": "JPY=X", "name": "美元兌日圓", "group": "利率與匯率", "fmt": "num" },
+    { "symbol": "GC=F", "name": "黃金期貨", "group": "商品與加密", "fmt": "usd" },
+    { "symbol": "CL=F", "name": "西德州原油", "group": "商品與加密", "fmt": "usd" },
+    { "symbol": "BTC-USD", "name": "比特幣", "group": "商品與加密", "fmt": "usd0" }
+  ],
+  "us10yWarning": 4.75
+}

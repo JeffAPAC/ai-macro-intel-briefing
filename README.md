@@ -1,74 +1,90 @@
-# 全球 AI 前沿、權力核心與總體財經情報站（AI & Macro Intel Briefing）
+# AI 總經晨報
 
-一個零建置步驟（Zero-Build）、部署於 **GitHub Pages** 並搭配 **GitHub Actions 每日 08:00 TST 自動更新**的金融專刊等級圖文互動網頁。首期完整收錄《2026年末關鍵週情報簡報（12/13–12/20）》四大維度深度分析、3 張客製專題插畫、3 組互動量化圖表與 78 筆可驗證原始來源，並於每日自動刷新全球 12 項跨資產報價與四維新聞／YouTube 快訊雷達。
+**一覺醒來，昨晚的大事一次看完。**
 
-- **線上圖文網頁（GitHub Pages）**：`https://jeffapac.github.io/ai-macro-intel-briefing/`
-- **AI 低 Token 速讀摘要**：[`src/data/ai_digest.md`](src/data/ai_digest.md)
+川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，30 秒看完重點，想深入再往下讀。
 
----
+### [打開今天的晨報](https://jeffapac.github.io/ai-macro-intel-briefing/)　·　[RSS 訂閱](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml)　·　[English](README.en.md)
 
-## 核心特色與圖文架構
+[![晨報首頁：左邊是今天的標題，右邊是 30 秒重點，下方是昨晚的時間軸](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
-1. **每日自動更新：跨資產即時脈動與四維快訊雷達**
-   - 透過 [`.github/workflows/daily-briefing.yml`](.github/workflows/daily-briefing.yml) 每天台灣時間 **08:00（UTC 00:00）** 自動執行：
-     - 以來源報價時間判斷是否有新值；休市或來源時間未變不當成新報價，同日重跑也不會以缺值清除當天已取得的報價。首頁與摘要顯示本次報價覆蓋；「時間未變」不是抓取失敗。首頁歷史仍以台灣報表日期為準，並非交易所交易日。
-     - **預設免費零金鑰模式（Zero-Key）**：零外部 Python 套件依賴，自動抓取 12 項核心跨資產報價（S&P 500、那斯達克、道瓊、費半 SOX、台股加權、台積電 2330、輝達 NVDA、美光 MU、比特幣 BTC、美債 10 年殖利率、美元指數 DXY、美元／台幣）並計算跨資產背離與緊縮警報；同步聚合政策、AI 前沿、總經半導體新聞與頂尖創作者 YouTube RSS（AI Explained、Matt Wolfe、Dwarkesh Patel）。
-     - **選用 Gemini 深度綜述模式（`GEMINI_API_KEY`）**：於 Repository **Settings → Secrets and variables → Actions** 新增 `GEMINI_API_KEY` 後，每日排程會額外呼叫 `gemini-2.5-flash` 產出繁體中文「AI 每日即時綜述橫幅（核心張力、3 大重點、風險等級與下一個 24–48h 驗證指標）」。未設定或額度受限時自動降級，排程零中斷。
-2. **專刊級圖文版面與 3 組互動量化圖表**
-   - 內建「紙本象牙白」與「深色終端」雙主題切換、章節閱讀進度條與期別檔案庫切換器。
-   - **Chart 01**：AI 代理規模化躍升（Anthropic 2026/03 → 10 月）與 OpenAI Codex 研究員監督盲區實測（含 33% 隨機基準線）。
-   - **Chart 02**：五大央行 12 月政策利率變動（標註 Fed 2027 點陣圖 4.6%）、主要資產單週報酬率背離長條圖（8.09pp 裂口）與美債／美元／外資期貨緊縮警報。
-   - **Chart 03**：美國 BIS 12/18 實體清單地理分布（亞太三大樞紐 66.7%）× 輝達 Vera Rubin 200 海外「包租公模式」每 GPU 小時分潤架構。
-3. **高互動分析工具**
-   - **權力核心訊號過濾器**：依發言人（川普／馬斯克）與訊號標籤（實質政策風向／市場預期管理／產品進度揭露／純粹政治表態）即時篩選。
-   - **矽谷 KOL 雙軸觀點切換**：在「主流共識」與「反直覺分歧」之間自由切換或並置比較。
-   - **未來 3–6 個月二階效應勝負矩陣**：依「最大受惠者／護城河受侵蝕／反直覺警訊（雙面刃）」即時過濾。
-   - **下週觀察指標互動清單**：支援勾選追蹤並以 `localStorage` 本機保存進度。
-   - **78 筆可驗證原始來源搜尋索引**：支援關鍵字即時檢索與章節分類篩選。
+## 每天早上你會看到
 
----
+- **30 秒看完**：美股、台積電 ADR 換算台股價、利率與匯率、誰說話了、另一則大新聞，各一行。
+- **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
+- **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
+- **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
+- **新聞**：同一件事的報導會合併，越多家媒體報導排得越前面。
+- **每週深度**：另有[一期一期的長篇分析](https://jeffapac.github.io/ai-macro-intel-briefing/weekly.html)，附可逐筆查證的來源。
 
-## 專案結構
+過去每一天都留在 [`archive/`](archive)，直接在 GitHub 上就能讀。
+
+## 追蹤哪 28 位
+
+| 領域 | 人物 |
+| :-- | :-- |
+| 白宮與政策 | 川普、貝森特（財政部）、盧特尼克（商務部）、葛里爾（貿易代表） |
+| 央行 | 華許（聯準會）、拉加德（歐洲央行）、植田和男（日銀）、楊金龍（台灣央行） |
+| 晶片 | 黃仁勳（NVIDIA）、蘇姿丰（AMD）、魏哲家（台積電）、陳福陽（博通）、陳立武（英特爾）、梅羅特拉（美光） |
+| 雲端與平台 | 馬斯克（Tesla、SpaceX）、納德拉與蘇萊曼（微軟）、皮蔡（Google）、祖克柏（Meta）、賈西（亞馬遜）、特納斯（蘋果）、艾利森（甲骨文） |
+| AI 實驗室 | 奧特曼（OpenAI）、阿莫戴（Anthropic）、哈薩比斯（Google DeepMind）、梁文鋒（DeepSeek） |
+| 資本 | 戴蒙（摩根大通）、孫正義（軟銀） |
+
+職稱最後查證日是 2026 年 12 月 22 日。有人換位子，或你覺得少了誰，[開一個 issue](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new/choose) 告訴我。
+
+## 自己做一份
+
+不用伺服器、不用安裝套件、不用 API 金鑰，GitHub 免費方案就夠。
+
+1. 按右上角 **Fork**。
+2. 到你的 repo 的 **Actions** 頁，按下啟用。Fork 來的排程預設是關的。
+3. 到 **Settings → Pages**，Source 選 **GitHub Actions**。
+4. 回 **Actions → Morning brief → Run workflow** 跑第一次。幾分鐘後，網站就在 `https://你的帳號.github.io/ai-macro-intel-briefing/`。
+
+想換成自己關心的內容，改這三個檔案就好：
+
+| 檔案 | 改什麼 |
+| :-- | :-- |
+| [`config/people.json`](config/people.json) | 追蹤誰、用什麼關鍵字找 |
+| [`config/markets.json`](config/markets.json) | 看哪些報價（Yahoo Finance 代號） |
+| [`config/feeds.json`](config/feeds.json) | 新聞主題與 RSS 來源 |
+
+分享用的網址和預覽圖寫在 `index.html` 開頭，記得換成你的。
+
+### 選用：讓 AI 幫你寫重點
+
+沒有金鑰時，重點由固定規則產生，英文新聞保留原文。在 **Settings → Secrets and variables → Actions** 加入 `GEMINI_API_KEY` 之後，Gemini 會改寫 30 秒重點、替每位人物寫一句話，並把英文標題翻成中文。它只拿得到標題和報價；如果呼叫失敗，會自動退回規則版。
+
+## 它怎麼運作
 
 ```text
-ai-macro-intel-briefing/
-├── .github/workflows/
-│   └── daily-briefing.yml        # 每日 08:00 TST 自動更新 + GitHub Pages 自動部署
-├── assets/
-│   ├── hero-intel-cover.jpg      # 封面專題插畫
-│   ├── pillar-ai-oversight.jpg   # AI 代理監督瓶頸插畫
-│   └── pillar-compute-geo.jpg    # 亞太算力轉運地緣版圖插畫
-├── index.html                    # 零建置靜態圖文主頁
-├── src/
-│   ├── styles.css                # 金融專刊設計系統（淺色象牙紙本 / 深色終端）
-│   ├── app.js                    # 互動圖表、篩選器、期別切換、追蹤清單與來源檢索
-│   └── data/
-│       ├── briefing.js           # 結構化完整情報資料集（行情＋快訊＋深度期別檔案）
-│       └── ai_digest.md          # 自動同步精簡摘要（供 AI 代理低 Token 速讀）
-├── scripts/
-│   ├── briefing_lib.py           # 共用序列化與 ai_digest.md 生成模組
-│   ├── seed_initial_data.py      # 首期 2026-W51 完整資料建置腳本
-│   ├── fetch-daily-briefing.py   # 雙模式每日自動更新腳本（零外部依賴）
-│   ├── import-briefing.py        # 手動匯入新一期完整深度簡報 JSON 工具
-│   └── export_ai_pack.py         # 匯出 NotebookLM HTML、Google Sheets (=AI()) CSV 與備份
-├── AGENTS.md
-└── README.md
+GitHub Actions（每天清晨）
+  ├─ 報價     Yahoo Finance，比特幣以 CoinGecko 備援
+  ├─ 人物     Google 新聞中英文搜尋，加上川普 Truth Social 存檔、聯準會演講
+  ├─ 新聞     Google 新聞、OpenAI 與聯準會官網、YouTube 與 Podcast
+  └─ 產出     網頁資料、archive/ 每日存檔、feed.xml、ai_digest.md
 ```
 
----
-
-## 本機預覽與常用指令
+全部只用 Python 標準函式庫和一頁靜態 HTML。
 
 ```bash
-# 啟動靜態預覽伺服器
-python3 -m http.server 8080
-
-# 測試每日自動更新（乾跑不寫入檔案）
-python3 scripts/fetch-daily-briefing.py --dry-run
-
-# 離線重建精簡摘要 ai_digest.md
-python3 scripts/fetch-daily-briefing.py --offline
-
-# 匯出 Google AI Pro / NotebookLM / Sheets 分析包
-python3 scripts/export_ai_pack.py
+python3 scripts/fetch-daily-briefing.py --dry-run   # 抓一次、印出來，不寫檔
+python3 scripts/fetch-daily-briefing.py             # 產生今天的晨報
+python3 -m http.server 8080                         # 打開 http://localhost:8080
+python3 -m unittest discover -s scripts             # 跑測試
 ```
+
+給 AI 助理讀的精簡版在 [`src/data/ai_digest.md`](src/data/ai_digest.md)。
+
+## 先知道這些限制
+
+- **更新時間不保證。** 排程從台灣時間凌晨 1 點多開始試，目標是早上 7 點半前備好，但 GitHub 忙的時候可能延遲幾小時。頁面上方會寫實際更新時間。
+- **X 沒有免費的讀取方式**，所以馬斯克的發言來自媒體報導，不是他的原始貼文。
+- **「發言」是用標題裡的動詞判斷的**，會有誤判。引用之前請點回原文。
+- **報價可能延遲。** 抓不到新報價時會沿用舊值並標明，也不會拿舊值來下結論。
+
+內容自動彙整自公開來源，新聞標題版權屬原媒體。**這不是投資建議。**
+
+## 授權
+
+程式碼採 [MIT](LICENSE) 授權，歡迎拿去改。覺得有用的話，按一顆星星，讓更多早起的人看到。

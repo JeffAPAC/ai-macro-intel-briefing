@@ -1,0 +1,46 @@
+{
+  "verifiedOn": "2026-12-22",
+  "groups": [
+    { "id": "power", "label": "白宮與政策" },
+    { "id": "centralbank", "label": "央行" },
+    { "id": "chips", "label": "晶片" },
+    { "id": "platform", "label": "雲端與平台" },
+    { "id": "labs", "label": "AI 實驗室" },
+    { "id": "capital", "label": "資本" }
+  ],
+  "people": [
+    { "id": "trump", "group": "power", "name": "川普", "nameEn": "Donald Trump", "role": "美國總統", "why": "一則貼文就能改變關稅、晶片出口與聯準會預期。", "aliases": ["川普", "特朗普", "Trump"], "queryZh": "川普 (關稅 OR 晶片 OR 聯準會 OR AI OR 中國 OR 美股 OR 發文)", "queryEn": "Trump (tariff OR chip OR Fed OR AI OR \"Truth Social\")", "primaryFeed": "https://www.trumpstruth.org/feed", "primaryLabel": "Truth Social（trumpstruth.org 存檔）" },
+    { "id": "bessent", "group": "power", "name": "貝森特", "nameEn": "Scott Bessent", "role": "美國財政部長", "why": "美債發行、美元與關稅談判的主要發言人。", "aliases": ["貝森特", "貝森", "Bessent"], "queryZh": "貝森特", "queryEn": "\"Bessent\"" },
+    { "id": "lutnick", "group": "power", "name": "盧特尼克", "nameEn": "Howard Lutnick", "role": "美國商務部長", "why": "主管晶片出口管制與實體清單。", "aliases": ["盧特尼克", "Lutnick"], "queryZh": "盧特尼克", "queryEn": "\"Lutnick\"" },
+    { "id": "greer", "group": "power", "name": "葛里爾", "nameEn": "Jamieson Greer", "role": "美國貿易代表", "why": "301 關稅調查與貿易協議由他經手。", "aliases": ["葛里爾", "Greer"], "queryZh": "葛里爾 貿易代表", "queryEn": "\"Jamieson Greer\"" },
+
+    { "id": "warsh", "group": "centralbank", "name": "華許", "nameEn": "Kevin Warsh", "role": "聯準會主席", "why": "全球資金成本的定價者。", "aliases": ["華許", "沃什", "華什", "Warsh"], "queryZh": "華許 聯準會 OR 沃什 聯準會", "queryEn": "\"Warsh\" Fed", "primaryFeed": "https://www.federalreserve.gov/feeds/speeches.xml", "primaryLabel": "聯準會官網" },
+    { "id": "lagarde", "group": "centralbank", "name": "拉加德", "nameEn": "Christine Lagarde", "role": "歐洲央行總裁", "why": "歐元利率與匯率的風向。", "aliases": ["拉加德", "Lagarde"], "queryZh": "拉加德 歐洲央行", "queryEn": "\"Lagarde\" ECB" },
+    { "id": "ueda", "group": "centralbank", "name": "植田和男", "nameEn": "Kazuo Ueda", "role": "日本銀行總裁", "why": "日圓利差交易能不能繼續，看他。", "aliases": ["植田和男", "植田", "Ueda"], "queryZh": "植田和男", "queryEn": "\"Ueda\" BOJ" },
+    { "id": "yang", "group": "centralbank", "name": "楊金龍", "nameEn": "Chin-Long Yang", "role": "台灣央行總裁", "why": "新台幣、房貸與信用管制。", "aliases": ["楊金龍"], "queryZh": "楊金龍", "queryEn": "" },
+
+    { "id": "huang", "group": "chips", "name": "黃仁勳", "nameEn": "Jensen Huang", "role": "NVIDIA 執行長", "why": "AI 算力需求與供應鏈的第一手訊號。", "aliases": ["黃仁勳", "Jensen Huang", "Jensen"], "queryZh": "黃仁勳", "queryEn": "\"Jensen Huang\"" },
+    { "id": "su", "group": "chips", "name": "蘇姿丰", "nameEn": "Lisa Su", "role": "AMD 董事長暨執行長", "why": "輝達之外，資料中心 GPU 的主要對手。", "aliases": ["蘇姿丰", "蘇姿豐", "Lisa Su"], "queryZh": "蘇姿丰", "queryEn": "\"Lisa Su\"" },
+    { "id": "wei", "group": "chips", "name": "魏哲家", "nameEn": "C.C. Wei", "role": "台積電董事長暨總裁", "why": "先進製程、CoWoS 產能與資本支出。", "aliases": ["魏哲家", "C.C. Wei", "CC Wei"], "queryZh": "魏哲家", "queryEn": "\"C.C. Wei\" TSMC" },
+    { "id": "tan-hock", "group": "chips", "name": "陳福陽", "nameEn": "Hock Tan", "role": "博通執行長", "why": "雲端大廠自研 AI 晶片的接單指標。", "aliases": ["陳福陽", "Hock Tan"], "queryZh": "陳福陽 博通", "queryEn": "\"Hock Tan\"" },
+    { "id": "tan-lipbu", "group": "chips", "name": "陳立武", "nameEn": "Lip-Bu Tan", "role": "英特爾執行長", "why": "美國本土晶圓代工能不能成。", "aliases": ["陳立武", "Lip-Bu Tan"], "queryZh": "陳立武", "queryEn": "\"Lip-Bu Tan\"" },
+    { "id": "mehrotra", "group": "chips", "name": "梅羅特拉", "nameEn": "Sanjay Mehrotra", "role": "美光執行長", "why": "HBM 與記憶體報價的先行訊號。", "aliases": ["梅羅特拉", "Mehrotra", "美光執行長"], "queryZh": "美光執行長", "queryEn": "\"Mehrotra\" Micron" },
+
+    { "id": "musk", "group": "platform", "name": "馬斯克", "nameEn": "Elon Musk", "role": "Tesla、SpaceX（含 xAI）執行長", "why": "同時牽動電動車、太空、AI 與政治。", "aliases": ["馬斯克", "Musk"], "queryZh": "馬斯克", "queryEn": "\"Elon Musk\"" },
+    { "id": "nadella", "group": "platform", "name": "納德拉", "nameEn": "Satya Nadella", "role": "微軟董事長暨執行長", "why": "企業 AI 採用與 Azure 資本支出。", "aliases": ["納德拉", "Nadella"], "queryZh": "納德拉 微軟", "queryEn": "\"Nadella\"" },
+    { "id": "suleyman", "group": "platform", "name": "蘇萊曼", "nameEn": "Mustafa Suleyman", "role": "Microsoft AI 執行長", "why": "微軟自研模型的路線與進度。", "aliases": ["蘇萊曼", "Suleyman"], "queryZh": "蘇萊曼 微軟 AI", "queryEn": "\"Mustafa Suleyman\"" },
+    { "id": "pichai", "group": "platform", "name": "皮蔡", "nameEn": "Sundar Pichai", "role": "Google 暨 Alphabet 執行長", "why": "Gemini、TPU 與搜尋的取捨。", "aliases": ["皮查伊", "皮蔡", "Pichai"], "queryZh": "皮查伊 OR 皮蔡 Google", "queryEn": "\"Pichai\"" },
+    { "id": "zuckerberg", "group": "platform", "name": "祖克柏", "nameEn": "Mark Zuckerberg", "role": "Meta 董事長暨執行長", "why": "AI 資本支出最積極的買家之一。", "aliases": ["祖克柏", "扎克伯格", "Zuckerberg"], "queryZh": "祖克柏", "queryEn": "\"Zuckerberg\"" },
+    { "id": "jassy", "group": "platform", "name": "賈西", "nameEn": "Andy Jassy", "role": "亞馬遜執行長", "why": "AWS 產能與自研晶片 Trainium。", "aliases": ["賈西", "Jassy"], "queryZh": "賈西 亞馬遜", "queryEn": "\"Andy Jassy\"" },
+    { "id": "ternus", "group": "platform", "name": "特納斯", "nameEn": "John Ternus", "role": "蘋果執行長（2026 年 9 月接任）", "why": "蘋果的 AI 與硬體方向由他定調。", "aliases": ["特納斯", "特努斯", "Ternus"], "queryZh": "特納斯 蘋果 OR 特努斯 蘋果", "queryEn": "\"Ternus\" Apple" },
+    { "id": "ellison", "group": "platform", "name": "艾利森", "nameEn": "Larry Ellison", "role": "甲骨文創辦人暨技術長", "why": "靠舉債擴建 AI 資料中心的代表。", "aliases": ["艾利森", "Larry Ellison"], "queryZh": "艾利森 甲骨文", "queryEn": "\"Larry Ellison\"" },
+
+    { "id": "altman", "group": "labs", "name": "奧特曼", "nameEn": "Sam Altman", "role": "OpenAI 執行長", "why": "模型發布、融資與上市時程。", "aliases": ["奧特曼", "阿特曼", "Altman"], "queryZh": "奧特曼 OpenAI OR 阿特曼 OpenAI", "queryEn": "\"Sam Altman\"" },
+    { "id": "amodei", "group": "labs", "name": "阿莫戴", "nameEn": "Dario Amodei", "role": "Anthropic 執行長", "why": "對 AI 風險與監管發言最直接的實驗室主管。", "aliases": ["阿莫戴", "阿莫迪", "Amodei"], "queryZh": "Anthropic 執行長", "queryEn": "\"Amodei\"" },
+    { "id": "hassabis", "group": "labs", "name": "哈薩比斯", "nameEn": "Demis Hassabis", "role": "Alphabet 首席科學家、Google DeepMind 主席", "why": "Google 的 AGI 研究方向。", "aliases": ["哈薩比斯", "Hassabis"], "queryZh": "哈薩比斯", "queryEn": "\"Hassabis\"" },
+    { "id": "liang", "group": "labs", "name": "梁文鋒", "nameEn": "Liang Wenfeng", "role": "DeepSeek 創辦人", "why": "中國開源模型的價格與能力。", "aliases": ["梁文鋒", "梁文锋", "Liang Wenfeng"], "queryZh": "梁文鋒", "queryEn": "\"Liang Wenfeng\"" },
+
+    { "id": "dimon", "group": "capital", "name": "戴蒙", "nameEn": "Jamie Dimon", "role": "摩根大通董事長暨執行長", "why": "華爾街對景氣與信用風險的代表聲音。", "aliases": ["戴蒙", "Dimon"], "queryZh": "戴蒙 摩根大通 OR 小摩", "queryEn": "\"Jamie Dimon\"" },
+    { "id": "son", "group": "capital", "name": "孫正義", "nameEn": "Masayoshi Son", "role": "軟銀集團董事長暨社長", "why": "AI 投資槓桿最大的押注者。", "aliases": ["孫正義", "Masayoshi Son"], "queryZh": "孫正義", "queryEn": "\"Masayoshi Son\"" }
+  ]
+}

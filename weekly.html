@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每週深度｜AI 總經晨報</title>
+  <meta name="description" content="每週一期的深度分析：權力核心訊號、AI 前沿、央行與半導體，以及可逐筆查證的原始來源。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2314203c'/><path d='M16 44 L26 28 L36 35 L48 18' stroke='%23eab952' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='48' cy='18' r='4' fill='%23ef6b60'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/weekly.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Editorial Masthead & Sticky Navigation -->
+  <header class="masthead">
+    <div class="container masthead-top">
+      <div class="masthead-brand">
+        <a class="brand-kicker" href="index.html">AI 總經晨報</a>
+        <span class="brand-schedule">每週深度</span>
+      </div>
+      <div class="masthead-controls">
+        <label class="edition-picker-wrap" for="edition-select">
+          <span class="sr-only">選擇簡報期別</span>
+          <select id="edition-select" class="edition-select" aria-label="選擇情報簡報期別"></select>
+        </label>
+        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="切換深色或淺色閱讀模式">
+          <span id="theme-label">深色</span>
+        </button>
+        <a class="btn-ghost" href="https://github.com/JeffAPAC/ai-macro-intel-briefing" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <a class="btn-ghost" href="index.html">回今日晨報</a>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="簡報章節導覽">
+      <div class="container section-nav-inner">
+        <a href="#sec-power" class="nav-link" data-section="sec-power">1. 權力核心解碼</a>
+        <a href="#sec-ai" class="nav-link" data-section="sec-ai">2. AI 前沿與觀點</a>
+        <a href="#sec-macro" class="nav-link" data-section="sec-macro">3. 總經與半導體</a>
+        <a href="#sec-cross" class="nav-link" data-section="sec-cross">4. 跨維度推演</a>
+        <a href="#sec-watchlist" class="nav-link" data-section="sec-watchlist">下週觀察指標</a>
+        <a href="#sec-sources" class="nav-link" data-section="sec-sources">來源索引 (<span id="nav-source-count">78</span>)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Editorial Cover -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span class="meta-tag" id="edition-badge">旗艦深度週報</span>
+          <span class="meta-text" id="edition-period">情報窗口</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="edition-title" class="hero-title">載入情報簡報中…</h1>
+            <p id="edition-subtitle" class="hero-subtitle"></p>
+            <div class="hero-exec-summary" id="executive-summary"></div>
+          </div>
+          <figure class="hero-figure">
+            <img id="hero-cover-img" src="assets/hero-intel-cover.jpg" alt="全球 AI 算力金融化、央行升息與低軌星鏈地緣碰撞主視覺插畫" loading="eager" />
+            <figcaption id="hero-cover-caption"></figcaption>
+          </figure>
+        </div>
+
+        <!-- 6-KPI Signal Strip -->
+        <div class="kpi-strip" id="hero-kpi-strip" aria-label="本期關鍵量化指標"></div>
+      </div>
+    </section>
+
+    <!-- Section 1: Power Core Social Decoding -->
+    <section id="sec-power" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">SECTION 01 · SIGNAL VS. NOISE DECODING</p>
+            <h2 class="section-title">權力核心社群解碼：川普（Truth Social）＆ 馬斯克（X）</h2>
+          </div>
+        </div>
+        <p class="lead-paragraph" id="power-intro"></p>
+
+        <!-- Interactive Speaker & Signal Filter -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">發言人：</span>
+            <div class="filter-chips" id="power-speaker-filters">
+              <button type="button" class="chip active" data-speaker="all">全部</button>
+              <button type="button" class="chip" data-speaker="trump">川普</button>
+              <button type="button" class="chip" data-speaker="musk">馬斯克</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">訊號判定：</span>
+            <div class="filter-chips" id="power-tag-filters">
+              <button type="button" class="chip active" data-tag="all">全部判定</button>
+              <button type="button" class="chip" data-tag="實質政策風向">實質政策風向</button>
+              <button type="button" class="chip" data-tag="市場預期管理">市場預期管理</button>
+              <button type="button" class="chip" data-tag="實質產品進度揭露">產品進度揭露</button>
+              <button type="button" class="chip" data-tag="純粹政治表態">純粹政治表態</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="editorial-table" id="power-table">
+            <thead>
+              <tr>
+                <th style="width: 17%;">發言人與日期</th>
+                <th style="width: 31%;">關鍵發言核心原意</th>
+                <th style="width: 22%;">訊號 vs. 雜訊判定</th>
+                <th style="width: 30%;">對應實質背景與驗證事件</th>
+              </tr>
+            </thead>
+            <tbody id="power-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="subsection-block">
+          <h3 class="subsection-title">利益與動機深度拆解</h3>
+          <div class="two-col-essays" id="power-motives-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: AI Frontier & Top Creator Views -->
+    <section id="sec-ai" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">SECTION 02 · AI FRONTIER &amp; OVERSIGHT THRESHOLD</p>
+            <h2 class="section-title">AI 前沿突破與高價值觀點（含熱門 YT 精華）</h2>
+          </div>
+        </div>
+        <p class="lead-paragraph" id="ai-intro"></p>
+
+        <!-- Illustrated Feature Spread -->
+        <div class="feature-spread">
+          <figure class="feature-figure">
+            <img id="ai-illustration-img" src="assets/pillar-ai-oversight.jpg" alt="AI 代理蜂群與人類架構師監督瓶頸插畫" loading="lazy" />
+            <figcaption id="ai-illustration-caption"></figcaption>
+          </figure>
+          <div class="breakthrough-stack" id="ai-breakthroughs"></div>
+        </div>
+
+        <!-- Data Visualization #1: Agent Scaling & Human Oversight Blindspot -->
+        <article class="chart-plate" id="chart-plate-oversight">
+          <div class="chart-plate-header">
+            <span class="chart-tag">CHART 01 · FRONTIER LAB INTERNAL EVIDENCE</span>
+            <h3 class="chart-title" id="chart1-title"></h3>
+          </div>
+          <div class="chart-kpi-row" id="chart1-kpis"></div>
+          <div class="chart-dual-grid">
+            <div class="chart-panel">
+              <h4 class="chart-panel-title">Anthropic 內部代理規模化躍升（2026/03 → 2026/10）</h4>
+              <div class="chart-legend">
+                <span><i class="swatch swatch-muted"></i>2026 年 3 月</span>
+                <span><i class="swatch swatch-navy"></i>2026 年 10 月</span>
+              </div>
+              <div id="chart1-anthropic-bars" class="bar-viz"></div>
+            </div>
+            <div class="chart-panel">
+              <h4 class="chart-panel-title">OpenAI 研究員對 Codex 決策監督盲區實測（94 人、540 題）</h4>
+              <div class="chart-legend">
+                <span><i class="swatch swatch-emerald"></i>主動揭露率</span>
+                <span><i class="swatch swatch-amber"></i>辨識準確率</span>
+                <span><i class="swatch swatch-crimson"></i>監督盲區</span>
+                <span><i class="swatch swatch-dashed"></i>隨機猜測基準 33%</span>
+              </div>
+              <div id="chart1-openai-bars" class="bar-viz"></div>
+            </div>
+          </div>
+          <p class="chart-caption" id="chart1-caption"></p>
+          <p class="chart-sources" id="chart1-sources"></p>
+        </article>
+
+        <div class="editorial-note-box">
+          <h3 class="note-box-title">組織瓶頸深度判讀與四州聯邦禁制令訴訟脈絡</h3>
+          <p id="ai-oversight-analysis"></p>
+        </div>
+
+        <!-- Top Creators & Silicon Valley Views -->
+        <div class="subsection-block">
+          <div class="wire-header">
+            <div>
+              <h3 class="subsection-title">頂尖創作者與矽谷一線觀點：主流共識 vs. 反直覺分歧</h3>
+              <p class="subsection-note" id="ai-kols-intro"></p>
+            </div>
+            <div class="segmented" id="kol-view-toggle" role="group" aria-label="切換觀點分組">
+              <button type="button" class="seg-btn active" data-kol-view="all">雙軸並置</button>
+              <button type="button" class="seg-btn" data-kol-view="consensus">主流共識</button>
+              <button type="button" class="seg-btn" data-kol-view="counter">反直覺分歧</button>
+            </div>
+          </div>
+          <div class="kol-split-grid" id="kol-split-grid">
+            <div class="kol-column" data-kol-col="consensus">
+              <div class="kol-col-header kol-col-consensus">
+                <span class="kol-badge">MAINSTREAM CONSENSUS</span>
+                <h4 id="kol-consensus-title"></h4>
+              </div>
+              <div class="kol-card-list" id="kol-consensus-list"></div>
+            </div>
+            <div class="kol-column" data-kol-col="counter">
+              <div class="kol-col-header kol-col-counter">
+                <span class="kol-badge">COUNTER-INTUITIVE DIVERGENCE</span>
+                <h4>兩大反直覺分歧：CUDA 護城河與 RSI 技術瓶頸</h4>
+              </div>
+              <div class="kol-card-list" id="kol-counter-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Macro Economy & Tech Stocks -->
+    <section id="sec-macro" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">SECTION 03 · GLOBAL CENTRAL BANKS &amp; SEMICONDUCTOR DIVERGENCE</p>
+            <h2 class="section-title">總體財經與科技股脈動</h2>
+          </div>
+        </div>
+        <p class="lead-paragraph" id="macro-intro"></p>
+
+        <div class="two-col-essays" id="macro-cb-notes"></div>
+
+        <!-- Data Visualization #2: Central Banks + Weekly Returns + Warnings -->
+        <article class="chart-plate" id="chart-plate-macro">
+          <div class="chart-plate-header">
+            <span class="chart-tag">CHART 02 · MONETARY TIGHTENING &amp; CROSS-ASSET DIVERGENCE</span>
+            <h3 class="chart-title" id="chart2-title"></h3>
+          </div>
+          <div class="chart-dual-grid">
+            <div class="chart-panel">
+              <h4 class="chart-panel-title">01｜2026 年 12 月五大央行政策利率變動（%）</h4>
+              <div class="chart-legend">
+                <span><i class="swatch swatch-muted"></i>原利率</span>
+                <span><i class="swatch swatch-crimson"></i>升息後新利率</span>
+                <span><i class="swatch swatch-amber"></i>維持不變</span>
+                <span><i class="swatch swatch-gold-diamond"></i>Fed 2027 點陣圖 4.6%</span>
+              </div>
+              <div id="chart2-central-banks" class="bar-viz"></div>
+            </div>
+            <div class="chart-panel">
+              <div class="panel-title-with-badge">
+                <h4 class="chart-panel-title">02｜主要指數與資產單週報酬率背離（12/14–12/18）</h4>
+                <span class="divergence-pill" id="chart2-divergence-badge"></span>
+              </div>
+              <div id="chart2-returns" class="diverging-viz"></div>
+            </div>
+          </div>
+          <div class="chart-warning-strip" id="chart2-warnings"></div>
+          <p class="chart-caption" id="chart2-caption"></p>
+          <p class="chart-sources" id="chart2-sources"></p>
+        </article>
+
+        <div class="two-col-essays" id="macro-semis-analysis"></div>
+
+        <div class="subsection-block">
+          <h3 class="subsection-title">資金流向解讀與情緒背離（含財經 M 平方 &amp; 游庭皓關鍵視角）</h3>
+          <p class="lead-paragraph compact" id="macro-flow-intro"></p>
+          <div class="three-col-cards" id="macro-flow-points"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Cross-Axis Deep Deduction -->
+    <section id="sec-cross" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">SECTION 04 · CROSS-AXIS DEDUCTION &amp; SECOND-ORDER EFFECTS</p>
+            <h2 class="section-title">跨維度深度推演（核心價值區）</h2>
+          </div>
+        </div>
+        <p class="lead-paragraph" id="cross-intro"></p>
+
+        <!-- Illustrated Feature Spread #2 -->
+        <div class="feature-spread feature-spread-reverse">
+          <figure class="feature-figure">
+            <img id="cross-illustration-img" src="assets/pillar-compute-geo.jpg" alt="亞太半導體轉運樞紐與算力供應鏈地緣版圖插畫" loading="lazy" />
+            <figcaption id="cross-illustration-caption"></figcaption>
+          </figure>
+          <div class="breakthrough-stack" id="cross-correlations"></div>
+        </div>
+
+        <!-- Data Visualization #3: BIS Entity List Geo + Nvidia Landlord Model -->
+        <article class="chart-plate" id="chart-plate-bis">
+          <div class="chart-plate-header">
+            <span class="chart-tag">CHART 03 · EXPORT CONTROLS × COMPUTE MONETIZATION</span>
+            <h3 class="chart-title" id="chart3-title"></h3>
+          </div>
+          <div class="chart-dual-grid">
+            <div class="chart-panel">
+              <div class="panel-title-with-badge">
+                <h4 class="chart-panel-title">出口管制追責｜BIS 12/18 新增實體清單地理分布（共 51 筆）</h4>
+                <span class="divergence-pill pill-crimson" id="chart3-apac-badge">亞太三大樞紐 66.7%</span>
+              </div>
+              <div id="chart3-bis-bars" class="bar-viz"></div>
+              <p class="micro-footnote" id="chart3-tw-note"></p>
+            </div>
+            <div class="chart-panel">
+              <h4 class="chart-panel-title">商業模式轉型｜輝達 Vera Rubin 200 海外「包租公模式」租金分潤草案</h4>
+              <p class="panel-sub">取代一次性賣斷 · 多年度合約草案（每 GPU 小時收益切分）</p>
+              <div id="chart3-landlord-tiers" class="landlord-stack"></div>
+            </div>
+          </div>
+          <p class="chart-caption" id="chart3-caption"></p>
+          <p class="chart-sources" id="chart3-sources"></p>
+        </article>
+
+        <!-- Second-Order Effects Matrix -->
+        <div class="subsection-block">
+          <div class="wire-header">
+            <div>
+              <h3 class="subsection-title">二階效應推演（未來 3–6 個月護城河重排）</h3>
+              <p class="subsection-note" id="second-order-intro"></p>
+            </div>
+            <div class="filter-chips" id="stance-filters">
+              <button type="button" class="chip active" data-stance="all">全部族群</button>
+              <button type="button" class="chip" data-stance="beneficiary">最大受惠者</button>
+              <button type="button" class="chip" data-stance="eroded">護城河受侵蝕</button>
+              <button type="button" class="chip" data-stance="warning">反直覺警訊</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">結構定位</th>
+                  <th style="width: 28%;">核心族群與代表標的</th>
+                  <th style="width: 54%;">3–6 個月二階傳導機制與關鍵風險註記</th>
+                </tr>
+              </thead>
+              <tbody id="second-order-body"></tbody>
+            </table>
+          </div>
+
+          <blockquote class="editorial-verdict" id="second-order-conclusion"></blockquote>
+        </div>
+
+        <!-- Next-Week Watchlist Interactive Checklist -->
+        <div id="sec-watchlist" class="subsection-block">
+          <div class="wire-header">
+            <div>
+              <p class="section-eyebrow">ACTIONABLE CATALYST WATCHLIST</p>
+              <h3 class="subsection-title">未來一週觀察指標（<span id="watchlist-period"></span>）</h3>
+              <p class="subsection-note" id="watchlist-intro"></p>
+            </div>
+            <span class="checklist-progress" id="watchlist-progress">已追蹤 0 / 3</span>
+          </div>
+          <div class="watchlist-grid" id="watchlist-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Verifiable Source Citations Appendix -->
+    <section id="sec-sources" class="section-block">
+      <div class="container">
+        <div class="wire-header">
+          <div>
+            <p class="section-eyebrow">VERIFIABLE EVIDENCE ARCHIVE</p>
+            <h2 class="section-title">可驗證原始來源索引（共 <span id="sources-total">78</span> 筆）</h2>
+            <p class="subsection-note">完整收錄本期簡報引用之一手官方公告、央行文件、實驗室研究與主流財經科技媒體連結。</p>
+          </div>
+          <div class="sources-tools">
+            <input type="search" id="source-search" class="search-input" placeholder="搜尋來源關鍵字（例：BIS、Anthropic、台積電）…" aria-label="搜尋原始來源" />
+            <div class="filter-chips" id="source-section-filters">
+              <button type="button" class="chip active" data-sec="all">全部</button>
+              <button type="button" class="chip" data-sec="powerCore">權力核心</button>
+              <button type="button" class="chip" data-sec="aiFrontier">AI 前沿</button>
+              <button type="button" class="chip" data-sec="macroTech">總經與半導體</button>
+              <button type="button" class="chip" data-sec="crossAxis">跨維度</button>
+            </div>
+          </div>
+        </div>
+        <ol class="sources-grid" id="sources-grid"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">AI 總經晨報 · 每週深度</strong>
+        <p class="footer-meta">每期內容整理自公開來源，非投資建議。</p>
+      </div>
+      <div class="footer-links">
+        <a href="src/data/ai_digest.md" target="_blank" rel="noopener noreferrer">今日晨報純文字版</a>
+        <a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/actions" target="_blank" rel="noopener noreferrer">排程紀錄</a>
+        <a id="footer-share-link" href="https://share.gemini.google/AwfSA32MlAtH" target="_blank" rel="noopener noreferrer">原始 Gemini 簡報連結</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/data/editions.js"></script>
+  <script src="src/weekly.js"></script>
+</body>
+</html>

@@ -1,21 +1,21 @@
 /* ==========================================================================
    Global AI & Macro Intelligence Briefing — Editorial Design System
    Aesthetic: Financial Times Weekend × The Economist Special Report
-   Light default (Warm Ivory Parchment) + Crisp Slate Terminal Dark Mode
+   Used by weekly.html. The daily page has its own sheet, src/brief.css.
    ========================================================================== */
 
 :root {
-  --bg: #f6f3ec;
-  --bg-tinted: #ede8dd;
-  --surface: #fffdf9;
-  --surface-subtle: #f2eee5;
-  --ink: #161b24;
+  --bg: #f3f5f9;
+  --bg-tinted: #e9edf4;
+  --surface: #ffffff;
+  --surface-subtle: #eef1f6;
+  --ink: #131b2e;
   --ink-secondary: #434c5c;
   --ink-muted: #6c7585;
-  --border: #ddd6c7;
-  --border-strong: #c6bca9;
+  --border: #d5dbe6;
+  --border-strong: #b3bdce;
 
-  --navy: #1c3557;
+  --navy: #2b4a86;
   --navy-soft: rgba(28, 53, 87, 0.1);
   --crimson: #b83227;
   --crimson-soft: rgba(184, 50, 39, 0.1);
@@ -23,7 +23,7 @@
   --emerald-soft: rgba(20, 108, 80, 0.11);
   --amber: #a86c16;
   --amber-soft: rgba(168, 108, 22, 0.12);
-  --gold: #b8892c;
+  --gold: #d9652b;
 
   --shadow-sm: 0 1px 2px rgba(22, 27, 36, 0.05);
   --shadow-md: 0 8px 24px rgba(22, 27, 36, 0.07);
@@ -39,10 +39,10 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #0e131b;
-  --bg-tinted: #131a25;
-  --surface: #17202d;
-  --surface-subtle: #1d2838;
+  --bg: #0d1424;
+  --bg-tinted: #111a2d;
+  --surface: #172238;
+  --surface-subtle: #1d2a44;
   --ink: #edf1f7;
   --ink-secondary: #b7c2d2;
   --ink-muted: #8492a8;
@@ -444,20 +444,7 @@ a:hover {
   margin-bottom: 18px;
 }
 
-/* Live Pulse Controls & Synthesis Banner */
-.live-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.sync-stamp {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
+/* Segmented control */
 .segmented {
   display: inline-flex;
   background: var(--surface);
@@ -465,7 +452,6 @@ a:hover {
   border-radius: var(--radius-sm);
   padding: 2px;
 }
-
 .seg-btn {
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -477,164 +463,13 @@ a:hover {
   border-radius: 3px;
   cursor: pointer;
 }
-
 .seg-btn.active {
   background: var(--navy);
   color: #fff;
 }
-
 html[data-theme="dark"] .seg-btn.active {
   color: #0e131b;
   font-weight: 600;
-}
-
-.synthesis-banner {
-  margin-bottom: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--gold);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.divergence-callout {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--crimson);
-  border-radius: var(--radius-sm);
-  padding: 12px 16px;
-  font-size: 0.9rem;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.alerts-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.alert-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-}
-
-.alert-card.level-critical { border-left: 3px solid var(--crimson); }
-.alert-card.level-warning { border-left: 3px solid var(--amber); }
-.alert-card.level-info { border-left: 3px solid var(--emerald); }
-
-.alert-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.alert-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.alert-value {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--crimson);
-}
-
-.alert-card.level-warning .alert-value { color: var(--amber); }
-.alert-card.level-info .alert-value { color: var(--emerald); }
-
-.alert-detail {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-/* 12-Asset Live Market Grid */
-.market-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.market-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.market-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-}
-
-.market-tile-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.market-name {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.market-sym {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-}
-
-.market-price {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 4px;
-}
-
-.market-change {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 3px;
-}
-
-.change-up {
-  color: var(--emerald);
-  background: var(--emerald-soft);
-}
-
-.change-down {
-  color: var(--crimson);
-  background: var(--crimson-soft);
-}
-
-.change-flat {
-  color: var(--ink-muted);
-  background: var(--surface-subtle);
-}
-
-.market-note {
-  margin-top: 6px;
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: var(--ink-muted);
 }
 
 /* Daily Wire */

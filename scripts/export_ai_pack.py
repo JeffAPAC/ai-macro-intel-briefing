@@ -9,11 +9,11 @@ import html
 import json
 from pathlib import Path
 
-from briefing_lib import REPO_ROOT, load_briefing_data, now_tst_iso
+from morning import store
 
 
 def export_local_pack(out_dir: Path) -> None:
-    data = load_briefing_data()
+    data, day = store.load_editions(), store.load_daily()
     out_dir.mkdir(parents=True, exist_ok=True)
     edition = data["editions"][0]
 
@@ -22,7 +22,7 @@ def export_local_pack(out_dir: Path) -> None:
         "<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'>",
         f"<title>{html.escape(edition['title'])}</title></head><body>",
         f"<h1>{html.escape(edition['title'])}</h1>",
-        f"<p><strong>情報窗口：</strong>{html.escape(edition['periodLabel'])} ｜ <strong>最後同步：</strong>{html.escape(now_tst_iso())}</p>",
+        f"<p><strong>情報窗口：</strong>{html.escape(edition['periodLabel'])} ｜ <strong>最後同步：</strong>{html.escape(store.now_tst().strftime("%Y-%m-%d %H:%M"))}</p>",
         "<h2>總覽摘要</h2>",
     ]
     for para in edition.get("executiveSummary", []):
@@ -50,22 +50,18 @@ def export_local_pack(out_dir: Path) -> None:
     csv_path = out_dir / "02_Live_Market_and_Wire_Tracker.csv"
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["Pillar", "SignalTag", "Date", "Source", "Title", "URL", "Gemini_AI_Impact_Formula"])
-        for idx, item in enumerate(data.get("dailyWire", {}).get("items", []), start=2):
+        writer.writerow(["Topic", "Date", "Source", "Outlets", "Title", "URL", "Gemini_AI_Impact_Formula"])
+        labels = {t["id"]: t["label"] for t in day.get("topics", [])}
+        for idx, item in enumerate(day.get("stories", []), start=2):
+            # Feed text beginning with = + - @ would run as a formula in Sheets.
+            title = "'" + item["title"] if item["title"][:1] in "=+-@" else item["title"]
             formula = f'=AI("以25字繁中評估此新聞對台積電、輝達或美債利率的短線影響", E{idx})'
-            writer.writerow([
-                item.get("pillarLabel", ""),
-                item.get("signalTag", ""),
-                item.get("publishedAt", ""),
-                item.get("source", ""),
-                item.get("title", ""),
-                item.get("url", ""),
-                formula,
-            ])
+            writer.writerow([labels.get(item["topic"], item["topic"]), item["publishedAt"], item["source"],
+                             len(item["outlets"]), title, item["url"], formula])
 
     # 3. Raw snapshot JSON backup
     (out_dir / "03_briefing_snapshot.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
+        json.dumps({"daily": day, "weekly": data}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     print(f"Exported Google AI Pro pack to {out_dir}")
@@ -73,7 +69,7 @@ def export_local_pack(out_dir: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Export NotebookLM / Google Sheets / backup pack")
-    parser.add_argument("--out-dir", default=str(REPO_ROOT / "exports"), help="Output directory")
+    parser.add_argument("--out-dir", default=str(store.ROOT / "exports"), help="Output directory")
     args = parser.parse_args()
     export_local_pack(Path(args.out_dir))
     return 0
