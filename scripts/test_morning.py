@@ -225,5 +225,21 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(set(re.findall(r"(\d+) 位", (ROOT / name).read_text(encoding="utf-8"))), {str(count)}, name)
 
 
+class TwKolsTests(unittest.TestCase):
+    def test_tw_kols_config_channels_are_unique(self):
+        from morning import tw_kols
+        cfg = store.load_config("tw-kols")
+        ids = [p["id"] for p in cfg["profiles"]]
+        cids = [p["channelId"] for p in cfg["profiles"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(cids), len(set(cids)))
+        for p in cfg["profiles"]:
+            self.assertTrue(p["channelId"].startswith("UC"), p["id"])
+            self.assertTrue(p["featuredVideos"], p["id"])
+        self.assertEqual(tw_kols.classify_topic("EP475｜後量子密碼是什麼？"), "資安與政策")
+        self.assertEqual(tw_kols.classify_topic("要買南亞還是台塑化？"), "台股與半導體")
+        self.assertEqual(tw_kols.classify_topic("0050 受益人數破 400 萬"), "ETF與配置")
+
+
 if __name__ == "__main__":
     unittest.main()

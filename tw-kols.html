@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣財經 YT 觀點紀錄與分析｜AI 總經晨報</title>
+  <meta name="description" content="嚴選 10 位具高度訊號密度的台灣財經 YouTuber，系統整理近期發言實錄、為什麼值得看、閱讀盲區提醒、個人看片筆記本，並每日自動同步最新上架影片。" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("intel_theme");
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      } catch {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/weekly.css" />
+  <link rel="stylesheet" href="src/tw-kols.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Editorial Masthead & Sticky Navigation -->
+  <header class="masthead">
+    <div class="container masthead-top">
+      <div class="masthead-brand">
+        <a class="brand-kicker" href="index.html">AI 總經晨報</a>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-schedule">台灣財經 YT 觀點紀錄</span>
+      </div>
+      <div class="masthead-controls">
+        <a class="btn-ghost" href="index.html">今日晨報</a>
+        <a class="btn-ghost" href="weekly.html">每週深度</a>
+        <a class="btn-ghost btn-nav-active" href="tw-kols.html" aria-current="page">台灣財經 YT</a>
+        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="切換深色或淺色閱讀模式">
+          <span id="theme-label">深色</span>
+        </button>
+        <a class="btn-ghost" href="https://github.com/JeffAPAC/ai-macro-intel-briefing" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="台灣財經 YT 分頁導覽">
+      <div class="container section-nav-inner">
+        <a href="#kol-consensus" class="nav-link active" data-section="kol-consensus">共識與分歧</a>
+        <a href="#kol-matrix" class="nav-link" data-section="kol-matrix">10 大立場矩陣</a>
+        <a href="#kol-profiles" class="nav-link" data-section="kol-profiles">精選必看實錄</a>
+        <a href="#kol-personal-log" class="nav-link" data-section="kol-personal-log">我的收看紀錄本</a>
+        <a href="#kol-live-feed" class="nav-link" data-section="kol-live-feed">每日自動上架流 (<span id="nav-kol-video-count">40</span>)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span class="meta-tag">TAIWAN FINANCE YOUTUBE RADAR</span>
+          <span class="meta-text" id="twkol-period-note">2026 年 12 月實錄</span>
+          <span class="meta-text" id="twkol-updated-at">RSS 自動同步中…</span>
+        </div>
+        <h1 class="hero-title">台灣財經 YouTuber 觀點紀錄與分析中心</h1>
+        <p class="hero-subtitle">
+          嚴選 10 位具高度訊號密度與互補視角的台灣財經 YouTube 頻道（涵蓋總經數據、半導體供應鏈、美股科技、台股籌碼與指數回測），系統紀錄他們近期說了什麼、為什麼值得看、有哪些盲區，並每日自動同步最新上架影片。
+        </p>
+
+        <div class="kpi-strip kol-kpi-strip" id="twkol-kpi-strip"></div>
+      </div>
+    </section>
+
+    <!-- Block 1: Consensus vs Divergence -->
+    <section id="kol-consensus" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">CROSS-KOL SYNTHESIS</p>
+            <h2 class="section-title">台灣財經圈共識 vs. 反直覺分歧總覽</h2>
+          </div>
+        </div>
+        <div class="kol-split-grid">
+          <div class="kol-column">
+            <div class="kol-col-header kol-col-consensus">
+              <span class="kol-badge">TAIWAN KOL CONSENSUS</span>
+              <h4 id="twkol-consensus-title">本週台灣財經圈三大共識</h4>
+            </div>
+            <div class="kol-card-list" id="twkol-consensus-list"></div>
+          </div>
+          <div class="kol-column">
+            <div class="kol-col-header kol-col-counter">
+              <span class="kol-badge">KEY DIVERGENCES &amp; WARNINGS</span>
+              <h4 id="twkol-divergence-title">最值得留意的四大分歧與反直覺警訊</h4>
+            </div>
+            <div class="kol-card-list" id="twkol-divergence-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 2: 10-KOL Stance Matrix -->
+    <section id="kol-matrix" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">STANCE &amp; SPECIALTY MATRIX</p>
+            <h2 class="section-title">10 大台灣財經 YouTuber 立場與專長對照表</h2>
+          </div>
+          <p class="subsection-note">點擊任一頻道名稱，即可直接跳轉至下方完整發言實錄與盲區拆解卡片。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th style="width: 17%;">頻道與推薦層級</th>
+                <th style="width: 17%;">核心立場</th>
+                <th style="width: 18%;">美股與 AI 算力</th>
+                <th style="width: 17%;">台股與台積電</th>
+                <th style="width: 15%;">利率與債市</th>
+                <th style="width: 16%;">房市／ETF 動向</th>
+              </tr>
+            </thead>
+            <tbody id="twkol-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 3: Curated 10 KOL Deep Analysis & Speech Cards -->
+    <section id="kol-profiles" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-eyebrow">WORTH-WATCHING CURATED DOSSIERS</p>
+            <h2 class="section-title">精選 10 大頻道：近期說了什麼 × 為什麼值得看 × 盲區提醒</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">專長領域：</span>
+            <div class="filter-chips" id="twkol-cat-filters">
+              <button type="button" class="chip active" data-cat="all">全部頻道</button>
+              <button type="button" class="chip" data-cat="macro">總經與央行</button>
+              <button type="button" class="chip" data-cat="semis">AI 與半導體</button>
+              <button type="button" class="chip" data-cat="usTech">美股科技</button>
+              <button type="button" class="chip" data-cat="etf">指數與 ETF</button>
+              <button type="button" class="chip" data-cat="strategy">籌碼與策略</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">立場：</span>
+            <div class="filter-chips" id="twkol-stance-filters">
+              <button type="button" class="chip active" data-kol-stance="all">全部</button>
+              <button type="button" class="chip" data-kol-stance="bullish">偏多／長線</button>
+              <button type="button" class="chip" data-kol-stance="cautious">謹慎分化</button>
+              <button type="button" class="chip" data-kol-stance="neutral">中性數據</button>
+              <button type="button" class="chip" data-kol-stance="bearish">技術保守</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <button type="button" class="chip" id="twkol-starred-only">⭐ 僅顯示收藏</button>
+            <input type="search" id="twkol-profile-search" class="search-input" placeholder="搜尋網紅、標的（例：後量子、0050）" aria-label="搜尋台灣財經網紅觀點" />
+          </div>
+        </div>
+
+        <div class="tw-kol-grid" id="twkol-profiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- Block 4: Personal Viewing & Quote Logbook -->
+    <section id="kol-personal-log" class="section-block">
+      <div class="container">
+        <div class="wire-header">
+          <div>
+            <p class="section-eyebrow">PERSONAL RESEARCH LOGBOOK</p>
+            <h2 class="section-title">我的財經 YT 收看分析紀錄本</h2>
+            <p class="subsection-note">隨時記錄你親眼看到的金句、預測與驗證點（自動保存於本機瀏覽器，並支援一鍵匯出 JSON 備份）。</p>
+          </div>
+          <button type="button" class="btn-ghost" id="export-kol-logs-btn">匯出紀錄 JSON</button>
+        </div>
+
+        <form id="kol-log-form" class="log-form-card">
+          <div class="log-form-grid">
+            <label class="form-field">
+              <span>頻道 / 網紅名稱</span>
+              <input type="text" id="log-kol-name" list="twkol-datalist" placeholder="例：游庭皓的財經皓角、股癌…" required />
+              <datalist id="twkol-datalist"></datalist>
+            </label>
+            <label class="form-field">
+              <span>影片日期</span>
+              <input type="date" id="log-date" required />
+            </label>
+            <label class="form-field">
+              <span>立場判定</span>
+              <select id="log-stance">
+                <option value="偏多／機會">偏多／機會</option>
+                <option value="中性／觀察">中性／觀察</option>
+                <option value="警戒／風險">警戒／風險</option>
+                <option value="反直覺觀點">反直覺觀點</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>影片標題或主題</span>
+              <input type="text" id="log-title" placeholder="例：2027 大矛盾與 AI 資金上限" required />
+            </label>
+            <label class="form-field log-field-wide">
+              <span>YouTube 連結（選填）</span>
+              <input type="url" id="log-url" placeholder="https://www.youtube.com/watch?v=..." />
+            </label>
+            <label class="form-field log-field-full">
+              <span>他說了什麼？核心金句與我的驗證筆記</span>
+              <textarea id="log-notes" rows="3" placeholder="記錄關鍵數字、點名標的、與其他頻道不同的論點，以及 1–3 個月後要驗證的指標…" required></textarea>
+            </label>
+          </div>
+          <div class="log-form-actions">
+            <button type="submit" class="btn-primary">新增至我的分析紀錄</button>
+          </div>
+        </form>
+
+        <div class="personal-logs-list" id="personal-logs-list"></div>
+      </div>
+    </section>
+
+    <!-- Block 5: Daily Auto-Updated Live YouTube RSS Archive -->
+    <section id="kol-live-feed" class="section-block section-tinted">
+      <div class="container">
+        <div class="wire-header">
+          <div>
+            <p class="section-eyebrow">DAILY AUTO-SYNCED YOUTUBE ATOM RSS</p>
+            <h2 class="section-title">每日自動追蹤：10 大台灣財經 YouTube 最新上架流</h2>
+            <p class="subsection-note" id="twkol-feed-status">由 GitHub Actions 每天自動掃描 10 大官方頻道 RSS 並保留最新 60 支影片紀錄。</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">頻道：</span>
+            <select id="twkol-feed-channel-select" class="edition-select" aria-label="依頻道篩選最新影片">
+              <option value="all">全部 10 個頻道</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">主題：</span>
+            <div class="filter-chips" id="twkol-feed-topic-filters">
+              <button type="button" class="chip active" data-topic="all">全部主題</button>
+              <button type="button" class="chip" data-topic="美股與AI">美股與AI</button>
+              <button type="button" class="chip" data-topic="台股與半導體">台股與半導體</button>
+              <button type="button" class="chip" data-topic="總經與央行">總經與央行</button>
+              <button type="button" class="chip" data-topic="資安與政策">資安與政策</button>
+              <button type="button" class="chip" data-topic="ETF與配置">ETF與配置</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="twkol-hide-shorts" />
+              <span>隱藏 Shorts 短片</span>
+            </label>
+            <input type="search" id="twkol-feed-search" class="search-input" placeholder="搜尋最新上架影片標題…" aria-label="搜尋最新上架影片" />
+          </div>
+        </div>
+
+        <div class="wire-grid" id="twkol-live-feed-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">AI 總經晨報 · 台灣財經 YT 觀點紀錄</strong>
+        <p class="footer-meta">影片清單每日由 GitHub Actions 自動透過官方 YouTube Atom RSS 同步，觀點整理僅供研究紀錄，非投資建議。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">回今日晨報</a>
+        <a href="weekly.html">看每週深度</a>
+        <a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/blob/main/config/tw-kols.json" target="_blank" rel="noopener noreferrer">檢視追蹤頻道設定 (tw-kols.json)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/data/tw-kols.js"></script>
+  <script src="src/tw-kols.js"></script>
+</body>
+</html>

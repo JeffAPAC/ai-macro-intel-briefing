@@ -1,0 +1,451 @@
+(() => {
+  "use strict";
+
+  const DATA = window.TW_KOLS_DATA;
+  if (!DATA || !Array.isArray(DATA.profiles)) {
+    document.body.innerHTML = "<main style='padding:40px;font-family:sans-serif'>無法載入台灣財經 YT 資料集（src/data/tw-kols.js）。</main>";
+    return;
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  const state = {
+    category: "all",
+    stance: "all",
+    starredOnly: false,
+    profileQuery: "",
+    feedChannel: "all",
+    feedTopic: "all",
+    hideShorts: false,
+    feedQuery: "",
+    starredKols: loadJson("twkol_starred_v1", {}),
+    kolNotes: loadJson("twkol_notes_v1", {}),
+    personalLogs: loadJson("twkol_personal_logs_v1", []),
+  };
+
+  function tagToneClass(tag) {
+    if (tag.includes("政策") || tag.includes("警報") || tag.includes("資安")) return "tag-crimson";
+    if (tag.includes("AI") || tag.includes("半導體") || tag.includes("必追")) return "tag-emerald";
+    if (tag.includes("央行") || tag.includes("ETF") || tag.includes("總經")) return "tag-amber";
+    return "";
+  }
+
+  function stanceBadgeClass(stance) {
+    if (stance === "bullish") return "stance-beneficiary";
+    if (stance === "bearish") return "stance-eroded";
+    return "stance-warning";
+  }
+
+  function initTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    updateThemeLabel(current);
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const now = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", now);
+      try { localStorage.setItem("intel_theme", now); } catch {}
+      updateThemeLabel(now);
+    });
+  }
+
+  function updateThemeLabel(theme) {
+    const lbl = document.getElementById("theme-label");
+    if (lbl) lbl.textContent = theme === "dark" ? "淺色" : "深色";
+  }
+
+  function initScrollTracking() {
+    const bar = document.getElementById("reading-progress");
+    const links = Array.from(document.querySelectorAll(".nav-link[data-section]"));
+    const sections = links.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
+
+    function onScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+
+      let activeId = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 145) activeId = sec.id;
+      }
+      links.forEach((a) => a.classList.toggle("active", a.dataset.section === activeId));
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function renderKpis() {
+    const profiles = DATA.profiles || [];
+    const videos = DATA.recentVideos || [];
+    const mustWatch = profiles.filter((p) => p.signalTier === "每日必追").length;
+    const starredCount = Object.values(state.starredKols).filter(Boolean).length;
+
+    const navVidCount = document.getElementById("nav-kol-video-count");
+    if (navVidCount) navVidCount.textContent = String(videos.length);
+
+    const kpis = [
+      { label: "精選追蹤台灣頻道", value: String(profiles.length), delta: "官方 YouTube RSS 驗證", tone: "navy" },
+      { label: "自動收錄最新影片", value: String(videos.length), delta: "每日隨晨報滾動更新", tone: "emerald" },
+      { label: "每日必追一線頻道", value: String(mustWatch), delta: "游庭皓 / M平方 / 股癌 / 財女珍妮", tone: "crimson" },
+      { label: "我收藏的必看頻道", value: String(starredCount), delta: "點擊卡片 ☆ 收藏保存本機", tone: "amber" },
+      { label: "我的收看分析筆記", value: String(state.personalLogs.length), delta: "支援一鍵匯出 JSON 備份", tone: "navy" },
+    ];
+
+    document.getElementById("twkol-kpi-strip").innerHTML = kpis
+      .map(
+        (k) => `
+        <div class="kpi-card tone-${k.tone}">
+          <div class="kpi-label">${escapeHtml(k.label)}</div>
+          <div class="kpi-value">${escapeHtml(k.value)}</div>
+          <div class="kpi-delta">${escapeHtml(k.delta)}</div>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderStaticSections() {
+    document.getElementById("twkol-period-note").textContent = DATA.periodNote || "";
+    document.getElementById("twkol-updated-at").textContent = `RSS 最後同步：${DATA.updatedAt || ""}`;
+
+    const cs = DATA.consensusSummary || {};
+    document.getElementById("twkol-consensus-title").textContent = cs.consensusTitle || "本週台灣財經圈共識";
+    document.getElementById("twkol-divergence-title").textContent = cs.divergenceTitle || "反直覺分歧與警訊";
+    document.getElementById("twkol-consensus-list").innerHTML = (cs.consensusPoints || [])
+      .map((pt, i) => `<div class="kol-item"><div class="kol-creator">共識 0${i + 1}</div><p>${escapeHtml(pt)}</p></div>`)
+      .join("");
+    document.getElementById("twkol-divergence-list").innerHTML = (cs.divergencePoints || [])
+      .map((pt, i) => `<div class="kol-item"><div class="kol-creator">分歧 0${i + 1}</div><p>${escapeHtml(pt)}</p></div>`)
+      .join("");
+
+    const profiles = DATA.profiles || [];
+    document.getElementById("twkol-matrix-body").innerHTML = profiles
+      .map(
+        (p) => `
+        <tr>
+          <td>
+            <a href="#kol-card-${escapeHtml(p.id)}" class="matrix-jump-link">${escapeHtml(p.name)}</a><br/>
+            <span class="tag-pill ${p.signalTier === "每日必追" ? "tag-crimson" : "tag-emerald"}">${escapeHtml(p.signalTier)}</span>
+          </td>
+          <td><span class="stance-badge ${stanceBadgeClass(p.stance)}">${escapeHtml(p.stanceLabel)}</span></td>
+          <td>${escapeHtml(p.topicStances?.aiSemis || "")}</td>
+          <td>${escapeHtml(p.topicStances?.taiwanStock || "")}</td>
+          <td>${escapeHtml(p.topicStances?.ratesBonds || "")}</td>
+          <td>${escapeHtml(p.topicStances?.housingEtf || "")}</td>
+        </tr>`
+      )
+      .join("");
+
+    document.getElementById("twkol-datalist").innerHTML = profiles
+      .map((p) => `<option value="${escapeHtml(p.name)}"></option>`)
+      .join("");
+
+    document.getElementById("twkol-feed-channel-select").innerHTML =
+      `<option value="all">全部 ${profiles.length} 個頻道</option>` +
+      profiles.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+  }
+
+  function renderProfiles() {
+    const q = state.profileQuery.trim().toLowerCase();
+    const filtered = (DATA.profiles || []).filter((p) => {
+      if (state.category !== "all" && p.category !== state.category) return false;
+      if (state.stance !== "all" && p.stance !== state.stance) return false;
+      if (state.starredOnly && !state.starredKols[p.id]) return false;
+      if (q) {
+        const hay = [
+          p.name, p.categoryLabel, p.style, p.worthWatching, p.watchOut,
+          ...(p.featuredVideos || []).flatMap((v) => [v.title, ...(v.highlights || [])]),
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const grid = document.getElementById("twkol-profiles-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="subsection-note">沒有符合目前篩選條件的台灣財經 YouTuber。</p>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((p) => {
+        const starred = Boolean(state.starredKols[p.id]);
+        const noteVal = state.kolNotes[p.id] || "";
+        return `
+          <article class="tw-kol-card ${starred ? "is-starred" : ""}" id="kol-card-${escapeHtml(p.id)}">
+            <div class="tw-kol-head">
+              <div>
+                <h3 class="tw-kol-title">${escapeHtml(p.name)}</h3>
+                <div class="tw-kol-badges">
+                  <span class="tag-pill ${p.signalTier === "每日必追" ? "tag-crimson" : "tag-emerald"}">${escapeHtml(p.signalTier)}</span>
+                  <span class="tag-pill">${escapeHtml(p.categoryLabel)}</span>
+                  <span class="stance-badge ${stanceBadgeClass(p.stance)}">${escapeHtml(p.stanceLabel)}</span>
+                </div>
+              </div>
+              <div class="tw-kol-actions">
+                <button type="button" class="btn-star ${starred ? "active" : ""}" data-star-kol="${escapeHtml(p.id)}">
+                  ${starred ? "★ 已收藏" : "☆ 收藏"}
+                </button>
+                <a class="btn-ghost" href="${escapeHtml(p.channelUrl)}" target="_blank" rel="noopener noreferrer">頻道 ↗</a>
+              </div>
+            </div>
+
+            <div class="tw-kol-summary-grid">
+              <div>${escapeHtml(p.style)}</div>
+              <div class="tw-kol-why"><strong>為什麼值得看：</strong>${escapeHtml(p.worthWatching)}</div>
+              <div class="tw-kol-blindspot"><strong>閱讀盲區提醒：</strong>${escapeHtml(p.watchOut)}</div>
+            </div>
+
+            <div class="tw-kol-videos">
+              <h4 class="tw-kol-videos-heading">近期說了什麼（VERIFIED DEC 2026 實錄）</h4>
+              ${(p.featuredVideos || [])
+                .map(
+                  (v) => `
+                  <div class="kol-video-item">
+                    <div class="kol-video-top">
+                      <a class="kol-video-link" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+                      <span class="kol-video-date">${escapeHtml(v.date)}</span>
+                    </div>
+                    <ul class="kol-video-bullets">
+                      ${(v.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+                    </ul>
+                  </div>`
+                )
+                .join("")}
+            </div>
+
+            <details class="kol-note-details" ${noteVal ? "open" : ""}>
+              <summary>📝 我的專屬收看筆記${noteVal ? "（已儲存）" : ""}</summary>
+              <textarea class="kol-note-textarea" rows="2" data-kol-note="${escapeHtml(p.id)}" placeholder="記下你對 ${escapeHtml(p.name)} 觀點的驗證或想法（自動存檔於本機）…">${escapeHtml(noteVal)}</textarea>
+            </details>
+          </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-star-kol]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.starKol;
+        state.starredKols[id] = !state.starredKols[id];
+        saveJson("twkol_starred_v1", state.starredKols);
+        renderKpis();
+        renderProfiles();
+      });
+    });
+
+    grid.querySelectorAll("[data-kol-note]").forEach((ta) => {
+      ta.addEventListener("input", (e) => {
+        state.kolNotes[e.target.dataset.kolNote] = e.target.value;
+        saveJson("twkol_notes_v1", state.kolNotes);
+      });
+    });
+  }
+
+  function renderPersonalLogs() {
+    const list = document.getElementById("personal-logs-list");
+    if (!state.personalLogs.length) {
+      list.innerHTML = `<p class="subsection-note">尚未新增個人收看筆記。你可以在上方表單隨時記錄聽到的金句與後續驗證點。</p>`;
+      return;
+    }
+
+    list.innerHTML = state.personalLogs
+      .map(
+        (item) => `
+        <article class="log-entry-card">
+          <div class="log-entry-top">
+            <span class="tag-pill">${escapeHtml(item.kolName)}</span>
+            <span class="tag-pill tag-amber">${escapeHtml(item.stance)}</span>
+            <span class="kol-video-date">${escapeHtml(item.date)}</span>
+            <button type="button" class="btn-delete-log" data-del-log="${escapeHtml(item.id)}">刪除</button>
+          </div>
+          <h4 class="wire-title">
+            ${
+              item.url
+                ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} ↗</a>`
+                : escapeHtml(item.title)
+            }
+          </h4>
+          <p class="wire-summary">${escapeHtml(item.notes)}</p>
+        </article>`
+      )
+      .join("");
+
+    list.querySelectorAll("[data-del-log]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.personalLogs = state.personalLogs.filter((x) => x.id !== btn.dataset.delLog);
+        saveJson("twkol_personal_logs_v1", state.personalLogs);
+        renderKpis();
+        renderPersonalLogs();
+      });
+    });
+  }
+
+  function renderLiveFeed() {
+    const videos = DATA.recentVideos || [];
+    const q = state.feedQuery.trim().toLowerCase();
+
+    const filtered = videos.filter((v) => {
+      if (state.feedChannel !== "all" && v.kolId !== state.feedChannel) return false;
+      if (state.feedTopic !== "all" && v.topicTag !== state.feedTopic) return false;
+      if (state.hideShorts && v.isShort) return false;
+      if (q && !v.title.toLowerCase().includes(q) && !v.kolName.toLowerCase().includes(q) && !(v.summary || "").toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+
+    document.getElementById("twkol-feed-status").textContent =
+      `顯示 ${filtered.length} / ${videos.length} 支最新自動收錄影片（最後同步：${DATA.updatedAt || ""}）`;
+
+    const grid = document.getElementById("twkol-live-feed-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="subsection-note">查無符合條件的最新上架影片。</p>`;
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map(
+        (v) => `
+        <article class="wire-card">
+          <div class="wire-meta">
+            <span class="tag-pill">${escapeHtml(v.kolName)}</span>
+            <span class="tag-pill ${tagToneClass(v.topicTag || "")}">${escapeHtml(v.topicTag || "市場綜合")}</span>
+            ${v.isShort ? `<span class="tag-pill tag-amber">Shorts</span>` : ""}
+            <span class="wire-date">${escapeHtml(v.publishedAt || "")}</span>
+          </div>
+          <h4 class="wire-title">
+            <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+          </h4>
+          <p class="wire-summary">${escapeHtml(v.summary || "")}</p>
+        </article>`
+      )
+      .join("");
+  }
+
+  function exportLogsJson() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      starredKols: state.starredKols,
+      kolNotes: state.kolNotes,
+      personalLogs: state.personalLogs,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tw-kol-notes-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function bindControls() {
+    document.querySelectorAll("#twkol-cat-filters .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#twkol-cat-filters .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.dataset.cat;
+        renderProfiles();
+      });
+    });
+
+    document.querySelectorAll("#twkol-stance-filters .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#twkol-stance-filters .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.stance = btn.dataset.kolStance;
+        renderProfiles();
+      });
+    });
+
+    const starredBtn = document.getElementById("twkol-starred-only");
+    starredBtn.addEventListener("click", () => {
+      state.starredOnly = !state.starredOnly;
+      starredBtn.classList.toggle("active", state.starredOnly);
+      renderProfiles();
+    });
+
+    document.getElementById("twkol-profile-search").addEventListener("input", (e) => {
+      state.profileQuery = e.target.value;
+      renderProfiles();
+    });
+
+    document.getElementById("twkol-feed-channel-select").addEventListener("change", (e) => {
+      state.feedChannel = e.target.value;
+      renderLiveFeed();
+    });
+
+    document.querySelectorAll("#twkol-feed-topic-filters .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#twkol-feed-topic-filters .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.feedTopic = btn.dataset.topic;
+        renderLiveFeed();
+      });
+    });
+
+    document.getElementById("twkol-hide-shorts").addEventListener("change", (e) => {
+      state.hideShorts = e.target.checked;
+      renderLiveFeed();
+    });
+
+    document.getElementById("twkol-feed-search").addEventListener("input", (e) => {
+      state.feedQuery = e.target.value;
+      renderLiveFeed();
+    });
+
+    const dateInput = document.getElementById("log-date");
+    if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById("kol-log-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: `log-${Date.now()}`,
+        kolName: document.getElementById("log-kol-name").value.trim(),
+        date: document.getElementById("log-date").value,
+        stance: document.getElementById("log-stance").value,
+        title: document.getElementById("log-title").value.trim(),
+        url: document.getElementById("log-url").value.trim(),
+        notes: document.getElementById("log-notes").value.trim(),
+      };
+      if (!entry.kolName || !entry.title || !entry.notes) return;
+      state.personalLogs.unshift(entry);
+      saveJson("twkol_personal_logs_v1", state.personalLogs);
+      e.target.reset();
+      if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+      renderKpis();
+      renderPersonalLogs();
+    });
+
+    document.getElementById("export-kol-logs-btn").addEventListener("click", exportLogsJson);
+  }
+
+  initTheme();
+  renderStaticSections();
+  renderKpis();
+  renderProfiles();
+  renderPersonalLogs();
+  renderLiveFeed();
+  bindControls();
+  initScrollTracking();
+})();
