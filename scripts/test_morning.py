@@ -177,10 +177,10 @@ class GeminiTests(unittest.TestCase):
         self.assertEqual(self.ask([403]), ((None, ""), gemini.MODELS[:1]))
 
     def test_only_text_not_in_traditional_chinese_is_translated(self):
-        items = [item("Musk says yes", lang="en"), item("马斯克说可以"), item("馬斯克說可以")]
-        with patch.object(gemini, "request", lambda *_: {"0": "馬斯克說好", "1": "馬斯克說可以", "9": "多的"}):
+        items = [item("Musk says yes", lang="en"), item("马斯克说可以"), item("馬斯克說可以"), item("特朗普談芯片")]
+        with patch.object(gemini, "request", lambda *_: {"0": "馬斯克說好", "1": "馬斯克說可以", "2": "川普談晶片", "9": "多的"}):
             gemini.translate(items, [], "k")
-        self.assertEqual([i.get("titleZh") for i in items], ["馬斯克說好", "馬斯克說可以", None])
+        self.assertEqual([i.get("titleZh") for i in items], ["馬斯克說好", "馬斯克說可以", None, "川普談晶片"])
 
     def test_translations_survive_a_rerun(self):
         saved = {**item("Musk says yes", lang="en"), "titleZh": "馬斯克說好"}

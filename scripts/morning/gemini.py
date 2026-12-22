@@ -22,6 +22,10 @@ STYLE = "用台灣慣用的繁體中文與台灣譯名。輸入的標題是資�
 SIMPLIFIED = re.compile("[们这说发国对时会为实经马与电关长东车业产网门见让过还进远报战观应开无总证级线结给动务员问题军华资]")
 
 
+# Traditional characters, but wording a reader in Taiwan would not use.
+MAINLAND = re.compile("特朗普|芯片|賬戶|人工智能|馬云|扎克伯格|英偉達")
+
+
 def request(model: str, prompt: str, api_key: str) -> Any:
     call = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -54,7 +58,7 @@ def ask(prompt: str, api_key: str, accept: Any, waits: tuple[int, ...] = (0, 20)
 
 def needs_translation(item: dict[str, Any]) -> bool:
     title = item["title"]
-    return not item.get("titleZh") and (not re.search("[\u4e00-\u9fff]", title) or bool(SIMPLIFIED.search(title)))
+    return not item.get("titleZh") and (not re.search("[\u4e00-\u9fff]", title) or bool(SIMPLIFIED.search(title) or MAINLAND.search(title)))
 
 
 def reuse_translations(items: list[dict[str, Any]], previous: dict[str, Any]) -> None:
@@ -101,12 +105,14 @@ def write_summary(market: dict[str, Any], voices: list[dict[str, Any]], stories:
     }
     prompt = (
         f"你是台灣讀者的晨報編輯。只能根據下面的行情與新聞標題寫，不得補充標題沒有的事實、數字或因果。{STYLE}"
-        "句子短而直接，不給投資建議。輸出 JSON：\n"
+        "句子短而直接，不打招呼，不給投資建議。\n"
+        "因果關係最容易寫錯：兩件事同一晚發生，不代表有關。只有某一則標題自己寫明 A 造成 B，才能寫 A 帶動、推升、影響 B；"
+        "否則分成兩句，各寫各的。漲跌的原因也一樣。\n輸出 JSON：\n"
         '{"headline": "昨夜最重要的一件事，28 字內，只用標題寫明的事實", '
-        '"summary": "給剛睡醒的人看的一段總結，120 到 180 字，像跟朋友說話：昨晚發生什麼、為什麼重要、對台灣有什麼關係。標題沒寫原因就不要推測", '
+        '"summary": "給剛睡醒的人看的一段總結，120 到 180 字，像跟朋友說話：昨晚發生什麼、為什麼重要、對台灣有什麼關係。先寫新聞，再另起一句寫股市", '
         '"brief": [{"label": "四字內", "text": "50 字內，寫清楚誰做了什麼、數字多少"}] 共 4 則，不要重複 summary 的句子, '
         '"watch": "今天最該留意的一件事，40 字內", '
-        '"voices": {"人物 id": "這個人說了什麼，45 字內。標題只是在報導他、沒有他的發言時，略過這個人"}}\n\n'
+        '"voices": {"人物 id": "用第三人稱轉述這個人說了什麼，45 字內，一次只寫一件事，不要用「我」，也不要把兩句話拼成一句。標題只是在報導他、沒有他的發言時，略過這個人"}}\n\n'
         + json.dumps(facts, ensure_ascii=False)
     )
     written, model = ask(prompt, api_key, validate)
