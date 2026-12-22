@@ -8,11 +8,8 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <script>
     (() => {
-      try {
-        const saved = localStorage.getItem("intel_theme");
-        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
-      } catch {}
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,12 +33,6 @@
         <a class="btn-ghost" href="index.html">今日晨報</a>
         <a class="btn-ghost" href="weekly.html">每週深度</a>
         <a class="btn-ghost btn-nav-active" href="tw-kols.html" aria-current="page">台灣財經 YT</a>
-        <button id="theme-toggle" class="btn-ghost" type="button" aria-label="切換深色或淺色閱讀模式">
-          <span id="theme-label">深色</span>
-        </button>
-        <a class="btn-ghost" href="https://github.com/JeffAPAC/ai-macro-intel-briefing" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
       </div>
     </div>
 

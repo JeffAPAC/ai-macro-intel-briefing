@@ -56,23 +56,8 @@
 
   /* ---------------- Theme & Navigation ---------------- */
   function initTheme() {
-    const saved = localStorage.getItem("intel_theme");
-    const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-    updateThemeLabel(theme);
-
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("intel_theme", next);
-      updateThemeLabel(next);
-    });
-  }
-
-  function updateThemeLabel(theme) {
-    const lbl = document.getElementById("theme-label");
-    if (lbl) lbl.textContent = theme === "dark" ? "淺色" : "深色";
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   }
 
   function initScrollTracking() {
