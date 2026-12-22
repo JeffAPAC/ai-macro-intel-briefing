@@ -34,14 +34,15 @@ def localise(items: list[dict[str, Any]]) -> None:
             item["titleZh"] = text
 
 
-def request(model: str, prompt: str, api_key: str) -> Any:
+def request(model: str, prompt: str, api_key: str, media: list[dict[str, Any]] | None = None, timeout: int = 120, **config: Any) -> Any:
+    """One JSON answer. `media` parts, such as videos, go before the prompt; `config` adds generation settings."""
     call = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}).encode(),
+        data=json.dumps({"contents": [{"parts": [*(media or []), {"text": prompt}]}],
+                         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", **config}}).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
     )
-    with urllib.request.urlopen(call, timeout=120) as response:
+    with urllib.request.urlopen(call, timeout=timeout) as response:
         parts = json.load(response)["candidates"][0]["content"]["parts"]
     return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
 

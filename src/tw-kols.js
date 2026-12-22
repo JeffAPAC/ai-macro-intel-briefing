@@ -60,6 +60,32 @@
     return "stance-warning";
   }
 
+  // "2026-12-22" as "12/22"
+  function shortDate(iso) {
+    const [, month, day] = String(iso || "").split("-");
+    return day ? `${Number(month)}/${Number(day)}` : "";
+  }
+
+  function stanceDate(p) {
+    return p.stanceDate || (p.featuredVideos || []).map((v) => v.date).sort().pop() || "";
+  }
+
+  // Why the stance carries the date it does, after the latest weekly review.
+  function stanceNote(p) {
+    const date = shortDate(stanceDate(p));
+    const reviewed = p.stanceCheck && p.stanceCheck.on === DATA.stanceReview?.on ? p.stanceCheck.status : "";
+    if (reviewed === "no-video") return `沒有新影片，沿用 ${date} 的看法`;
+    if (reviewed === "unclear") return `新影片沒談後市，沿用 ${date} 的看法`;
+    if (reviewed === "unsure" || reviewed === "failed") return `新影片還無法確認，沿用 ${date} 的看法`;
+    return `依 ${date} 影片`;
+  }
+
+  function changeText(p) {
+    if (!p.stanceChange) return "";
+    const label = (key) => STANCE_GROUPS.find((g) => g.key === key)?.label || "";
+    return `${label(p.stanceChange.from)} → ${label(p.stanceChange.to)}`;
+  }
+
   function initScrollTracking() {
     const bar = document.getElementById("reading-progress");
     const links = Array.from(document.querySelectorAll(".nav-link[data-section]"));
@@ -110,6 +136,12 @@
       .join("");
   }
 
+  function topicCell(p, key) {
+    const date = p.topicDates?.[key];
+    const older = date && date < stanceDate(p) ? `<span class="stance-date">${shortDate(date)} 的看法</span>` : "";
+    return `<td>${escapeHtml(p.topicStances?.[key] || "")}${older}</td>`;
+  }
+
   function renderStaticSections() {
     document.getElementById("twkol-period-note").textContent = DATA.periodNote || "";
     document.getElementById("twkol-updated-at").textContent = `RSS 最後同步：${DATA.updatedAt || ""}`;
@@ -133,11 +165,12 @@
             <a href="#kol-card-${escapeHtml(p.id)}" class="matrix-jump-link">${escapeHtml(p.name)}</a><br/>
             <span class="tag-pill ${p.signalTier === "每日必追" ? "tag-crimson" : "tag-emerald"}">${escapeHtml(p.signalTier)}</span>
           </td>
-          <td><span class="stance-badge ${stanceBadgeClass(p.stance)}">${escapeHtml(p.stanceLabel)}</span></td>
-          <td>${escapeHtml(p.topicStances?.aiSemis || "")}</td>
-          <td>${escapeHtml(p.topicStances?.taiwanStock || "")}</td>
-          <td>${escapeHtml(p.topicStances?.ratesBonds || "")}</td>
-          <td>${escapeHtml(p.topicStances?.housingEtf || "")}</td>
+          <td>
+            <span class="stance-badge ${stanceBadgeClass(p.stance)}">${escapeHtml(p.stanceLabel)}</span>
+            ${p.stanceChange ? `<span class="stance-changed">改變看法：${escapeHtml(changeText(p))}</span>` : ""}
+            <span class="stance-date">${escapeHtml(stanceNote(p))}</span>
+          </td>
+          ${["aiSemis", "taiwanStock", "ratesBonds", "housingEtf"].map((key) => topicCell(p, key)).join("")}
         </tr>`
       )
       .join("");
@@ -167,6 +200,17 @@
     document.getElementById("twkol-stance-summary").textContent =
       `${profiles.length} 位裡：` + groups.filter((g) => g.people.length).reverse().map((g) => `${g.people.length} 位${g.label}`).join("、") + "。";
 
+    const reviewed = DATA.stanceReview?.on;
+    const changed = profiles.filter((p) => p.stanceChange);
+    document.getElementById("twkol-stance-changes").innerHTML = !reviewed
+      ? ""
+      : changed.length
+        ? `<strong>這次有 ${changed.length} 位改變看法：</strong>` +
+          changed.map((p) => `${escapeHtml(p.stanceMap.name)}（${escapeHtml(changeText(p))}）`).join("、")
+        : "這次沒有人改變看法。";
+    document.getElementById("twkol-stance-updated").textContent =
+      "立場每週日更新" + (reviewed ? `，上次 ${shortDate(reviewed)}。` : "。");
+
     document.getElementById("twkol-stance-map").innerHTML = groups
       .map(
         (g) => `
@@ -179,9 +223,11 @@
           ${g.people
             .map(
               (p) => `
-              <a class="stance-person" href="#kol-card-${escapeHtml(p.id)}">
+              <a class="stance-person ${p.stanceChange ? "is-changed" : ""}" href="#kol-card-${escapeHtml(p.id)}">
                 <strong>${escapeHtml(p.stanceMap.name)}</strong>
                 <span>${escapeHtml(p.stanceMap.why)}</span>
+                ${p.stanceChange ? `<em>改變看法：${escapeHtml(changeText(p))}</em>` : ""}
+                <small>${escapeHtml(stanceNote(p))}</small>
               </a>`
             )
             .join("")}
@@ -241,8 +287,20 @@
               <div class="tw-kol-blindspot"><strong>閱讀盲區提醒：</strong>${escapeHtml(p.watchOut)}</div>
             </div>
 
+            ${(p.stanceEvidence || []).length ? `
+            <div class="tw-kol-evidence">
+              <strong>為什麼歸在「${escapeHtml(STANCE_GROUPS.find((g) => g.key === p.stanceMap?.group)?.label || "")}」？</strong>
+              <ul>
+                ${p.stanceEvidence
+                  .map(
+                    (e) => `<li>${escapeHtml(e.said)}（<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(e.title)}">${shortDate(e.date)} 影片 ${escapeHtml(e.at)} ↗</a>）</li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>` : ""}
+
             <div class="tw-kol-videos">
-              <h4 class="tw-kol-videos-heading">近期說了什麼（VERIFIED DEC 2026 實錄）</h4>
+              <h4 class="tw-kol-videos-heading">近期說了什麼</h4>
               ${(p.featuredVideos || [])
                 .map(
                   (v) => `
