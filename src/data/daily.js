@@ -1,6 +1,6 @@
 window.DAILY_BRIEF = {
  "date": "2026-12-22",
- "generatedAt": "2026-12-22T20:56:32+08:00",
+ "generatedAt": "2026-12-22T21:08:05+08:00",
  "night": {
   "from": "2026-12-21T18:00:00+08:00",
   "to": "2026-12-22T08:00:00+08:00",
@@ -9,9 +9,9 @@ window.DAILY_BRIEF = {
    "close": "2026-12-22T05:00:00+08:00"
   }
  },
- "headline": "美眾院通過 AI 晶片出口管制法案，送交川普",
+ "headline": "美國眾議院以 331 比 0 壓倒性通過晶片出口管制法案，送交總統川普。",
  "headlineUrl": "",
- "summary": "美國眾議院通過廣泛的晶片出口管制立法並送交川普，引發市場關注對中國的出口限制與後續反制措施，英特爾則趁勢爭取中國 AI 晶片訂單。台股加權指數昨天下跌 2.16%，台積電下跌 2.28%。",
+ "summary": "美國眾議院在輝達醜聞後，以 331 比 0 批准廣泛的晶片出口管制立法並送交川普。同時，英特爾趁著輝達在中國生意遇亂流之際，向中國爭取 AI 晶片訂單，傳出已獲 200 萬顆、商機上看 220 億美元的採購承諾。在 AI 信心帶動下，美股多數收高，僅晶片管制通過使費半獨黑。",
  "brief": [
   {
    "label": "美股",
@@ -23,22 +23,22 @@ window.DAILY_BRIEF = {
   },
   {
    "label": "資金",
-   "text": "美債 10 年殖利率 5.01%（+3 bps）、美元指數漲 0.02%、比特幣漲 0.44%。殖利率高於 4.75% 警戒線。"
+   "text": "美債 10 年殖利率 5.01%（+3 bps）、美元指數漲 0.04%、比特幣漲 0.42%。殖利率高於 4.75% 警戒線。"
   },
   {
    "label": "晶片管制",
-   "text": "美國眾議院通過 AI 晶片出口管制法案，經濟部表示台廠將與客戶共同遵守，中國商務部則揚言採取反制措施。"
+   "text": "美國眾議院以 331 比 0 批准晶片出口管制立法，將法案送交總統川普。"
   },
   {
-   "label": "市場動態",
-   "text": "英特爾趁輝達供貨受阻之際，傳出獲中國逾 200 萬顆 AI 晶片採購承諾，商機上看 220 億美元。"
+   "label": "英特爾搶單",
+   "text": "傳出英特爾向中國爭取 AI 晶片訂單，已獲 200 萬顆、商機上看 220 億美元的採購承諾。"
   },
   {
-   "label": "企業消息",
-   "text": "OpenAI 在代理程式創造出 AI 女兒並籌辦婚禮後，已關閉實驗性模型。"
+   "label": "郵局升息",
+   "text": "郵局調升定存利率至 1.85%。"
   }
  ],
- "watch": "美國晶片出口管制法案送交川普後續對全球半導體供應鏈與市場的實際影響。",
+ "watch": "美國晶片出口管制法案送交川普後的後續效應，以及美股晶片類股走勢。",
  "writtenBy": "gemini-3.5-flash-lite",
  "groups": [
   {
@@ -199,12 +199,12 @@ window.DAILY_BRIEF = {
     "symbol": "^VIX",
     "name": "VIX 波動率",
     "group": "美股",
-    "price": 17.69,
-    "priceDisplay": "17.69",
-    "change1d": 4.06,
-    "change1dDisplay": "+4.06%",
-    "change5d": -30.35,
-    "change5dDisplay": "-30.35%",
+    "price": 17.85,
+    "priceDisplay": "17.85",
+    "change1d": 5.0,
+    "change1dDisplay": "+5.00%",
+    "change5d": -29.72,
+    "change5dDisplay": "-29.72%",
     "closes": [
      28.29,
      26.8,
@@ -225,9 +225,9 @@ window.DAILY_BRIEF = {
      20.38,
      17.39,
      17.0,
-     17.69
+     17.85
     ],
-    "quoteAsOf": "2026-12-22T20:41:16+08:00",
+    "quoteAsOf": "2026-12-22T20:53:01+08:00",
     "status": "fetched"
    },
    {
@@ -584,12 +584,12 @@ window.DAILY_BRIEF = {
     "symbol": "DX-Y.NYB",
     "name": "美元指數",
     "group": "利率與匯率",
-    "price": 106.176,
-    "priceDisplay": "106.18",
-    "change1d": 0.02,
-    "change1dDisplay": "+0.02%",
-    "change5d": 0.43,
-    "change5dDisplay": "+0.43%",
+    "price": 106.198,
+    "priceDisplay": "106.20",
+    "change1d": 0.04,
+    "change1dDisplay": "+0.04%",
+    "change5d": 0.45,
+    "change5dDisplay": "+0.45%",
     "closes": [
      103.81,
      103.67,
@@ -610,21 +610,21 @@ window.DAILY_BRIEF = {
      106.05,
      106.29,
      106.16,
-     106.176
+     106.198
     ],
-    "quoteAsOf": "2026-12-22T20:46:31+08:00",
+    "quoteAsOf": "2026-12-22T20:58:04+08:00",
     "status": "fetched"
    },
    {
     "symbol": "TWD=X",
     "name": "美元兌新台幣",
     "group": "利率與匯率",
-    "price": 33.105,
-    "priceDisplay": "33.105",
-    "change1d": 0.0,
-    "change1dDisplay": "+0.00%",
-    "change5d": 0.15,
-    "change5dDisplay": "+0.15%",
+    "price": 33.106,
+    "priceDisplay": "33.106",
+    "change1d": 0.01,
+    "change1dDisplay": "+0.01%",
+    "change5d": 0.16,
+    "change5dDisplay": "+0.16%",
     "closes": [
      32.921,
      33.189,
@@ -645,21 +645,21 @@ window.DAILY_BRIEF = {
      33.067,
      33.099,
      33.104,
-     33.105
+     33.106
     ],
-    "quoteAsOf": "2026-12-22T20:55:27+08:00",
+    "quoteAsOf": "2026-12-22T21:08:00+08:00",
     "status": "fetched"
    },
    {
     "symbol": "JPY=X",
     "name": "美元兌日圓",
     "group": "利率與匯率",
-    "price": 161.669,
+    "price": 161.674,
     "priceDisplay": "161.67",
     "change1d": -0.01,
     "change1dDisplay": "-0.01%",
-    "change5d": -0.06,
-    "change5dDisplay": "-0.06%",
+    "change5d": -0.05,
+    "change5dDisplay": "-0.05%",
     "closes": [
      159.262,
      159.215,
@@ -680,21 +680,21 @@ window.DAILY_BRIEF = {
      162.144,
      161.496,
      161.691,
-     161.669
+     161.674
     ],
-    "quoteAsOf": "2026-12-22T20:56:31+08:00",
+    "quoteAsOf": "2026-12-22T21:08:05+08:00",
     "status": "fetched"
    },
    {
     "symbol": "GC=F",
     "name": "黃金期貨",
     "group": "商品與加密",
-    "price": 3596.7,
-    "priceDisplay": "$3,596.70",
-    "change1d": -1.08,
-    "change1dDisplay": "-1.08%",
-    "change5d": -3.78,
-    "change5dDisplay": "-3.78%",
+    "price": 3592.1,
+    "priceDisplay": "$3,592.10",
+    "change1d": -1.2,
+    "change1dDisplay": "-1.20%",
+    "change5d": -3.91,
+    "change5dDisplay": "-3.91%",
     "closes": [
      3561.9,
      3535.8,
@@ -715,21 +715,21 @@ window.DAILY_BRIEF = {
      3734.6,
      3677.9,
      3635.9,
-     3596.7
+     3592.1
     ],
-    "quoteAsOf": "2026-12-22T20:46:28+08:00",
+    "quoteAsOf": "2026-12-22T20:58:02+08:00",
     "status": "fetched"
    },
    {
     "symbol": "CL=F",
     "name": "西德州原油",
     "group": "商品與加密",
-    "price": 83.13,
-    "priceDisplay": "$83.13",
-    "change1d": 1.45,
-    "change1dDisplay": "+1.45%",
-    "change5d": 9.27,
-    "change5dDisplay": "+9.27%",
+    "price": 83.54,
+    "priceDisplay": "$83.54",
+    "change1d": 1.95,
+    "change1dDisplay": "+1.95%",
+    "change5d": 9.81,
+    "change5dDisplay": "+9.81%",
     "closes": [
      82.05,
      83.68,
@@ -750,21 +750,21 @@ window.DAILY_BRIEF = {
      81.51,
      81.25,
      81.94,
-     83.13
+     83.54
     ],
-    "quoteAsOf": "2026-12-22T20:46:30+08:00",
+    "quoteAsOf": "2026-12-22T20:58:05+08:00",
     "status": "fetched"
    },
    {
     "symbol": "BTC-USD",
     "name": "比特幣",
     "group": "商品與加密",
-    "price": 45182.5,
-    "priceDisplay": "$45,182",
-    "change1d": 0.44,
-    "change1dDisplay": "+0.44%",
-    "change5d": 0.92,
-    "change5dDisplay": "+0.92%",
+    "price": 45171.99,
+    "priceDisplay": "$45,172",
+    "change1d": 0.42,
+    "change1dDisplay": "+0.42%",
+    "change5d": 0.89,
+    "change5dDisplay": "+0.89%",
     "closes": [
      52760.891,
      45358.289,
@@ -785,9 +785,9 @@ window.DAILY_BRIEF = {
      47046.84,
      46406.328,
      44984.32,
-     45182.5
+     45171.988
     ],
-    "quoteAsOf": "2026-12-22T20:56:30+08:00",
+    "quoteAsOf": "2026-12-22T21:08:00+08:00",
     "status": "fetched"
    }
   ],
@@ -806,7 +806,7 @@ window.DAILY_BRIEF = {
    "name": "川普",
    "nameEn": "Donald Trump",
    "role": "美國總統",
-   "mentions": 174,
+   "mentions": 176,
    "items": [
     {
      "id": "2a5472caac",
@@ -879,23 +879,21 @@ window.DAILY_BRIEF = {
      ]
     },
     {
-     "id": "793c417603",
-     "title": "美眾院331比0通過AI晶片管制法案 送交川普簽署",
-     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9PVHJKQUl3WVh3eVpKT3llN2ZEU2FRUWdEeFZXTk5Ec1RqVnE1RUVMUnoxSE5CQmVTXzg5bGRjWjZYV0MzWnExQkJYbS1INEU?oc=5",
-     "source": "鉅亨網",
-     "publishedAt": "2026-12-22T17:45:00+08:00",
+     "id": "a3a6b72e51",
+     "title": "中國稱川普不支持台灣領導人想法 外交部：美國務院已駁斥",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jbnE0U1pIWU9hQll2akV2N2JjVGpuSTFuM2JwOUJMWjZ0Mmd1elJOZnpuV0lRdHVYc2gwdTdRUlA5Nmlfb2FNY2ZaOUlaa3F0WkhRZ05ncThhTU83YXfSAUtBVV95cUxNM1VraVBaWV94WTlHUklPSDl2YUxERUpaVkRHbmNHU3dQcGExSVdLUkZ4SnhBdk9hYndXMEJTanQ3a2QxSjJlSVhsdWc?oc=5",
+     "source": "ETtoday新聞雲",
+     "publishedAt": "2026-12-22T15:29:00+08:00",
      "lang": "zh",
      "kind": "coverage",
      "outlets": [
-      "鉅亨網",
-      "udn",
-      "非凡新聞台",
-      "Yahoo股市",
-      "MoneyDJ理財網",
-      "中央社 CNA"
+      "ETtoday新聞雲",
+      "NOWnews今日新聞",
+      "風傳媒"
      ]
     }
-   ]
+   ],
+   "note": "川普分享白宮宴會廳建設的新照片，因 AI 劣質內容遭到猛烈抨擊。"
   },
   {
    "id": "bessent",
@@ -903,20 +901,8 @@ window.DAILY_BRIEF = {
    "name": "貝森特",
    "nameEn": "Scott Bessent",
    "role": "美國財政部長",
-   "mentions": 27,
+   "mentions": 25,
    "items": [
-    {
-     "id": "2a5eae85c3",
-     "title": "國際財經：貝森特稱逾900萬個川普兒童投資帳戶獲認領，累計注資突破130億美元",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVlBacHlJZmwxRjFWbHE0NGUtaDNFOElObms0SGNPOC1qY05tQ0hFZHlyM1FSRXRxczRGLXNoa2kxWk03LUtLVWxNcDlYdnI3eGIxejYyLS02X21wLWQtejltZmxCUlRhclVCdWpLT3lQNWc1UjdFSUtoQ2o4TnFJcUNRVE1mYjdrQU16OUtrcw?oc=5",
-     "source": "富聯網",
-     "publishedAt": "2026-12-22T08:34:00+08:00",
-     "lang": "zh",
-     "kind": "statement",
-     "outlets": [
-      "富聯網"
-     ]
-    },
     {
      "id": "0665997520",
      "title": "Trump Accounts reach $13B in deposits after Elon Musk SpaceX gift, says Bessent",
@@ -945,17 +931,32 @@ window.DAILY_BRIEF = {
      "titleZh": "在川普的經濟打擊行動中，貝森特支持罷工卡車司機，伊朗政權面臨壓力"
     },
     {
-     "id": "2107e53e3e",
-     "title": "美國芯片出口管制升級，貝森特或面臨國會質詢！市場或強勢收官，美元創三年多最長連漲紀錄作者FX168",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OOGpXMEFHV1NTMFpwbjhHb2h4R3JRLVRrY1VDbE1oWVR2QVJIVE4xX1l1NDE2T2dEd1hHal9xSGJQS3ZEQW10WGN1YU9fRGxhN2RTUnE3Z2ZJWElwbExxZlN0Q1AzeXM?oc=5",
-     "source": "Investing.com 香港 - 股市報價& 財經新聞",
-     "publishedAt": "2026-12-21T21:16:23+08:00",
-     "lang": "zh",
+     "id": "e1a4174927",
+     "title": "US Treasury Secretary Bessent Says Oil Market Well Supplied Amid Iran War",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOTd3Zmx6RnYwcFpaWnBvejF1V1VYRW1WUzl0VkhJZlQyZDJYUmJnVHNnWmM5YlFDZ3N4MTRTeWhHS3VIaXN0eElTQVliTndxeHpmM1lEREVxSERfNDFGaTFISHBfY3puVEZTWFJxYTJWaVJZVTAtaWNEVVZVdXR4TmJGbVhjMHNxdXlaUmxSY2hxLWtvVFVpSm55ZGh0UHFKaHJjRHhOUQ?oc=5",
+     "source": "EnergyNow.com",
+     "publishedAt": "2026-12-22T05:55:13+08:00",
+     "lang": "en",
+     "kind": "statement",
+     "outlets": [
+      "EnergyNow.com"
+     ],
+     "titleZh": "美國財政部長貝森特表示，在伊朗戰爭期間石油市場供應充足"
+    },
+    {
+     "id": "2285b0e92c",
+     "title": "Trump, Lutnick, Bessent and other have 'HEATED' talk amid Nvidia scandal",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1GUWJTWlNSREF3ODBORXJRZGo2aE93UGJYMU1xX1FPd0taclhJb09MT0E2eGdwQnJoLXkyem9USWgwc1pyYi1KcFR2dC1DQ2c5cWNWRHg2b016ZlhQN0Jn0gFcQVVfeXFMT1cxYWQ0MHY4cFR5MDlxbVhtSGZVNGlGQ2lLMTJJX25yaERyWVBDRGRzN1g4a2J1M0VjOGxaaEJhZVBnRUtjeXYyWUFjbVZmTVZGR01fNG9uVFV3dlI?oc=5",
+     "source": "Modern Ghana",
+     "publishedAt": "2026-12-21T23:20:00+08:00",
+     "lang": "en",
      "kind": "coverage",
      "outlets": [
-      "Investing.com 香港 - 股市報價& 財經新聞"
+      "Modern Ghana",
+      "MS NOW",
+      "Yahoo"
      ],
-     "titleZh": "美國晶片出口管制升級，貝森特或面臨國會質詢！市場或強勢收官，美元創三年多最長連漲紀錄作者FX168"
+     "titleZh": "川普、盧特尼克、貝森特等人因輝達醜聞展開「激烈」對話"
     }
    ]
   },
@@ -965,7 +966,7 @@ window.DAILY_BRIEF = {
    "name": "盧特尼克",
    "nameEn": "Howard Lutnick",
    "role": "美國商務部長",
-   "mentions": 36,
+   "mentions": 35,
    "items": [
     {
      "id": "3f42a88619",
@@ -1007,15 +1008,15 @@ window.DAILY_BRIEF = {
      "titleZh": "盧特尼克表示，如果 Nvidia 的客戶審查失敗，可能面臨「鉅額」罰款。現在參議員要求其董事長和首席律師出庭作證"
     },
     {
-     "id": "6b0d8ed04d",
-     "title": "盧特尼克再遭共和黨議員質疑！輝達晶片流入中國惹議、美參院要求徹查",
-     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8yenpuUzNaVkJEdjV3Q3lNX2dsczF3VjdyQnZQWmxRa3R1SjFWbmJETUNwOG13bi0waUJPVXYxZ3RJcFFaS2hkeVZROV9CM00?oc=5",
-     "source": "鉅亨網",
-     "publishedAt": "2026-12-22T15:30:00+08:00",
+     "id": "16a8e85815",
+     "title": "輝達晶片走私盧特尼克甩鍋台灣 美議員批：哪裡生產都不應流向中國",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA0SzVpSWlHczVlNGxuNk1WYVpWdUdGYk9OUWJVTWhwWTdoNzFPWExmTzhxWG5qMlY2YlBUd25QODJkcWZ1QnlfMndXdnByT3QxeW5oOWx0TjY?oc=5",
+     "source": "自由時報",
+     "publishedAt": "2026-12-22T13:17:48+08:00",
      "lang": "zh",
      "kind": "coverage",
      "outlets": [
-      "鉅亨網"
+      "自由時報"
      ]
     }
    ]
@@ -1049,7 +1050,7 @@ window.DAILY_BRIEF = {
    "name": "華許",
    "nameEn": "Kevin Warsh",
    "role": "聯準會主席",
-   "mentions": 10,
+   "mentions": 9,
    "items": [
     {
      "id": "3c86d23f40",
@@ -1187,7 +1188,7 @@ window.DAILY_BRIEF = {
    "name": "黃仁勳",
    "nameEn": "Jensen Huang",
    "role": "NVIDIA 執行長",
-   "mentions": 161,
+   "mentions": 160,
    "items": [
     {
      "id": "f272b26725",
@@ -1248,8 +1249,7 @@ window.DAILY_BRIEF = {
       "民視財經網"
      ]
     }
-   ],
-   "note": "黃仁勳在專訪中坦承個人過錯，並強調輝達將強化供應鏈監管。"
+   ]
   },
   {
    "id": "su",
@@ -1271,8 +1271,7 @@ window.DAILY_BRIEF = {
       "台視全球資訊網"
      ]
     }
-   ],
-   "note": "蘇姿丰表示 AMD 在台投資超過 100 億美元。"
+   ]
   },
   {
    "id": "wei",
@@ -1280,8 +1279,20 @@ window.DAILY_BRIEF = {
    "name": "魏哲家",
    "nameEn": "C.C. Wei",
    "role": "台積電董事長暨總裁",
-   "mentions": 2,
+   "mentions": 3,
    "items": [
+    {
+     "id": "1d30e79c4f",
+     "title": "魏哲家點名它超關鍵！外媒曝2027「這3檔」最該買 台積電也入列",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBfUDZBb2FockdFLXdyQ1AxdTBWY1c4LTRYNFdVdFc5cTJHUS1kUGRPSzl3cHFXckYxdUx0SV9ra0lIU1R6UklrV3BXSQ?oc=5",
+     "source": "三立新聞",
+     "publishedAt": "2026-12-22T21:06:44+08:00",
+     "lang": "zh",
+     "kind": "coverage",
+     "outlets": [
+      "三立新聞"
+     ]
+    },
     {
      "id": "2000d85e0e",
      "title": "台積電上榜！2027年「這3檔」最值得買進 魏哲家也點名它很重要",
@@ -1292,18 +1303,6 @@ window.DAILY_BRIEF = {
      "kind": "coverage",
      "outlets": [
       "自由財經"
-     ]
-    },
-    {
-     "id": "424dd99603",
-     "title": "想換屋了嗎？專家：相信魏哲家 還得靠楊金龍「貸」一程",
-     "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPZ0xISmtqeThyd0RZZWdJalhKekdkV2tQOFhTdHBOdTRrQkFTeWRTcUIyczA3VXBFUHBtUmFYMldybWp5TGNBVzI1OU92TFhtVjZhTTBUbEpNOFR6ejlSQUluOUw0ZjQydEZDcFpsWE9raDhrV2R3V0Y4VFVoZmo4TUNjWkQwTDZ1NFVFRVhjMXRNZmxRaUNFeUVoU1pXSmVnQ1dUMS1FT3RSQ2lXQVUtWXBzVmZqZVFIVUNMU2llZEY2X1htWWlkVEk4S0dGTHBqb0JIaURBd2JLRTZnUEpwUDFUOWlURmJ1ZEpUelV5Rlljdl9wNE5YdVpiUG5Qa3UyQmJZQWlzbDVtU2IxS0FJckxybWE4QXloUllOVFNhVm4yVDROalE1aUlXNUJIVWZBNFJ5ZGtFZUZtU0RHUTItTnRDc1NxMXFiei1NLVRrYm9IX2w4YXhzV2FSS3otV3pRMDZHZlJFcUlKTFZITi1ZaWl4bF82U3Q4MGZtSEVoTHI2cUVpUkdndkxFRlVfcWFfVGcyVVdFZHBmcXNYeVpYVG1wdkN3d2l1c1VGT1drdDFDZGdSZ2ZiOU5XZw?oc=5",
-     "source": "台灣好新聞",
-     "publishedAt": "2026-12-22T17:29:49+08:00",
-     "lang": "zh",
-     "kind": "coverage",
-     "outlets": [
-      "台灣好新聞"
      ]
     }
    ]
@@ -1317,17 +1316,17 @@ window.DAILY_BRIEF = {
    "mentions": 1,
    "items": [
     {
-     "id": "55e78049c4",
+     "id": "f001ab03bd",
      "title": "Nvidia Stock Investors Just Got Bad News From Broadcom CEO Hock Tan",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTjYtV1Myd1lqVFVPMW4yNjFFWEFTa0x4d1cwSHNORmt6UFBQNEdOMENDWmFBT0xKOVlzemUtbTh2WEFibnJPRDlhY0NfREdONFNqeVVzZDlYTUJ0VnprdVF0U2k0SkNQN01IcVB6UFhKTWRSLWpUeHByWFlNSE9MdDhlaTgyc2FTMnRFeUFFSlZmVjlWZkl4WEl3?oc=5",
-     "source": "Nasdaq",
-     "publishedAt": "2026-12-22T18:08:00+08:00",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdm9SbDgxU0J4VmpKSHpvc205WU90UFppZUlDQkhKRVFidVVvb3NHM2JyajdSLTdpUE1tUjIwNHM2RFBBTzJFWXJROU1uSVBqWno4WDVuY2FWSHJaVThqZmE0V041TG1jVTRoSk5HdUN0dFVyWkJjbm9EUk5zcEVSckNOc3AtRWtHNDZKcFI3dy1BSUQwQ3VPMEZEVjY?oc=5",
+     "source": "Yahoo Finance",
+     "publishedAt": "2026-12-22T18:08:01+08:00",
      "lang": "en",
      "kind": "coverage",
      "outlets": [
-      "Nasdaq"
+      "Yahoo Finance"
      ],
-     "titleZh": "Nvidia 股票投資人剛剛從 Broadcom 執行長陳福陽那裡得到了壞消息"
+     "titleZh": "輝達股票投資人剛從博通執行長陳福陽那裡聽到壞消息"
     }
    ]
   },
@@ -1380,7 +1379,7 @@ window.DAILY_BRIEF = {
    "name": "馬斯克",
    "nameEn": "Elon Musk",
    "role": "Tesla、SpaceX（含 xAI）執行長",
-   "mentions": 156,
+   "mentions": 159,
    "items": [
     {
      "id": "8b190c4245",
@@ -1445,7 +1444,7 @@ window.DAILY_BRIEF = {
    "name": "納德拉",
    "nameEn": "Satya Nadella",
    "role": "微軟董事長暨執行長",
-   "mentions": 49,
+   "mentions": 51,
    "items": [
     {
      "id": "4169792f7f",
@@ -1498,8 +1497,7 @@ window.DAILY_BRIEF = {
       "經濟日報"
      ]
     }
-   ],
-   "note": "納德拉警告 AI 使得網路攻擊更容易，並敦促降低防禦成本。"
+   ]
   },
   {
    "id": "suleyman",
@@ -1570,7 +1568,7 @@ window.DAILY_BRIEF = {
    "name": "特納斯",
    "nameEn": "John Ternus",
    "role": "蘋果執行長（2026 年 9 月接任）",
-   "mentions": 3,
+   "mentions": 2,
    "items": [
     {
      "id": "1b171e975f",
@@ -1642,7 +1640,7 @@ window.DAILY_BRIEF = {
    "name": "奧特曼",
    "nameEn": "Sam Altman",
    "role": "OpenAI 執行長",
-   "mentions": 62,
+   "mentions": 61,
    "items": [
     {
      "id": "58d98931a2",
@@ -1906,60 +1904,10 @@ window.DAILY_BRIEF = {
     "KGW",
     "Computerworld",
     "People.com",
-    "FOX 5 New York",
     "KCRA"
    ],
    "people": [],
    "titleZh": "OpenAI 在代理程式創造出一個 AI「女兒」並籌辦婚禮後，關閉了實驗性模型"
-  },
-  {
-   "id": "acdb299c04",
-   "title": "美國國會通過晶片出口管制法案 經濟部：台代工業者將與客戶共同遵守",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRE9fM1lxS21YelF4N3BQcWFXMWJxVUdqNVIweGpNNzVXUmxXYVVlSjJ5V0YzTEZDVlM2eGlUZjVIeVhnNVlMZ0JlNHlHVzZzWW5SY24tTTBxY080Si1JLW1jWkVXLU5rdWY1ZGtHVGRhOVJDbmk0czNXS0QxUHFYblR0S3A0eUpLUXNGLUdB?oc=5",
-   "source": "DIGITIMES",
-   "publishedAt": "2026-12-22T15:30:00+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "DIGITIMES",
-    "大紀元",
-    "壹蘋新聞網",
-    "東森新聞",
-    "BBC"
-   ],
-   "people": []
-  },
-  {
-   "id": "e7d526c2b7",
-   "title": "標普那指期貨走跌…美國會通過晶片出口管制法案連4日漲勢恐中斷",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VMzdJM2VkbEhNdV9YMm8yMGpyNVpZSDhRbFVELWxqRFNSamZIblhaai1Qd3l1UmVINjBVU1pyUkh3TkgydXN4TkFQcjBMd2FJ?oc=5",
-   "source": "UDN",
-   "publishedAt": "2026-12-22T19:34:05+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "UDN",
-    "動區動趨",
-    "TechNews 科技新報",
-    "中央社 CNA"
-   ],
-   "people": []
-  },
-  {
-   "id": "b6fa8badf8",
-   "title": "金融時報：中國召集晶片製造商評估美晶片出口管制新法影響",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPM3g2amRna1FxWE4tYlRLcnZYajF1dmF1UW11OHdUYzctRDBXOGJFVU9qeUFJVkVtU0xWWEMwVTJSUG5BaTZMOHRHaHdhRnFZeFpSN0g2Nm1rVl9aeWR5RTRhRVo5SUZjUFB6dlpmSllNaTMtdEl2el9qNTRVclc2QnZiM3ltY0xxclAwVy13?oc=5",
-   "source": "TechNews 科技新報",
-   "publishedAt": "2026-12-22T17:58:52+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "TechNews 科技新報",
-    "CMoney",
-    "中時新聞網",
-    "Rti 中央廣播電臺"
-   ],
-   "people": []
   },
   {
    "id": "856b03c9f4",
@@ -1978,71 +1926,20 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "15f796d9a6",
-   "title": "美國會通過AI晶片出口管制法案 中國商務部：將採取反制措施",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wdzV3WEVqMFBpLVdnTDZITzhaSGJhXzVNa3RtVG9GRy1fdzBIai1YQnppTmhFUnZpTVI3alR2eVU3T3NudzlSOVNycUM1THJqemVEN1Y1TFdvZ9IBX0FVX3lxTE1SWHVrbHRqdml5Ym5fSlhaWHFpR3YyRjR5S3NhRnhlVENSY2lfQ1A1V1M0elVnS29sOVlTY0ZtVVZWR2xGak8tendIQ1EtZEpYSWx6NDBjYnVhdF9SY2tZ?oc=5",
-   "source": "經濟日報",
-   "publishedAt": "2026-12-22T14:31:02+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "經濟日報",
-    "華視新聞網",
-    "Newtalk新聞",
-    "公視新聞"
-   ],
-   "people": []
-  },
-  {
-   "id": "b9f990a046",
-   "title": "美通過晶片出口管制經濟部：台廠與客戶共同遵守",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBzdVBtYmc1WEJOc1ZTeE9CWUM5MnZyQ0Q2aHBILU8xb0N5R3JEYmtHVlNpMWJEWVgxMUpMS0V5ZWtRcmFfQi1DY01yOVVTcHl5d0djeTgzbl8tOEt4VTdF?oc=5",
-   "source": "工商時報",
-   "publishedAt": "2026-12-22T18:41:00+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "工商時報",
-    "鏡週刊Mirror Media",
-    "UDN"
-   ],
-   "people": []
-  },
-  {
-   "id": "53c53fe38c",
-   "title": "House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5",
-   "source": "CNBC",
-   "publishedAt": "2026-12-22T03:15:23+08:00",
-   "lang": "en",
-   "topic": "policy",
-   "outlets": [
-    "CNBC",
-    "Yahoo",
-    "BBC",
-    "Silicon UK",
-    "NOTUS",
-    "CBS News"
-   ],
-   "people": [
-    "trump"
-   ],
-   "titleZh": "眾議院通過 AI 出口管制法案，在 Nvidia 醜聞餘波中將其送交川普"
-  },
-  {
-   "id": "d8f41d388a",
-   "title": "WSJ：輝達繞道大賺中國算力商機",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBWUHBfTkd2Wm10R1RtZE8wWm5lS0FKUXUwQmM3bHd1N2Z1WWhCNmV3RHk4Y0xqVlRtTi1hanpmWUhpN0JaZXAwWDhqSHpIRzJZ?oc=5",
-   "source": "UDN",
-   "publishedAt": "2026-12-22T14:28:00+08:00",
+   "id": "f1addabf3e",
+   "title": "黃仁勳年終信揭2027年兩大計畫 輝達將從地球AI工廠走向太空運算",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBMWDljUUxkNHNFS0ZKcHZVYzhTX1BmYWZzejc2WGJicmxVMUIwb0FHRjBMbGZQdW5fcjRZLTlwU0thQzNqOXY1UWJjUG1adkk?oc=5",
+   "source": "鉅亨網",
+   "publishedAt": "2026-12-22T14:53:59+08:00",
    "lang": "zh",
    "topic": "chips",
    "outlets": [
-    "UDN",
-    "udn",
-    "TechNews 科技新報"
+    "鉅亨網",
+    "Yahoo股市"
    ],
-   "people": []
+   "people": [
+    "huang"
+   ]
   },
   {
    "id": "7012d6ee10",
@@ -2171,16 +2068,16 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "8e052640fa",
-   "title": "輝達國安爭議延燒美參院通過新法加強對中出口管制",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBYdE43TnB0RHQzUThQeGdWTmJ0cVV6TXAtYnlxWWdQVDBPZVNFNlQ0akZzZDB2aG1ybzBTNnJVVDFMZHJXQ1IwVGNEejJJaVpxUnRr?oc=5",
+   "id": "b257d03d8e",
+   "title": "WSJ：輝達繞道大賺中國算力商機",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA1aE9TYXdmaG45TjIyWWZRV3p2S0U2a2RPQVNuWXktWGlfMUxsbWZ6ZXk4WTdrNHJKampJUi1zLWE5Q2R6S3l5UFFMb1JXeDFrOXNB?oc=5",
    "source": "udn",
-   "publishedAt": "2026-12-22T15:19:44+08:00",
+   "publishedAt": "2026-12-22T14:28:00+08:00",
    "lang": "zh",
    "topic": "chips",
    "outlets": [
     "udn",
-    "DW.com"
+    "TechNews 科技新報"
    ],
    "people": []
   },
@@ -2199,6 +2096,42 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
+   "id": "25b170eddc",
+   "title": "AI Chip Curbs Passed by Congress in Wake of Nvidia Scandal",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQWZ1c2g4M1huaEFLQUlTNXFlZHFCQ245RzRQeWpUN19VanV6LUZPOXNrak9OTjVoaGJ3Uy1IWVFvaTNmTlpwOTFQcWVOSjh6UEM2dWhGWGJQRUNqbERaOFNyak1rWUdIN0EyUC1NcDV3aldJYl9Sd1A1bzBDUnRCOXNmTEtxNnQ5MGRYUnBpX0VnMTRfZmNjbmFHb2VlQWpueWZHclFPOWZPYWJvTnBFREx6QQ?oc=5",
+   "source": "Bloomberg.com",
+   "publishedAt": "2026-12-22T13:27:00+08:00",
+   "lang": "en",
+   "topic": "chips",
+   "outlets": [
+    "Bloomberg.com",
+    "BBC",
+    "Yahoo",
+    "Silicon UK",
+    "NOTUS"
+   ],
+   "people": [],
+   "titleZh": "國會在輝達醜聞後通過人工智慧晶片限制"
+  },
+  {
+   "id": "5b797b81db",
+   "title": "Oracle joins White House's AI workforce hub",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zLW92b3F6cnlWMVRlX3ZDUGgwUFZPSGhLZjZSX0lya1luRWRsSmwtTEVQaEswZFNTT2lWeHVrdVRLS3lhaWJJSlp3VGlRNjN3Wi1rTw?oc=5",
+   "source": "AzerNews",
+   "publishedAt": "2026-12-22T13:00:00+08:00",
+   "lang": "en",
+   "topic": "policy",
+   "outlets": [
+    "AzerNews",
+    "Today.Az",
+    "Blockonomi",
+    "Seeking Alpha",
+    "TradingView"
+   ],
+   "people": [],
+   "titleZh": "甲骨文加入白宮的人工智慧勞動力中心"
+  },
+  {
    "id": "a8bf0f4a92",
    "title": "Claude 假期用量加倍到 1 月 4 日，原訂閱者多一次限額重置，12 月 25 日下午前要用掉",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB4OUtyZFRJVGduSElibkhRbnBKVGlRWklpcDRLeEg4UWE4Ry1nT0p6MVExQ1Y0MXl4YlN5M1RTc2FkVmI0WVBfdTNuMFNkc2RCQkNYcUhsUEF2QTZGTDBIOVlTUVcwYTdOQ2poRmxVWlBsYjF2RXc?oc=5",
@@ -2213,21 +2146,6 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "e16c4953c7",
-   "title": "黃仁勳專訪坦承個人過錯 強調輝達將強化供應鏈監管",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBEUVp0bWdSU2xkMlhIejVxQ1pSNXJyLXZDLWdmbzA0X19XTVV0Y2Z3X1ZmZzVqOENkSFRzRHIzNVpmU0Jhd1ZleG1jMlo5Y2xHSlFZ?oc=5",
-   "source": "中天新聞網",
-   "publishedAt": "2026-12-22T20:14:07+08:00",
-   "lang": "zh",
-   "topic": "chips",
-   "outlets": [
-    "中天新聞網"
-   ],
-   "people": [
-    "huang"
-   ]
-  },
-  {
    "id": "fc2091eb65",
    "title": "聖誕行情開跑！AI信心帶動美股多收高 晶片管制通過費半獨黑",
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQalAxMHRrT0dtdnNwclNqbDlFQ19oaUUxS1MwSDF5ekhBMzByVnFEWjFHOHROUGpvNWg0NGJ2Y1lOUzB1ZGJrZWN0V3lHemd1V1ZhTHhRcC1WMWZ5NzhEMFNLUTQ5NU1fdlhSWEhROFE1NlRaMFR2R25tSUY2N1I0OWNfaw?oc=5",
@@ -2238,6 +2156,20 @@ window.DAILY_BRIEF = {
    "outlets": [
     "LINE TODAY",
     "民視財經網"
+   ],
+   "people": []
+  },
+  {
+   "id": "131fbca4db",
+   "title": "〈貴金屬盤後〉美債殖利率突破5% 金價觸近三周低點",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4wanRGYnJiX0duUWttdmp3eXFtdlB1cjNYSjNkaU5sQWViak9aM1phQVYwOWlfdnNjWmFWMFk3djkwelZGVnpMdE5HVzZUTnM?oc=5",
+   "source": "鉅亨網",
+   "publishedAt": "2026-12-22T06:20:24+08:00",
+   "lang": "zh",
+   "topic": "macro",
+   "outlets": [
+    "鉅亨網",
+    "TradingView"
    ],
    "people": []
   },
@@ -2286,17 +2218,82 @@ window.DAILY_BRIEF = {
    ]
   },
   {
-   "id": "9bfc7f0ad1",
-   "title": "金價失守3600美元！今年重挫逾15% 恐創13年來最慘",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5VQVA1RHlybGR6RXJ4YTFaWVdrckNZN3hFUXc0WjdTT2VpNkRRWkc0TXhoOHc3dFcyMzRVV0c3TjF6ZmhFSF9TTXV2SQ?oc=5",
-   "source": "三立新聞",
-   "publishedAt": "2026-12-22T20:47:13+08:00",
-   "lang": "zh",
-   "topic": "macro",
+   "id": "6baba39649",
+   "title": "US: House Approves Restrictions on Chip Exports",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQX3UyQXd0cm5oSm1kSUstUkpxSkRIMm8yUGZhZXFrUFpIVGlxekxwMjVhdWcxSktXRVl4QUQybTBkNkdkdUE5U3V0Y0U4Z0MxeGFMQXo3UXV0ZGJvUDhiNmg5d2FFbWtMSERJXy0zZW5vS3BwbW9pMGEtWVBzWW5xV1c4MnFMUQ?oc=5",
+   "source": "Tempo.co English",
+   "publishedAt": "2026-12-22T09:21:35+08:00",
+   "lang": "en",
+   "topic": "policy",
    "outlets": [
-    "三立新聞"
+    "Tempo.co English",
+    "Semafor"
    ],
-   "people": []
+   "people": [],
+   "titleZh": "美國：眾議院批准晶片出口限制"
+  },
+  {
+   "id": "7f2dfad733",
+   "title": "Trump Humiliated in Rare Unanimous Smackdown by Congress",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPY3F4enZ2TXFsSFVGQlJJcGhJT2RmVHRuNFFZU2k3dUtaeGFTU1hqcnR0cEhaUExNZTBQbzI2dThrbkF1WUh4by1NdUdacnM3NUlEa2xFWVNtRlFXdFpCZTNIZ19iTGd2UHMyV0JGZGlVZHJHemR6SmRPOXU5TkVrTXZWT2VMaUQwNXJqZ0k5b2dMYjUzUktFQlFB?oc=5",
+   "source": "The Daily Beast",
+   "publishedAt": "2026-12-22T20:46:00+08:00",
+   "lang": "en",
+   "topic": "policy",
+   "outlets": [
+    "The Daily Beast"
+   ],
+   "people": [
+    "trump"
+   ],
+   "titleZh": "川普在國會罕見的全票否決中受辱"
+  },
+  {
+   "id": "1a400e8b55",
+   "title": "Trump shares new pictures of White House ballroom building as he's slammed over 'AI slop'",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORFpiRUJvTnFHbkI4QTh0MEFyTGkxRldpeXI1RjFKTUtaSldlR3d4OEhqQkJ1OVdtZEI2aE5KMVFyMzZVNmdkWVpWYUlqV1BFM1U4ekJmdWhldDI5T2FqLTFibFg5c1hTbUFxQ2JfeXBZcVBrMHg3XzU4Y3RacU96ZFp5SQ?oc=5",
+   "source": "AOL.com",
+   "publishedAt": "2026-12-22T19:26:57+08:00",
+   "lang": "en",
+   "topic": "policy",
+   "outlets": [
+    "AOL.com"
+   ],
+   "people": [
+    "trump"
+   ],
+   "titleZh": "川普分享白宮宴會廳建設的新照片，因「AI劣質內容」遭到猛烈抨擊"
+  },
+  {
+   "id": "eaf1a5c7b6",
+   "title": "House Votes 331-0 to Restrict Chip Exports After Nvidia Scandal",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQVVuMGVFamxjaU1QYVFZMEZLdDdKcU1iNVhGeE1CMWlkLWI0cFVhRUh6MTZ0Y3NfdWpaSlVnU1BzRDY0TzhDS192d1BZQ0kyRGxnNXNRTnpzWWp4bDRwenRrcUI1cGU3b1lWQXBWSVl3QWkta1k1ZGtmWmwtM2FsOG5FVTlUTDh4bnhoRHBBaVZLTHktNTJ0RFR6T3dqaUdKV0hQaGNMQk45aFhyNG5RMUZR?oc=5",
+   "source": "WSJ",
+   "publishedAt": "2026-12-22T06:44:00+08:00",
+   "lang": "en",
+   "topic": "policy",
+   "outlets": [
+    "WSJ",
+    "The Times"
+   ],
+   "people": [],
+   "titleZh": "輝達醜聞後 眾議院以331比0投票限制晶片出口"
+  },
+  {
+   "id": "a24805d21f",
+   "title": "Congress Sends China AI Chip Crackdown to Trump After 331-0 Vote, Raising Stakes for Samsung and SK Hynix",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYkdUdDZWUUw3d1B0akduQV9vb0dJS3JkSUVEY3pJdnhMUWc2U1NHRk1EbWZHaElfamZnbGFYNlVWNXdlbzdFcGllOEhZNWJ3S3dWNFYxQ0ozVlNFSnJqSEduUjBkclBMRW1yRGpSN2lYU2tZVG9ydUFHaVF5TGF0S0NjX0t0ZjZJMmc?oc=5",
+   "source": "International Business Times Australia",
+   "publishedAt": "2026-12-22T11:00:56+08:00",
+   "lang": "en",
+   "topic": "policy",
+   "outlets": [
+    "International Business Times Australia"
+   ],
+   "people": [
+    "trump"
+   ],
+   "titleZh": "國會以331比0投票將對中國人工智慧晶片打擊措施送交川普，提高三星與SK海力士的利害關係"
   },
   {
    "id": "fafd69e960",
@@ -2334,7 +2331,7 @@ window.DAILY_BRIEF = {
   "image": "assets/hero-intel-cover.jpg"
  },
  "health": {
-  "feedsOk": 71,
+  "feedsOk": 66,
   "feedsTotal": 71
  }
 };
