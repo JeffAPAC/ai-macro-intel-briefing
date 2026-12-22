@@ -58,7 +58,8 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
         "night": {"from": start.isoformat(), "to": end.isoformat(),
                   "us": compose.us_session(now, market.confirmed(board["quotes"]))},
         "headline": title, "headlineUrl": title_url,
-        "brief": compose.thirty_seconds(board, voices, stories, now, markets["us10yWarning"]),
+        "summary": compose.summary(board, voices, stories, now, markets["us10yWarning"]),
+        "brief": compose.thirty_seconds(board, voices, now, markets["us10yWarning"]),
         "watch": "", "writtenBy": "rules",
         "groups": people["groups"], "topics": feeds["topics"],
         "market": board, "voices": voices, "stories": stories,
@@ -69,7 +70,7 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     print("[3/3] Summary")
     written = compose.synthesize(board, voices, stories, api_key) if api_key else None
     if written:
-        day.update(headline=written["headline"], headlineUrl="", brief=written["brief"], watch=written["watch"], writtenBy=written["model"])
+        day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=written["brief"], watch=written["watch"], writtenBy=written["model"])
         for voice in voices:
             if voice["items"] and voice["id"] in written["voices"]:
                 voice["note"] = written["voices"][voice["id"]]

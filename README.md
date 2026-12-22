@@ -2,15 +2,15 @@
 
 **一覺醒來，昨晚的大事一次看完。**
 
-川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，30 秒看完重點，想深入再往下讀。
+川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，先看一段總結，想深入再往下讀。
 
 ### [打開今天的晨報](https://jeffapac.github.io/ai-macro-intel-briefing/)　·　[RSS 訂閱](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml)　·　[English](README.en.md)
 
-[![晨報首頁：左邊是今天的標題，右邊是 30 秒重點，下方是昨晚的時間軸](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
+[![晨報首頁：今天的標題，下面是昨晚總結，下方是昨晚的時間軸](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
 ## 每天早上你會看到
 
-- **30 秒看完**：美股、台積電 ADR 換算台股價、利率與匯率、誰說話了、另一則大新聞，各一行。
+- **昨晚總結**：最上面一段話，睡醒看這段就夠。旁邊附美股、台積電 ADR 換算台股價、利率與匯率、誰說話了。
 - **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
 - **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
 - **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
@@ -51,9 +51,14 @@
 
 分享用的網址和預覽圖寫在 `index.html` 開頭，記得換成你的。
 
-### 選用：讓 AI 幫你寫重點
+### 建議：讓 AI 寫總結
 
-沒有金鑰時，重點由固定規則產生，英文新聞保留原文。在 **Settings → Secrets and variables → Actions** 加入 `GEMINI_API_KEY` 之後，Gemini 會改寫 30 秒重點、替每位人物寫一句話，並把英文標題翻成中文。它只拿得到標題和報價；如果呼叫失敗，會自動退回規則版。
+沒有金鑰時，總結由程式照固定規則寫，只列事實，不會解釋原因，英文新聞也保留原文。加上免費的 Gemini 金鑰之後，總結會說明昨晚發生什麼、為什麼重要，並把英文標題翻成中文。
+
+1. 到 [Google AI Studio](https://aistudio.google.com/apikey) 建立金鑰。
+2. 在你的 repo 開 **Settings → Secrets and variables → Actions → New repository secret**，名稱填 `GEMINI_API_KEY`，值貼上金鑰。
+
+它只拿得到標題和報價。如果呼叫失敗，會自動退回規則版。
 
 ## 它怎麼運作
 

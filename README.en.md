@@ -6,11 +6,11 @@ Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Stre
 
 ### [Open today's brief](https://jeffapac.github.io/ai-macro-intel-briefing/) · [RSS](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml) · [中文說明](README.md)
 
-[![The daily page: headline on the left, five-line summary on the right, a timeline of the night below](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
+[![The daily page: headline on the left, key numbers on the right, a timeline of the night below](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
 ## What is on the page
 
-- **Thirty seconds:** US stocks, the TSMC ADR converted to its Taipei price, rates and currencies, who spoke, and the second-biggest story. The biggest one is the page headline.
+- **Last night in one paragraph:** read this and you are caught up. Beside it are US stocks, the TSMC ADR converted to its Taipei price, rates and currencies, and who spoke.
 - **While you slept:** a timeline from 6 p.m. to 8 a.m. Taiwan time, with US trading hours marked.
 - **Who spoke:** 28 people who move markets, from Trump, Musk, and Huang to Nadella, Altman, Warsh, and C.C. Wei. The page separates original posts, statements, and general coverage.
 - **Markets:** 20 quotes with one-month trends.
@@ -29,7 +29,7 @@ You need no server, packages, or API key.
 
 Change who and what you follow in [`config/people.json`](config/people.json), [`config/markets.json`](config/markets.json), and [`config/feeds.json`](config/feeds.json). Update the share links at the top of `index.html` too.
 
-Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and translates English headlines. Without it, fixed rules write the summary.
+Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and translates English headlines. Without it, fixed rules write a summary that lists facts but not reasons.
 
 ## Limits
 

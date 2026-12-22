@@ -44,7 +44,7 @@ class MarketTests(unittest.TestCase):
 
     def test_kept_values_are_shown_but_never_interpreted(self):
         board = {"quotes": [quote("^TNX", 5.2, status="cached"), quote("^GSPC", name="標普 500")]}
-        text = json.dumps(compose.thirty_seconds(board, [], [], NOW, 4.75), ensure_ascii=False)
+        text = json.dumps(compose.thirty_seconds(board, [], NOW, 4.75), ensure_ascii=False)
         self.assertNotIn("警戒線", text)
         self.assertIn("標普 500 漲 1.00%", text)
 
@@ -116,38 +116,49 @@ class ComposeTests(unittest.TestCase):
 
     def test_holiday_is_named(self):
         board = {"quotes": [quote("^GSPC", as_of=OLD)]}
-        self.assertIn("昨夜沒有交易，12/18 收盤", compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"])
+        self.assertIn("昨夜沒有交易，12/18 收盤", compose.thirty_seconds(board, [], NOW, 4.75)[0]["text"])
 
     def test_one_failed_index_is_not_a_holiday(self):
         board = {"quotes": [quote("^GSPC", status="cached"), quote("^IXIC", name="那斯達克")]}
-        self.assertEqual(compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"], "那斯達克漲 1.00%。")
+        self.assertEqual(compose.thirty_seconds(board, [], NOW, 4.75)[0]["text"], "那斯達克漲 1.00%。")
 
     def test_summary_quotes_the_chinese_statement(self):
         items = [{**item("English post", lang="en"), "kind": "primary"}, {**item("川普宣布加稅"), "kind": "statement"}]
         voices = [{"id": "trump", "name": "川普", "mentions": 2, "items": items}]
-        self.assertEqual(compose.thirty_seconds({"quotes": []}, voices, [], NOW, 4.75)[0]["text"], "川普。川普宣布加稅")
+        self.assertEqual(compose.thirty_seconds({"quotes": []}, voices, NOW, 4.75)[0]["text"], "川普。川普宣布加稅")
 
     def test_us_hours_in_taiwan_time(self):
         session = compose.us_session(NOW, {"^GSPC": quote("^GSPC")})
         self.assertEqual((session["open"][11:16], session["close"][11:16]), ("22:30", "05:00"))
 
-    def test_headline_is_the_biggest_story_and_the_next_line_is_a_different_one(self):
+    def test_leads_are_the_biggest_stories_about_different_things(self):
         def story(title, outlets):
             return {**item(title), "topic": "ai", "outlets": list(range(outlets)), "people": []}
         stories = [story("國會通過晶片出口管制法案", 9), story("晶片出口管制法案國會通過", 5), story("日銀升息一碼", 3)]
         board = {"quotes": []}
         self.assertEqual(compose.headline(board, stories)[0], "國會通過晶片出口管制法案")
-        self.assertIn("日銀升息一碼", compose.thirty_seconds(board, [], stories, NOW, 4.75)[0]["text"])
+        self.assertEqual([s["title"] for s in compose.lead_stories(stories)], ["國會通過晶片出口管制法案", "日銀升息一碼"])
         self.assertEqual(compose.headline({"quotes": [quote("^IXIC", name="那斯達克")]}, [story("小新聞", 1)])[0], "那斯達克漲 1.00%")
 
+    def test_summary_does_not_repeat_the_headline(self):
+        board = {"quotes": [quote("^GSPC"), quote("^IXIC"), quote("^SOX", day=-1.0), {**quote("^TNX", 5.01, 0.03), "priceDisplay": "5.01%"}]}
+        stories = [{**item(t), "topic": "ai", "outlets": ["a"], "people": []} for t in ("國會通過晶片法案", "日銀升息一碼")]
+        voices = [{"id": "x", "name": "黃仁勳", "mentions": 1, "items": [{**item("黃仁勳致歉"), "kind": "statement"}]}]
+        self.assertEqual(compose.summary(board, voices, stories, NOW, 4.75),
+                         "美股昨夜漲多跌少，美債 10 年殖利率升到 5.01%，高於警戒線。\n"
+                         "最多媒體報導的是：國會通過晶片法案；日銀升息一碼。\n黃仁勳有公開發言。")
+        stories[0]["outlets"] = ["a", "b", "c"]
+        self.assertIn("除了上面這則頭條，還要知道：日銀升息一碼。", compose.summary(board, voices, stories, NOW, 4.75))
+        self.assertEqual(compose.summary({"quotes": []}, [], [], NOW, 4.75), "")
+
     def test_malformed_model_output_is_rejected(self):
-        for raw in (None, [], {"headline": 1}, {"headline": "x", "brief": "y"}):
+        for raw in (None, [], {"headline": 1}, {"headline": "x", "summary": "s", "brief": "y"}, {"headline": "x", "brief": [{"label": "a", "text": "b"}]}):
             self.assertIsNone(compose.validate_synthesis(raw))
 
 
 class PublishTests(unittest.TestCase):
     def day(self, quotes):
-        return {"date": "2026-12-22", "generatedAt": NOW.isoformat(), "headline": "a & b", "watch": "",
+        return {"date": "2026-12-22", "generatedAt": NOW.isoformat(), "headline": "a & b", "summary": "s", "watch": "",
                 "brief": [{"label": "美股", "text": "<漲>"}], "voices": [], "stories": [], "market": {"quotes": quotes}}
 
     def test_rerun_never_replaces_a_newer_value(self):

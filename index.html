@@ -40,14 +40,18 @@
     </nav>
   </header>
 
-  <main>
+  <!-- The old page linked to #live-pulse. -->
+  <main id="live-pulse">
     <section class="lead wrap" aria-labelledby="headline">
       <div>
         <p class="stamp" id="stamp"></p>
         <h1 id="headline">讀取今天的晨報…</h1>
+        <h2 class="sum-label">昨晚總結</h2>
+        <p class="summary" id="summary"></p>
+        <p class="by" id="by" hidden></p>
         <p class="stale" id="stale" hidden></p>
       </div>
-      <dl class="brief" id="brief" aria-label="30 秒看完"></dl>
+      <dl class="brief" id="brief" aria-label="數字與發言"></dl>
     </section>
 
     <section class="night" aria-labelledby="night-title">
