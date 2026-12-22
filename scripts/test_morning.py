@@ -28,7 +28,8 @@ class MarketTests(unittest.TestCase):
     def test_newer_source_time_wins(self):
         self.assertEqual(market.merge_quote(quote("X", 2), quote("X", 1, as_of=OLD))["price"], 2)
         kept = market.merge_quote(quote("X", 2, as_of=OLD), quote("X", 1))
-        self.assertEqual((kept["price"], kept["status"]), (1, "cached"))
+        self.assertEqual((kept["price"], kept["status"]), (1, "unchanged"))
+        self.assertEqual(market.merge_quote(None, quote("X", 1))["status"], "cached")
 
     def test_same_instant_in_another_zone_is_unchanged(self):
         merged = market.merge_quote(quote("X", 6, as_of="2026-12-19T05:00:00+08:00"), quote("X", 5, as_of=OLD))
