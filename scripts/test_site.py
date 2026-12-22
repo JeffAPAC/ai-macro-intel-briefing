@@ -34,8 +34,8 @@ class SiteTests(unittest.TestCase):
                     broken.append(f"{page.relative_to(self.out)} -> {target}")
         self.assertEqual(broken, [])
 
-    def test_no_page_keeps_the_old_address(self):
-        kept = [str(p.relative_to(self.out)) for p in self.out.rglob("*") if p.suffix in build_site.TEXT and "jeffapac.github.io" in p.read_text(encoding="utf-8")]
+    def test_no_page_keeps_the_default_address(self):
+        kept = [str(p.relative_to(self.out)) for p in self.out.rglob("*") if p.suffix in build_site.TEXT and "https://wakebriefing.com" in p.read_text(encoding="utf-8")]
         self.assertEqual(kept, [])
 
     def test_raw_housing_data_is_not_published(self):

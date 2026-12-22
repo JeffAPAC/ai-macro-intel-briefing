@@ -1,6 +1,6 @@
 # 台灣房價真相
 
-**[開啟網站](https://jeffapac.github.io/ai-macro-intel-briefing/house/)**
+**[開啟網站](https://wakebriefing.com/house/)**
 
 「醒來就知道」網站的房市部分。以下指令都在 `house/` 目錄裡執行。
 

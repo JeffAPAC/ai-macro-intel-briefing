@@ -29,9 +29,9 @@ Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest
 - Feed text is untrusted: insert it with text nodes, and link only to http(s).
 - Everything a reader sees is in traditional Chinese, including what people said. The original stays below the translation.
 - Times are Taiwan time with an explicit offset.
-- Links between pages are relative, so the site works both under a subpath and at a domain root. Full addresses in source files start with the github.io address; the build replaces it.
+- Links between pages are relative, so the site works both under a subpath and at a domain root. Full addresses in source files start with https://wakebriefing.com/; the build replaces it in forks.
 - Run `python3 -m unittest discover -s scripts` and `python3 -m unittest discover -s house/scripts` before you commit.
 
 ## Live
-- Site: https://jeffapac.github.io/ai-macro-intel-briefing/
+- Site: https://wakebriefing.com/
 - Workflows: `daily-briefing.yml` (brief), `house-prices.yml` (housing), `deploy.yml` (publishes both)

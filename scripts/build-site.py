@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble the published site in _site/: the brief at the root, the housing site under /house/.
 
-    python3 scripts/build-site.py                             addresses stay at this repo's github.io page
-    python3 scripts/build-site.py --url https://example.com/  rewrite every address for a custom domain
+    python3 scripts/build-site.py                             keep the default address
+    python3 scripts/build-site.py --url https://example.com/  rewrite every address
 
 The deploy workflow passes the address GitHub Pages reports, so changing the domain needs no code change.
 """
