@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台灣房價真相｜預售屋實價登錄查詢、預算找房、建案排行</title>
+  <meta name="description" content="輸入預算，看全台哪些行政區買得到。用內政部實價登錄拆解預售屋真實漲幅、熱銷建案排行、四樓與高樓層價差，資料每日自動更新。">
+  <link rel="canonical" href="https://jeffapac.github.io/tw-presale-tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="台灣房價真相">
+  <meta property="og:title" content="台灣房價真相｜你的預算，買得到哪裡？">
+  <meta property="og:description" content="用全台實價登錄，查各區行情、建案排行，看懂房價到底漲多少。">
+  <meta property="og:url" content="https://jeffapac.github.io/tw-presale-tracker/">
+  <meta property="og:image" content="https://jeffapac.github.io/tw-presale-tracker/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=20261222">
+  <script src="vendor/chart-4.4.4.umd.js" defer></script>
+  <script src="share.js?v=20261222" defer></script>
+  <script src="research.js?v=20261222" defer></script>
+  <script src="explore.js?v=20261222" defer></script>
+  <script src="app.js?v=20261222" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="brand-name" href="#overview">台灣房價真相</a>
+      <span class="sub">用實價登錄，把行情講清楚</span>
+      <span class="updated" id="updated"></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="主選單">
+      <a href="#overview" data-view="overview">首頁</a>
+      <a href="#budget" data-view="budget">預算找房</a>
+      <a href="#rank" data-view="rank">建案排行</a>
+      <a href="area/index.html">各區房價</a>
+      <a href="insight/index.html">買房真相</a>
+      <a href="#market" data-view="market">縣市走勢</a>
+      <a href="#rates" data-view="rates">利率・政策</a>
+      <a href="#research" data-view="research">解約潮專題</a>
+      <a href="#nangang" data-view="nangang">南港</a>
+      <a href="#project" data-view="project">中研硯</a>
+      <a href="#news" data-view="news">新聞</a>
+      <a href="#reports" data-view="reports">日週月報</a>
+      <a href="#method" data-view="method">分析方法</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 總覽 ================= -->
+  <section class="view active" id="view-overview">
+    <div class="hero home-hero">
+      <div>
+        <h1 id="hm-title">台灣房價到底漲了多少？</h1>
+        <p class="hm-lead" id="hm-lead">用全台實價登錄，查各區行情、比較建案，算出你的預算買得到哪裡。</p>
+        <div class="hm-cta">
+          <a class="btn light" href="insight/price-truth.html">看完整拆解</a>
+          <button type="button" class="btn outline" id="hm-share" data-share="台灣房價到底漲了多少？">分享</button>
+        </div>
+      </div>
+      <div class="hm-fig" id="hm-fig"></div>
+    </div>
+
+    <div class="search-card">
+      <label for="hm-q">查你家附近的行情</label>
+      <div class="search">
+        <input type="text" id="hm-q" placeholder="輸入行政區或建案，例如：板橋" autocomplete="off">
+        <div class="results" id="hm-results" hidden></div>
+      </div>
+      <p class="note" id="hm-latest"></p>
+    </div>
+
+    <a class="budget-cta" href="#budget">
+      <div><strong>你的預算，買得到哪裡？</strong><p>輸入總價，或用自備款和月付金反推，立刻列出全台買得到的行政區。</p></div>
+      <span class="btn">開始試算</span>
+    </a>
+
+    <h2 class="sec">買房真相</h2>
+    <div class="ins-grid" id="hm-insights"></div>
+
+    <div class="row between sec-row">
+      <h2 class="sec">哪裡在漲，哪裡在跌</h2>
+      <div class="seg" id="hm-mv-kind"><button data-v="u">中古大樓</button><button data-v="p">預售屋</button></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>漲最多</h3><div id="hm-up"></div></div>
+      <div class="card"><h3>跌最多</h3><div id="hm-down"></div></div>
+    </div>
+    <p class="note" id="hm-mv-note"></p>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>最近 90 天賣最多的預售案</h3>
+        <ol class="hot" id="hm-hot"></ol>
+        <p><a href="#rank">看完整建案排行</a></p>
+      </div>
+      <div class="card">
+        <h3>最新房市新聞</h3>
+        <div class="news-list" id="ov-news"></div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card" id="thermo-nat"></div>
+      <div class="card" id="thermo-ng"></div>
+    </div>
+
+    <div class="grid g2 mt">
+      <a class="res-teaser" href="#research">
+        <div><strong>預售屋解約潮：誰在解約、為什麼</strong><p>區域分布、成因與央行鬆綁後的交屋考驗，附 88 篇來源。</p></div>
+      </a>
+      <a class="res-teaser" href="#project">
+        <div><strong>單一建案怎麼看？以中研硯為例</strong><p id="hm-project">逐戶銷控表、樓層價差、鑑價壓力試算。</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 預算找房 ================= -->
+  <section class="view" id="view-budget">
+    <h2 class="title">預算找房</h2>
+    <p class="lede">依近 12 個月實價登錄總價，估算每個行政區有多少成交在你的預算內。</p>
+    <div class="card bg-form">
+      <div class="bg-main">
+        <label for="bg-num">總價預算</label>
+        <div class="bg-num"><input type="number" id="bg-num" min="100" max="30000" step="50" inputmode="numeric"><span>萬元</span></div>
+        <input type="range" id="bg-range" min="300" max="6000" step="50" aria-label="總價預算">
+      </div>
+      <div class="row">
+        <div class="seg" id="bg-kind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
+        <div class="seg" id="bg-rooms"><button data-v="1">1 房</button><button data-v="2">2 房</button><button data-v="3">3 房</button><button data-v="4">4 房以上</button></div>
+        <select id="bg-city" aria-label="縣市"></select>
+      </div>
+      <details>
+        <summary>不知道預算？用自備款和月付金反推</summary>
+        <div class="calc mt">
+          <label>自備款（萬）<input type="number" id="bg-down" value="400" min="0" inputmode="numeric"></label>
+          <label>每月可負擔（元）<input type="number" id="bg-pay" value="50000" min="0" step="1000" inputmode="numeric"></label>
+          <label>房貸利率（%）<input type="number" id="bg-rate" step="0.01" min="0.1"></label>
+          <label>貸款成數（%）<input type="number" id="bg-ltv" value="80" min="10" max="90"></label>
+        </div>
+        <p><button type="button" class="btn" id="bg-calc">算出總價</button></p>
+        <p class="note" id="bg-calc-out" role="status">以 30 年本息平均攤還計算，無寬限期。實際成數與利率以銀行核定為準。</p>
+      </details>
+    </div>
+    <div class="bg-result">
+      <h3 id="bg-head" aria-live="polite"></h3>
+      <p id="bg-best"></p>
+      <button type="button" class="btn" id="bg-share" data-share="">分享我的結果</button>
+    </div>
+    <div class="grid g2 mt align-start">
+      <div class="card"><h3>買得到 <small>一半以上成交在預算內，單價高的在前</small></h3><div class="fits" id="bg-ok"></div></div>
+      <div class="card"><h3>要多看幾間 <small>一到五成成交在預算內</small></h3><div class="fits" id="bg-near"></div></div>
+    </div>
+    <p><button type="button" class="btn ghost" id="bg-more">顯示全部</button></p>
+    <p class="note">比例由成交總價分位數推估，總價含車位時一併計入。同房型成交不足 10 筆的行政區不列入。長條代表預算內成交的比例。</p>
+  </section>
+
+  <!-- ================= 建案排行 ================= -->
+  <section class="view" id="view-rank">
+    <h2 class="title">建案排行</h2>
+    <p class="lede">全台近一年成交 5 筆以上的預售大樓與華廈。</p>
+    <div class="card">
+      <div class="row">
+        <div class="seg wrap" id="rk-sort"><button data-v="hot">近 90 天熱銷</button><button data-v="year">近一年熱銷</button><button data-v="high">單價最高</button><button data-v="cheap">總價最低</button><button data-v="up">同案漲最多</button><button data-v="down">同案跌最多</button></div>
+      </div>
+      <div class="row mt">
+        <select id="rk-city" aria-label="縣市"></select>
+        <input type="text" id="rk-q" placeholder="建案或行政區" aria-label="搜尋建案或行政區">
+        <button type="button" class="btn ghost" id="rk-share" data-share="">分享排行</button>
+      </div>
+      <p class="note" id="rk-count" aria-live="polite"></p>
+      <div class="tbl-wrap"><table id="rk-table"></table></div>
+      <p class="note">近 90 天由資料中最新成交日往回算。常見區間為第 10 到第 90 百分位。同案年變動只比同一棟，前後兩年各需 5 筆以上，仍會受樓層與戶別影響。□ 為開放資料無法顯示的罕用字。</p>
+    </div>
+    <div class="card mt">
+      <div class="row between">
+        <h3>行政區漲跌 <small>點欄位可排序</small></h3>
+        <div class="seg" id="rk-tkind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
+      </div>
+      <div class="tbl-wrap"><table id="rk-towns"></table></div>
+      <p class="note">預售的中位數變動和同建案變動差很多時，通常是新案把行情拉高或拉低。同建案變動需至少 3 案可比較。</p>
+    </div>
+  </section>
+
+  <!-- ================= 中研硯 ================= -->
+  <section class="view" id="view-project">
+    <div class="alerts" id="ov-alerts"></div>
+    <h2 class="title" id="pj-title">中研硯</h2>
+    <p class="lede" id="pj-lede"></p>
+    <div class="grid g4" id="pj-kpis"></div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>南港外圍同級預售案對標 <small>排除車站核心蛋黃案，只看外圍同級＋跨溪新北橫科參考</small></h3>
+      </div>
+      <div class="tbl-wrap mt"><table id="pj-outer-peers"></table></div>
+      <p class="note">南港車站／經貿核心案（如南港之星 163.8 萬、衡岄 143.6 萬）與中研院外圍屬不同產品層級；上表專注比較南港外圍同級案與一橋之隔的新北橫科門牌價差。</p>
+    </div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>立體銷控矩陣表 <small>仿 591／樂居棟別 × 樓層實登總覽（扣除車位）</small></h3>
+        <span class="note" style="margin:0" id="pj-matrix-sub"></span>
+      </div>
+      <div class="matrix-wrap mt" id="pj-matrix"></div>
+      <div class="matrix-legend">
+        <span><i style="background:hsl(184 45% 92%)"></i>相對低價</span>
+        <span><i style="background:hsl(34 75% 90%)"></i>中位區間</span>
+        <span><i style="background:hsl(14 75% 88%)"></i>相對高價</span>
+        <span><i style="background:var(--bad-bg);border:1px solid hsl(356 60% 78%)"></i>解約</span>
+        <span><i style="background:hsl(38 25% 95%);border:1px dashed var(--line)"></i>尚未揭露實登</span>
+      </div>
+    </div>
+
+    <div class="grid g3 mt align-start">
+      <div class="card span2">
+        <h3>每筆成交單價 vs 南港外圍預售行情 <small>萬/坪（扣車位）</small></h3>
+        <div class="chart-box tall"><canvas id="pj-scatter"></canvas></div>
+        <p class="note">圓點為中研硯每筆實登成交（×為解約）；實線為南港外圍預售月中位數（已排除車站核心大案），虛線為南港中段預售參考線。</p>
+      </div>
+      <div class="card">
+        <h3>健康檢查</h3>
+        <div class="signals" id="pj-signals"></div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>樓層價差 <small>各樓層成交單價中位數</small></h3>
+        <div class="chart-box short"><canvas id="pj-floor"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <h3>行情比較 <small>近 12 月中位數</small></h3>
+          <div class="seg" id="pj-cmp-mode"><button data-v="gross" class="on">權狀單價</button><button data-v="real">室內實坪單價</button></div>
+        </div>
+        <div class="chart-box short"><canvas id="pj-compare"></canvas></div>
+        <p class="note" id="pj-cmp-note"></p>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h3>我的戶別試算 <small>資料只存在你自己的瀏覽器，不會上傳</small></h3>
+      <div class="calc">
+        <label>房屋成交總價（萬，不含車位）<input type="number" id="c-price" step="1"></label>
+        <label>權狀坪數（扣車位）<input type="number" id="c-area" step="0.01"></label>
+        <label>車位價（萬）<input type="number" id="c-park" step="1"></label>
+        <label>貸款成數（%）<input type="number" id="c-ltv" value="75" step="1"></label>
+        <label>貸款年期<input type="number" id="c-years" value="30" step="1"></label>
+        <label>房貸利率（%）<input type="number" id="c-rate" step="0.001"></label>
+      </div>
+      <div class="calc-out" id="calc-out"></div>
+      <p class="note">估計市值 = 坪數 × 本案參考價 + 車位價；租金估算依南港／中研院周邊實登租賃單價推估；鑑價風險依周邊新成屋行情估算。</p>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>格局統計</h3>
+        <div class="tbl-wrap"><table id="pj-rooms"></table></div>
+      </div>
+      <div class="card">
+        <h3>建案資訊</h3>
+        <div id="pj-info"></div>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h3>逐戶實價登錄明細 <small>點欄位標題可排序</small></h3>
+      <div class="tbl-wrap"><table id="pj-records"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= 南港 ================= -->
+  <section class="view" id="view-nangang">
+    <h2 class="title">南港區分層與外圍預售</h2>
+    <p class="lede">南港車站／經貿園區與中研院外圍價差逾三成，本站將南港拆分為「南港外圍」「中段・重陽」「核心蛋黃」三層獨立追蹤，避免外圍被核心大案拉偏。</p>
+
+    <div class="callout" id="ng-truth" hidden></div>
+    <div class="grid g3 mt" id="ng-zones"></div>
+
+    <div class="grid g4 mt" id="ng-kpis"></div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>價量走勢</h3>
+        <div class="row">
+          <div class="seg" id="ng-zscope">
+            <button data-v="outer" class="on">南港外圍</button>
+            <button data-v="mid">中段・重陽</button>
+            <button data-v="core">核心蛋黃</button>
+            <button data-v="all">全南港</button>
+          </div>
+          <div class="seg" id="ng-gran"><button data-v="q" class="on">季</button><button data-v="m">月</button></div>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="ng-chart"></canvas></div>
+      <p class="note" id="ng-note"></p>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>南港三大生活圈預售走勢對比 <small>季中位數，觀察補漲或拉大價差</small></h3>
+        <div class="chart-box"><canvas id="ng-near"></canvas></div>
+        <p class="note">停留或點選資料點可看有效成交筆數；少於 5 筆時請搭配樣本數判讀。</p>
+      </div>
+      <div class="card">
+        <h3>預售屋解約筆數 <small>按原交易月份</small></h3>
+        <div class="chart-box"><canvas id="ng-cancel"></canvas></div>
+        <p class="note">開放資料季檔是發布當時的快照，之後的解約不一定會補登，實際解約可能更多。</p>
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>租金行情與投報率 <small>依台北市租賃實登（整戶出租）</small></h3>
+        <div class="tbl-wrap"><table id="ng-rental-tbl"></table></div>
+        <p class="note">毛租金投報率 =（單坪月租 × 12）÷ 單坪房價。房價租金比越低代表租金支撐越強。</p>
+      </div>
+      <div class="card">
+        <h3>室內實坪單價與實際公設比 <small>依成屋主建物＋附屬面積實登</small></h3>
+        <div class="tbl-wrap"><table id="ng-indoor-tbl"></table></div>
+        <p class="note">預售屋公設比普遍高於中古屋；以「室內實坪單價」對比可消除公設灌水造成的錯覺。</p>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>南港預售建案比較 <small>可一鍵只看南港外圍（含跨溪橫科參考）</small></h3>
+        <div class="seg" id="ng-proj-z">
+          <button data-v="outer_plus" class="on">南港外圍＋橫科</button>
+          <button data-v="all">全部南港</button>
+          <button data-v="mid">中段・重陽</button>
+          <button data-v="core">核心蛋黃</button>
+        </div>
+      </div>
+      <div class="tbl-wrap mt"><table id="ng-projects"></table></div>
+    </div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>最新預售成交</h3>
+        <div class="row">
+          <select id="ng-zfilter"><option value="">全部生活圈（含未分類）</option><option value="outer">只看南港外圍</option><option value="mid">只看中段・重陽</option><option value="core">只看核心蛋黃</option><option value="unknown">只看未分類</option></select>
+          <select id="ng-filter"><option value="">全部建案</option></select>
+        </div>
+      </div>
+      <div class="tbl-wrap mt"><table id="ng-recent"></table></div>
+    </div>
+
+    <div class="card mt">
+      <h3>解約紀錄</h3>
+      <div class="tbl-wrap"><table id="ng-cancels"></table></div>
+    </div>
+  </section>
+
+  <!-- ================= 台北/全台 ================= -->
+  <section class="view" id="view-market">
+    <h2 class="title">台北・全台房市</h2>
+    <p class="lede">依內政部實價登錄計算的各縣市住宅成交單價中位數、成交量與價量四象限循環。最近 2 個月因申報時間差，筆數會偏低。</p>
+
+    <div class="card">
+      <div class="row between">
+        <h3>價量四象限循環圖 <small>仿信義／永慶研展中心：橫軸成交量年增、縱軸單價年增</small></h3>
+        <div class="seg" id="mk-qmode"><button data-v="city" class="on">全台縣市（預售）</button><button data-v="dist">台北 12 區（預售）</button><button data-v="dist_used">台北 12 區（中古）</button></div>
+      </div>
+      <div class="chart-box tall"><canvas id="mk-quad"></canvas></div>
+      <p class="note">右上「價量齊揚」為多頭；左上「價漲量縮」常見於高檔盤整或惜售；左下「價跌量縮」為景氣降溫；右下「價跌量增」為修正築底。</p>
+    </div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>縣市價量走勢</h3>
+        <div class="row">
+          <select id="mk-city"></select>
+          <div class="seg" id="mk-cls"><button data-v="presale" class="on">預售</button><button data-v="new">新成屋</button><button data-v="used">中古</button></div>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="mk-chart"></canvas></div>
+    </div>
+    <div class="card mt">
+      <h3>縣市比較 <small id="mk-window"></small></h3>
+      <div class="tbl-wrap"><table id="mk-league"></table></div>
+    </div>
+    <div class="card mt">
+      <h3>台北市各行政區 <small id="mk-dwindow"></small></h3>
+      <div class="tbl-wrap"><table id="mk-dist"></table></div>
+      <p class="note">預售溢價 = 預售中位數 ÷ 中古中位數 − 1。溢價越高，代表預售屋相對周邊中古屋越貴，交屋時銀行鑑價不足的風險越高。</p>
+    </div>
+  </section>
+
+  <!-- ================= 利率/土建融/政策 ================= -->
+  <section class="view" id="view-rates">
+    <h2 class="title">利率・土建融・供給與政策</h2>
+    <p class="lede">整合央行五大銀行房貸利率、全體銀行購置住宅與建築貸款（土建融）餘額年增率，以及內政部建照／使照供給量，完整追蹤資金面與交屋潮。</p>
+    <div class="grid g4" id="rt-kpis"></div>
+
+    <div class="card mt">
+      <h3>房貸餘額 vs 建築貸款（土建融）年增率 <small>中央銀行 EF99M01 · 建商推案信心與限貸指標</small></h3>
+      <div class="chart-box tall"><canvas id="rt-loans"></canvas></div>
+      <p class="note">土建融（建築貸款）年增率下滑甚至轉負，代表建商減少購地推案或銀行收緊土建融資；房貸餘額年增率反映全市場買氣與銀行放款水位。</p>
+    </div>
+
+    <div class="card mt">
+      <h3>五大銀行新承做房貸 <small>利率（%）與金額（億元）</small></h3>
+      <div class="chart-box"><canvas id="rt-chart"></canvas></div>
+    </div>
+
+    <div class="card mt">
+      <div class="row between">
+        <h3>建造執照（未來供給）vs 使用執照（交屋潮） <small>內政部統計處 · 總樓地板面積（萬 m²）</small></h3>
+        <div class="seg" id="rt-pmode"><button data-v="all" class="on">全國</button><button data-v="tp">臺北市</button></div>
+      </div>
+      <div class="chart-box"><canvas id="rt-permits"></canvas></div>
+      <p class="note">建照核發面積領先未來 2–4 年的成屋供給；使照核發高峰代表當期交屋潮與潛在成屋釋出賣壓。</p>
+    </div>
+
+    <div class="card mt">
+      <h3>政策時間軸</h3>
+      <div class="timeline" id="policy-tl"></div>
+      
+    </div>
+  </section>
+
+  <!-- ================= 新聞 ================= -->
+  <section class="view" id="view-news">
+    <h2 class="title">房市新聞</h2>
+    <p class="lede">每天自動彙整 Google 新聞，分為中研硯、南港房市、全台房市、政策利率四類。標示 NEW 為今天新收錄。</p>
+    <div class="seg" id="news-cats"></div>
+    <div class="card mt"><div class="news-list" id="news-list"></div></div>
+  </section>
+
+  <!-- ================= 報告 ================= -->
+  <section class="view" id="view-reports">
+    <h2 class="title">每日・每週・每月報告</h2>
+    <p class="lede">每次自動更新都會產生日報；週報與月報會在期間內持續累積更新。</p>
+    <div class="seg" id="rep-kind"><button data-v="daily" class="on">日報</button><button data-v="weekly">週報</button><button data-v="monthly">月報</button></div>
+    <div class="grid mt" style="grid-template-columns: 220px minmax(0,1fr);" id="rep-grid">
+      <div class="card"><div class="report-list" id="rep-list"></div></div>
+      <div class="card report" id="rep-body"><div class="skeleton">選擇一份報告</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 深度調研 ================= -->
+  <section class="view research" id="view-research">
+    <!-- Hero Banner -->
+    <div class="hero res-hero">
+      <div>
+        <div class="eyebrow" id="res-eyebrow">深度專題調研 · GEMINI DEEP RESEARCH</div>
+        <h2 class="res-hero-title" id="res-title">2025至2026年台灣預售屋解約潮深度調研</h2>
+        <div class="meta res-hero-sub" id="res-subtitle">區域重災版圖、政策三明治機制與後鬆綁時代的交屋考驗</div>
+        <div class="res-hero-actions">
+          <span class="res-chip">資料基準 2026-12</span>
+          <span class="res-chip">引用查核 88 篇來源</span>
+          <a class="res-chip res-chip-link" id="res-orig-link" href="https://share.gemini.google/Pc0WRTYu1SLU" target="_blank" rel="noopener">查看 Gemini 原文連結 ↗</a>
+        </div>
+      </div>
+      <div class="hero-kpis" id="res-kpis"></div>
+    </div>
+
+    <!-- Sticky Chapter Jump Bar -->
+    <nav class="res-toc" id="res-toc" aria-label="章節導覽">
+      <button type="button" data-target="res-sec-summary" class="on">高階摘要</button>
+      <button type="button" data-target="res-sec-1">一、區域重災版圖</button>
+      <button type="button" data-target="res-sec-2">二、新青安歸因查核</button>
+      <button type="button" data-target="res-sec-3">三、成因與貸差試算</button>
+      <button type="button" data-target="res-sec-4">四、建商博弈與12月轉折</button>
+      <button type="button" data-target="res-sec-5">五、研究盲點</button>
+      <button type="button" data-target="res-sec-sources">參考來源 (88)</button>
+    </nav>
+
+    <!-- 高階主管摘要 -->
+    <article class="card res-summary mt" id="res-sec-summary">
+      <div class="res-sec-head">
+        <span class="res-sec-num">EXEC SUMMARY</span>
+        <h3>高階主管摘要（Executive Summary）</h3>
+      </div>
+      <div class="res-verdicts">
+        <div class="res-verdict"><span class="tag terra">迷思破解 1</span><b>並非「只集中台中」</b>四都共占 71.2%，桃園包辦前十重災區五席，雙北僅 10.5%。</div>
+        <div class="res-verdict"><span class="tag teal">迷思破解 2</span><b>非「新青安直接造成」</b>預售完工前無法申撥，內政部清查 66% 為多屋族。</div>
+        <div class="res-verdict"><span class="tag">後鬆綁評估</span><b>12月央行鬆綁僅局部止血</b>升息半碼且禁轉售未解，外圍重劃區仍面臨修正。</div>
+      </div>
+      <p class="res-lead-p" id="res-exec-text"></p>
+    </article>
+
+    <!-- 一、區域熱點與實價登錄數據拆解 -->
+    <article class="res-section mt" id="res-sec-1">
+      <div class="res-chapter-banner">
+        <span class="res-chapter-idx">CHAPTER 01</span>
+        <h3>一、區域熱點與實價登錄數據拆解：四都吞下逾七成，南北與雙北高度分化</h3>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>全台預售屋解約件數階梯式攀升 <small>信義房屋彙整實登 / 媒體統計，件</small></h3>
+          <div class="chart-box short"><canvas id="res-yearly-chart"></canvas></div>
+          <p class="note">2026 至 11 月上旬累計 5,150 件（總額約 863 億元），為 2025 全年 1.4 倍；市場推估全年突破 5,500 件。</p>
+        </div>
+        <div class="card">
+          <h3>2026 前 10 月解約案「原簽約年度」分布 <small>央行住宅類統計 4,700 件</small></h3>
+          <div class="chart-box short"><canvas id="res-cohort-chart"></canvas></div>
+          <p class="note">2024 高點簽約批次占比最高（39.4%）；依各年度總成交量換算，2024 批次累計解約率 3.4%、歷史平均 2.5%。</p>
+        </div>
+      </div>
+
+      <div class="card mt res-prose">
+        <h4>全台解約潮演變與「絕對爆量 vs. 相對低解約率」的雙重現實</h4>
+        <div class="res-pace-strip">
+          <div><small>第七波管制前 38 個月<br>（2021/07–2024/08）</small><b>53 <small>件/月</small></b></div>
+          <span class="res-arrow">→</span>
+          <div><small>管制上路後 10 個月<br>（至 2025/06）</small><b>240 <small>件/月</small></b></div>
+          <span class="res-arrow">→</span>
+          <div class="hot"><small>2026/03–06 交屋對保高峰<br>（較管制初期再翻倍）</small><b>520–630 <small>件/月</small></b></div>
+        </div>
+        <p>自 2023 年 7 月 1 日《平均地權條例》強制預售屋解約須於 30 日內申報實價登錄以來，全台解約規模呈現階梯式攀升。根據信義房屋彙整實價登錄資料，全台預售屋解約件數由 2023 年全年的 <strong>729 件</strong>、2024 年全年的 <strong>1,898 件</strong>，躍升至 2025 年全年的 <strong>3,621 件</strong>；2026 年僅前 10 個月便累計達 <strong>4,678 件</strong>，已超越 2024 與 2025 各年度全年水準，市場推估全年將突破 5,500 件，甚至超車前兩年總和。若將統計截止日延伸至 2026 年 11 月上旬，媒體（《天下雜誌》與《聯合新聞網》）彙整實價登錄之全台累計解約量已達 <strong>5,150 件</strong>、涉及原合約總價約 <strong>863 億元</strong>，約為 2025 年全年的 1.4 倍。從單月節奏觀察，內政部統計顯示第七波信用管制前 38 個月（2021 年 7 月至 2024 年 8 月）全台月均解約僅 53 件，管制上路後 10 個月內（至 2025 年 6 月）飆升至月均 240 件；進入 2026 年 3 至 6 月交屋對保高峰期更攀升至單月 520 至 630 件，較管制初期再翻倍。</p>
+        <p>然而，在判讀「史上最大解約潮」時，必須區分「絕對件數創高」與「相對解約率」的口徑落差。中央銀行於 2026 年 12 月 17 日理監事會後記者會公布之住宅類預售屋統計顯示，2026 年 1 至 10 月解約 <strong>4,700 件</strong>（較 2025 年同期 2,907 件年增 61.7%），其中以 2024 年市場高點簽約之案件為最大宗（1,853 件，占 39.4%），其次為 2023 年以前（1,373 件，29.2%）與 2025 年簽約案（1,221 件，26.0%），2026 年當期簽約解約僅 253 件（5.4%）。若改以各簽約年度之總成交量作為分母換算，2024 年全年成交 12.8 萬件中，截至 2026 年 10 月累計解約 4,340 件，批次解約率為 <strong>3.4%</strong>；2025 年交易案累計解約 1,369 件，解約率為 <strong>3.3%</strong>；2021 年 7 月至 2026 年 10 月歷史累計解約 1.1 萬件，平均解約率僅 <strong>2.5%</strong>。央行與信義房屋（對照 2023 至 2025 年成交件數估算解約率不到 4%）均據此定調「並無廣泛系統性解約潮」。換言之，這波風暴並非全台無差別崩盤，而是高度集中於 2023 至 2024 年追價批次與特定高供給重劃區的結構性出清。</p>
+      </div>
+
+      <div class="card mt">
+        <h3>重災縣市與前十大行政區：2026 前 10 月各縣市解約分布 <small>件數與占全台比重，四都合計 71.2% vs 雙北 10.5%</small></h3>
+        <div class="chart-box short"><canvas id="res-city-chart"></canvas></div>
+        <p class="note">永慶房產集團 2026 年 10 月盤點近三年全台累積解約前十大行政區：桃園一舉包辦 5 區、台中與高雄各 2 區、台南 1 區，雙北無一行政區入榜。</p>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card res-prose res-region hot">
+          <h4><span class="tag bad">重災首位 24.2%</span> 台中市：解約加速與「882.6 天長持有後斷頭」</h4>
+          <p>台中市 2026 年前 10 月以 1,132 件居冠，核心警訊在於「解約加速」與「長持有後斷頭」。台灣房屋統計顯示，台中 2026 年前三季累計解約 1,086 件（較去年同期 476 件大增 128.2%），第 3 季單季高達 409 件、較去年同期 195 件倍增，平均每日超過 4 件退戶。更關鍵的是，台中解約案件從簽約到解約的平均持有天數，由 2024 年第 4 季的 328.1 天大幅拉長至 2026 年第 3 季的 <strong>882.6 天（約兩年半）</strong>，顯示多數買方並非短期衝動反悔，而是採取「以拖待變」策略，直到建案完工對保前仍無法克服貸款瓶頸才被迫止損。</p>
+          <p>空間分布上，<strong>西屯區</strong>以近三年累計 365 件、金額 98.7 億元高居全台行政區之冠（2026 年第 3 季單季即占 143 件），主因七期、十二期及水湳經貿園區推案龐大，且 2026 年適逢「VVS1」、「蘿曼蘿蘭」、「紀汎希」、「鉑金愛悦」等逾 200 戶指標造鎮案集中邁入交屋期；<strong>北屯區</strong>於永慶近三年榜單中累計 199 件、金額 56.3 億元（金額居全台第二，2026 年第 3 季 69 件），另有地方房仲於 2026 年 11 月底以較長區間估算其累計解約已逼近 400 件、逾百億元。此外，海線<strong>梧棲區</strong>（2026 年第 3 季 34 件）與<strong>沙鹿區</strong>（31 件）雙雙躍升全市前四名，反映外圍交屋量暴增且周邊新案開始讓利，促使高檔追價買盤加速退場。</p>
+        </div>
+
+        <div class="card res-prose res-region hot">
+          <h4><span class="tag bad">前十包辦五席 16.2%</span> 桃園市：供給嚴重超前人口與餘屋居冠</h4>
+          <p>桃園市 2026 年前 10 月解約 757 件，共有<strong>楊梅（幼獅工業區周邊）、中壢（青埔重劃區）、桃園（經國重劃區）、大園（客運園區）及觀音（草漯重劃區）</strong>五區擠進全台前十大，五區合計累計 <strong>876 件、金額達 114.2 億元</strong>。</p>
+          <p>住商機構盤點顯示，桃園僅花 2 年 7 個月便從 90.08 萬戶躍升至 100.1 萬戶，但同期人口僅增加約 3.3 萬人（223.2 萬增至 226.5 萬），呈現顯著的「小宅分戶化」與供給先行特徵。大園客運園區與觀音草漯等外圍重劃區因生活機能尚未成熟、投資買盤占比高，加上桃園待售新成屋高達 <strong>19,856 宅</strong>居六都之冠，交屋潮來臨時首當其衝。</p>
+        </div>
+
+        <div class="card res-prose res-region warn">
+          <h4><span class="tag terra">南二都合計 30.8%</span> 台南市 &amp; 高雄市：九份子爆量與台積宅修正</h4>
+          <p><strong>台南市</strong>（693 件，14.8%）以<strong>安南區（九份子重劃區）</strong>最為突出，近三年累計 329 件、金額 39.9 億元高居全台行政區第二名，全市累計解約率約 3.12%。針對外界關注的南科外圍「新市區」與「善化區」，現有公開房仲統計並未單獨揭露其獨立解約件數，該區主要隨大台南整體量縮盤整，未如安南區集中爆量。</p>
+          <p><strong>高雄市</strong> 2026 年前 10 月累計解約 747 件（台灣房屋前三季統計為 760 件），累計解約率約 3.10%，亦有 2 個行政區擠入永慶全台前十榜單（公開報導摘要未具名列出該兩區單區件數）。結構上，高雄 2026 年前三季住宅使用執照年增 12% 居六都之冠，且待售新成屋年增 2,064 宅增量亦為六都第一；過去受台積電題材推升、預售高點逼近每坪 48 萬元的<strong>楠梓與橋頭</strong>科技宅區，在投資買盤退潮與交屋供給湧現下修正最深，媒體報導楠梓修正幅度居全台前茅，網路影音亦流傳當地小宅單戶大幅賠售之極端個案（惟屬未經實價全體驗證之單一案例）。</p>
+        </div>
+
+        <div class="card res-prose res-region defensive">
+          <h4><span class="tag teal">雙北抗震僅 10.5%</span> 台北市 &amp; 新北市：稀缺供給與現金買盤護體</h4>
+          <p>反觀雙北市，則展現截然不同的資產防禦力。<strong>台北市</strong> 2026 年前 10 月僅解約 <strong>151 件</strong>（第 3 季僅 42 至 44 件）、<strong>新北市 338 件</strong>，全面避開全台前十重災區。</p>
+          <p>供給端上，雙北高度仰賴都更危老、土地稀缺，2026 年前三季雙北合計住宅使照年減 20.4%（新北減 12.9%、台北減 7.5%），且新北市更是 2025 年第 4 季六都中唯一待售新成屋庫存減少（年減 1,309 宅）的縣市。需求端上，台北市高資產買盤以自有現金為主、對限貸敏感度低，2026 年豪宅交易占比反較 2024 年攀升 1.98 個百分點至 6.32%，中正（均價 117.7 萬/坪）、大安（116.9 萬/坪）與松山（100 萬/坪）成屋房價維持高檔支撐。</p>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h3>全台六都預售屋解約量、重災區與主因比較表 <small>點欄位標題可排序</small></h3>
+        <div class="tbl-wrap tbl-prose"><table id="res-cities-tbl"></table></div>
+      </div>
+
+      <div class="card mt">
+        <h3>高危三角機制：為何「低自備款＋超高戶數造鎮＋外圍重劃區」解約率最高？</h3>
+        <p class="note" style="margin:0 0 14px">交叉比對實價登錄重災區特徵，解約風險高度收斂於以下三項要素疊加：</p>
+        <div class="grid g3">
+          <div class="res-tri-card">
+            <span class="res-tri-num">01</span>
+            <h4>低自備款（訂簽 5%–8%）</h4>
+            <p>壓低進場門檻卻未減少購屋總價，吸引自有資金薄弱的追價族與高槓桿多屋客；完工對保前累計已繳僅約總價 7%–8%，在違約金以已繳價款為上限的規則下，面臨數百萬貸差時「停損成本極低」，極易觸發戰略性違約。</p>
+          </div>
+          <div class="res-tri-card">
+            <span class="res-tri-num">02</span>
+            <h4>超高戶數（逾 200 戶）造鎮大案</h4>
+            <p>完工同期集中湧入數百筆分戶貸款申請，極易瞬間塞爆建商合作銀行額度（如 2026 年底傳出土銀於建案現場收件兩天即喊水位滿了的案例），並觸發銀行對單一社區授信集中度的保守鑑價控管。</p>
+          </div>
+          <div class="res-tri-card">
+            <span class="res-tri-num">03</span>
+            <h4>外圍供給過剩重劃區</h4>
+            <p>大園客運園區、觀音草漯、台中海線、安南九份子等區因商圈機能未到位且鄰近新案開始讓利，銀行依交屋當下市價重估之鑑價往往低於 2024 年高點簽約價，進一步放大買方現金缺口並澆熄硬撐交屋意願。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 二、「新青安」歸因查核 -->
+    <article class="res-section mt" id="res-sec-2">
+      <div class="res-chapter-banner">
+        <span class="res-chapter-idx">CHAPTER 02</span>
+        <h3>二、「新青安」歸因查核：輿論迷思與制度真相的交叉比對</h3>
+      </div>
+
+      <div class="grid g2">
+        <div class="card res-prose">
+          <h4>制度事實核查：預售屋完工前無法申撥新青安</h4>
+          <p>市場輿論與部分財經節目常將這波退戶潮歸咎於「新青安把年輕首購族推上車，交屋貸不到變斷頭」。然而，核對財政部國庫署《公股銀行辦理青年安心成家購屋優惠貸款原則》與問答集，該論斷在制度時序與適用對象上均存在顯著錯置。</p>
+          <p>首先，<strong>預售屋在簽約與施工期間無法正式申辦新青安</strong>。無論是 2023 年 8 月上路的「新青安 2.0」或 2026 年 8 月 1 日接軌的「青安 3.0」，適格標的均限定為「建物登記日在申請日前 6 個月內，或銀行核准後 6 個月內因買賣取得所有權之住宅」。2023 至 2024 年簽約的預售買方當下不可能取得公股銀行青安核貸承諾，須待 2025 至 2026 年完工、取得使照並辦理建物第一次登記及對保時才送件審核。將交屋貸差直接歸咎「新青安跳票」，混淆了代銷試算與銀行徵審的法律邊界。</p>
+          <p>其次，<strong>政策端已移除《銀行法》72-2 條帳面天花板</strong>。行政院於 2025 年 9 月 4 日拍板回溯自 9 月 1 日起將新青安排除於 72-2（30% 上限）計算外，金管會統計鬆綁 5 個月釋出 <strong>1,175 億元</strong>活水，截至 2026 年 7 月底全體國銀 72-2 比率降至 <strong>24.19%</strong>（15 年半新低），逾 28% 銀行歸零。央行數據亦顯示截至 2026 年 10 月底，無自用住宅購屋貸款餘額大增 1 兆 5,597 億元至 7 兆 9,397 億元（占購置住宅貸款 <strong>65.6%</strong>），顯示信用資源宏觀上持續向首購傾斜，惟第一線實務仍受各行庫年底額度與資金成本壓縮掣肘。</p>
+          <div class="res-callout warn">
+            <b>青安 3.0（2026/08/01 上路）的局部資格排擠：</b>維持最高 8 成、40 年期、5 年寬限期並加碼婚育額度（一般 1,000 萬／新婚 2 年內 1,200 萬／育有未成年子女 1,500 萬），但新增三道排富門檻：<strong>未滿 50 歲</strong>（年齡＋年限 ≤ 80）、<strong>本人年所得 ≤ 200 萬元</strong>、<strong>總價與鑑價取高者上限</strong>（北市 3,500 萬／新北與新竹縣市 2,500 萬／其他縣市 2,000 萬），並改採前 3 年補 2 碼、第 4 年起每年減半碼的「3+3」漸進退場，使少數高所得或中南部逾 2,000 萬準首購改適用 2.7% 起跳一般房貸。
+          </div>
+        </div>
+
+        <div class="card res-prose">
+          <h4>官方歸戶清查：「66% 為多屋族」挑戰首購主導論</h4>
+          <div class="res-big-stat">
+            <div><span class="num">66%</span><small>解約買受人屬多屋族</small></div>
+            <p>內政部地政司 2025 年 8 月部務會報報告（統計 2021/07–2025/06 共 4,418 件解約、4,129 名買受人），揭露高達 6 成 6 屬於「購買多戶預售屋或名下已持有多戶房屋」。</p>
+          </div>
+          <p>央行亦據此定調預售屋解約買受人「多非無自用住宅者」。由於新青安嚴格限定「借款人本人、配偶及未成年子女均無自有住宅」且「每人一生限貸一次」，上述近三分之二的解約者從一開始就不具備新青安資格，他們真正撞上的高牆是央行第七波信用管制對第二戶（限貸 5 成）、第三戶（限貸 3 成）與無寬限期的重拳（惟該歸戶數據統計至 2025 年 6 月，2026 年下半年交屋高峰期比例是否邊際移動，尚待內政部發布最新清查驗證）。</p>
+
+          <h4>還原新青安的真實角色：雙重間接催化劑</h4>
+          <div class="res-callout info">
+            <b>需求側催化：</b>2023/08 新青安 2.0 點燃成屋買氣並與預售形成向上比價效應，引爆 2024 上半年「不買會更貴」恐慌追價，將全年預售交易推升至 12.8 萬件高峰，種下 2024 批次成解約主力（39.4%）的遠因。<br>
+            <b>供給側催化：</b>兩年內核貸近 13 萬戶、金額近 1 兆元，迅速抽乾八大公股行庫放款水位，且市場籌資成本升至約 1.9% 高於 1.775% 優惠利率，迫使銀行提高收支比、壓低鑑價、優先服務 VIP，間接引爆波及預售交屋戶的房貸緊縮。
+          </div>
+          <div class="res-callout bad">
+            <b>兩條必須分開的風險線：</b>2026 年 10 月財政部清查八大行庫發現中南部青安 2.0 逾放偏高，係 2023–2024 年高檔買進<strong>成屋</strong>之借款戶，於 3–4 年寬限期滿後因量縮賣不掉、無力償本的還款違約，屬成屋端次生違約潮，與預售屋交屋前的貸差斷頭屬不同機制。
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 三、真正成因解析 -->
+    <article class="res-section mt" id="res-sec-3">
+      <div class="res-chapter-banner">
+        <span class="res-chapter-idx">CHAPTER 03</span>
+        <h3>三、真正成因解析：「政策三明治」疊加低首付斷層與股市吸金</h3>
+      </div>
+
+      <!-- 政策三明治視覺圖 -->
+      <div class="card">
+        <h3>政策三明治效應架構圖 <small>跨部會政策時間軸錯配：上方限貸重壓 × 下方禁轉售高牆 × 側面台股吸金</small></h3>
+        <div class="res-sandwich">
+          <div class="sw-layer top">
+            <span class="tag bad">上方重壓</span>
+            <div><b>央行第七波信用管制 ＋ 銀行隱性限貸</b><p>第二戶砍至 5 成（後緩調至 6→7 成）、第三戶/法人/豪宅 3 成且無寬限期；銀行疊加鑑價與成交價取低、嚴審收支比、排隊撥款。</p></div>
+          </div>
+          <div class="sw-core-row">
+            <div class="sw-layer mid">
+              <span class="tag terra">夾心震央</span>
+              <div><b>2023–2024 低首付（5%–8%）預售買方</b><p>「貸不到、賣不掉」死局：對保前僅繳 7%–8%，違約金以已繳為限，誘發低停損成本下的戰略性違約。</p></div>
+            </div>
+            <div class="sw-layer side">
+              <span class="tag teal">側面拉力</span>
+              <div><b>2026 台股狂飆吸金排擠</b><p>加權指數前三季由 28,963 點飆至 47,940 點（+65.5%，12/17 收 38,267 點年漲 32.1%），機會成本拉高促使投資客抽資轉倉。</p></div>
+            </div>
+          </div>
+          <div class="sw-layer bot">
+            <span class="tag">下方高牆（仍未拆除）</span>
+            <div><b>2023/07《平均地權條例》禁止換約轉售</b><p>除親屬與六類重大事故外全面鎖死第三人讓與（違者按戶罰 50–300 萬），關閉平轉或小賠退場安全閥；2026/12 央行鬆綁並未解禁此牆。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動試算：低首付交屋貸差 vs 違約金停損模擬器 -->
+      <div class="card mt res-sim-card">
+        <div class="row between">
+          <h3>互動試算：低首付交屋現金斷層 vs. 直接解約停損算計 <small>重現報告現金流模型，直觀對比為何誘發「戰略性違約」</small></h3>
+          <div class="seg" id="res-sim-presets">
+            <button type="button" data-p="1500" data-paid="8" data-ltv="50" class="on">報告案例 A：1,500 萬（貸 5 成）</button>
+            <button type="button" data-p="1500" data-paid="8" data-ltv="70">1,500 萬（貸 7 成）</button>
+            <button type="button" data-p="2000" data-paid="8" data-ltv="50">報告案例 B：2,000 萬（貸 5 成）</button>
+            <button type="button" data-p="1500" data-paid="15" data-ltv="60">2022 舊約（已繳 15%）</button>
+          </div>
+        </div>
+        <div class="calc mt">
+          <label>預售合約總價（萬元）<input type="number" id="rs-price" value="1500" step="100" min="500" max="10000"></label>
+          <label>對保前累計已繳（%）<input type="number" id="rs-paid" value="8" step="1" min="5" max="30"></label>
+          <label>原預期貸款成數（%）<input type="number" id="rs-exp" value="80" step="5" min="50" max="85"></label>
+          <label>實際核貸成數（%）<input type="number" id="rs-act" value="50" step="5" min="30" max="85"></label>
+        </div>
+        <div class="calc-out" id="rs-out"></div>
+        <p class="note" id="rs-note"></p>
+      </div>
+
+      <div class="card mt res-prose">
+        <h4>三層夾殺詳解、台股排擠與非違約技術解約的交叉判讀</h4>
+        <p>第一層夾殺源自 2023 年 7 月《平均地權條例》禁止預售屋換約轉售。修法明定除配偶、直系或二親等內旁系血親，或經內政部核准之六類重大事故（如非自願離職逾 6 個月、重大傷病需 6 個月以上全日照顧等）外，2023 年 7 月 1 日後簽訂之預售屋契約一律不得讓與或轉售第三人，違者按戶處 50 萬至 300 萬元罰鍰。過去景氣反轉期買方可平轉或小賠讓利由次級市場承接；禁轉售令直接關閉安全閥，使財務吃緊或看空後市的買方只剩「硬撐交屋」或「認賠解約」兩條路。</p>
+        <p>第二層夾殺為 2024 年 9 月央行第七波信用管制與銀行端實質緊縮，將自然人第二戶上限砍至 5 成（無寬限期），第三戶以上、法人與豪宅壓至 3 成。儘管 2026 年 3 月與 9 月分階段調回 6 成與 7 成，但銀行端「隱性限貸」（銀行鑑價與成交價取低、連帶保證計入嚴格收支比、數月排隊撥款）仍在最後一刻製造出難以填補的現金缺口。第三層則是低首付 5%–8% 行銷引發的資金斷層：依內政部《預售屋買賣定型化契約》，買方違約時建商最高沒收總價 15%，但「以買方已繳價款為限」。對 1,500 萬（已繳 8%＝120 萬）或 2,000 萬（已繳 8%＝160 萬）的買方而言，5 成限貸下交屋須補掏 630 萬至 840 萬元現金，遠高於直接解約沒收之 120 萬至 160 萬元；反之，2022–2023 年工程期已繳 10%–20% 的買方因沉沒成本較高，多選擇咬牙苦撐。</p>
+        <p>除政策與貸款約束外，2026 年台灣資本市場狂飆帶來顯著的「股市吸金排擠效應」。依證交所資料，2026 年前三季台股加權指數由 2025 年底 28,963.60 點飆升至 9 月 30 日 47,940.13 點，單三季漲幅高達 <strong>65.5%</strong>（即便回落至 12 月 17 日收盤 38,267.23 點，年度漲幅仍達 <strong>32.1%</strong>）。興富發旗下潤隆建設總經理林暐鈞指出，集團前三季解約客戶中，真正因房貸緊縮被迫退場者僅占 1 至 2 成，多數反而是評估股市報酬遠高於盤整房市、加上低首付違約成本僅 7%–8%（對比過去換約仲介費即達 4%）而果斷抽資轉戰台股；市場評論員 Sway 亦觀察到類似換倉行為。</p>
+        <p>惟對單一建商高層「僅 1 至 2 成因限貸解約」之說法須審慎交叉對照：一方面，台灣房屋統計台中解約件平均持有達 <strong>882.6 天</strong>，顯示大量買家係苦撐至交屋對保關卡才被迫放手；另一方面，央行統計個人理財週轉金年增率在 2026 年飆升至 <strong>27.6%</strong>，確實佐證部分資金槓桿轉向金融市場。較貼近全貌的解讀是：限貸造成資金壓力與房價增值停滯，台股大漲大幅拉高機會成本，兩者相互催化降低斷頭心理門檻。此外，實價登錄總量中亦混雜非違約型技術解約，包含換戶、增購車位先解舊約再重簽，以及實價實測占比 <strong>12.6%（257 件）</strong>於簽約後 30 日內即解約的短期反悔或契約異動案。</p>
+      </div>
+
+      <div class="card mt">
+        <h3>解約潮四大成因權重與影響機制對照表 <small>綜合內政部歸戶、央行批次、持有天數與建商財報評估</small></h3>
+        <div class="chart-box short" style="height:210px;margin-bottom:16px"><canvas id="res-causes-chart"></canvas></div>
+        <div class="tbl-wrap tbl-prose"><table id="res-causes-tbl"></table></div>
+        <p class="note">註：權重係綜合內政部買受人歸戶結構、央行批次解約統計、實價登錄持有天數與上市建商財報資訊所評估之相對影響力區間；因實價登錄未強制填報解約原因，各成因在實務個案中多呈交織狀態。</p>
+      </div>
+    </article>
+
+    <!-- 四、建商與買方的零和博弈與 12 月央行關鍵轉折 -->
+    <article class="res-section mt" id="res-sec-4">
+      <div class="res-chapter-banner">
+        <span class="res-chapter-idx">CHAPTER 04</span>
+        <h3>四、建商與買方的零和博弈：興富發財報解剖、法律戰與 2026 年 12 月央行關鍵轉折</h3>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>興富發集團（2542）解約違約金收入走勢 <small>合併報表，億元；累計解約 1,001 件占全台 19.4%</small></h3>
+          <div class="chart-box short"><canvas id="res-hff-chart"></canvas></div>
+          <p class="note">2026 前三季達 8.79 億元（2025 全年 4.37 倍），約占前三季稅後純益 80.84 億元之 10.9%；Q2 衝上 3.98 億高峰後 Q3 回落約 1 億。依比例推估全台建商沒收總額恐達 40–50 億元以上。</p>
+        </div>
+
+        <div class="card res-prose">
+          <h4>興富發 8.79 億違約金真相與解約後重售表現</h4>
+          <p>推案規模居全台之冠的上市建商興富發集團（2542，含博元、潤隆及齊裕）截至 2026 年 11 月上旬累計解約 <strong>1,001 件</strong>，單一集團即占全台 5,150 件近兩成（19.4%）。其違約金收入由 2024 年全年的 1,800 萬元（2024 Q3 僅 800 萬）、2025 年全年的 2.01 億元，暴增至 2026 年前三季的 <strong>8 億 7,860 萬 1 千元</strong>（約 8.79 億元），為 2025 年全年的 4.37 倍。拆解單季走勢，2026 Q1 為 1.83 億、Q2 衝上 3.98 億高峰（較 2024 Q3 激增近 50 倍）、回推 Q3 約 2.98 億，與法說會稱 Q3 較 Q2 減少約 1 億元吻合。</p>
+          <p>8.79 億元違約金約占興富發 2026 前三季稅後純益（80.84 億，年增 302%、EPS 3.83 元，前 11 月累計營收 593 億創歷年新高）之 10.9%。收回戶定價方面，媒體報導興富發近半數收回戶於 1 年內以更高價重售；台灣房屋統計 2026 前三季六都實登共 <strong>43 件</strong>解約後再次出售案（新北與桃園各 17 件、台北 5 件、台中 3 件、高雄 1 件、台南 0 件），其中 <strong>16 件加價（37%）、21 件平轉（49%）、僅 6 件跌價（14%）</strong>——惟 43 件相對於逾 4,600 件母體屬極小樣本，多反映蛋黃區或前期低價舊約，尚不足推論所有外圍收回戶皆能順利加價轉賣。</p>
+        </div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card res-prose">
+          <h4>「圖利建商」爭議 vs. 11.25 萬宅餘屋與中小建商斷鏈風險</h4>
+          <p>PTT home-sale（房板）輿論普遍批評禁轉售規則嚴重向賣方傾斜，直言「禁轉真的是建商得利的規則」，認為制度不僅讓建商坐收違約金與收回重售，更消滅個別投資客降價殺出的賣壓、護住實登防線；消基會亦呼籲修法放寬因失業、貸款不足等「非投機性讓渡」的例外核准門檻。</p>
+          <p>然而，違約金絕非可持續的「紅利引擎」，僅屬交易破局後的一次性業外止血收入。截至 2025 Q4，內政部統計全台待售新成屋已攀升至 <strong>11 萬 2,501 宅</strong>（4 年激增 61.4% 創新高），六都占 78.6%（桃園 19,856、新北 19,233、台中 17,514、高雄 15,965 宅）。退戶潮正加劇<strong>馬太效應</strong>：大型上市建商（如興富發）能以全裝修消化收回戶，並將 2027 年總銷 1,555 億元的 8 大新案轉往商辦（7 案為商辦、3 案轉租賃）；反觀缺乏資本緩衝的中小型非上市建商，面對 2026/10 建築貸款年增率轉負至 <strong>-2.5%</strong>、建融逾放浮現及中部傳出 200 餘戶建案僅 30 餘戶完成交屋之極端卡關案例，若遭遇大面積退戶且無法重售，違約金遠不足以覆蓋土建融轉分戶貸款的現金流缺口，恐演變為財務斷鏈危機。</p>
+        </div>
+
+        <div class="card res-prose">
+          <h4>定型化契約第 18 點「30% 條款」法律博弈與 2026 司法實務</h4>
+          <p>面對限貸令卡關，買方常主張內政部《預售屋買賣定型化契約》第 18 點與 2024 年 11 月函釋：若因不可歸責於雙方事由（如央行信用管制）致賣方洽定貸款不足，差額在原預定貸款金額 30% 以內者賣方應同意分期清償；<strong>超過 30% 者雙方得解約且賣方不得沒收違約金</strong>。</p>
+          <p>但 2025–2026 年司法實務顯示無償全身而退門檻極高：第一，<strong>30% 門檻隨政策微調難以觸及</strong>——差額比例以原預定貸款金額為分母，2026 年 3 月第二戶放寬至 6 成後，即便原預定貸 8 成，差額亦僅 25% 未達 30% 門檻，依法僅能主張分期清償。第二，<strong>舉證與程序極嚴</strong>——依 2026 年多件民事判決（臺北地院 114 年度重訴字第 760 號、新竹地院 114 年度訴字第 1057 號及確定之臺中高分院 114 年度上易字第 521 號），央行見解不具司法強制力，買方若在取得銀行正式書面核貸或婉拒通知前即片面停繳期款，或無法舉證純係信用管制所致，往往遭法院駁回免責解約。第三，<strong>《民法》第 252 條「違約金酌減」成折衷防線</strong>——如臺北地院 114 重訴 760 號一審雖未准免責解約，但認沒收 15%（1,049.7 萬）過高，酌減至 150 萬並判返還 2,300 萬。因訴訟耗時且具不確定性，多數已繳 7%–8% 的低首付買方最終仍傾向協商或認賠退場。</p>
+        </div>
+      </div>
+
+      <!-- 2026/12/17 央行一升四鬆摘要 -->
+      <div class="card mt">
+        <div class="row between">
+          <h3>2026 年 12 月 17 日央行「一升四鬆」關鍵轉折 <small>12/18 生效 · 年內第三度信用鬆綁，不動產貸款集中度降至 33.73%（2006/04 來新低）</small></h3>
+          <span class="tag teal">利率緊 · 信用鬆</span>
+        </div>
+        <div class="res-policy-pills mt">
+          <div class="pp bad"><b>① 預防性升息半碼</b><span>重貼現率升至 2.125%（金融海嘯來新高），終結連 10 凍；因應通膨（2026 CPI 估 2.07%、2027 2.02%、GDP 7.08%）</span></div>
+          <div class="pp good"><b>② 取消第 2 戶成數上限</b><span>刪除自然人第 2 戶 7 成上限（原 5→6→7→解禁），惟仍維持無寬限期</span></div>
+          <div class="pp good"><b>③ 多戶/法人/餘屋調升至 4 成</b><span>公司法人、自然人高價住宅、第 3 戶以上及建商餘屋貸款成數由 3 成→4 成</span></div>
+          <div class="pp good"><b>④ 豪宅線全面調高 1,000 萬</b><span>睽違 12 年半調整：台北 8,000 萬、新北 7,000 萬、其他地區 5,000 萬</span></div>
+          <div class="pp info"><b>⑤ 刪除工業區閒置地規定</b><span>刪除工業區閒置土地抵押貸款限制；購地貸款仍維持最高 5 成、保留 1 成動工款</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">國銀購屋貸款逾放比 0.08%、備抵呆帳覆蓋率 893%。12/18 興富發、京城、華固等 15 檔營建股一度漲停；惟對 2025–2026/11 剛解約之 5,150 餘戶屬遲來止血針，且禁轉售仍未解，制度信任裂痕難即刻修復。上游建照 2026 上半年已年減 28.2% 至 50,723 宅（2018 來新低）、展期開工 55,108 戶、六都使照年減 5.4%，呈現「短期 2026–2028 年 32–36 萬戶（部分估 35–40 萬戶）完工爆量、中長期新供給急縮」過渡格局。</p>
+      </div>
+
+      <div class="card mt">
+        <div class="row between">
+          <h3>2026–2028 交屋潮實質影響評估：三項止血效應 vs. 五大天花板制約</h3>
+          <div class="seg" id="res-pol-filter">
+            <button type="button" data-v="all" class="on">全部（8）</button>
+            <button type="button" data-v="relief">實質止血（3）</button>
+            <button type="button" data-v="ceiling">天花板制約（5）</button>
+          </div>
+        </div>
+        <div class="tbl-wrap tbl-prose mt"><table id="res-policy-tbl"></table></div>
+      </div>
+
+      <div class="card mt">
+        <h3>2027–2028 年區域房價走勢預判：交易量溫和築底、區域房價深度分化</h3>
+        <p class="note" style="margin:0 0 14px">央行 2026 Q3 數據顯示成屋已盤整微修（信義指數自高點 -0.5%、政大永慶自高點 -5.8%，高雄/台南/台中跌幅較深；國泰新推案維持年增 +1.0% 僵固）。</p>
+        <div class="grid g2">
+          <div class="res-track defensive">
+            <span class="tag teal">核心防禦軌</span>
+            <h4>雙北蛋黃區、新竹核心、成熟機能學區</h4>
+            <p>受惠新屋供給稀缺、AI 與半導體產業高薪基本面支撐，以及豪宅線放寬釋出遞延換屋買盤，房價可望維持<strong>高檔盤整甚至具微幅支撐力道</strong>。</p>
+          </div>
+          <div class="res-track hot">
+            <span class="tag bad">外圍修正軌</span>
+            <h4>桃園外圍（大園/觀音/楊梅/龜山）、台中海線與大型造鎮、台南九份子、高雄楠梓/橋頭</h4>
+            <p>同時承載龐大既有餘屋與 2027–2028 集中完工賣壓，在高利率與無寬限期制約下，缺乏生活機能的蛋白重劃區仍面臨約 <strong>5% 至 15% 實質議價修正空間</strong>，恐須歷經 <strong>2 至 3 年籌碼消化期</strong>方能築底回穩。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 五、研究盲點與資訊缺口 -->
+    <article class="res-section mt" id="res-sec-5">
+      <div class="res-chapter-banner">
+        <span class="res-chapter-idx">CHAPTER 05</span>
+        <h3>五、研究盲點與資訊缺口：五大結構性資料限制</h3>
+      </div>
+      <div class="res-blind-grid" id="res-blinds"></div>
+    </article>
+
+    <!-- 參考文獻與查核來源（88 篇） -->
+    <article class="card mt" id="res-sec-sources">
+      <div class="row between">
+        <h3>參考文獻與查核來源 <small id="res-src-count">共 88 篇官方文件、房仲研報與媒體報導</small></h3>
+        <div class="row">
+          <input type="text" id="res-src-q" placeholder="篩選來源（如：央行、青安、興富發…）" style="width:295px">
+          <button type="button" class="res-toggle-btn" id="res-src-toggle">展開全部 88 篇來源</button>
+        </div>
+      </div>
+      <div class="res-src-list mt" id="res-src-list"></div>
+    </article>
+  </section>
+
+  <!-- ================= 方法 ================= -->
+  <section class="view method" id="view-method">
+    <h2 class="title">怎麼分析預售屋與房市</h2>
+    <p class="lede">整合信義房屋、永慶房屋、樂居、591、住展風向球、好房價與 GitHub 開源實登專案的實務框架，本網站所有指標皆全自動計算。</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>個案層級：我買的建案好不好</h3>
+        <ol>
+          <li><b>立體銷控矩陣（591／樂居做法）</b>：以棟別 × 樓層檢視每戶扣車單價、上下樓價差，並標記露台戶、含家電等備註。</li>
+          <li><b>室內實坪單價（好房價／樂居做法）</b>：扣除公設比後再與周邊成屋比價，避免被高公設比稀釋單價假象。</li>
+          <li><b>純住宅大樓淨化口徑</b>：排除 1 樓、透天、公寓、露台戶與特殊交易，反映一般標準樓層的真實行情。</li>
+          <li><b>開價 vs 成交 &amp; 去化速度</b>：開價與實登落差為議價空間；實登筆數 ÷ 總戶數與近 90 日筆數看去化動能。</li>
+          <li><b>解約紀錄</b>：集中解約常反映投資客退場或貸款成數不足風險。開放資料季檔是發布當時的快照，近期解約會明顯低估，因此不列入溫度計。</li>
+          <li><b>租金投報率</b>：結合實登租賃資料看區域毛投報率與房價租金比，檢驗房價有無租金支撐。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>總體層級：市場往哪走</h3>
+        <ol>
+          <li><b>房市溫度計（仿住展風向球）</b>：綜合預售價量年增、土建融年增、房貸餘額年增與利率水位，產出 0–100 分與 5 段燈號。</li>
+          <li><b>價量四象限（信義／永慶做法）</b>：以成交量年增與單價年增畫出四象限，辨識各縣市與行政區處在多頭、量縮盤整或降溫階段。</li>
+          <li><b>建築貸款（土建融）與房貸餘額</b>：央行月報核心指標，土建融轉負代表建商縮手推案與銀行控管水位。</li>
+          <li><b>建照與使照供給</b>：建照看未來 2–4 年供給；使照高峰對應當期交屋潮賣壓。</li>
+          <li><b>利率與信用管制</b>：五大銀行新承做房貸利率、第二戶成數與寬限期直接決定交屋月付金與貸款缺口。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>資料使用注意</h3>
+        <ul>
+          <li><b>申報時間差</b>：預售屋簽約 30 日內申報，內政部每月 1、11、21 日發布；最近 1–2 個月筆數一定不完整，請勿誤判量縮。</li>
+          <li><b>單價口徑</b>：本站單價皆為「扣除車位價格與面積」後的萬元/坪。</li>
+          <li><b>排除項目</b>：親友/員工/特殊關係、債權債務、瑕疵、急買急賣等特殊交易，及已解約案件，不列入價格統計。</li>
+          <li><b>租賃資料</b>：僅取台北市「整棟（戶）出租」住宅樣本，排除分租套房與極端值。</li>
+          <li><b>罕見字還原</b>：內政部開放資料 CSV 中部分罕見字會轉為 <code>?</code>，本站透過 <code>config.json</code> 的 <code>name_fixes</code> 自動還原（如 衡岄、豐琙、首泰大喆）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>官方資料來源與參考專案</h3>
+        <ul>
+          <li><a href="https://plvr.land.moi.gov.tw/DownloadOpenData" target="_blank" rel="noopener">內政部不動產成交案件實際資訊（實價登錄買賣／預售／租賃）</a></li>
+          <li><a href="https://www.cbc.gov.tw/tw/np-528-1.html" target="_blank" rel="noopener">中央銀行：五大銀行新承做放款金額與利率（EH45M01）</a></li>
+          <li><a href="https://www.cbc.gov.tw/tw/np-526-1.html" target="_blank" rel="noopener">中央銀行：消費者貸款（購置住宅）及建築貸款餘額（EF99M01）</a></li>
+          <li><a href="https://statis.moi.gov.tw/" target="_blank" rel="noopener">內政部統計處：核發建造執照／使用執照統計</a></li>
+          <li><a href="https://github.com/tonycheng-0118/TW_RealEstate_ETL" target="_blank" rel="noopener">GitHub：TW_RealEstate_ETL</a></li>
+          <li><a href="https://github.com/aaaddress1/buyHouseAnalyzer" target="_blank" rel="noopener">GitHub：buyHouseAnalyzer</a></li>
+          <li><a href="https://github.com/Candice251/Housing-Price-Prediction-Model" target="_blank" rel="noopener">GitHub：Housing-Price-Prediction-Model</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  資料來源：內政部實價登錄（買賣／預售／租賃）、內政部統計處建照使照、中央銀行、Google 新聞。由 GitHub Actions 每天自動更新。本站僅供個人參考，不構成投資建議。
+</footer>
+</body>
+</html>
