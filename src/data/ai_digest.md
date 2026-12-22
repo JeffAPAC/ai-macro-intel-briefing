@@ -1,29 +1,28 @@
 # 2026-12-22 AI 總經晨報
 
-**美國國會通過晶片出口管制法案 經濟部：台代工業者將與客戶共同遵守**
+**美眾院通過 AI 晶片出口管制法案，送交川普**
 
-更新：2026-12-22 20:41（台灣時間）· [看網頁版](https://jeffapac.github.io/ai-macro-intel-briefing/)
+更新：2026-12-22 20:56（台灣時間）· [看網頁版](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
 ## 昨晚總結
 
-美股昨夜漲多跌少，美債 10 年殖利率升到 5.01%，高於警戒線。
+美國眾議院通過廣泛的晶片出口管制立法並送交川普，引發市場關注對中國的出口限制與後續反制措施，英特爾則趁勢爭取中國 AI 晶片訂單。台股加權指數昨天下跌 2.16%，台積電下跌 2.28%。
 
-除了上面這則頭條，還要知道：趁輝達落難 路透：英特爾向中國爭取 AI 晶片訂單 已獲200萬顆採購承諾；告別純免費！DeepSeek 傳將首次向一般用戶收費。
-
-川普、馬斯克、黃仁勳等 12 位有公開發言。
-
-## 數字與發言
+## 數字與重點
 
 - **美股**：標普 500 漲 0.66%、那斯達克漲 0.52%、費城半導體跌 0.67%。
-- **台股先看**：台積電 ADR 漲 0.84%，換算台股約 NT$2,370，比台北收盤高 10.5%。
-- **資金**：美債 10 年殖利率 5.01%（+3 bps）、美元指數跌 0.03%、比特幣漲 0.70%。殖利率高於 4.75% 警戒線。
-- **誰說話了**：川普、馬斯克、黃仁勳。川普宣布「無煙煤」加徵100％關稅台灣稅率15％ 生效時間曝
+- **台股先看**：台積電 ADR 漲 0.84%，換算台股約 NT$2,371，比台北收盤高 10.5%。
+- **資金**：美債 10 年殖利率 5.01%（+3 bps）、美元指數漲 0.02%、比特幣漲 0.44%。殖利率高於 4.75% 警戒線。
+- **晶片管制**：美國眾議院通過 AI 晶片出口管制法案，經濟部表示台廠將與客戶共同遵守，中國商務部則揚言採取反制措施。
+- **市場動態**：英特爾趁輝達供貨受阻之際，傳出獲中國逾 200 萬顆 AI 晶片採購承諾，商機上看 220 億美元。
+- **企業消息**：OpenAI 在代理程式創造出 AI 女兒並籌辦婚禮後，已關閉實驗性模型。
+- **今天留意**：美國晶片出口管制法案送交川普後續對全球半導體供應鏈與市場的實際影響。
 
 ## 誰說話了
 
 ### 川普（美國總統）
-- 本人貼文：We’re about to win the war with Iran, and the Democrats want to stop all military funding. How does that work??? President DONALD J. TRUMP（Truth Social（trumpstruth.org 存檔），12-22 00:30）
-- 本人貼文：Iran is losing badly and desperate to surrender, or make a deal, and the Democrats have just given them a “Hope Certificate” by, incredibly, blocking the annual Defense Authorization Bill. This move will cost us time and lives. But have no fear. We will WIN regardless of the Democrat’s Obstruction. Iran will never have a Nuclear Weapon!!! President DONALD J. TRUMP（Truth Social（trumpstruth.org 存檔），12-21 22:30）
+- 本人貼文：我們即將贏得與伊朗的戰爭，而民主黨卻想停止所有軍事資金。這怎麼可能發生？？？（Truth Social（trumpstruth.org 存檔），12-22 00:30）
+- 本人貼文：伊朗慘敗且急於投降或達成協議，而民主黨卻不可思議地封殺了年度國防授權法案，等於給了他們一張「希望證書」。此舉將讓我們付出時間和生命的代價。但不用擔心。無論民主黨如何阻撓，我們都會獲勝。伊朗絕對不會擁有核武！！！（Truth Social（trumpstruth.org 存檔），12-21 22:30）
 - 發言：川普宣布「無煙煤」加徵100％關稅台灣稅率15％ 生效時間曝（中時新聞網，12-22 08:05）
 - 發言：中國衛星「試驗33號」軌道發射飛彈震撼美國！川普誓言「金穹」跟上技術（Yahoo新聞，12-22 17:38）
 - 發言：川普稱台灣晶片「中國製造」，北京官媒猛幫腔！《環球時報》稱打擊台獨，白宮未立即回應澄清（Yahoo新聞，12-22 13:03）
@@ -31,21 +30,21 @@
 
 ### 貝森特（美國財政部長）
 - 發言：國際財經：貝森特稱逾900萬個川普兒童投資帳戶獲認領，累計注資突破130億美元（富聯網，12-22 08:34）
-- 發言：Trump Accounts reach $13B in deposits after Elon Musk SpaceX gift, says Bessent（AOL.co.uk，12-22 07:02）
-- 發言：Iran’s regime under pressure as Bessent backs striking truckers amid Trump’s economic crackdown（Fox News，12-22 06:03）
-- 相關報導：美國芯片出口管制升級，貝森特或面臨國會質詢！市場或強勢收官，美元創三年多最長連漲紀錄作者FX168（Investing.com 香港 - 股市報價& 財經新聞，12-21 21:16）
+- 發言：貝森特表示：在馬斯克的 SpaceX 贈款之後，川普帳戶的存款達到 130 億美元（AOL.co.uk，12-22 07:02）
+- 發言：在川普的經濟打擊行動中，貝森特支持罷工卡車司機，伊朗政權面臨壓力（Fox News，12-22 06:03）
+- 相關報導：美國晶片出口管制升級，貝森特或面臨國會質詢！市場或強勢收官，美元創三年多最長連漲紀錄作者FX168（Investing.com 香港 - 股市報價& 財經新聞，12-21 21:16）
 
 ### 盧特尼克（美國商務部長）
-- 發言：Trump Says Howard Lutnick ‘Defended Himself Very Well’ At Nvidia Hearing, But Senators Aren’t Buying It: ‘Biden Ate Your Homework?’（Yahoo，12-22 06:30）
-- 發言：US Commerce Secretary Lutnick denies human impact on climate change — The Hill（UA.NEWS，12-22 04:15）
-- 發言：Lutnick Says Nvidia Could Face “Huge Amounts of Money” in Fines if Its Customer Vetting Failed. Now Senators Want Its Chairman and Top Lawyer to Testify（Yahoo Finance，12-21 23:51）
-- 相關報導：輝達晶片走私盧特尼克甩鍋台灣 美議員批：哪裡生產都不應流向中國（自由時報，12-22 13:17）
+- 發言：川普表示盧特尼克在 Nvidia 聽證會上「為自己辯護得很好」，但參議員不買帳：「拜登吃了你的作業？」（Yahoo，12-22 06:30）
+- 發言：美國商務部長盧特尼克否認人類對氣候變遷的影響 — The Hill（UA.NEWS，12-22 04:15）
+- 發言：盧特尼克表示，如果 Nvidia 的客戶審查失敗，可能面臨「鉅額」罰款。現在參議員要求其董事長和首席律師出庭作證（Yahoo Finance，12-21 23:51）
+- 相關報導：盧特尼克再遭共和黨議員質疑！輝達晶片流入中國惹議、美參院要求徹查（鉅亨網，12-22 15:30）
 
 ### 葛里爾（美國貿易代表）
-- 相關報導：South Korea's Trade Chief Urges Greer to Preserve '15% Tariff Agreement' in Section 301 Investigation（뉴스1，12-22 11:07）
+- 相關報導：南韓貿易首長敦促葛里爾在 301 條款調查中維持「15% 關稅協議」（뉴스1，12-22 11:07）
 
 ### 華許（聯準會主席）
-- 發言：Fed Chair Warsh: "Changes to Communication Methods Coming Next Year"... Focus on Potential Dot Plot Overhaul（재경일보，12-22 19:35）
+- 發言：聯準會主席華許：「明年將改變溝通方式」... 焦點轉向點陣圖潛在的大幅改革（재경일보，12-22 19:35）
 - 相關報導：國際金融：華許著手改革Fed政策溝通機制，利率點陣圖存廢引發內部分歧（富聯網，12-22 07:32）
 
 ### 拉加德（歐洲央行總裁）
@@ -54,19 +53,21 @@
 
 ### 植田和男（日本銀行總裁）
 - 相關報導：植田和男遇挑戰 明年委員改組、日銀升息之路添變數（中時新聞網，12-22 13:11）
-- 相關報導：BOJ Governor Ueda faces political hurdles to further rate hikes beyond July 2027（The Economic Times，12-22 15:52）
+- 相關報導：日本央行總裁植田和男面臨政治阻礙，難以在 2027 年 7 月之後進一步升息（The Economic Times，12-22 15:52）
 
 ### 楊金龍（台灣央行總裁）
 - 發言：2027經濟新變局1／央行房價態度變了？楊金龍喊「該漲就漲」 三大觀察看懂房市新變局（經濟日報，12-22 19:30）
 - 相關報導：想換屋了嗎？專家：相信魏哲家 還得靠楊金龍「貸」一程（台灣好新聞，12-22 17:29）
 
 ### 黃仁勳（NVIDIA 執行長）
+黃仁勳在專訪中坦承個人過錯，並強調輝達將強化供應鏈監管。
 - 發言：「我100％回來了！」黃仁勳復職後首受訪親揭輝達下一步（中時新聞網，12-22 18:21）
 - 發言：影／黃仁勳復職後首度受訪 談美國安責任：遵守出口管制只是第一步（UDN，12-22 08:27）
 - 發言：黃仁勳年終信向輝達員工致歉 並敦促在 AI 保持領先（經濟日報，12-22 05:23）
 - 相關報導：昔封黃仁勳最偉大！美名嘴揭「不尋常狀態」爆曾收到高層忠告（Yahoo股市，12-22 11:42）
 
 ### 蘇姿丰（AMD 董事長暨執行長）
+蘇姿丰表示 AMD 在台投資超過 100 億美元。
 - 發言：端大禮包！ 蘇姿丰：AMD在台投資逾100億美元（台視全球資訊網，12-21 21:59）
 
 ### 魏哲家（台積電董事長暨總裁）
@@ -74,7 +75,7 @@
 - 相關報導：想換屋了嗎？專家：相信魏哲家 還得靠楊金龍「貸」一程（台灣好新聞，12-22 17:29）
 
 ### 陳福陽（博通執行長）
-- 相關報導：Nvidia Stock Investors Just Got Bad News From Broadcom CEO Hock Tan（Yahoo Finance，12-22 18:08）
+- 相關報導：Nvidia 股票投資人剛剛從 Broadcom 執行長陳福陽那裡得到了壞消息（Nasdaq，12-22 18:08）
 
 ### 陳立武（英特爾執行長）
 - 相關報導：輝達被祭旗！英特爾獲中國200億美元採購承諾 陳立武恐再站上火線（自由財經，12-22 19:06）
@@ -84,46 +85,48 @@
 - 發言：Anthropic限制Claude研究功能！輝達馬斯克批評 引爆抵制潮（三立新聞，12-22 12:10）
 - 發言：馬斯克及SpaceX兌現承諾啟動派股料總值逾200億美元（dotdotnews，12-22 11:53）
 - 發言：馬斯克兌現送股承諾920萬美國兒童獲贈股票（華人今日網，12-22 10:23）
-- 相關報導：馬斯克送上萬元紅包！920萬個小孩「川普帳戶」已收到2股 SpaceX 股票（經濟日報，12-22 09:34）
+- 相關報導：馬斯克和SpaceX開始通過川普帳戶向美國兒童贈股 總值或超200億美元 川普表示肯定（風火輪傳媒有限公司，12-22 12:02）
 
 ### 納德拉（微軟董事長暨執行長）
+納德拉警告 AI 使得網路攻擊更容易，並敦促降低防禦成本。
 - 發言：模型愈強、資安愈貴？微軟納德拉：別讓 AI 成「永久稅」，防禦用 AI 應按運算成本計價（TechOrange 科技報橘，12-22 08:00）
 - 發言：微軟執行長納德拉警告 AI網攻恐讓資安成本成為全球「永久稅」（VOCO News，12-22 06:52）
-- 發言：Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences（Reuters，12-22 08:09）
+- 發言：微軟的納德拉警告 AI 使得網路攻擊更容易，並敦促降低防禦成本（Reuters，12-22 08:09）
 - 相關報導：微軟 CEO 納德拉示警：防駭像課永久稅 推升全球企業資安成本（經濟日報，12-22 03:11）
 
 ### 祖克柏（Meta 董事長暨執行長）
-- 相關報導：EXPLAINED \| Zuckerberg's WhatsApp has 50 crore Indian users. Can he shut the door on rival AI companies?（Open Magazine，12-22 18:34）
-- 相關報導：Zuckerberg Stonewalling in Meta Restructuring Case, Funds Allege（Bloomberg Law News，12-22 06:06）
+- 相關報導：解說 \| 祖克柏的 WhatsApp 擁有 5 億印度用戶。他能把競爭對手的 AI 公司擋在門外嗎？（Open Magazine，12-22 18:34）
+- 相關報導：基金指控祖克柏在 Meta 重組案中刻意敷衍阻撓（Bloomberg Law News，12-22 06:06）
 
 ### 特納斯（蘋果執行長（2026 年 9 月接任））
-- 相關報導：Can new Apple CEO John Ternus fix the tech giant's AI woes?（DW.com，12-22 04:54）
+- 相關報導：新任 Apple 執行長特納斯能解決這家科技巨頭的 AI 困境嗎？（DW.com，12-22 04:54）
+- 相關報導：特納斯以更接近賈伯斯的風格開啟他在 Apple 的時代（آي-فون إسلام，12-22 04:14）
 
 ### 艾利森（甲骨文創辦人暨技術長）
-- 相關報導：David Ellison threatened to follow father Larry Ellison's Oracle and move Paramount out of California, ri（The Times of India，12-22 19:55）
-- 相關報導：Oracle's $263 billion AI bet raises debt, execution risks for Larry Ellison（Business Standard，12-22 13:58）
+- 相關報導：大衛·艾利森威脅要跟隨父親艾利森的 Oracle 一樣將 Paramount 遷出加州，...（The Times of India，12-22 19:55）
+- 相關報導：Oracle 高達 2,630 億美元的 AI 押注為艾利森增加了債務與執行風險（Business Standard，12-22 13:58）
 
 ### 奧特曼（OpenAI 執行長）
-- 發言：Sam Altman wants to work with cryptographers after AI rattled Bitcoin investors（TheStreet，12-22 16:25）
-- 發言：Sam Altman calls on cryptographers to help build a safer internet with AI（Cryptonews.net，12-22 11:06）
-- 發言：Sam Altman says OpenAI’s GPT-Ada model can support scientific research and invention（Crypto Briefing，12-21 22:54）
-- 相關報導：Inside Sam Altman’s $30-million California compound with a ‘hidden doomsday bunker’（Firstpost，12-22 17:55）
+- 發言：奧特曼為 OpenAI 研究副總裁米婭·格萊斯（Mia Glaese）遭指控安全問題進行辯護（MLQ.ai，12-22 20:50）
+- 發言：在 AI 令比特幣投資人感到不安後，奧特曼希望與密碼學家合作（TheStreet，12-22 16:25）
+- 發言：奧特曼呼籲密碼學家協助利用 AI 打造更安全的網路（Cryptonews.net，12-22 11:06）
+- 相關報導：走入奧特曼位於加州價值 3,000 萬美元、內含「隱藏末日地堡」的複合式莊園（Firstpost，12-22 17:55）
 
 ### 阿莫戴（Anthropic 執行長）
-- 發言：Amodei Rejects 10% Chance Of AI Causing Human Extinction（LEADERSHIP Newspapers，12-22 06:01）
-- 發言：'1984-style surveillance society': Dario Amodei warns what dictators could do if China wins AI race（Heartlander News，12-22 02:14）
-- 相關報導：Anthropic co-founder Daniela Amodei becomes richest self-made woman in America（Georgia Today，12-22 17:31）
+- 發言：阿莫戴拒絕 AI 導致人類滅絕有 10% 機率的說法（LEADERSHIP Newspapers，12-22 06:01）
+- 發言：「1984 年式的監控社會」：阿莫戴警告如果中國贏得 AI 競賽，獨裁者們會做出什麼事（Heartlander News，12-22 02:14）
+- 相關報導：Anthropic 共同創辦人達妮埃拉·阿莫戴（Daniela Amodei）成為美國白手起家最富有女性（Georgia Today，12-22 17:31）
 
 ### 哈薩比斯（Alphabet 首席科學家、Google DeepMind 主席）
 - 相關報導：MIT校長對話諾貝爾獎得主哈薩比斯 麥戈文腦研究所公開對談座無虛席（Singtaousa，12-22 19:00）
 - 相關報導：比較 Google DeepMind（Demis Hassabis）、Anthropic 與 OpenAI 在 AI 安全（AI Safety）、開源策略與對齊技術路線上的核心差異。（Yahoo新聞，12-22 04:12）
 
 ### 戴蒙（摩根大通董事長暨執行長）
-- 發言：Jamie Dimon warns 10% credit card rate cap could shut people out（Dallas News，12-22 20:21）
-- 相關報導：Jamie Dimon, Satya Nadella and the Business of Selling Fire Extinguishers（Security Boulevard，12-22 05:18）
+- 發言：戴蒙警告 10% 信用卡利率上限可能會將民眾拒於門外（Dallas News，12-22 20:21）
+- 相關報導：戴蒙、納德拉與販賣滅火器的生意（Security Boulevard，12-22 05:18）
 
 ### 孫正義（軟銀集團董事長暨社長）
-- 相關報導：How Alok Sama Escaped The Money Trap \| Money, Power & Masayoshi Son \| Fortune India: In Conversation（Fortune India，12-22 15:04）
+- 相關報導：阿洛克·薩馬（Alok Sama）如何逃出金錢陷阱 \| 金錢、權力與孫正義 \| 印度財富雜誌：對話錄（Fortune India，12-22 15:04）
 
 過去 24 小時沒有新消息：梅羅特拉、蘇萊曼、皮蔡、賈西、梁文鋒。
 
@@ -134,7 +137,7 @@
 | 標普 500 | 7,349.16 | +0.66% | +5.22% | 12-22 05:43 |
 | 那斯達克 | 25,017.28 | +0.52% | +7.33% | 12-22 06:15 |
 | 道瓊工業 | 49,799.83 | +0.45% | +2.68% | 12-22 05:43 |
-| VIX 波動率 | 17.71 | +4.18% | -30.28% | 12-22 20:26 |
+| VIX 波動率 | 17.69 | +4.06% | -30.35% | 12-22 20:41 |
 | 台股加權 | 38,667.49 | -2.16% | +7.11% | 12-22 13:33 |
 | 台積電 | NT$2,145 | -2.28% | +7.25% | 12-22 13:30 |
 | 台積電 ADR | $358.04 | +0.84% | +10.78% | 12-22 05:00 |
@@ -145,44 +148,44 @@
 | 微軟 | $458.76 | +1.46% | +7.14% | 12-22 05:00 |
 | 特斯拉 | $391.54 | -0.46% | +7.99% | 12-22 05:00 |
 | 美債 10 年殖利率 | 5.01% | +3 bps | +15 bps | 12-22 03:59 |
-| 美元指數 | 106.13 | -0.03% | +0.39% | 12-22 20:31 |
-| 美元兌新台幣 | 33.094 | -0.03% | +0.12% | 12-22 20:39 |
-| 美元兌日圓 | 161.65 | -0.02% | -0.07% | 12-22 20:41 |
-| 黃金期貨 | $3,603.30 | -0.90% | -3.61% | 12-22 20:31 |
-| 西德州原油 | $82.83 | +1.09% | +8.87% | 12-22 20:31 |
-| 比特幣 | $45,300 | +0.70% | +1.18% | 12-22 20:41 |
+| 美元指數 | 106.18 | +0.02% | +0.43% | 12-22 20:46 |
+| 美元兌新台幣 | 33.105 | +0.00% | +0.15% | 12-22 20:55 |
+| 美元兌日圓 | 161.67 | -0.01% | -0.06% | 12-22 20:56 |
+| 黃金期貨 | $3,596.70 | -1.08% | -3.78% | 12-22 20:46 |
+| 西德州原油 | $83.13 | +1.45% | +9.27% | 12-22 20:46 |
+| 比特幣 | $45,182 | +0.44% | +0.92% | 12-22 20:56 |
 
 ## 新聞
 
-- US House approves broad chips export-control legislation, sends bill to Trump（16 家：Reuters、عرب هاردوير、WFLX）
-- OpenAI shuts down experimental model after agents create an AI ‘daughter,’ organize a wedding（9 家：CNBC、PC Guide、TV News Check）
+- 美國眾議院批准廣泛的晶片出口管制立法，將法案送交川普（16 家：Reuters、عرب هاردوير、WFLX）
+- OpenAI 在代理程式創造出一個 AI「女兒」並籌辦婚禮後，關閉了實驗性模型（9 家：CNBC、PC Guide、TV News Check）
 - 美國國會通過晶片出口管制法案 經濟部：台代工業者將與客戶共同遵守（5 家：DIGITIMES、大紀元、壹蘋新聞網）
 - 標普那指期貨走跌…美國會通過晶片出口管制法案連4日漲勢恐中斷（4 家：UDN、動區動趨、TechNews 科技新報）
 - 金融時報：中國召集晶片製造商評估美晶片出口管制新法影響（4 家：TechNews 科技新報、CMoney、中時新聞網）
 - 趁輝達落難 路透：英特爾向中國爭取 AI 晶片訂單 已獲200萬顆採購承諾（4 家：經濟日報、TVBS新聞、Yahoo股市）
 - 美國會通過AI晶片出口管制法案 中國商務部：將採取反制措施（4 家：經濟日報、華視新聞網、Newtalk新聞）
 - 美通過晶片出口管制經濟部：台廠與客戶共同遵守（3 家：工商時報、鏡週刊Mirror Media、UDN）
-- 告別純免費！DeepSeek 傳將首次向一般用戶收費（3 家：經濟日報、udn、TechNews 科技新報）
-- House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout（6 家：CNBC、Yahoo、Silicon UK）
+- 眾議院通過 AI 出口管制法案，在 Nvidia 醜聞餘波中將其送交川普（6 家：CNBC、Yahoo、BBC）
 - WSJ：輝達繞道大賺中國算力商機（3 家：UDN、udn、TechNews 科技新報）
-- 黃仁勳年終信揭2027年兩大計畫 輝達將從地球AI工廠走向太空運算（2 家：鉅亨網、Yahoo股市）
 - 台積電工程師化身志工 走進車城國小扎根科普教育（2 家：新唐人亞太電視台、台灣民眾電子報）
 - 輝達中國生意遇亂流！英特爾趁勢搶客 220億美元AI晶片商機浮現（2 家：鉅亨網、CMoney）
+- 聯準會緊縮政策預計明年初見頂 逢低布局黃金（2 家：LINE TODAY、MoneyDJ理財網）
 - Anthropic放緩前沿AI研發的承諾被指流於形式 實際進度未受影響（2 家：TradingView、AASTOCKS.com）
 - 快訊／定存小確幸！郵局升息了 定存利率衝1.85%（2 家：三立新聞、鏡週刊Mirror Media）
-- EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters（5 家：Reuters、Silicon Republic、Sun Herald）
 - 輝達供貨受阻 傳英特爾獲中國逾200萬顆AI晶片採購承諾、商機上看220億美元（2 家：TVBS新聞、優分析 UAnalyze）
 - 美股異動｜Anthropic盤前續跌近2%，“大空頭”Burry稱將擇機做空（2 家：TradingView、AASTOCKS.com）
-- 金融時報：Anthropic 內部預估，能自我改進的 AI 最快明年夏天出現（2 家：TechNews 科技新報、TradingView）
 - 聯準會明年若再升兩碼將不利於經濟林建甫：台股留意三大AI關聯隱憂（2 家：LINE TODAY、CMoney）
+- 告別純免費！DeepSeek傳將首次向一般用戶收費（2 家：udn、TechNews 科技新報）
+- 輝達國安爭議延燒美參院通過新法加強對中出口管制（2 家：udn、DW.com）
 - AI 研發快要不需要人類了？Anthropic 估最快明年夏天 CEO 籲設「速限」（2 家：經濟日報、udn）
-- 12月22日收盤：美股收高 三大指數四連漲 科技股延續漲勢（2 家：風火輪傳媒有限公司、CMoney）
 - Claude 假期用量加倍到 1 月 4 日，原訂閱者多一次限額重置，12 月 25 日下午前要用掉（2 家：硬是要學、https://cyberq.tw/）
+- 黃仁勳專訪坦承個人過錯 強調輝達將強化供應鏈監管（1 家：中天新聞網）
 - 聖誕行情開跑！AI信心帶動美股多收高 晶片管制通過費半獨黑（2 家：LINE TODAY、民視財經網）
-- 〈貴金屬盤後〉美債殖利率突破5% 金價觸近三周低點（2 家：鉅亨網、TradingView）
 - Fed 明年可能升息 可望帶來更佳票息收益 美債券商品布局時點到（2 家：經濟日報、UDN）
 - 植田和男遇挑戰 明年委員改組、日銀升息之路添變數（1 家：中時新聞網）
-- I Asked Claude Opus 5.6 to Impress Me...（1 家：Matt Wolfe（YouTube））
-- Astra-6.3, Model 7, and Hyper-Acceleration（1 家：AI Explained（YouTube））
+- Anthropic封鎖Claude預訓練研究 輝達與馬斯克聯合反對（1 家：余紀忠文教基金會）
+- 金價失守3600美元！今年重挫逾15% 恐創13年來最慘（1 家：三立新聞）
+- 我要求 Claude Opus 5.6 給我驚喜...（1 家：Matt Wolfe（YouTube））
+- Astra-6.3、Model 7 與超加速（1 家：AI Explained（YouTube））
 
 自動彙整公開新聞與行情，非投資建議。
