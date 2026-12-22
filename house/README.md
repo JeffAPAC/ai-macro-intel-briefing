@@ -1,6 +1,8 @@
 # 台灣房價真相
 
-**[開啟網站](https://jeffapac.github.io/tw-presale-tracker/)**
+**[開啟網站](https://jeffapac.github.io/ai-macro-intel-briefing/house/)**
+
+「醒來就知道」網站的房市部分。以下指令都在 `house/` 目錄裡執行。
 
 用內政部實價登錄查各區行情、比較建案、算出預算買得到哪裡。每天自動更新，並深入追蹤 **台北市南港區預售屋** 與 **中研硯** 建案。
 
@@ -34,13 +36,14 @@ scripts/
   analyze.py                 # 全台、台北、南港、中研硯統計與健康檢查分析
   explore.py                 # 全台行政區、建案與買房真相分析（explore.json）
   build_pages.py             # 產生 area/、insight/、sitemap.xml（不進 git，部署前重建）
+  home_brief.py              # 晨報首頁的「房市重點」（site/data/home.json）
   reports.py                 # 日報、週報、月報產生器
   export_ai_pack.py          # 產生精簡 AI 摘要（site/data/ai_digest.md）並可原地同步至 Google Drive
   run_all.py                 # 主程式入口
 data/                        # 壓縮後的歷史原始檔與狀態（讓每日執行只需增量抓取）
 site/                        # 靜態網頁與產出的 JSON / ai_digest.md（部署到 GitHub Pages）
 AGENTS.md                    # AI 代理省 Token 讀取規則與雲端實戰包對照
-.github/workflows/daily.yml  # 每天台灣時間 08:17 自動更新並部署，15:47 補跑一次
+../.github/workflows/house-prices.yml  # 每天台灣時間 05:37 自動更新並部署，15:47 補跑一次
 ```
 
 ## 本機執行
@@ -49,13 +52,13 @@ AGENTS.md                    # AI 代理省 Token 讀取規則與雲端實戰包
 python3 scripts/run_all.py           # 抓最新資料、產生網頁資料與 site/data/ai_digest.md
 python3 scripts/run_all.py --offline # 僅用既有 raw 資料重算
 python3 scripts/build_pages.py       # 只重建靜態頁（第一次 clone 後預覽前先執行）
-(cd scripts && python3 -m unittest test_zones test_explore)
-python3 -m http.server -d site 8080  # 本機預覽網頁
+(cd scripts && python3 -m unittest)
+python3 -m http.server -d site 8080  # 只預覽房市站；整個網站用上層的 scripts/build-site.py
 ```
 
 ## AI 省 Token 摘要與 Google AI Pro 雲端連動
 
-- **省 Token 快取摘要**：每次 `run_all.py` 會自動產出精簡的 `site/data/ai_digest.md`（約 4 KB），配合根目錄 [`AGENTS.md`](AGENTS.md)，讓 Antigravity 分析時優先只讀 1 份摘要檔、不必掃描 300 KB+ 原始 JSON 或重抓實價。
+- **省 Token 快取摘要**：每次 `run_all.py` 會自動產出精簡的 `site/data/ai_digest.md`（約 4 KB），配合 [`AGENTS.md`](AGENTS.md)，讓 Antigravity 分析時優先只讀 1 份摘要檔、不必掃描 300 KB+ 原始 JSON 或重抓實價。
 - **同步至 Google Drive（NotebookLM / Sheets `=AI()` / Docs）**：
   ```bash
   python3 scripts/export_ai_pack.py                # 僅重建 site/data/ai_digest.md

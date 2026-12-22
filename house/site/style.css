@@ -490,6 +490,7 @@ footer { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 30
 :root { --data: #00809a; }
 .brand-name { font-family: var(--serif); font-size: 1.35rem; letter-spacing: .04em; font-weight: 700; color: var(--ink); }
 .brand-name:hover { text-decoration: none; }
+.home-link { font-size: .84rem; color: var(--ink-2); white-space: nowrap; }
 .btn {
   display: inline-block; border: 1px solid var(--teal); background: var(--teal); color: #fff; font: inherit; font-size: .92rem; font-weight: 600;
   padding: 10px 18px; border-radius: 10px; cursor: pointer; white-space: nowrap;

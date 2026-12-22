@@ -13,6 +13,7 @@ import build_pages
 import explore
 import export_ai_pack
 import feeds
+import home_brief
 import lvr
 import reports
 from common import DATA, OUT, load_config, now_tw, read_json, write_json
@@ -116,6 +117,7 @@ def main():
     write_json(OUT / "meta.json", {"updated": now_tw().isoformat(timespec="minutes"),
                                    "coverage": res["coverage"], "project": cfg["my_project"]["name"],
                                    "district": cfg["focus_district"], "lvr_stale": lvr_stale})
+    home_brief.main()
     export_ai_pack.write_digest()
     build_pages.main()
     print(f"done in {time.time() - t0:.0f}s" + ("（實價登錄沿用舊資料）" if lvr_stale else ""))

@@ -205,6 +205,20 @@
     }).filter(Boolean));
   }
 
+  // The housing data has its own schedule, so it is read from its own file instead of daily.js.
+  async function renderHouse() {
+    const response = await fetch("house/data/home.json", { cache: "no-cache" });
+    if (!response.ok) return;
+    const house = await response.json();
+    $("house-stamp").textContent = `${when(house.updated)} 更新`;
+    $("house-facts").replaceChildren(...house.facts.map((fact) => el("div", {}, el("dt", {}, fact.label),
+      el("dd", { class: "value" }, el("a", { href: fact.href }, fact.value)), el("dd", { class: "text" }, fact.text))));
+    $("house-news").replaceChildren(...house.news.map((item) => el("li", {}, link(item.link, item.title),
+      el("span", { class: "meta" }, `${when(item.published)}，${item.source}`))));
+    $("house").hidden = false;
+    if (house.lead) $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, house.lead))));
+  }
+
   function renderWeekly() {
     const edition = day.weekly;
     if (!edition) return;
@@ -225,4 +239,5 @@
   renderBoard();
   renderNews();
   renderWeekly();
+  renderHouse().catch(() => { /* the brief stands on its own */ });
 })();

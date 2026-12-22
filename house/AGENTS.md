@@ -1,8 +1,10 @@
-# Project Rules — tw-presale-tracker（中研硯 & 南港房市追蹤）
+# Project Rules — house/ 台灣房價真相（中研硯 & 南港房市追蹤）
+
+以下路徑與指令都以 `house/` 為起點。原本是獨立的 repo `tw-presale-tracker`。
 
 ## 1. Token-Saving Data Reading Rule（必守）
 - 每次回答房市／建案分析、比價、最新動態問題時，**一律先只讀取 `site/data/ai_digest.md`**（約 4 KB，已彙整所有最新 KPI、健康檢查訊號、房市溫度計、利率／土建融／政策與競品摘要）。
-- **禁止**在未先讀 `ai_digest.md` 前一次掃描多個大型 JSON（`nangang.json`、`news.json`、`national.json` 合計逾 300 KB），也**不要**重複重跑網路爬蟲（GitHub Actions 每日 08:17 自動更新、15:47 補跑）。
+- **禁止**在未先讀 `ai_digest.md` 前一次掃描多個大型 JSON（`nangang.json`、`news.json`、`national.json` 合計逾 300 KB），也**不要**重複重跑網路爬蟲（GitHub Actions 每日 05:37 自動更新、15:47 補跑）。
 - 只有在回答需要逐筆原始明細時，才按需開啟對應單一檔案：
   - 中研硯 23 戶逐筆明細 / 銷控矩陣：`site/data/project.json`
   - 南港 22 建案 / 近期 250 筆成交：`site/data/nangang.json`
@@ -10,7 +12,7 @@
   - 日/週/月報索引：`site/data/reports/index.json`
 
 ## 2. Code & Pipeline Conventions
-- `scripts/` 底下所有腳本必須維持 **零第三方相依（僅使用 Python 3.12 標準函式庫）**，以確保 `.github/workflows/daily.yml` 零安裝快速執行。
+- `scripts/` 底下所有腳本必須維持 **零第三方相依（僅使用 Python 3.12 標準函式庫）**，以確保 `../.github/workflows/house-prices.yml` 零安裝快速執行。
 - 本地重算請用 `python3 scripts/run_all.py --offline`（不重新下載實價登錄）。
 - `run_all.py` 每次執行完會自動更新 `site/data/ai_digest.md`。
 

@@ -28,7 +28,7 @@ def digest(day: dict[str, Any], links: bool = True) -> str:
         text = md(shown(item))
         return f"[{text}]({item['url']})" if links else text
 
-    lines = [f"# {day['date']} AI 總經晨報", "", f"**{md(day['headline'])}**", "",
+    lines = [f"# {day['date']} 醒來就知道", "", f"**{md(day['headline'])}**", "",
              f"更新：{day['generatedAt'][:16].replace('T', ' ')}（台灣時間）· [看網頁版]({SITE_URL})", "", "## 昨晚總結", "", md(day["summary"]).replace("\n", "\n\n"), "", "## 數字與重點", ""]
     lines += [f"- **{md(b['label'])}**：{md(b['text'])}" for b in day["brief"]]
     if day.get("watch"):
@@ -81,7 +81,7 @@ def rss(history: list[dict[str, Any]]) -> str:
                      f"<guid isPermaLink=\"false\">morning-{entry['date']}</guid>"
                      f"<pubDate>{format_datetime(datetime.fromisoformat(entry['generatedAt']))}</pubDate>"
                      f"<description>{escape(body)}</description></item>")
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>AI 總經晨報</title>'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>醒來就知道</title>'
             f"<link>{SITE_URL}</link><description>一覺醒來，昨晚的 AI、名人發言與全球市場一次看完。</description>"
             "<language>zh-TW</language>\n" + "\n".join(items) + "\n</channel></rss>\n")
 

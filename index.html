@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI 總經晨報｜一覺醒來，昨晚的大事一次看完</title>
-  <meta name="description" content="川普、馬斯克、黃仁勳、納德拉等 28 位關鍵人物昨晚說了什麼，加上美股、台積電 ADR、利率與 AI 新聞。每天早上自動更新，免費開源。" />
+  <title>醒來就知道 WakeBriefing｜財經、房市、名人發言一次看完</title>
+  <meta name="description" content="川普、馬斯克、黃仁勳、納德拉等 28 位關鍵人物昨晚說了什麼，加上美股、台積電 ADR、AI 新聞和台灣房市重點。每天早上自動更新，免費開源。" />
   <link rel="canonical" href="https://jeffapac.github.io/ai-macro-intel-briefing/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI 總經晨報｜一覺醒來，昨晚的大事一次看完" />
-  <meta property="og:description" content="28 位關鍵人物的發言、美股與台積電 ADR、AI 新聞，每天早上自動整理好。" />
+  <meta property="og:title" content="醒來就知道 WakeBriefing｜財經、房市、名人發言一次看完" />
+  <meta property="og:description" content="28 位關鍵人物的發言、美股與台積電 ADR、AI 新聞、台灣房市，每天早上自動整理好。" />
   <meta property="og:url" content="https://jeffapac.github.io/ai-macro-intel-briefing/" />
   <meta property="og:image" content="https://jeffapac.github.io/ai-macro-intel-briefing/assets/social-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="alternate" type="application/rss+xml" title="AI 總經晨報" href="feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="feed.xml" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <script>
     // Set the theme before the first paint.
@@ -30,8 +30,9 @@
 </head>
 <body>
   <header class="top wrap">
-    <a class="brand" href="./">AI 總經晨報</a>
+    <a class="brand" href="./">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
+      <a href="house/">台灣房價</a>
       <a href="weekly.html">每週深度</a>
       <a href="tw-kols.html">台灣財經 YT</a>
       <a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/tree/main/archive">過往晨報</a>
@@ -83,6 +84,16 @@
       </div>
       <div class="board" id="board"></div>
       <p class="note" id="coverage"></p>
+    </section>
+
+    <section class="wrap block" id="house" aria-labelledby="house-title" hidden>
+      <div class="block-head">
+        <h2 id="house-title">房市重點</h2>
+        <p class="stamp" id="house-stamp"></p>
+      </div>
+      <dl class="facts" id="house-facts"></dl>
+      <ul class="house-news" id="house-news"></ul>
+      <p class="house-links"><a href="house/#budget">我的預算買得到哪裡</a><a href="house/area/index.html">查各區房價</a><a href="house/">看台灣房價真相</a></p>
     </section>
 
     <section class="wrap block" aria-labelledby="news-title">

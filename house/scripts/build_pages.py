@@ -17,7 +17,7 @@ from urllib.parse import quote
 from common import OUT, SITE, load_config, read_json, write_json
 
 ROOMS = {"1": "1 房", "2": "2 房", "3": "3 房", "4": "4 房以上"}
-VERSION = "20261222"
+VERSION = "20261223"
 CITY_ORDER = ["臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣",
               "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"]
 
@@ -99,7 +99,7 @@ def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, 
 {scripts}</head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<div class="brand"><a class="brand-name" href="../index.html">台灣房價真相</a><span class="sub">用實價登錄，把行情講清楚</span></div>
+<div class="brand"><a class="home-link" href="../../">← 醒來就知道</a><a class="brand-name" href="../index.html">台灣房價真相</a><span class="sub">用實價登錄，把行情講清楚</span></div>
 <nav class="tabs" aria-label="主選單">{links}</nav>
 </div></header>
 <main class="static">

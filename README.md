@@ -1,10 +1,10 @@
-# AI 總經晨報
+# 醒來就知道 WakeBriefing
 
-**一覺醒來，昨晚的大事一次看完。**
+**一覺醒來，財經、房市、名人發言一次看完。**
 
 川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，先看一段總結，想深入再往下讀。
 
-### [打開今天的晨報](https://jeffapac.github.io/ai-macro-intel-briefing/)　·　[RSS 訂閱](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml)　·　[English](README.en.md)
+### [打開今天的晨報](https://jeffapac.github.io/ai-macro-intel-briefing/)　·　[台灣房價真相](https://jeffapac.github.io/ai-macro-intel-briefing/house/)　·　[RSS 訂閱](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml)　·　[English](README.en.md)
 
 [![晨報首頁：今天的標題，下面是昨晚總結，下方是昨晚的時間軸](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
@@ -14,8 +14,11 @@
 - **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
 - **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
 - **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
+- **房市重點**：同建案房價漲幅、房貸利率、房市溫度、最新政策與房市新聞。
 - **新聞**：同一件事的報導會合併，越多家媒體報導排得越前面。
 - **每週深度**：另有[一期一期的長篇分析](https://jeffapac.github.io/ai-macro-intel-briefing/weekly.html)，附可逐筆查證的來源。
+
+想查房價，打開[台灣房價真相](https://jeffapac.github.io/ai-macro-intel-briefing/house/)：用實價登錄查各區行情、比較建案、算預算買得到哪裡。說明在 [`house/README.md`](house/README.md)。
 
 過去每一天都留在 [`archive/`](archive)，直接在 GitHub 上就能讀。
 
@@ -49,7 +52,7 @@
 | [`config/markets.json`](config/markets.json) | 看哪些報價（Yahoo Finance 代號） |
 | [`config/feeds.json`](config/feeds.json) | 新聞主題與 RSS 來源 |
 
-分享用的網址和預覽圖寫在 `index.html` 開頭，記得換成你的。
+網址會在發布時自動換成你的，設了自訂網域也一樣。不需要房市站的話，把 `.github/workflows/house-prices.yml` 停用就好。
 
 ### 建議：讓 AI 寫總結
 
@@ -63,19 +66,25 @@
 ## 它怎麼運作
 
 ```text
-GitHub Actions（每天清晨）
+GitHub Actions：Morning brief（每天清晨）
   ├─ 報價     Yahoo Finance，比特幣以 CoinGecko 備援
   ├─ 人物     Google 新聞中英文搜尋，加上川普 Truth Social 存檔（只留談到經濟、政策或 AI 的貼文）、聯準會演講
   ├─ 新聞     Google 新聞、OpenAI 與聯準會官網、YouTube 與 Podcast
   └─ 產出     網頁資料、archive/ 每日存檔、feed.xml、ai_digest.md
+
+GitHub Actions：House prices（每天清晨與下午）
+  └─ 房市     內政部實價登錄、央行利率、房市新聞，產出在 house/site/data/
+
+兩者完成後都由 Deploy site 組成同一個網站：晨報在首頁，房市在 /house/
 ```
 
-全部只用 Python 標準函式庫和一頁靜態 HTML。
+全部只用 Python 標準函式庫和靜態 HTML。
 
 ```bash
 python3 scripts/fetch-daily-briefing.py --dry-run   # 抓一次、印出來，不寫檔
 python3 scripts/fetch-daily-briefing.py             # 產生今天的晨報
-python3 -m http.server 8080                         # 打開 http://localhost:8080
+python3 scripts/build-site.py                       # 組成完整網站 _site/
+python3 -m http.server -d _site 8080                # 打開 http://localhost:8080
 python3 -m unittest discover -s scripts             # 跑測試
 ```
 
