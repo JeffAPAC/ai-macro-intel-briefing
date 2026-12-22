@@ -4,9 +4,9 @@
 
 Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Street closes. If you live in Taiwan, all of it happens while you sleep. This project turns the night into one page every morning. The page itself is in Traditional Chinese.
 
-### [Open today's brief](https://jeffapac.github.io/ai-macro-intel-briefing/) · [Taiwan housing prices](https://jeffapac.github.io/ai-macro-intel-briefing/house/) · [RSS](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml) · [中文說明](README.md)
+### [Open today's brief](https://wakebriefing.com/) · [Taiwan housing prices](https://wakebriefing.com/house/) · [RSS](https://wakebriefing.com/feed.xml) · [中文說明](README.md)
 
-[![The daily page: headline on the left, key numbers on the right, a timeline of the night below](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
+[![The daily page: headline on the left, key numbers on the right, a timeline of the night below](docs/screenshot.jpg)](https://wakebriefing.com/)
 
 ## What is on the page
 

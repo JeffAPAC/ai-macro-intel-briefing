@@ -2,7 +2,7 @@
 
 **美國會通過晶片出口管制法案，標普調降輝達信評**
 
-更新：2026-12-23 06:22（台灣時間）· [看網頁版](https://jeffapac.github.io/ai-macro-intel-briefing/)
+更新：2026-12-23 06:22（台灣時間）· [看網頁版](https://wakebriefing.com/)
 
 ## 昨晚總結
 

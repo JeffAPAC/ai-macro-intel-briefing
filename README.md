@@ -4,9 +4,9 @@
 
 川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，先看一段總結，想深入再往下讀。
 
-### [打開今天的晨報](https://jeffapac.github.io/ai-macro-intel-briefing/)　·　[台灣房價真相](https://jeffapac.github.io/ai-macro-intel-briefing/house/)　·　[RSS 訂閱](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml)　·　[English](README.en.md)
+### [打開今天的晨報](https://wakebriefing.com/)　·　[台灣房價真相](https://wakebriefing.com/house/)　·　[RSS 訂閱](https://wakebriefing.com/feed.xml)　·　[English](README.en.md)
 
-[![晨報首頁：今天的標題，下面是昨晚總結，下方是昨晚的時間軸](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
+[![晨報首頁：今天的標題，下面是昨晚總結，下方是昨晚的時間軸](docs/screenshot.jpg)](https://wakebriefing.com/)
 
 ## 每天早上你會看到
 
@@ -16,9 +16,9 @@
 - **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
 - **房市重點**：同建案房價漲幅、房貸利率、房市溫度、最新政策與房市新聞。
 - **新聞**：同一件事的報導會合併，越多家媒體報導排得越前面。
-- **每週深度**：另有[一期一期的長篇分析](https://jeffapac.github.io/ai-macro-intel-briefing/weekly.html)，附可逐筆查證的來源。
+- **每週深度**：另有[一期一期的長篇分析](https://wakebriefing.com/weekly.html)，附可逐筆查證的來源。
 
-想查房價，打開[台灣房價真相](https://jeffapac.github.io/ai-macro-intel-briefing/house/)：用實價登錄查各區行情、比較建案、算預算買得到哪裡。說明在 [`house/README.md`](house/README.md)。
+想查房價，打開[台灣房價真相](https://wakebriefing.com/house/)：用實價登錄查各區行情、比較建案、算預算買得到哪裡。說明在 [`house/README.md`](house/README.md)。
 
 過去每一天都留在 [`archive/`](archive)，直接在 GitHub 上就能讀。
 
