@@ -97,6 +97,13 @@ class NewsTests(unittest.TestCase):
         found = news.parse_feed(raw, "Truth Social")
         self.assertEqual((found[0]["title"], found[0]["publishedAt"]), ("Rates should be LOWER", "2026-12-22T04:00:00+08:00"))
 
+    def test_original_posts_are_kept_only_when_relevant(self):
+        person = next(p for p in store.load_config("people")["people"] if p["id"] == "trump")
+        posts = [item("Tariffs are making us RICH", "T", lang="en"), item("The new Ballroom is beautiful, said everyone", "T", lang="en")]
+        with patch.object(news, "fetch_feed", lambda url, *_: posts if url == person["primaryFeed"] else []):
+            voice, _, _ = news.fetch_voice(person, {}, NOW)
+        self.assertEqual([(i["title"], i["kind"]) for i in voice["items"]], [("Tariffs are making us RICH", "primary")])
+
     def test_old_news_is_ignored(self):
         self.assertEqual(news.recent([item("x", at="2026-12-20T05:00:00+08:00")], NOW, news.LOOKBACK["stories"]), [])
 

@@ -181,11 +181,11 @@ def fetch_voice(person: dict[str, Any], rules: dict[str, Any], now: datetime) ->
                 primary.append({**item, "kind": "primary"})
             elif kind := classify(item["title"], person["aliases"]):
                 named.append({**item, "kind": kind})
-    if person["id"] == "warsh":  # the Fed feed carries every governor
-        primary = [p for p in primary if find_alias(p["title"], person["aliases"])]
+    # An original post matters here only when it touches markets, policy or AI.
+    primary = [p for p in primary if find_alias(p["title"], person.get("primaryKeywords", []))]
     merged = merge_coverage(named, rules.get("preferredSources", []))
     merged.sort(key=lambda i: (i["kind"] == "statement", i["lang"] == "zh", len(i["outlets"]), i["publishedAt"]), reverse=True)
-    primary = [{**p, "outlets": [p["source"]]} for p in primary if len(p["title"]) > 12]
+    primary = [{**p, "outlets": [p["source"]]} for p in primary]
     voice = {key: person[key] for key in ("id", "group", "name", "nameEn", "role")}
     voice["mentions"] = len({(i["source"], i["title"]) for i in named}) + len(primary)
     said = [i for i in merged if i["kind"] == "statement"][:3]
@@ -216,8 +216,10 @@ def fetch_stories(config: dict[str, Any], people: list[dict[str, Any]], now: dat
     for story in stories:
         story["people"] = [p["id"] for p in people if find_alias(story["title"], p["aliases"])]
     stories.sort(key=lambda s: story_score(s, now), reverse=True)
-    creators = sorted((i for i in items if i["topic"] == "creators"), key=lambda i: i["publishedAt"], reverse=True)
-    creators = [{**c, "outlets": [c["source"]], "people": []} for c in creators[:4]]
+    creators = sorted((i for i in items if i["topic"] == "creators" and "/shorts/" not in i["url"]),
+                      key=lambda i: i["publishedAt"], reverse=True)
+    newest = {c["source"]: c for c in reversed(creators)}.values()  # one per creator
+    creators = [{**c, "outlets": [c["source"]], "people": []} for c in newest]
     return pick_stories(stories) + creators, sum(f is not None for f in loaded), len(loaded)
 
 

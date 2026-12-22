@@ -60,7 +60,7 @@
 ```text
 GitHub Actions（每天清晨）
   ├─ 報價     Yahoo Finance，比特幣以 CoinGecko 備援
-  ├─ 人物     Google 新聞中英文搜尋，加上川普 Truth Social 存檔、聯準會演講
+  ├─ 人物     Google 新聞中英文搜尋，加上川普 Truth Social 存檔（只留談到經濟、政策或 AI 的貼文）、聯準會演講
   ├─ 新聞     Google 新聞、OpenAI 與聯準會官網、YouTube 與 Podcast
   └─ 產出     網頁資料、archive/ 每日存檔、feed.xml、ai_digest.md
 ```
