@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, gemini, market, news, publish, store
+from morning import compose, gemini, market, news, publish, stances, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -243,6 +243,56 @@ class TwKolsTests(unittest.TestCase):
         self.assertEqual(tw_kols.classify_topic("EP475｜後量子密碼是什麼？"), "資安與政策")
         self.assertEqual(tw_kols.classify_topic("要買南亞還是台塑化？"), "台股與半導體")
         self.assertEqual(tw_kols.classify_topic("0050 受益人數破 400 萬"), "ETF與配置")
+
+
+class StanceTests(unittest.TestCase):
+    NOW = datetime(2026, 12, 27, 9, 0, tzinfo=store.TST)
+    VIDEOS = [{"title": "新片", "url": "https://www.youtube.com/watch?v=a", "publishedAt": "2026-12-26 19:00", "isShort": False}]
+
+    def setUp(self):
+        self.addCleanup(patch.stopall)
+        patch.object(stances.time, "sleep").start()
+
+    def profile(self):
+        return {"id": "x", "name": "頻道", "stance": "cautious", "stanceLabel": "謹慎", "stanceDate": "2026-12-20",
+                "stanceMap": {"group": "cautious", "name": "某人", "why": "怕"}, "topicStances": {k: "舊看法" for k in stances.TOPICS},
+                "featuredVideos": [{"date": "2026-12-20", "title": "舊片", "url": "u", "highlights": ["舊"]}],
+                "stanceCheck": {"on": "2026-12-20", "status": "updated", "seenTo": "2026-12-20 19:00"}}
+
+    def raw(self, group="bullish", **changes):
+        return {"clear": True, "group": group, "label": "逢回布局", "why": "看好後市", "topics": {"taiwanStock": "看好台股", "ratesBonds": None},
+                "evidence": [{"video": 1, "at": "3:05", "said": "他說拉回可以分批買"}], "videos": [{"video": 1, "points": ["談台股"]}], **changes}
+
+    def review(self, profile, *answers, entries=None):
+        with patch.object(gemini, "request", side_effect=answers):
+            return stances.review(profile, self.VIDEOS if entries is None else entries, self.NOW, "key")
+
+    def test_a_change_needs_two_viewings_that_agree(self):
+        moved, unsure = self.profile(), self.profile()
+        self.assertEqual(self.review(moved, self.raw(), self.raw()), "updated")
+        self.assertEqual(moved["stanceChange"], {"from": "cautious", "to": "bullish", "on": "2026-12-27"})
+        self.assertEqual(moved["stanceEvidence"][0]["url"], "https://www.youtube.com/watch?v=a&t=185s")
+        self.assertEqual((moved["topicDates"]["taiwanStock"], moved["topicDates"]["ratesBonds"]), ("2026-12-26", "2026-12-20"))
+        self.assertEqual(self.review(unsure, self.raw(), self.raw("neutral")), "unsure")
+        self.assertEqual((unsure["stanceMap"]["group"], unsure["stanceDate"]), ("cautious", "2026-12-20"))
+        self.assertNotIn("stanceChange", unsure)
+
+    def test_without_evidence_the_earlier_stance_stays(self):
+        for expected, answers, entries in (("no-video", (), []), ("unclear", ({"clear": False},), None), ("failed", (OSError("busy"),) * 9, None)):
+            profile = self.profile()
+            self.assertEqual(self.review(profile, *answers, entries=entries), expected)
+            self.assertEqual((profile["stanceMap"], profile["stanceDate"]), (self.profile()["stanceMap"], "2026-12-20"))
+
+    def test_answers_that_cannot_be_checked_are_refused(self):
+        for bad in ({"evidence": []}, {"evidence": [{"video": 2, "at": "1:00", "said": "他說買"}]}, {"evidence": [{"video": 1, "at": "59:00", "said": "他說買"}]},
+                    {"group": "moon"}, {"why": "这样说"}):
+            self.assertIsNone(stances.validate(self.raw(**bad), self.VIDEOS), bad)
+
+    def test_only_unfinished_channels_run_again_the_same_day(self):
+        done, failed = self.profile(), self.profile()
+        done["stanceCheck"] = {"on": "2026-12-27", "status": "unclear", "seenTo": ""}
+        failed["stanceCheck"] = {"on": "2026-12-27", "status": "failed", "seenTo": ""}
+        self.assertEqual(stances.pending([done, failed], self.NOW), [failed])
 
 
 if __name__ == "__main__":

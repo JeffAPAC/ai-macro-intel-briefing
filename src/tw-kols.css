@@ -125,6 +125,47 @@ html[data-theme="dark"] .stance-col-neutral { --tone-soft: var(--surface); }
   color: var(--ink-secondary);
 }
 
+.stance-person small,
+.stance-date {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.stance-person em,
+.stance-changed {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--surface);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.stance-person.is-changed {
+  box-shadow: inset 0 0 0 2px var(--navy);
+}
+
+.stance-map-changes {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+.tw-kol-evidence {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.tw-kol-evidence ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
 .matrix-jump-link {
   font-weight: 700;
   color: var(--ink);
