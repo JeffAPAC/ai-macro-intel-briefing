@@ -87,7 +87,7 @@ def fetch_coingecko(spec: dict[str, str]) -> dict[str, Any] | None:
 
 
 def fetch_quote(spec: dict[str, str]) -> dict[str, Any] | None:
-    quote = fetch_yahoo(spec)
+    quote = fetch_yahoo(spec) or fetch_yahoo(spec)  # one retry: single symbols fail now and then
     return fetch_coingecko(spec) if quote is None and spec["symbol"] == "BTC-USD" else quote
 
 

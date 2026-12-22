@@ -117,6 +117,15 @@ class ComposeTests(unittest.TestCase):
         board = {"quotes": [quote("^GSPC", as_of=OLD)]}
         self.assertIn("昨夜沒有交易，12/18 收盤", compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"])
 
+    def test_one_failed_index_is_not_a_holiday(self):
+        board = {"quotes": [quote("^GSPC", status="cached"), quote("^IXIC", name="那斯達克")]}
+        self.assertEqual(compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"], "那斯達克漲 1.00%。")
+
+    def test_summary_quotes_the_chinese_statement(self):
+        items = [{**item("English post", lang="en"), "kind": "primary"}, {**item("川普宣布加稅"), "kind": "statement"}]
+        voices = [{"id": "trump", "name": "川普", "mentions": 2, "items": items}]
+        self.assertEqual(compose.thirty_seconds({"quotes": []}, voices, [], NOW, 4.75)[0]["text"], "川普。川普宣布加稅")
+
     def test_us_hours_in_taiwan_time(self):
         session = compose.us_session(NOW, {"^GSPC": quote("^GSPC")})
         self.assertEqual((session["open"][11:16], session["close"][11:16]), ("22:30", "05:00"))
