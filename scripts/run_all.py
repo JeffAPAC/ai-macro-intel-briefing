@@ -9,6 +9,8 @@ import sys
 import time
 
 import analyze
+import build_pages
+import explore
 import export_ai_pack
 import feeds
 import lvr
@@ -85,8 +87,10 @@ def main():
     news = read_json(feeds.NEWS_ARCHIVE, {}) if offline else feeds.fetch_news(cfg["news_queries"])
 
     print("[5/6] 分析與房市溫度計")
-    res = analyze.analyze(lvr.iter_records(state), cfg, state, rates, loans, permits, extras)
+    collector = explore.Collector(cfg.get("name_fixes"))
+    res = analyze.analyze(collector.tap(lvr.iter_records(state)), cfg, state, rates, loans, permits, extras)
 
+    write_json(OUT / "explore.json", explore.build(list(collector.rows.values())))
     write_json(OUT / "national.json", res["national"])
     write_json(OUT / "districts.json", res["districts"])
     write_json(OUT / "nangang.json", res["nangang"])
@@ -113,6 +117,7 @@ def main():
                                    "coverage": res["coverage"], "project": cfg["my_project"]["name"],
                                    "district": cfg["focus_district"], "lvr_stale": lvr_stale})
     export_ai_pack.write_digest()
+    build_pages.main()
     print(f"done in {time.time() - t0:.0f}s" + ("（實價登錄沿用舊資料）" if lvr_stale else ""))
 
 

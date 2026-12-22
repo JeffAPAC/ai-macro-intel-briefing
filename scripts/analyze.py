@@ -537,7 +537,6 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
     thermo_ng = build_thermo([
         ("南港預售交易量年增", 20, _lin(ng_v_yoy, -40, 40), f"{ng_v_yoy:+.1f}%" if ng_v_yoy is not None else "—"),
         ("南港預售單價年增", 20, _lin(ng_p_yoy, -10, 15), f"{ng_p_yoy:+.1f}%" if ng_p_yoy is not None else "—"),
-        ("南港預售解約率", 15, _lin(5 - ng_cancel_rate, 0, 5), f"{ng_cancel_rate:.1f}%（近12月 {ng_cancel_12} 筆）"),
         ("中研硯後期價勢", 15, _lin(proj_trend, -10, 10), f"{proj_trend:+.1f}%" if proj_trend is not None else "—"),
         ("央行建築貸款年增", 15, _lin(loan_c_yoy, -5, 10), f"{loan_c_yoy:+.2f}%" if loan_c_yoy is not None else "—"),
         ("房貸利率資金成本", 15, _lin(2.8 - (rate_now or 2.3), 0, 1.3), f"{rate_now:.3f}%" if rate_now is not None else "—"),
@@ -578,8 +577,10 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
         sig("good" if ratio >= 60 else ("info" if ratio >= 30 else "warn"), "銷售進度（依實登推估）",
             f"實登有效成交 {sold} 戶 / 住家 {proj_cfg['residential_units']} 戶 ≈ {ratio:.0f}%。最近一筆登錄成交日 {_fmt(last_date)}"
             + (f"（{days_since} 天前）" if days_since is not None else "") + "。實登有申報時間差，實際去化可能更高。")
-    sig("good" if n_cancel == 0 else ("warn" if n_cancel <= 2 else "bad"), "解約紀錄",
-        f"實登揭露的解約筆數：{n_cancel} 筆。" + ("目前無解約紀錄。" if n_cancel == 0 else "請留意是否集中於特定期間或樓層。"))
+    # 季檔是下載當時的快照，之後才發生的解約不會補進來，因此 0 筆不能當成好消息。
+    sig("info" if n_cancel == 0 else ("warn" if n_cancel <= 2 else "bad"), "解約紀錄",
+        f"開放資料目前揭露 {n_cancel} 筆解約。" + ("季檔是發布當時的快照，之後的解約不一定會補登，0 筆不代表沒有人解約，請至內政部實價登錄網站逐戶查證。"
+                                          if n_cancel == 0 else "實際可能更多，請留意是否集中於特定期間或樓層。"))
     outer_m12 = zones_data["outer"]["kpi"]["presale"]["m12"]
     mid_m12 = zones_data["mid"]["kpi"]["presale"]["m12"]
     core_m12 = zones_data["core"]["kpi"]["presale"]["m12"]

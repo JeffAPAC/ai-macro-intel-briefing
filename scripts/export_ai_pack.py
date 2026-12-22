@@ -98,7 +98,7 @@ def write_digest(bundle: dict | None = None) -> Path:
         "## 2. 追蹤建案核心指標（中研硯）",
         f"- **基本規格**：{info.get('district')} {info.get('address_hint')}｜{info.get('total_units')} 戶（住 {info.get('residential_units')}）／車位 {info.get('parking')}｜{info.get('floors')}｜{info.get('unit_sizes')}｜公設 {info.get('public_ratio')}｜預計完工 {info.get('expected_completion')}",
         f"- **價格水位**：開價 {info.get('list_price_low')}–{info.get('list_price_high')} 萬/坪｜全案實登中位 **{stats.get('median')} 萬/坪**（區間 {stats.get('min')}–{stats.get('max')}）｜近 5 筆參考價 **{proj.get('ref_price')} 萬/坪**｜扣公設實坪約 **{proj.get('real_ping_unit')} 萬/實坪**",
-        f"- **去化與解約**：實登 **{proj.get('sold')} 戶**（{proj.get('sold_ratio')}%）｜解約 **{proj.get('cancel')} 筆**｜最近成交日 {proj.get('last_date')}",
+        f"- **去化與解約**：實登 **{proj.get('sold')} 戶**（{proj.get('sold_ratio')}%）｜解約 **{proj.get('cancel')} 筆**（開放資料快照，可能低估）｜最近成交日 {proj.get('last_date')}",
         f"- **租金投報**：周邊大樓約 {rental.get('near_ping')} 元/坪/月｜推估毛投報 **{rental.get('yield_project')}%**（房價租金比 {rental.get('price_to_rent_project')} 年）",
         "- **房型均價**：" + "；".join(
             f"{r['rooms']}房 {r['n']}戶 均 {r['unit']}萬/坪（均總價 {r['price']}萬）" for r in proj.get("by_rooms", [])
@@ -116,7 +116,7 @@ def write_digest(bundle: dict | None = None) -> Path:
         "## 3. 南港區與全台房市溫度計",
         f"- **南港溫度計**：**{ng_th.get('score')} 分（{ng_th.get('label')}）** — {ng_th.get('desc')}",
         f"- **全台溫度計**：**{nat_th.get('score')} 分（{nat_th.get('label')}）** — {nat_th.get('desc')}",
-        f"- **南港近 12 月行情**：預售 **{ng_kpi.get('presale', {}).get('m12')} 萬/坪**（年增 {ng_kpi.get('presale', {}).get('yoy')}% / 量 {ng_kpi.get('presale', {}).get('n_yoy')}%）｜新成屋 {ng_kpi.get('new', {}).get('m12')} 萬｜中古淨化 {ng_kpi.get('used', {}).get('clean_m12')} 萬｜近 12 月解約 {ng.get('cancel_12m')} 筆",
+        f"- **南港近 12 月行情**：預售 **{ng_kpi.get('presale', {}).get('m12')} 萬/坪**（年增 {ng_kpi.get('presale', {}).get('yoy')}% / 量 {ng_kpi.get('presale', {}).get('n_yoy')}%）｜新成屋 {ng_kpi.get('new', {}).get('m12')} 萬｜中古淨化 {ng_kpi.get('used', {}).get('clean_m12')} 萬｜近 12 月解約 {ng.get('cancel_12m')} 筆（開放資料快照，可能低估）",
         f"- **中研院生活圈近 12 月**：預售 {near_kpi.get('presale', {}).get('m12')} 萬｜新成屋 {near_kpi.get('new', {}).get('m12')} 萬｜中古淨化 {near_kpi.get('used', {}).get('clean_m12')} 萬",
         "",
         "### 南港近 3 年主要預售競品（前 8 案）",

@@ -35,10 +35,9 @@
   };
   const fmtDate = (s) => (s && s.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s || "—");
   const fmtPub = (s) => (s ? s.slice(0, 16).replace("T", " ") : "");
-  const BOOT_TS = Date.now();
-  const getJSON = async (path) => {
-    const sep = path.includes("?") ? "&" : "?";
-    const r = await fetch(`${path}${sep}v=${BOOT_TS}`, { cache: "no-store" });
+  let dataVersion = "";
+  const getJSON = async (path, fresh = false) => {
+    const r = await fetch(fresh ? path : `${path}?v=${encodeURIComponent(dataVersion)}`, fresh ? { cache: "no-store" } : {});
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
   };
@@ -144,95 +143,88 @@
   }
 
   // ---------- routing ----------
-  function showView(name) {
-    const valid = ["overview", "project", "nangang", "market", "rates", "news", "reports", "research", "method"];
-    const v = valid.includes(name) ? name : "overview";
+  const SOURCES = {
+    explore: "data/explore.json", insights: "insight/list.json", project: "data/project.json", nangang: "data/nangang.json",
+    national: "data/national.json", districts: "data/districts.json", rates: "data/rates.json", loans: "data/loans.json",
+    permits: "data/permits.json", thermometer: "data/thermometer.json", alerts: "data/alerts.json", news: "data/news.json",
+    policies: "data/policies.json", repIndex: "data/reports/index.json",
+  };
+  const OPTIONAL = new Set(["insights", "rates", "loans", "permits", "thermometer", "alerts"]);
+  const VIEWS = {
+    overview: { needs: ["explore", "insights", "thermometer", "news", "project"], render: renderOverview },
+    budget: { needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
+    rank: { needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
+    project: { needs: ["project", "nangang", "rates", "alerts"], render: () => { renderAlerts(); renderProject(); } },
+    nangang: { needs: ["nangang", "project", "explore"], render: renderNangang },
+    market: { needs: ["national", "districts"], render: renderMarket },
+    rates: { needs: ["rates", "loans", "permits", "policies"], render: renderRates },
+    news: { needs: ["news"], render: renderNews },
+    reports: { needs: ["repIndex"], render: renderReports },
+    research: { needs: [], render: () => window.ResearchView?.onShow(), always: true },
+    method: { needs: [], render: () => {} },
+  };
+  const pending = {};
+  const rendered = new Set();
+  const load = (key) => (pending[key] ??= getJSON(SOURCES[key])
+    .catch((e) => { if (OPTIONAL.has(key)) return null; delete pending[key]; throw e; })
+    .then((d) => {
+      state.data[key] = d;
+      if (key === "explore") ExploreView.init({ esc, num, int, fmtPct, renderTable }, d);
+    }));
+
+  let current = null;
+  async function showView(hash) {
+    const [name, query = ""] = hash.split("?");
+    const v = VIEWS[name] ? name : "overview";
+    const changed = v !== current;
+    current = v;
     $$("section.view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
-    $$("#tabs a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
-    if (v === "research") {
-      window.ResearchView?.onShow();
-      window.scrollTo({ top: 0, behavior: "instant" });
+    $$("#tabs a").forEach((a) => {
+      const on = a.dataset.view === v;
+      a.classList.toggle("active", on);
+      if (on) { a.setAttribute("aria-current", "page"); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute("aria-current");
+    });
+    if (changed) window.scrollTo({ top: 0, behavior: "instant" });
+    const view = VIEWS[v];
+    try {
+      await Promise.all(view.needs.map(load));
+      if (current !== v) return;
+      if (view.always || !rendered.has(v)) {
+        view.render(new URLSearchParams(query));
+        rendered.add(v);
+      }
+      Object.values(charts).forEach((c) => c?.resize?.());
+    } catch (e) {
+      console.error(e);
+      const box = $(`#view-${v}`);
+      if (!$(".load-error", box)) box.insertAdjacentHTML("afterbegin", `<div class="card load-error">資料載入失敗（${esc(e.message)}）。請重新整理頁面。</div>`);
     }
-    Object.values(charts).forEach((c) => c && c.resize && c.resize());
   }
 
   window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
 
   // ---------- views ----------
+  function renderAlerts() {
+    $("#ov-alerts").innerHTML = (state.data.alerts || []).map((a) => `
+      <a class="alert ${esc(a.level || "info")}" href="${esc(a.href || "#overview")}">
+        <span class="pill">${esc(a.tag)}</span><span>${esc(a.text)}</span>
+      </a>`).join("");
+  }
+
   function renderOverview() {
-    const { meta, project: pj, nangang: ng, rates, news, latestDaily, thermometer, alerts } = state.data;
-    const todayStr = (meta.updated || "").slice(0, 10);
-    $("#updated").textContent = `最後更新：${fmtPub(meta.updated)}（實登至 ${meta.coverage?.latest_presale_trade || "—"}${meta.lvr_stale ? "，今日實價登錄網站無回應，沿用上次資料" : ""}）`;
-
-    // Watchlist alert banners
-    const alEl = $("#ov-alerts");
-    if (alerts && alerts.length) {
-      alEl.innerHTML = alerts.map((a) => `
-        <a class="alert ${esc(a.level || "info")}" href="${esc(a.href || "#overview")}">
-          <span class="pill">${esc(a.tag)}</span>
-          <span>${esc(a.text)}</span>
-        </a>`).join("");
-    } else {
-      alEl.innerHTML = "";
-    }
-
-    const info = pj.info;
-    $("#hero-name").textContent = info.name;
-    $("#hero-meta").textContent = `${info.district} ${info.address_hint} · ${info.floors} · 住家 ${info.residential_units} 戶 · ${info.unit_sizes} · 預計 ${info.expected_completion} 完工`;
-    $("#hero-ref").innerHTML = `${num(pj.ref_price, 1)}<small>萬/坪</small>`;
-    $("#hero-hint").textContent = `近 12 月扣車位中位數（扣公設 ${info.public_ratio} 約 ${num(pj.real_ping_unit, 1)} 萬/實坪）`;
-
-    const lastRate = rates?.rate?.filter((x) => x != null).slice(-1)[0];
-    const lastRateM = rates?.months?.slice(-1)[0] || "";
-    const zOut = ng.zones?.outer?.kpi?.presale || ng.kpi.presale;
-    const zCore = ng.zones?.core?.kpi?.presale;
-    $("#hero-kpis").innerHTML = [
-      { k: "實登有效成交", v: `${int(pj.sold)} 戶`, d: `約佔住家 ${num(pj.sold_ratio, 0)}%（開價 ${info.list_price_low}–${info.list_price_high} 萬）` },
-      { k: "本案解約 / 租金投報", v: `${int(pj.cancel)} 筆 / ${pj.rental?.yield_project ? num(pj.rental.yield_project, 2) + "%" : "—"}`, d: pj.last_date ? `最近實登 ${fmtDate(pj.last_date)}` : "尚無實登" },
-      { k: "南港外圍預售均價（同級）", v: `${num(zOut.m12, 1)} 萬`, d: `${int(zOut.n12)} 筆 · 年變動 ${zOut.yoy != null ? (zOut.yoy > 0 ? "+" : "") + num(zOut.yoy, 1) + "%" : "—"}（車站核心 ${num(zCore?.m12, 1)} 萬）` },
-      { k: "五大銀行房貸利率", v: lastRate != null ? `${num(lastRate, 3)}%` : "—", d: `${lastRateM} 新承做購屋貸款` },
-    ].map((x) => `<div><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
-
-    // Market Thermometer cards
+    const { meta, project: pj, news, thermometer, insights } = state.data;
+    ExploreView.renderHome(insights);
     if (thermometer) {
-      renderThermoCard($("#thermo-ng"), "南港房市溫度計", thermometer.nangang);
       renderThermoCard($("#thermo-nat"), "全台房市溫度計", thermometer.national);
+      renderThermoCard($("#thermo-ng"), "南港房市溫度計", thermometer.nangang);
     }
-
-    if (latestDaily) {
-      $("#today-date").textContent = latestDaily.id;
-      $("#today-heads").innerHTML = (latestDaily.headline || []).map((h) => `<li>${esc(h)}</li>`).join("");
-    }
-    renderSignals($("#ov-signals"), (pj.signals || []).slice(0, 5));
-
-    const zs = ng.zones;
-    makeChart("ov-ng-chart", {
-      type: "line",
-      data: {
-        labels: ng.quarters,
-        datasets: zs ? [
-          { label: "核心蛋黃預售（車站/經貿）", data: zs.core.quarterly.presale.median, borderColor: COLORS.slate, borderDash: [5, 4], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
-          { label: "中段・重陽預售", data: zs.mid.quarterly.presale.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
-          { label: "南港外圍預售（中研/舊莊/成福）", data: zs.outer.quarterly.presale.median, borderColor: COLORS.terra, backgroundColor: COLORS.terraFill, tension: 0.25, spanGaps: true, borderWidth: 2.6 },
-          { label: "南港外圍中古", data: zs.outer.quarterly.used.median, borderColor: COLORS.gold, borderDash: [3, 3], tension: 0.25, spanGaps: true, borderWidth: 1.8 },
-        ] : [
-          { label: "南港預售", data: ng.quarterly.presale.median, borderColor: COLORS.terra, tension: 0.25, spanGaps: true, borderWidth: 2.4 },
-          { label: "南港中古", data: ng.quarterly.used.median, borderColor: COLORS.teal, tension: 0.25, spanGaps: true, borderWidth: 2 },
-        ],
-      },
-      options: baseLineOpts("萬/坪"),
-    });
-
-    const seenNews = new Set();
-    const combined = [...(news["中研硯"] || []).slice(0, 6), ...(news["南港房市"] || []).slice(0, 10)]
-      .filter((i) => {
-        const k = (i.title || "").replace(/\s+/g, "");
-        if (!k || seenNews.has(k)) return false;
-        seenNews.add(k);
-        return true;
-      })
-      .sort((a, b) => (b.published || "").localeCompare(a.published || "")).slice(0, 8);
-    renderNewsList($("#ov-news"), combined, todayStr);
+    $("#hm-project").textContent = `參考價 ${num(pj.ref_price, 1)} 萬/坪，已揭露 ${int(pj.sold)} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。`;
+    const seen = new Set();
+    const combined = [...(news["全台房市"] || []).slice(0, 14), ...(news["政策利率"] || []).slice(0, 10)].filter((i) => {
+      const k = (i.title || "").replace(/\s+/g, "");
+      return k && !seen.has(k) && seen.add(k);
+    }).sort((a, b) => (b.published || "").localeCompare(a.published || "")).slice(0, 8);
+    renderNewsList($("#ov-news"), combined, (meta.updated || "").slice(0, 10));
   }
 
   function renderProjectMatrix(pj) {
@@ -283,7 +275,7 @@
     // Dedicated outer-Nangang peer table (including cross-border Xizhi-Hengke)
     renderTable($("#pj-outer-peers"), [
       { key: "zone_label", label: "層級", render: (r) => `<span class="tag z-${esc(r.zone || "outer")}">${esc(r.zone_label)}</span>` },
-      { key: "name", label: "建案", render: (r) => `<b>${esc(r.name)}</b>${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
+      { key: "name", label: "建案", render: (r) => `<b>${esc(r.name)}</b>${r.mine ? ` <span class="tag terra">追蹤案</span>` : ""}` },
       { key: "addr", label: "路段位置", render: (r) => esc((r.addr || "").replace(/^臺北市南港區|^新北市汐止區/, "")) },
       { key: "median", label: "全期中位(萬)", num: true, render: (r) => `<b>${num(r.median, 1)}</b>` },
       { key: "vs_mine", label: "相對中研硯", num: true, render: (r) => (r.mine ? `<span class="tag teal">基準</span>` : fmtPct(r.vs_mine)) },
@@ -507,6 +499,13 @@
     const zs = ng.zones || {};
     const gaps = ng.zone_gaps || {};
 
+    const town = ExploreView.townById("115");
+    if (town?.p && town.same && Math.abs(town.p.y - town.same.v) >= 5) {
+      const el = $("#ng-truth");
+      el.hidden = false;
+      el.innerHTML = `<b>南港預售真的一年變動 ${town.p.y > 0 ? "+" : ""}${num(town.p.y, 1)}% 嗎？</b><p>同一建案前後期相比，中位數是 ${town.same.v > 0 ? "+" : ""}${num(town.same.v, 1)}%（${int(town.same.n)} 案）。差距主要來自這一年成交的建案不同。<a href="insight/price-truth.html">看全台拆解</a></p>`;
+    }
+
     // 3-tier Nangang zone cards
     const zoneOrder = [
       { key: "outer", badge: "中研硯所屬", gapText: gaps.outer_vs_core != null ? `比核心蛋黃便宜 ${Math.abs(gaps.outer_vs_core).toFixed(1)}%` : "" },
@@ -534,7 +533,7 @@
       { k: "南港外圍預售（同級）", v: `${num(zOut.m12, 1)}<small>萬/坪</small>`, d: `${int(zOut.n12)} 筆 · 跨溪新北橫科 ${num(gaps.border_presale_12m, 1)} 萬` },
       { k: "南港全區預售（含核心）", v: `${num(k.presale.m12, 1)}<small>萬/坪</small>`, d: `${int(k.presale.n12)} 筆 · 年變動 ${fmtPct(k.presale.yoy)}` },
       { k: "南港大樓租金 / 投報", v: r.nangang_ping ? `${int(r.nangang_ping)}<small>元/坪</small>` : "—", d: `中研院周邊 ${int(r.near_ping)} 元/坪 · 中研硯投報 ${num(r.yield_project, 2)}%` },
-      { k: "南港近 12 月解約", v: `${int(ng.cancel_12m)}<small>筆</small>`, d: `解約率 ${num(ng.cancel_rate_12m, 1)}%（歷年共 ${int((ng.cancels || []).length)} 筆）` },
+      { k: "南港近 12 月解約", v: `${int(ng.cancel_12m)}<small>筆</small>`, d: `開放資料快照，實際可能更多（歷年揭露 ${int((ng.cancels || []).length)} 筆）` },
     ].map((x) => `<div class="card kpi"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
     const drawMain = () => {
@@ -646,7 +645,7 @@
       else rows = (ng.projects || []).filter((p) => p.zone === state.ngProjZ);
       renderTable($("#ng-projects"), [
         { key: "zone_label", label: "生活圈", render: (r) => `<span class="tag z-${esc(r.zone || "mid")}">${esc(r.zone_label || "—")}</span>` },
-        { key: "name", label: "建案", render: (r) => `${esc(r.name)}${r.mine ? ` <span class="tag terra">我的案</span>` : ""}` },
+        { key: "name", label: "建案", render: (r) => `${esc(r.name)}${r.mine ? ` <span class="tag terra">追蹤案</span>` : ""}` },
         { key: "n", label: "有效筆", num: true, render: (r) => int(r.n) },
         { key: "n90", label: "近90日", num: true, render: (r) => int(r.n90) },
         { key: "cancel", label: "解約", num: true, render: (r) => (r.cancel ? `<span class="tag bad">${int(r.cancel)}</span>` : "0") },
@@ -1093,36 +1092,15 @@
   // ---------- boot ----------
   async function boot() {
     try {
-      const [meta, project, nangang, national, districts, rates, loans, permits, thermometer, alerts, news, policies, repIndex] = await Promise.all([
-        getJSON("data/meta.json"),
-        getJSON("data/project.json"),
-        getJSON("data/nangang.json"),
-        getJSON("data/national.json"),
-        getJSON("data/districts.json"),
-        getJSON("data/rates.json").catch(() => null),
-        getJSON("data/loans.json").catch(() => null),
-        getJSON("data/permits.json").catch(() => null),
-        getJSON("data/thermometer.json").catch(() => null),
-        getJSON("data/alerts.json").catch(() => []),
-        getJSON("data/news.json"),
-        getJSON("data/policies.json"),
-        getJSON("data/reports/index.json"),
-      ]);
-      const latestDaily = repIndex.daily?.[0] ? await getJSON(`data/reports/daily/${repIndex.daily[0]}.json`).catch(() => null) : null;
-      state.data = { meta, project, nangang, national, districts, rates, loans, permits, thermometer, alerts, news, policies, repIndex, latestDaily };
-
-      renderOverview();
-      renderProject();
-      renderNangang();
-      renderMarket();
-      renderRates();
-      renderNews();
-      renderReports();
-      showView(location.hash.slice(1) || "overview");
+      const meta = await getJSON("data/meta.json", true);
+      state.data.meta = meta;
+      dataVersion = meta.updated || "";
+      $("#updated").textContent = `更新於 ${fmtPub(meta.updated)}${meta.lvr_stale ? "，實價登錄沿用前次資料" : ""}`;
     } catch (e) {
       $("#updated").textContent = "資料載入失敗";
-      $("main").innerHTML = `<div class="card"><h3>無法讀取資料</h3><p>${esc(e.message)}</p><p class="note">請確認已執行 scripts/run_all.py 並透過網頁伺服器開啟。</p></div>`;
+      state.data.meta = {};
     }
+    showView(location.hash.slice(1) || "overview");
   }
 
   document.addEventListener("DOMContentLoaded", boot);

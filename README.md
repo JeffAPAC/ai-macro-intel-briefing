@@ -1,9 +1,15 @@
-# 南港預售屋追蹤（中研硯 & 台灣房市）
+# 台灣房價真相
 
-每天自動更新的台灣房市與預售屋追蹤儀表板，重點追蹤 **台北市南港區預售屋** 與 **中研硯** 建案，並自動產出**日報、週報、月報**。
+**[開啟網站](https://jeffapac.github.io/tw-presale-tracker/)**
+
+用內政部實價登錄查各區行情、比較建案、算出預算買得到哪裡。每天自動更新，並深入追蹤 **台北市南港區預售屋** 與 **中研硯** 建案。
 
 ## 功能一覽
 
+- **預算找房**：輸入總價，或用自備款與月付金反推，列出全台買得到的行政區。
+- **建案排行**：全台近一年成交 5 筆以上的預售案，可依銷量、單價、總價、同案漲跌排序。
+- **各區房價**：每個行政區一頁靜態頁（`site/area/<郵遞區號>.html`），可被搜尋引擎收錄。
+- **買房真相**：漲幅拆解、四樓折價、樓層溢價、屋齡折價、月付壓力（`site/insight/`）。
 - **中研硯專區**：逐戶實價登錄（銷控表）、成交單價 vs 南港預售行情散佈圖、樓層價差、開價與成交落差、健康檢查訊號、個人戶別損益／房貸／銀行鑑價壓力試算（資料僅存於本機瀏覽器 `localStorage`）。
 - **南港預售追蹤**：預售 / 新成屋 / 中古屋季與月走勢、中研院生活圈 vs 南港全區比較、近 3 年建案比較表、最新成交與解約紀錄追蹤。地址與案名皆無法判定生活圈時標為「未分類」，只計入全區統計，不納入三個分區的中位數。季度比較圖的提示會列出成交樣本數，不足 5 筆時提醒，但仍保留有效價格。
 - **台北・全台房市**：22 縣市價量走勢與年增比較、台北市 12 行政區預售溢價表。
@@ -26,6 +32,8 @@ scripts/
   lvr.py                     # 實價登錄下載與精簡壓縮
   feeds.py                   # 央行房貸利率與 Google 新聞抓取
   analyze.py                 # 全台、台北、南港、中研硯統計與健康檢查分析
+  explore.py                 # 全台行政區、建案與買房真相分析（explore.json）
+  build_pages.py             # 產生 area/、insight/、sitemap.xml（不進 git，部署前重建）
   reports.py                 # 日報、週報、月報產生器
   export_ai_pack.py          # 產生精簡 AI 摘要（site/data/ai_digest.md）並可原地同步至 Google Drive
   run_all.py                 # 主程式入口
@@ -40,6 +48,8 @@ AGENTS.md                    # AI 代理省 Token 讀取規則與雲端實戰包
 ```bash
 python3 scripts/run_all.py           # 抓最新資料、產生網頁資料與 site/data/ai_digest.md
 python3 scripts/run_all.py --offline # 僅用既有 raw 資料重算
+python3 scripts/build_pages.py       # 只重建靜態頁（第一次 clone 後預覽前先執行）
+(cd scripts && python3 -m unittest test_zones test_explore)
 python3 -m http.server -d site 8080  # 本機預覽網頁
 ```
 
@@ -56,3 +66,7 @@ python3 -m http.server -d site 8080  # 本機預覽網頁
 ## 自訂設定
 
 編輯 [`config.json`](config.json) 即可修改追蹤的建案名稱、開價區間、周邊路段關鍵字、新聞關鍵字或新增央行政策事件。
+
+## 資料限制
+
+實價登錄季檔是發布當時的快照，之後才發生的解約不一定會補登。本站的解約筆數會低估，因此不列入溫度計計分。

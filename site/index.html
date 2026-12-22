@@ -3,34 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>中研硯 & 南港預售屋追蹤｜台灣房市每日儀表板</title>
-  <meta name="description" content="每日自動更新的台灣房市追蹤：中研硯建案立體銷控表與實坪單價、南港區預售屋成交與解約、租金投報、房市溫度計燈號、央行土建融與房貸利率、內政部建照使照與日週月報。">
+  <title>台灣房價真相｜預售屋實價登錄查詢、預算找房、建案排行</title>
+  <meta name="description" content="輸入預算，看全台哪些行政區買得到。用內政部實價登錄拆解預售屋真實漲幅、熱銷建案排行、四樓與高樓層價差，資料每日自動更新。">
+  <link rel="canonical" href="https://jeffapac.github.io/tw-presale-tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="台灣房價真相">
+  <meta property="og:title" content="台灣房價真相｜你的預算，買得到哪裡？">
+  <meta property="og:description" content="用全台實價登錄，查各區行情、建案排行，看懂房價到底漲多少。">
+  <meta property="og:url" content="https://jeffapac.github.io/tw-presale-tracker/">
+  <meta property="og:image" content="https://jeffapac.github.io/tw-presale-tracker/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e6b73'/%3E%3Cpath d='M7 16l9-8 9 8v9h-6v-6h-6v6H7z' fill='%23faf6ef'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261219b">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-  <script src="research.js?v=20261219b" defer></script>
-  <script src="app.js?v=20261219b" defer></script>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=20261222">
+  <script src="vendor/chart-4.4.4.umd.js" defer></script>
+  <script src="share.js?v=20261222" defer></script>
+  <script src="research.js?v=20261222" defer></script>
+  <script src="explore.js?v=20261222" defer></script>
+  <script src="app.js?v=20261222" defer></script>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <h1>南港預售屋追蹤</h1>
-      <span class="sub">中研硯 · 南港 · 台灣房市</span>
-      <span class="updated" id="updated">載入中…</span>
+      <a class="brand-name" href="#overview">台灣房價真相</a>
+      <span class="sub">用實價登錄，把行情講清楚</span>
+      <span class="updated" id="updated"></span>
     </div>
-    <nav class="tabs" id="tabs">
-      <a href="#overview" data-view="overview">總覽</a>
+    <nav class="tabs" id="tabs" aria-label="主選單">
+      <a href="#overview" data-view="overview">首頁</a>
+      <a href="#budget" data-view="budget">預算找房</a>
+      <a href="#rank" data-view="rank">建案排行</a>
+      <a href="area/index.html">各區房價</a>
+      <a href="insight/index.html">買房真相</a>
+      <a href="#market" data-view="market">縣市走勢</a>
+      <a href="#rates" data-view="rates">利率・政策</a>
+      <a href="#research" data-view="research">解約潮專題</a>
+      <a href="#nangang" data-view="nangang">南港</a>
       <a href="#project" data-view="project">中研硯</a>
-      <a href="#nangang" data-view="nangang">南港預售</a>
-      <a href="#market" data-view="market">台北・全台</a>
-      <a href="#rates" data-view="rates">利率・土建融・政策</a>
       <a href="#news" data-view="news">新聞</a>
-      <a href="#reports" data-view="reports">日/週/月報</a>
-      <a href="#research" data-view="research">深度調研</a>
+      <a href="#reports" data-view="reports">日週月報</a>
       <a href="#method" data-view="method">分析方法</a>
     </nav>
   </div>
@@ -38,60 +55,143 @@
 
 <main>
   <!-- ================= 總覽 ================= -->
-  <section class="view" id="view-overview">
-    <div class="alerts" id="ov-alerts"></div>
-
-    <div class="hero">
+  <section class="view active" id="view-overview">
+    <div class="hero home-hero">
       <div>
-        <div class="eyebrow">我的預售屋</div>
-        <div class="name" id="hero-name">中研硯</div>
-        <div class="meta" id="hero-meta"></div>
-        <div class="big" id="hero-ref">—<small>萬/坪</small></div>
-        <div class="hint" id="hero-hint">本案參考價：近 12 個月實價登錄成交中位數（扣除車位）</div>
+        <h1 id="hm-title">台灣房價到底漲了多少？</h1>
+        <p class="hm-lead" id="hm-lead">用全台實價登錄，查各區行情、比較建案，算出你的預算買得到哪裡。</p>
+        <div class="hm-cta">
+          <a class="btn light" href="insight/price-truth.html">看完整拆解</a>
+          <button type="button" class="btn outline" id="hm-share" data-share="台灣房價到底漲了多少？">分享</button>
+        </div>
       </div>
-      <div class="hero-kpis" id="hero-kpis"></div>
+      <div class="hm-fig" id="hm-fig"></div>
     </div>
 
-    <div class="grid g2 mt">
-      <div class="card" id="thermo-ng"></div>
-      <div class="card" id="thermo-nat"></div>
+    <div class="search-card">
+      <label for="hm-q">查你家附近的行情</label>
+      <div class="search">
+        <input type="text" id="hm-q" placeholder="輸入行政區或建案，例如：板橋" autocomplete="off">
+        <div class="results" id="hm-results" hidden></div>
+      </div>
+      <p class="note" id="hm-latest"></p>
     </div>
+
+    <a class="budget-cta" href="#budget">
+      <div><strong>你的預算，買得到哪裡？</strong><p>輸入總價，或用自備款和月付金反推，立刻列出全台買得到的行政區。</p></div>
+      <span class="btn">開始試算</span>
+    </a>
+
+    <h2 class="sec">買房真相</h2>
+    <div class="ins-grid" id="hm-insights"></div>
+
+    <div class="row between sec-row">
+      <h2 class="sec">哪裡在漲，哪裡在跌</h2>
+      <div class="seg" id="hm-mv-kind"><button data-v="u">中古大樓</button><button data-v="p">預售屋</button></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>漲最多</h3><div id="hm-up"></div></div>
+      <div class="card"><h3>跌最多</h3><div id="hm-down"></div></div>
+    </div>
+    <p class="note" id="hm-mv-note"></p>
 
     <div class="grid g2 mt">
       <div class="card">
-        <h3>今日重點 <small id="today-date"></small></h3>
-        <ul class="heads" id="today-heads"></ul>
-        <p class="note"><a href="#reports">查看完整日報、週報、月報 →</a></p>
+        <h3>最近 90 天賣最多的預售案</h3>
+        <ol class="hot" id="hm-hot"></ol>
+        <p><a href="#rank">看完整建案排行</a></p>
       </div>
       <div class="card">
-        <h3>中研硯健康檢查</h3>
-        <div class="signals" id="ov-signals"></div>
-      </div>
-    </div>
-
-    <div class="grid g2 mt">
-      <div class="card">
-        <h3>南港三大生活圈單價走勢 <small>核心・中段・外圍季中位數，萬/坪</small></h3>
-        <div class="chart-box"><canvas id="ov-ng-chart"></canvas></div>
-      </div>
-      <div class="card">
-        <h3>最新新聞 <small>中研硯 · 南港</small></h3>
+        <h3>最新房市新聞</h3>
         <div class="news-list" id="ov-news"></div>
       </div>
     </div>
 
-    <a class="res-teaser mt" href="#research">
-      <div>
-        <span class="tag terra">深度調研 · NEW</span>
-        <strong>2025–2026 台灣預售屋解約潮深度調研：區域重災版圖、政策三明治機制與後鬆綁時代的交屋考驗</strong>
-        <p>5,150 件解約真相拆解：為何四都占 71.2%、雙北僅 10.5%？新青安歸因查核、興富發 8.79 億違約金解剖與 12 月央行鬆綁影響評估。</p>
+    <div class="grid g2 mt">
+      <div class="card" id="thermo-nat"></div>
+      <div class="card" id="thermo-ng"></div>
+    </div>
+
+    <div class="grid g2 mt">
+      <a class="res-teaser" href="#research">
+        <div><strong>預售屋解約潮：誰在解約、為什麼</strong><p>區域分布、成因與央行鬆綁後的交屋考驗，附 88 篇來源。</p></div>
+      </a>
+      <a class="res-teaser" href="#project">
+        <div><strong>單一建案怎麼看？以中研硯為例</strong><p id="hm-project">逐戶銷控表、樓層價差、鑑價壓力試算。</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 預算找房 ================= -->
+  <section class="view" id="view-budget">
+    <h2 class="title">預算找房</h2>
+    <p class="lede">依近 12 個月實價登錄總價，估算每個行政區有多少成交在你的預算內。</p>
+    <div class="card bg-form">
+      <div class="bg-main">
+        <label for="bg-num">總價預算</label>
+        <div class="bg-num"><input type="number" id="bg-num" min="100" max="30000" step="50" inputmode="numeric"><span>萬元</span></div>
+        <input type="range" id="bg-range" min="300" max="6000" step="50" aria-label="總價預算">
       </div>
-      <span class="res-teaser-cta">進入圖文專題 →</span>
-    </a>
+      <div class="row">
+        <div class="seg" id="bg-kind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
+        <div class="seg" id="bg-rooms"><button data-v="1">1 房</button><button data-v="2">2 房</button><button data-v="3">3 房</button><button data-v="4">4 房以上</button></div>
+        <select id="bg-city" aria-label="縣市"></select>
+      </div>
+      <details>
+        <summary>不知道預算？用自備款和月付金反推</summary>
+        <div class="calc mt">
+          <label>自備款（萬）<input type="number" id="bg-down" value="400" min="0" inputmode="numeric"></label>
+          <label>每月可負擔（元）<input type="number" id="bg-pay" value="50000" min="0" step="1000" inputmode="numeric"></label>
+          <label>房貸利率（%）<input type="number" id="bg-rate" step="0.01" min="0.1"></label>
+          <label>貸款成數（%）<input type="number" id="bg-ltv" value="80" min="10" max="90"></label>
+        </div>
+        <p><button type="button" class="btn" id="bg-calc">算出總價</button></p>
+        <p class="note" id="bg-calc-out" role="status">以 30 年本息平均攤還計算，無寬限期。實際成數與利率以銀行核定為準。</p>
+      </details>
+    </div>
+    <div class="bg-result">
+      <h3 id="bg-head" aria-live="polite"></h3>
+      <p id="bg-best"></p>
+      <button type="button" class="btn" id="bg-share" data-share="">分享我的結果</button>
+    </div>
+    <div class="grid g2 mt align-start">
+      <div class="card"><h3>買得到 <small>一半以上成交在預算內，單價高的在前</small></h3><div class="fits" id="bg-ok"></div></div>
+      <div class="card"><h3>要多看幾間 <small>一到五成成交在預算內</small></h3><div class="fits" id="bg-near"></div></div>
+    </div>
+    <p><button type="button" class="btn ghost" id="bg-more">顯示全部</button></p>
+    <p class="note">比例由成交總價分位數推估，總價含車位時一併計入。同房型成交不足 10 筆的行政區不列入。長條代表預算內成交的比例。</p>
+  </section>
+
+  <!-- ================= 建案排行 ================= -->
+  <section class="view" id="view-rank">
+    <h2 class="title">建案排行</h2>
+    <p class="lede">全台近一年成交 5 筆以上的預售大樓與華廈。</p>
+    <div class="card">
+      <div class="row">
+        <div class="seg wrap" id="rk-sort"><button data-v="hot">近 90 天熱銷</button><button data-v="year">近一年熱銷</button><button data-v="high">單價最高</button><button data-v="cheap">總價最低</button><button data-v="up">同案漲最多</button><button data-v="down">同案跌最多</button></div>
+      </div>
+      <div class="row mt">
+        <select id="rk-city" aria-label="縣市"></select>
+        <input type="text" id="rk-q" placeholder="建案或行政區" aria-label="搜尋建案或行政區">
+        <button type="button" class="btn ghost" id="rk-share" data-share="">分享排行</button>
+      </div>
+      <p class="note" id="rk-count" aria-live="polite"></p>
+      <div class="tbl-wrap"><table id="rk-table"></table></div>
+      <p class="note">近 90 天由資料中最新成交日往回算。常見區間為第 10 到第 90 百分位。同案年變動只比同一棟，前後兩年各需 5 筆以上，仍會受樓層與戶別影響。□ 為開放資料無法顯示的罕用字。</p>
+    </div>
+    <div class="card mt">
+      <div class="row between">
+        <h3>行政區漲跌 <small>點欄位可排序</small></h3>
+        <div class="seg" id="rk-tkind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
+      </div>
+      <div class="tbl-wrap"><table id="rk-towns"></table></div>
+      <p class="note">預售的中位數變動和同建案變動差很多時，通常是新案把行情拉高或拉低。同建案變動需至少 3 案可比較。</p>
+    </div>
   </section>
 
   <!-- ================= 中研硯 ================= -->
   <section class="view" id="view-project">
+    <div class="alerts" id="ov-alerts"></div>
     <h2 class="title" id="pj-title">中研硯</h2>
     <p class="lede" id="pj-lede"></p>
     <div class="grid g4" id="pj-kpis"></div>
@@ -182,7 +282,8 @@
     <h2 class="title">南港區分層與外圍預售</h2>
     <p class="lede">南港車站／經貿園區與中研院外圍價差逾三成，本站將南港拆分為「南港外圍」「中段・重陽」「核心蛋黃」三層獨立追蹤，避免外圍被核心大案拉偏。</p>
 
-    <div class="grid g3" id="ng-zones"></div>
+    <div class="callout" id="ng-truth" hidden></div>
+    <div class="grid g3 mt" id="ng-zones"></div>
 
     <div class="grid g4 mt" id="ng-kpis"></div>
 
@@ -212,6 +313,7 @@
       <div class="card">
         <h3>預售屋解約筆數 <small>按原交易月份</small></h3>
         <div class="chart-box"><canvas id="ng-cancel"></canvas></div>
+        <p class="note">開放資料季檔是發布當時的快照，之後的解約不一定會補登，實際解約可能更多。</p>
       </div>
     </div>
 
@@ -322,7 +424,7 @@
     <div class="card mt">
       <h3>政策時間軸</h3>
       <div class="timeline" id="policy-tl"></div>
-      <p class="note">政策清單可在 config.json 的 policies 修改；新聞分頁的「政策利率」類別會每天自動抓取最新消息。</p>
+      
     </div>
   </section>
 
@@ -702,14 +804,14 @@
           <li><b>室內實坪單價（好房價／樂居做法）</b>：扣除公設比後再與周邊成屋比價，避免被高公設比稀釋單價假象。</li>
           <li><b>純住宅大樓淨化口徑</b>：排除 1 樓、透天、公寓、露台戶與特殊交易，反映一般標準樓層的真實行情。</li>
           <li><b>開價 vs 成交 &amp; 去化速度</b>：開價與實登落差為議價空間；實登筆數 ÷ 總戶數與近 90 日筆數看去化動能。</li>
-          <li><b>解約紀錄</b>：集中解約常反映投資客退場或貸款成數不足風險。</li>
+          <li><b>解約紀錄</b>：集中解約常反映投資客退場或貸款成數不足風險。開放資料季檔是發布當時的快照，近期解約會明顯低估，因此不列入溫度計。</li>
           <li><b>租金投報率</b>：結合實登租賃資料看區域毛投報率與房價租金比，檢驗房價有無租金支撐。</li>
         </ol>
       </div>
       <div class="card">
         <h3>總體層級：市場往哪走</h3>
         <ol>
-          <li><b>房市溫度計（仿住展風向球）</b>：綜合預售價量年增、解約率、土建融年增、房貸餘額年增與利率水位，產出 0–100 分與 5 段燈號。</li>
+          <li><b>房市溫度計（仿住展風向球）</b>：綜合預售價量年增、土建融年增、房貸餘額年增與利率水位，產出 0–100 分與 5 段燈號。</li>
           <li><b>價量四象限（信義／永慶做法）</b>：以成交量年增與單價年增畫出四象限，辨識各縣市與行政區處在多頭、量縮盤整或降溫階段。</li>
           <li><b>建築貸款（土建融）與房貸餘額</b>：央行月報核心指標，土建融轉負代表建商縮手推案與銀行控管水位。</li>
           <li><b>建照與使照供給</b>：建照看未來 2–4 年供給；使照高峰對應當期交屋潮賣壓。</li>
