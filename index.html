@@ -15,11 +15,11 @@
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="feed.xml" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <script>
-    // Set the theme before the first paint.
+    // Follow the device theme, and set it before the first paint.
     (() => {
       const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
       const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = read("intel_theme") || (dark ? "dark" : "light");
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
       document.documentElement.dataset.updown = read("intel_updown") || "tw";
     })();
   </script>
@@ -35,10 +35,6 @@
       <a href="house/">台灣房價</a>
       <a href="weekly.html">每週深度</a>
       <a href="tw-kols.html">台灣財經 YT</a>
-      <a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/tree/main/archive">過往晨報</a>
-      <a href="feed.xml">RSS</a>
-      <a href="https://github.com/JeffAPAC/ai-macro-intel-briefing">GitHub</a>
-      <button type="button" id="theme" aria-label="切換深淺色"></button>
     </nav>
   </header>
 

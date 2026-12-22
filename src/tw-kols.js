@@ -60,22 +60,6 @@
     return "stance-warning";
   }
 
-  function initTheme() {
-    const current = document.documentElement.getAttribute("data-theme") || "light";
-    updateThemeLabel(current);
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const now = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", now);
-      try { localStorage.setItem("intel_theme", now); } catch {}
-      updateThemeLabel(now);
-    });
-  }
-
-  function updateThemeLabel(theme) {
-    const lbl = document.getElementById("theme-label");
-    if (lbl) lbl.textContent = theme === "dark" ? "淺色" : "深色";
-  }
-
   function initScrollTracking() {
     const bar = document.getElementById("reading-progress");
     const links = Array.from(document.querySelectorAll(".nav-link[data-section]"));
@@ -440,7 +424,6 @@
     document.getElementById("export-kol-logs-btn").addEventListener("click", exportLogsJson);
   }
 
-  initTheme();
   renderStaticSections();
   renderKpis();
   renderProfiles();
