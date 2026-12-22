@@ -28,7 +28,8 @@ class MarketTests(unittest.TestCase):
     def test_newer_source_time_wins(self):
         self.assertEqual(market.merge_quote(quote("X", 2), quote("X", 1, as_of=OLD))["price"], 2)
         kept = market.merge_quote(quote("X", 2, as_of=OLD), quote("X", 1))
-        self.assertEqual((kept["price"], kept["status"]), (1, "cached"))
+        self.assertEqual((kept["price"], kept["status"]), (1, "unchanged"))
+        self.assertEqual(market.merge_quote(None, quote("X", 1))["status"], "cached")
 
     def test_same_instant_in_another_zone_is_unchanged(self):
         merged = market.merge_quote(quote("X", 6, as_of="2026-12-19T05:00:00+08:00"), quote("X", 5, as_of=OLD))
@@ -116,6 +117,15 @@ class ComposeTests(unittest.TestCase):
     def test_holiday_is_named(self):
         board = {"quotes": [quote("^GSPC", as_of=OLD)]}
         self.assertIn("昨夜沒有交易，12/18 收盤", compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"])
+
+    def test_one_failed_index_is_not_a_holiday(self):
+        board = {"quotes": [quote("^GSPC", status="cached"), quote("^IXIC", name="那斯達克")]}
+        self.assertEqual(compose.thirty_seconds(board, [], [], NOW, 4.75)[0]["text"], "那斯達克漲 1.00%。")
+
+    def test_summary_quotes_the_chinese_statement(self):
+        items = [{**item("English post", lang="en"), "kind": "primary"}, {**item("川普宣布加稅"), "kind": "statement"}]
+        voices = [{"id": "trump", "name": "川普", "mentions": 2, "items": items}]
+        self.assertEqual(compose.thirty_seconds({"quotes": []}, voices, [], NOW, 4.75)[0]["text"], "川普。川普宣布加稅")
 
     def test_us_hours_in_taiwan_time(self):
         session = compose.us_session(NOW, {"^GSPC": quote("^GSPC")})

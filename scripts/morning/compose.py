@@ -27,6 +27,9 @@ def moved(quote: dict[str, Any]) -> str:
     return f"{quote['name']}{gap}" + (f"{'漲' if value > 0 else '跌'} {abs(value):.2f}%" if value else "持平")
 
 
+US_INDICES = ("^GSPC", "^IXIC", "^DJI", "^SOX")
+
+
 def night_window(now: datetime) -> tuple[datetime, datetime]:
     """The night this brief covers: 18:00 yesterday to 08:00 today, Taiwan time."""
     morning = now.replace(hour=8, minute=0, second=0)
@@ -34,8 +37,10 @@ def night_window(now: datetime) -> tuple[datetime, datetime]:
 
 
 def us_session(now: datetime, quotes: dict[str, dict[str, Any]]) -> dict[str, str] | None:
-    """Open and close of the US session inside last night, in Taiwan time. None on a US holiday."""
-    traded = parse_time(quotes.get("^GSPC", {}).get("quoteAsOf"))
+    """Open and close of the US session inside last night, in Taiwan time. None on a US holiday.
+
+    Reads every index, because one failed quote must not turn a trading night into a holiday."""
+    traded = max((at for i in US_INDICES if (at := parse_time(quotes.get(i, {}).get("quoteAsOf")))), default=None)
     start, end = night_window(now)
     if traded is None or not start <= traded <= end:
         return None
@@ -96,7 +101,8 @@ def thirty_seconds(market: dict[str, Any], voices: list[dict[str, Any]], stories
             text += f"殖利率高於 {us10y_warning}% 警戒線。"
         lines.append({"label": "資金", "text": text})
     if top := loudest(voices):
-        lead = top[0]["items"][0]
+        said_items = [i for i in top[0]["items"] if i["kind"] != "coverage"] or top[0]["items"]
+        lead = next((i for i in said_items if i["lang"] == "zh"), said_items[0])
         said = lead["title"] if top[0]["name"] in lead["title"] else f"{top[0]['name']}：{lead['title']}"
         lines.append({"label": "誰說話了", "text": f"{'、'.join(v['name'] for v in top)}。{said}", "url": lead["url"]})
     _, second = lead_stories(stories)

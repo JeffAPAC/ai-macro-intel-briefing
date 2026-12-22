@@ -87,7 +87,7 @@ def fetch_coingecko(spec: dict[str, str]) -> dict[str, Any] | None:
 
 
 def fetch_quote(spec: dict[str, str]) -> dict[str, Any] | None:
-    quote = fetch_yahoo(spec)
+    quote = fetch_yahoo(spec) or fetch_yahoo(spec)  # one retry: single symbols fail now and then
     return fetch_coingecko(spec) if quote is None and spec["symbol"] == "BTC-USD" else quote
 
 
@@ -97,8 +97,9 @@ def merge_quote(quote: dict[str, Any] | None, previous: dict[str, Any] | None) -
     old_at = parse_time((previous or {}).get("quoteAsOf"))
     if quote and new_at and (old_at is None or new_at > old_at):
         return {**quote, "status": "fetched"}
-    if quote and new_at and new_at == old_at:
-        # Same price stamp, but take the refreshed close history that came with it.
+    if quote and new_at and old_at:
+        # The source answered with nothing newer. Yahoo sometimes moves a closing stamp back (05:43 to 05:00),
+        # so an older stamp is not a failed fetch. Keep the saved price, but take the refreshed close history that came with it.
         return {**previous, **{k: quote[k] for k in ("closes", "group", "name") if quote.get(k)}, "status": "unchanged"}
     if previous:
         return {**previous, "status": "cached"}
