@@ -48,6 +48,11 @@
     const full = built.toLocaleDateString("zh-TW", { ...ZONE, year: "numeric", month: "long", day: "numeric", weekday: "long" });
     $("stamp").textContent = `${full}，${clock(day.generatedAt)} 更新`;
     $("headline").replaceChildren(day.headlineUrl ? link(day.headlineUrl, day.headline) : day.headline);
+    $("summary").textContent = day.summary;
+    if (day.writtenBy !== "rules") {
+      $("by").hidden = false;
+      $("by").textContent = "總結由 AI 根據新聞標題整理，可能有誤，請以原文為準。";
+    }
     const hours = Math.floor((Date.now() - built) / 36e5);
     if (hours >= 26) {
       $("stale").hidden = false;

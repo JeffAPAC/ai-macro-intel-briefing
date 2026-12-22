@@ -28,9 +28,12 @@ h2 { font: 700 1.5rem/1.3 var(--serif); }
 .top nav { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; font-size: .9rem; color: var(--soft); }
 .top nav > * { padding: 6px 0; white-space: nowrap; }
 
-.lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 64px; padding: 36px 0 52px; align-items: start; }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; padding: 28px 0 52px; align-items: start; }
 .stamp { color: var(--soft); font-size: .95rem; margin-bottom: 14px; }
-h1 { font: 900 clamp(1.8rem, 3.5vw, 2.65rem)/1.38 var(--serif); text-wrap: pretty; }
+h1 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.38 var(--serif); text-wrap: pretty; }
+.sum-label { margin-top: 26px; font: 700 .95rem/1.4 var(--sans); color: var(--sun); }
+.summary { white-space: pre-line; margin-top: 6px; font-size: 1.14rem; line-height: 1.85; overflow-wrap: anywhere; }
+.by { margin-top: 8px; font-size: .82rem; color: var(--faint); }
 .stale { margin-top: 18px; color: var(--sun); font-size: .92rem; }
 .brief > div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
 .brief > div:first-child { border-top: 0; padding-top: 4px; }

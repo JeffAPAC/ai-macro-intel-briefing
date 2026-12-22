@@ -28,7 +28,7 @@ def digest(day: dict[str, Any], links: bool = True) -> str:
         return f"[{text}]({item['url']})" if links else text
 
     lines = [f"# {day['date']} AI 總經晨報", "", f"**{md(day['headline'])}**", "",
-             f"更新：{day['generatedAt'][:16].replace('T', ' ')}（台灣時間）· [看網頁版]({SITE_URL})", "", "## 30 秒看完", ""]
+             f"更新：{day['generatedAt'][:16].replace('T', ' ')}（台灣時間）· [看網頁版]({SITE_URL})", "", "## 昨晚總結", "", md(day["summary"]).replace("\n", "\n\n"), "", "## 數字與發言", ""]
     lines += [f"- **{md(b['label'])}**：{md(b['text'])}" for b in day["brief"]]
     if day.get("watch"):
         lines.append(f"- **今天留意**：{md(day['watch'])}")
@@ -66,7 +66,7 @@ def update_history(history: list[dict[str, Any]], day: dict[str, Any]) -> list[d
         saved = parse_time(stamps.get(field))
         if quote and at and (saved is None or at > saved):
             entry[field], stamps[field] = quote["price"], quote["quoteAsOf"]
-    entry.update({"quoteAsOf": stamps, "headline": day["headline"], "brief": day["brief"], "generatedAt": day["generatedAt"]})
+    entry.update({"quoteAsOf": stamps, "headline": day["headline"], "summary": day["summary"], "brief": day["brief"], "generatedAt": day["generatedAt"]})
     rows = [h for h in history if h["date"] != day["date"]] + [entry]
     return sorted(rows, key=lambda h: h["date"])[-90:]
 
@@ -74,7 +74,7 @@ def update_history(history: list[dict[str, Any]], day: dict[str, Any]) -> list[d
 def rss(history: list[dict[str, Any]]) -> str:
     items = []
     for entry in [h for h in reversed(history) if h.get("headline")][:14]:
-        body = "".join(f"<p><b>{escape(b['label'])}</b>：{escape(b['text'])}</p>" for b in entry["brief"])
+        body = f"<p>{escape(entry.get('summary', '')).replace(chr(10), '<br>')}</p>" + "".join(f"<p><b>{escape(b['label'])}</b>：{escape(b['text'])}</p>" for b in entry["brief"])
         link = f"{REPO_URL}/blob/main/archive/{entry['date']}.md"
         items.append(f"<item><title>{escape(entry['date'] + '｜' + entry['headline'])}</title><link>{link}</link>"
                      f"<guid isPermaLink=\"false\">morning-{entry['date']}</guid>"
