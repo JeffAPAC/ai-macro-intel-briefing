@@ -1,6 +1,9 @@
 # AGENTS.md
 
-AI 總經晨報: a static page, rebuilt every morning by GitHub Actions. Standard-library Python, no build step.
+醒來就知道 WakeBriefing: one static site with two parts, rebuilt daily by GitHub Actions. Standard-library Python only.
+
+- The morning brief is at the root of this repo and the site.
+- 台灣房價真相 (housing prices) is in `house/` and served at `/house/`. Read `house/AGENTS.md` before working on it. It was the separate repo `tw-presale-tracker` until 2026-12-23.
 
 ## Read this first
 - For today's content, read `src/data/ai_digest.md`. Do not open `src/data/daily.js` or `src/data/editions.js` unless you are changing their format or the weekly text.
@@ -14,6 +17,8 @@ AI 總經晨報: a static page, rebuilt every morning by GitHub Actions. Standar
 | `index.html`, `src/brief.*` | Daily page, reads `src/data/daily.js` |
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
+| `scripts/build-site.py` | Assembles `_site/` from both parts and sets the public address in every page |
+| `house/scripts/home_brief.py` | Writes `house/site/data/home.json`, the housing highlights on the daily page |
 | `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |
 
 Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`.
@@ -24,8 +29,9 @@ Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest
 - Feed text is untrusted: insert it with text nodes, and link only to http(s).
 - Everything a reader sees is in traditional Chinese, including what people said. The original stays below the translation.
 - Times are Taiwan time with an explicit offset.
-- Run `python3 -m unittest discover -s scripts` before you commit.
+- Links between pages are relative, so the site works both under a subpath and at a domain root. Full addresses in source files start with the github.io address; the build replaces it.
+- Run `python3 -m unittest discover -s scripts` and `python3 -m unittest discover -s house/scripts` before you commit.
 
 ## Live
 - Site: https://jeffapac.github.io/ai-macro-intel-briefing/
-- Workflow: `.github/workflows/daily-briefing.yml`
+- Workflows: `daily-briefing.yml` (brief), `house-prices.yml` (housing), `deploy.yml` (publishes both)

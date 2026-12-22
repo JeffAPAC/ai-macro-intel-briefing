@@ -1,4 +1,4 @@
-/* AI 總經晨報: the daily page. Night indigo, cool daylight paper, one sunrise orange. */
+/* 醒來就知道: the daily page. Night indigo, cool daylight paper, one sunrise orange. */
 :root {
   --paper: #f3f5f9; --card: #ffffff; --ink: #131b2e; --soft: #465069; --faint: #667089; --line: #d5dbe6;
   --sun: #b94a14; --red: #c22f2b; --green: #0c7551;
@@ -25,6 +25,8 @@ h2 { font: 700 1.5rem/1.3 var(--serif); }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 18px 0; }
 .brand { font: 900 1.25rem/1.2 var(--serif); }
+.brand small { font: 700 .8rem/1 var(--sans); color: var(--soft); margin-left: 6px; }
+.brand:hover { text-decoration: none; }
 .top nav { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; font-size: .9rem; color: var(--soft); }
 .top nav > * { padding: 6px 0; white-space: nowrap; }
 
@@ -96,6 +98,15 @@ h1 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.38 var(--serif); text-wrap: pretty; 
 .news li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .orig { display: block; color: var(--faint); font-size: .82rem; }
 
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 20px; }
+.facts dt { font-weight: 700; color: var(--sun); font-size: .92rem; }
+.facts .value { font: 700 1.3rem/1.4 var(--serif); margin-top: 4px; }
+.facts .text { color: var(--soft); font-size: .88rem; margin-top: 4px; }
+.house-news { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+.house-news li { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; line-height: 1.55; }
+.house-links { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 16px; font-weight: 700; color: var(--sun); }
+.house-links a { padding: 6px 0; }
+
 .weekly { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 36px; align-items: center; }
 .weekly img { width: 100%; height: auto; display: block; border-radius: 4px; }
 .weekly h2 { margin: 6px 0 12px; text-wrap: pretty; }
@@ -108,7 +119,8 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .wrap { width: calc(100% - 36px); }
   .lead { grid-template-columns: minmax(0, 1fr); padding: 18px 0 38px; }
   .voices, .board { columns: 1; }
-  .news, .weekly { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .news, .weekly, .house-news { grid-template-columns: minmax(0, 1fr); }
   .top nav { gap: 2px 16px; }
   .tick.minor { display: none; }
 }

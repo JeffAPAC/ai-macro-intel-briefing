@@ -1,10 +1,10 @@
-# AI & Macro Morning Brief
+# WakeBriefing (醒來就知道)
 
 **Wake up knowing what happened overnight.**
 
 Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Street closes. If you live in Taiwan, all of it happens while you sleep. This project turns the night into one page every morning. The page itself is in Traditional Chinese.
 
-### [Open today's brief](https://jeffapac.github.io/ai-macro-intel-briefing/) · [RSS](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml) · [中文說明](README.md)
+### [Open today's brief](https://jeffapac.github.io/ai-macro-intel-briefing/) · [Taiwan housing prices](https://jeffapac.github.io/ai-macro-intel-briefing/house/) · [RSS](https://jeffapac.github.io/ai-macro-intel-briefing/feed.xml) · [中文說明](README.md)
 
 [![The daily page: headline on the left, key numbers on the right, a timeline of the night below](docs/screenshot.jpg)](https://jeffapac.github.io/ai-macro-intel-briefing/)
 
@@ -14,6 +14,7 @@ Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Stre
 - **While you slept:** a timeline from 6 p.m. to 8 a.m. Taiwan time, with US trading hours marked.
 - **Who spoke:** 28 people who move markets, from Trump, Musk, and Huang to Nadella, Altman, Warsh, and C.C. Wei. The page separates original posts, statements, and general coverage.
 - **Markets:** 20 quotes with one-month trends.
+- **Housing:** same-project price change, mortgage rate, latest policy, and housing news in Taiwan, with a [full lookup site](house/README.md) under `/house/`.
 - **News:** duplicate coverage is merged, and stories carried by more outlets rank higher.
 
 Every past day is in [`archive/`](archive).
@@ -27,7 +28,7 @@ You need no server, packages, or API key.
 3. In **Settings → Pages**, set the source to **GitHub Actions**.
 4. Run **Actions → Morning brief → Run workflow** once.
 
-Change who and what you follow in [`config/people.json`](config/people.json), [`config/markets.json`](config/markets.json), and [`config/feeds.json`](config/feeds.json). Update the share links at the top of `index.html` too.
+Change who and what you follow in [`config/people.json`](config/people.json), [`config/markets.json`](config/markets.json), and [`config/feeds.json`](config/feeds.json). Page addresses are set to yours when the site is published.
 
 Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and translates English headlines. Without it, fixed rules write a summary that lists facts but not reasons.
 

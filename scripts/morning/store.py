@@ -20,7 +20,9 @@ DIGEST_MD = ROOT / "src" / "data" / "ai_digest.md"
 ARCHIVE_DIR = ROOT / "archive"
 FEED_XML = ROOT / "feed.xml"
 
+# scripts/build-site.py swaps these addresses for the real one when it publishes.
 # Forks publish under their own address without editing code.
+DEFAULT_SITE_URL = "https://jeffapac.github.io/ai-macro-intel-briefing/"  # written in index.html and house/config.json
 OWNER, _, REPO = (os.environ.get("GITHUB_REPOSITORY") or "JeffAPAC/ai-macro-intel-briefing").partition("/")
 SITE_URL = f"https://{OWNER.lower()}.github.io/{REPO}/"
 REPO_URL = f"https://github.com/{OWNER}/{REPO}"

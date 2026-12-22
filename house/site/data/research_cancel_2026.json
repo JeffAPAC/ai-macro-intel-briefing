@@ -1,0 +1,332 @@
+{
+  "id": "presale-cancel-wave-2025-2026",
+  "eyebrow": "深度專題調研 · GEMINI DEEP RESEARCH",
+  "title": "2025至2026年台灣預售屋解約潮深度調研",
+  "subtitle": "區域重災版圖、政策三明治機制與後鬆綁時代的交屋考驗",
+  "date": "2026-12-19",
+  "source_url": "https://share.gemini.google/Pc0WRTYu1SLU",
+  "kpis": [
+    {
+      "k": "全台累計解約（至 2026/11 上旬）",
+      "v": "5,150",
+      "unit": "件",
+      "d": "原合約總額約 863 億元，為 2025 全年 1.4 倍"
+    },
+    {
+      "k": "四都解約集中度（2026 前 10 月）",
+      "v": "71.2",
+      "unit": "%",
+      "d": "台中 24.2%・桃園 16.2%・高雄 16.0%・台南 14.8%（雙北僅 10.5%）"
+    },
+    {
+      "k": "解約買家多屋族佔比",
+      "v": "66",
+      "unit": "%",
+      "d": "內政部歸戶清查；預售屋完工前無法申撥新青安"
+    },
+    {
+      "k": "2024 簽約批次累計解約率",
+      "v": "3.4",
+      "unit": "%",
+      "d": "歷史平均 2.5%，屬高供給重劃區結構性出清"
+    }
+  ],
+  "executive_summary": "2025至2026年台灣爆發史上最大預售屋解約潮（據實價登錄統計，截至2026年11月上旬累計5,150件、合約總額863億元），但並非「只集中台中」，也非「新青安直接造成」。區域上，台中（24.2%）雖居冠，桃園、高雄、台南同步爆量，四都共占71.2%，雙北僅10.5%，前十大重災區更由桃園包辦五席。成因上，預售屋完工前無法申撥新青安，內政部查核解約買家66%為多屋族；主因實為「禁轉售＋限貸＋低首付貸差」政策三明治與台股吸金。2026年12月央行雖取消第二戶上限並拉高豪宅線，但升息半碼且禁轉售未解，僅能局部止血，外圍重劃區仍面臨修正。",
+  "charts": {
+    "yearly": {
+      "labels": ["2023 全年", "2024 全年", "2025 全年", "2026 前10月", "2026 至11月上旬", "2026 全年推估"],
+      "values": [729, 1898, 3621, 4678, 5150, 5500],
+      "isEstimate": [false, false, false, false, false, true]
+    },
+    "cohorts": {
+      "labels": ["2024 簽約（高點追價）", "2023 以前簽約", "2025 簽約", "2026 當期簽約"],
+      "counts": [1853, 1373, 1221, 253],
+      "shares": [39.4, 29.2, 26.0, 5.4]
+    },
+    "cities": {
+      "labels": ["台中市", "桃園市", "高雄市", "台南市", "新北市", "新竹縣市", "台北市"],
+      "counts": [1132, 757, 747, 693, 338, 188, 151],
+      "shares": [24.2, 16.2, 16.0, 14.8, 7.2, 4.0, 3.2],
+      "tier": ["hot", "hot", "hot", "hot", "defensive", "mid", "defensive"]
+    },
+    "causes": {
+      "labels": [
+        "央行第七波信用管制與銀行授信緊縮",
+        "《平均地權條例》禁止換約轉售",
+        "建商低首付（5%–8%）行銷與交屋貸差",
+        "股市資金排擠與非違約技術性解約"
+      ],
+      "min": [40, 25, 15, 10],
+      "max": [45, 30, 20, 15],
+      "mid": [42.5, 27.5, 17.5, 12.5]
+    },
+    "highwealth": {
+      "labels": ["2024 全年", "2025 全年", "2026 Q1", "2026 Q2", "2026 Q3（回推）", "2026 前三季合計"],
+      "values": [0.18, 2.01, 1.83, 3.98, 2.98, 8.79]
+    }
+  },
+  "six_cities_table": [
+    {
+      "city": "台中市",
+      "count": 1132,
+      "share": 24.2,
+      "count_text": "1,132件（24.2%）",
+      "inventory": 17514,
+      "inventory_text": "17,514宅（年增393宅）",
+      "hotspots": "西屯（365件/98.7億，七期、十二期、水湳）、北屯（永慶榜199件/56.3億；地方房仲另估逼近400件）、海線梧棲與沙鹿",
+      "features": "逾200戶低首付造鎮大案集中交屋，簽約至解約平均持有拉長至882.6天，多屋族與追價客遇鑑價及成數不足斷頭，海線新案開始讓利。",
+      "tier": "hot"
+    },
+    {
+      "city": "桃園市",
+      "count": 757,
+      "share": 16.2,
+      "count_text": "757件（16.2%）",
+      "inventory": 19856,
+      "inventory_text": "19,856宅（年增983宅，六都最多）",
+      "hotspots": "全台前十包辦5區：楊梅（幼獅）、中壢（青埔）、桃園（經國）、大園（客運園區）、觀音（草漯）；5區累計876件/114.2億",
+      "features": "供給嚴重超前人口（2年7個月增10萬戶、人口僅增3.3萬），外圍機能未到位、投資盤比例高，且餘屋庫存居六都之首。",
+      "tier": "hot"
+    },
+    {
+      "city": "高雄市",
+      "count": 747,
+      "share": 16.0,
+      "count_text": "747件（16.0%）",
+      "inventory": 15965,
+      "inventory_text": "15,965宅（年增2,064宅，增量居冠）",
+      "hotspots": "台積電與科學園區題材區（楠梓、橋頭）及推案大區（鳳山等）；永慶全台前十占2區",
+      "features": "台積宅炒作退潮、2026前三季使照年增12%居六都之冠，交屋潮與待售餘屋暴增夾擊，小宅投資客認賠退場。",
+      "tier": "hot"
+    },
+    {
+      "city": "台南市",
+      "count": 693,
+      "share": 14.8,
+      "count_text": "693件（14.8%）",
+      "inventory": 11194,
+      "inventory_text": "11,194宅（年增61宅）",
+      "hotspots": "安南區（累計329件/39.9億，九份子重劃區居全台第二）；南科新市等外圍無獨立解約件數揭露",
+      "features": "九份子等大型重劃區前期累積大量預售買盤，房價自高點盤整且低度用電率（10.9%）居六都最高，買方重新評估履約意願。",
+      "tier": "hot"
+    },
+    {
+      "city": "新北市",
+      "count": 338,
+      "share": 7.2,
+      "count_text": "338件（7.2%）",
+      "inventory": 19233,
+      "inventory_text": "19,233宅（年減1,309宅，唯一去化）",
+      "hotspots": "無行政區入全台前十；解約再出售案（17件與桃園並列最多）呈現漲跌互見",
+      "features": "承接北市剛性自住外溢買盤，2026前三季使照年減12.9%、且為六都唯一待售餘屋淨減少縣市，抗震力明顯優於中南部。",
+      "tier": "defensive"
+    },
+    {
+      "city": "台北市",
+      "count": 151,
+      "share": 3.2,
+      "count_text": "151件（3.2%）",
+      "inventory": 4710,
+      "inventory_text": "4,710宅（六都最少，4年增29.1%）",
+      "hotspots": "無行政區入全台前十；2026年第3季全市僅42至44件",
+      "features": "供給高度稀缺（使照年減7.5%），買方以高資產族群與現金置產為主，豪宅占比逆勢升至6.32%，受房貸政策衝擊最小。",
+      "tier": "defensive"
+    }
+  ],
+  "causes_table": [
+    {
+      "dim": "一、央行第七波信用管制與銀行授信緊縮",
+      "weight": "核心主因（約 40%–45%）",
+      "level": "bad",
+      "mechanism": "削減第二戶（5→6→7成）與多戶（3成）貸款成數並取消寬限期；銀行端疊加保守鑑價、嚴審收支比與延遲撥款，製造突發性資金缺口。",
+      "evidence": "內政部查核解約買家66%持有多戶；第七波管制後月均解約由53件增至240件，2026年3–6月達單月520至630件；台中平均持有882.6天。",
+      "victims": "多屋投資客、先買後賣換屋族、無寬限期承壓戶"
+    },
+    {
+      "dim": "二、《平均地權條例》禁止換約轉售",
+      "weight": "制度催化主因（約 25%–30%）",
+      "level": "warn",
+      "mechanism": "自2023年7月1日起鎖死第三人轉讓管道（違者罰50至300萬），排除平轉與認賠讓渡退路，迫使資金受困或看空買方一律走向解約。",
+      "evidence": "媒體與央行統計顯示，2026年解約案約65%以上為2023至2024年批次（其中2024年簽約單獨占39.4%）。",
+      "victims": "跨區置產客、財務或工作突變之自住與投資買方"
+    },
+    {
+      "dim": "三、建商低首付（5%–8%）行銷與交屋貸差",
+      "weight": "槓桿放大器（約 15%–20%）",
+      "level": "warn",
+      "mechanism": "壓低前期門檻卻未降總價；對保時因已繳金額遠低於法定15%上限，使「認賠120萬至160萬」遠比「硬籌450萬至840萬交屋」更具財務停損誘因。",
+      "evidence": "興富發高層證實多數解約戶對保前僅繳總價7%至8%；2024年5至6月低首付熱銷批次成為台中北屯與西屯退戶大宗。",
+      "victims": "自有資金薄弱追價族、多戶低首付高槓桿客"
+    },
+    {
+      "dim": "四、股市資金排擠與非違約技術性解約",
+      "weight": "邊際推手與統計雜訊（約 10%–15%）",
+      "level": "info",
+      "mechanism": "台股強漲拉高持有房產之機會成本，加速投資客轉倉停損；另涵蓋換戶、增購車位重簽及30日內短期反悔等非資金斷鏈案件。",
+      "evidence": "2026年前三季台股漲65.5%，潤隆稱多數退戶係轉戰股市（惟受實務長持有天數制約，不宜過度高估）；實價實測12.6%為30日內短期解約。",
+      "victims": "資產配置型投資客、建案內換戶或加購車位買方"
+    }
+  ],
+  "dec_policy_table": [
+    {
+      "kind": "relief",
+      "aspect": "實質止血一：解除第2戶成數天花板",
+      "mechanism": "取消自然人第2戶7成上限，減輕換屋與第2戶預售買方對保時的自備款硬缺口。",
+      "impact": "顯著壓低2027至2028年第二戶預售交屋斷頭率，解約潮有望如建商預期逐步步入尾聲。"
+    },
+    {
+      "kind": "relief",
+      "aspect": "實質止血二：豪宅線拉高1,000萬",
+      "mechanism": "永慶統計近一年七都落在新舊豪宅門檻間交易近500件（明細合計495件，部分報導載491件），台中162件受惠最深，其次台北77件、高雄76件、新竹70件。",
+      "impact": "中南部與竹北4,000萬至5,000萬元換屋預售案（如4,500萬物件）若獲一般核貸7成，自備款壓力可驟降1,800萬元，大幅解套中高總價交屋危機。"
+    },
+    {
+      "kind": "relief",
+      "aspect": "實質止血三：餘屋貸款調升至4成",
+      "mechanism": "建商餘屋貸款成數上限由3成調高至4成，配合建照年減28.2%與展期開工5.5萬戶。",
+      "impact": "緩解建商在11.25萬宅既有餘屋與後續交屋潮間的周轉壓力，降低系統性爛尾或中小建商倒閉風險。"
+    },
+    {
+      "kind": "ceiling",
+      "aspect": "天花板制約一：銀行自主授信與鑑價門檻",
+      "mechanism": "央行總裁楊金龍表明鬆綁係「將方向盤交還銀行」，取消上限不等於保證核貸8成，仍看個人收支比與標的鑑價。",
+      "impact": "外圍超漲重劃區若銀行鑑價低於2024年高點合約價，交屋貸差仍將存在，無法靠央行解禁自動消失。"
+    },
+    {
+      "kind": "ceiling",
+      "aspect": "天花板制約二：官方水位 vs. 第一線緊縮體感",
+      "mechanism": "央行稱10月底72-2與額度無排撥、核貸至撥款0.5至3個月；但2026年12月第一線仲介與代書回報多家銀行仍暫收、要求VIP存款或排撥至2027年2月。",
+      "impact": "實際放款量能取決於各行庫穩定存款與資金成本，短期內交屋對保時程緊繃與挑客現象難以全面解除。"
+    },
+    {
+      "kind": "ceiling",
+      "aspect": "天花板制約三：升息半碼＋無寬限期",
+      "mechanism": "千萬30年期房貸升息半碼（2.5%→2.625%）月付增約653元（年增7,836元）；若足額反映，永慶估首購利率恐破2.85%、第2戶破3%，且第2戶與有房第1戶均無寬限期。",
+      "impact": "買方自第一期即須承受高利率本息攤還壓力，大幅抑制財務槓桿，無法複製2023至2024年的資金狂熱。"
+    },
+    {
+      "kind": "ceiling",
+      "aspect": "天花板制約四：多屋/法人低成數與重稅仍在",
+      "mechanism": "第3戶以上與法人上限4成意即1,500萬房屋仍須自備900萬元，疊加房地合一稅與囤房稅。",
+      "impact": "純短線投機買盤難以大舉回歸，市場續由剛性自住與實質換屋客主導。"
+    },
+    {
+      "kind": "ceiling",
+      "aspect": "天花板制約五：龐大庫存與交易量基期偏低",
+      "mechanism": "2026年全台買賣移轉棟數面臨26萬棟保衛戰（21世紀不動產估約26.1萬棟創十年新低），即使2027年回升至27萬至28萬棟，仍須面對32至36萬戶完工供給。",
+      "impact": "市場供需轉換需時，成屋與預售餘屋去化速度受限，壓抑全面漲價動能。"
+    }
+  ],
+  "blind_spots": [
+    {
+      "title": "實價登錄無法直接判讀「新青安資格」與「買方持有戶數」",
+      "body": "公開實價登錄僅揭露標的、總價、簽約日與解約日，未含買受人歸戶資料（首購或第幾戶）、年齡、所得或實際核貸銀行與成數。因此無法直接從2026年5,150件解約明細中精算具新青安資格者之確切占比，目前僅能以內政部地政司2025年8月公布（涵蓋至2025年6月）之「66%持有多戶」作為基準，2026年下半年交屋高峰期客群結構是否出現變化，仍待官方發布最新歸戶清查。"
+    },
+    {
+      "title": "「解約原因」非必填欄位，涵蓋技術性換戶與重簽雜訊",
+      "body": "預售屋解約申報並未強制填報退戶原因，總件數中無可避免混雜「同社區換戶、增購車位而先解除舊約再重簽」、「經核准換約時改採解約重簽申報」，以及實價資料實測占12.6%（257件）於簽約後30日內即解除的短期反悔案件。同時，資料清理上須避免以「解約」關鍵字全文過濾備註欄，否則會誤殺「解約情形空白、僅備註『解約後再次出售』」之有效新成交紀錄。"
+    },
+    {
+      "title": "跨季回寫時間差與「過戶後退屋」的法規統計盲區",
+      "body": "預售屋解約雖規定須於30日內申報，但內政部開放資料歷史季檔快照與動態實價查詢網存在「跨季回寫差異」，近月公開件數往往偏低並於事後補登；此外，一旦預售屋辦竣建物所有權移轉登記（完成過戶），後續發生之解約或退屋即免辦預售解約申報，改併入成屋買賣體系，導致交屋後端的真實違約量無法於預售解約指標中呈現。"
+    },
+    {
+      "title": "統計口徑分歧與分母錯置風險",
+      "body": "市場對2026年解約規模存在多重統計口徑——前10月信義房屋統計為4,678件、央行限定「住宅類」為4,700件、截至11月上旬媒體彙整為5,150件；單一行政區如台中北屯亦因起迄時間不同出現永慶199件與地方房仲估算逼近400件之落差。另若將「當季解約件數」直接除以「當季新簽約件數」，會因2026年買氣急縮（分母極小）而嚴重高估解約率，實務上唯有比照央行採「同簽約年度追蹤解約率」方具統計嚴謹性。"
+    },
+    {
+      "title": "特定行政區細項與非上市建商財務黑數缺口",
+      "body": "現有公開研調雖完整揭露台中西屯、台南安南與桃園五區數據，但並未獨立揭露台南新市區之單區解約件數，亦未於公開摘要中完整點名永慶前十榜單中高雄市入榜兩區之確切名稱與件數。此外，解約違約金與重售比率的財報分析高度依賴興富發等上市建商之公開附註，至於數量龐大的中小型非上市建商其真實退戶率、私下展延交屋比例及資金缺口，皆缺乏公開財報可供核實，仍屬2027至2028年交屋潮中最難量化的潛在系統風險。"
+    }
+  ],
+  "sources": [
+    { "title": "預售屋解約潮大爆發！新青安推上車、禁轉售鎖死興富發靠違約金賺8億（三立財經）", "url": "https://inews.setn.com/news/1955593" },
+    { "title": "預售屋解約潮大爆發！新青安推上車、禁轉售鎖死興富發靠違約金賺8億（三立新聞）", "url": "https://www.setn.com/news/1955593" },
+    { "title": "興富發預售屋千戶解約！前三季違約金收入達8.79億 台中西屯成解約熱區", "url": "https://newsdaily.tw/news/xdnqo2joj1q" },
+    { "title": "2026年前10月預售屋解約4678件已超過前兩年各年全年量 - 信義房屋", "url": "https://www.sinyi.com.tw/expertise/corporate-views/123" },
+    { "title": "預售屋解約「建商最頭痛10區」出列 1縣市包辦一半 - ETtoday", "url": "https://house.ettoday.net/news/3249447" },
+    { "title": "平均地權條例是什麼？對房市的影響是什麼？五大修法重點馬上看！", "url": "https://www.sinyinews.com.tw/sinyipedia/buyarticle/372" },
+    { "title": "預售屋實價登錄30日申報與解約罰鍰是什麼？2026最新定義 - 好房價", "url": "https://houseguide.ai/glossary/lvr-30-day-presale-penalty" },
+    { "title": "先逃再說！前10月全國預售屋解約件數衝新高 - 自由財經", "url": "https://ec.ltn.com.tw/article/breakingnews/5644865" },
+    { "title": "中央銀行理監事聯席會議新聞稿暨統計資料（一）", "url": "https://www.cbc.gov.tw/tw/dl-231277-e9f8aec1c5454433bf46bd5802c800e0.html" },
+    { "title": "中央銀行理監事聯席會議新聞稿暨統計資料（二）", "url": "https://www.cbc.gov.tw/tw/dl-231282-aa9bf3dff78a41d783016b9a6be8b2ee.html" },
+    { "title": "本次理事會政策考量因素 - 中央銀行", "url": "https://www.cbc.gov.tw/dl-217725-dad7b78c49274c1b92472979a132fea5.html" },
+    { "title": "預售屋解約件數大盤點！永慶房屋：前十名中桃園占半數", "url": "https://knowhow.yungching.com.tw/knowledge/1921" },
+    { "title": "預售屋解約前十區桃園占半數 台中西屯件數最多 - 中央廣播電臺", "url": "https://www.rti.org.tw/news?uid=3&pid=235825" },
+    { "title": "貸不滿、賣不掉、養不起…台中解約潮 六都最多 - 經濟日報", "url": "https://money.udn.com/money/story/5621/9935316" },
+    { "title": "台中預售屋解約潮爆發！單季409件創新高 - 壹蘋新聞網", "url": "https://news.nextapple.com/property/20261211/B1E39AF48E58B2156CEC717CD4D4B476" },
+    { "title": "台中預售屋解約北屯69件 梧棲、沙鹿也上榜", "url": "https://sweethouse.tw/taichung-presale-cancel-2026/" },
+    { "title": "預售屋解約件數大盤點！永慶房屋：前十名中桃園占半數 - ETtoday財經", "url": "https://finance.ettoday.net/news/3254546" },
+    { "title": "狂吸雙北脫北潮！桃園2年多暴增10萬戶「戶數狂飆人口僅增3萬」- 壹蘋", "url": "https://news.nextapple.com/property/20260928/0A3F19A9A29552B790FDACC9D1462261" },
+    { "title": "預售屋解約單月破500件！桃園5區警訊升級 十大建商頭痛區一次看 - NOWnews", "url": "https://www.nownews.com/news/6881035" },
+    { "title": "別被3%騙了！南台灣預售屋爆「集體斷頭潮」每5戶成交就有1戶解約", "url": "https://94m.com.tw/articles/ecc2c5" },
+    { "title": "2026 2–3字頭（每坪40萬以下）建案看屋筆記 - 好房價", "url": "https://houseguide.ai/viewing-notes/unit-price/under-40" },
+    { "title": "撐不住了？全台預售解約前10名「桃園占了一半」- FTNN", "url": "https://www.ftnn.com.tw/news/585138" },
+    { "title": "預售屋怎麼買｜付款階段、定型化契約、交屋限貸與解約查詢指南 - 好房價", "url": "https://houseguide.ai/presale-guide" },
+    { "title": "全台11.25萬待售新成屋創新高！六都僅新北庫存減少、高雄增2064宅 - LINE TODAY", "url": "https://today.line.me/tw/v3/article/2Dqwoa6" },
+    { "title": "低度使用(用電)住宅、待售新成屋 - 內政部不動產資訊平台", "url": "https://pip.moi.gov.tw/Publicize/Info/E1040" },
+    { "title": "興富發預售屋1千戶解約收8.8億違約金！高層：多數買家要轉戰股市 - 動區動趨", "url": "https://www.blocktempo.com/highwealth-presale-cancellations-penalty-income-buyers-shift-money-taiwan-stocks/" },
+    { "title": "預售屋解約潮北屯約400件 房仲談繳不下去前的2個選擇 - 住展找房", "url": "https://www.myhousingex.com.tw/agents/8LXXWQCQ/posts/dGkwP9R8" },
+    { "title": "新青安降低買房門檻、交屋卻成難關！房仲揭預售屋解約3大風險", "url": "https://www.contentplatform.info/articles/625643/%E6%96%B0%E9%9D%92%E5%AE%89%E9%99%8D%E4%BD%8E%E8%B2%B7%E6%88%BF%E9%96%80%E6%AA%BB%E3%80%81%E4%BA%A4%E5%B1%8B%E5%8D%BB%E6%88%90%E9%9B%A3%E9%97%9C%EF%BC%81%E6%88%BF%E4%BB%B2%E6%8F%AD%E9%A0%90%E5%94%AE/" },
+    { "title": "放棄「以拖待變」！台中爆預售屋解約潮「一天四間」- 聯合新聞網", "url": "https://udn.com/news/story/7241/9933773" },
+    { "title": "預售屋交屋前銀行突喊「水位滿了」！新青安8成恐落空專家揭三大變數", "url": "https://94m.com.tw/articles/37f2ef" },
+    { "title": "新青安搶房變史上最大解約潮！全台預售屋解約破5千筆衝破800億 - YouTube", "url": "https://www.youtube.com/watch?v=WkS79wZUOlA" },
+    { "title": "限貸令衝擊浮現！預售屋解約暴增4.5倍 首購族陷資金風暴 - 賣厝阿明", "url": "https://54aming.com/news/d5039f" },
+    { "title": "新青安引爆全台5150戶預售屋解約！？股市崩外資提款 - YouTube", "url": "https://www.youtube.com/watch?v=n7rZphliz58" },
+    { "title": "青安3.0資格自查2026：年齡、所得與房價上限 - Taiwan.md", "url": "https://taiwan.md/housing/qingan-eligibility/" },
+    { "title": "青安3.0完整懶人包 2026年8月1日正式上路！", "url": "https://www.rtube.com.tw/articles/7641" },
+    { "title": "新青安3.0懶人包2026｜官方重點整理 - 富盛地產", "url": "https://www.fshouse.com.tw/page/about/index.aspx?kind=380&lang=TW" },
+    { "title": "青安3.0懶人包｜2026最新政策、五大改革、申請資格與新舊制差異", "url": "https://www.jsl.com.tw/agent/schoolDetail/112" },
+    { "title": "話題》房貸水龍頭開大！新青安鬆綁房市乾枯有解？ - 工商時報", "url": "https://www.ctee.com.tw/news/20250904701066-430601" },
+    { "title": "新青安重大鬆綁！銀行法72-2條「緊箍咒」拆了 - 太平洋房屋", "url": "https://www.yungsheng.com.tw/Post.aspx?ID=174" },
+    { "title": "財政部將就114年9月1日起新青安貸款不計入銀行法第72條之2限額 - 財政部", "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34928d1b26b74da58c34fe7d75740a0f" },
+    { "title": "房貸緊箍咒解除？銀行法72-2拉警報家數降 - 591新聞", "url": "https://news.591.com.tw/news/12793" },
+    { "title": "銀行法72條之2排除新青安計算 5個月放出1175億活水 - 經濟日報", "url": "https://money.udn.com/money/story/5613/9390854" },
+    { "title": "2026青安貸款｜青安3.0懶人包！條件與利率整理 - 股感", "url": "https://www.housefeel.com.tw/article/%E9%9D%92%E5%B9%B4-%E9%A6%96%E8%B3%BC-%E8%B2%B8%E6%AC%BE-%E8%B3%BC%E5%B1%8B%E8%B2%B8%E6%AC%BE-%E5%AE%89%E5%BF%83%E6%88%90%E5%AE%B6%E8%B2%B8%E6%AC%BE/" },
+    { "title": "內政部：預售屋解約買家6成6持有多戶 - 自由財經", "url": "https://ec.ltn.com.tw/article/breakingnews/5151846" },
+    { "title": "駁限貸令壓垮房市！內政部稱沒預售屋解約潮 曝桃園、台中案件最多 - 知新聞", "url": "https://www.knews.com.tw/news/02837F364CC7962452B92452EF862E89" },
+    { "title": "新青安糖衣還是毒藥 - 公視獨立特派員", "url": "https://innews.pts.org.tw/zh_tw/about/member/MTk/%E6%96%B0%E9%9D%92%E5%AE%89-%E7%B3%96%E8%A1%A3%E9%82%84%E6%98%AF%E6%AF%92%E8%97%A5-25489945" },
+    { "title": "新青安對房市的愛與憂愁＆新青安後期的解約潮 - 住展找房", "url": "https://www.myhousingex.com.tw/agents/8LXXWL9C/posts/8XhnEpsn" },
+    { "title": "房貸又開始限縮了？銀行不收件、排隊撥款，買方現在怎麼辦？", "url": "https://suyangzhe.net/mortgage-tightening-2026" },
+    { "title": "獨／財政部全面清查八大行庫 青安逾放中南部偏高 - udn房地產", "url": "https://house.udn.com/house/story/123589/9838586" },
+    { "title": "【新聞說法】EP.42 5,150件預售屋退訂潮！禁換約＋限貸令「政策三明治」- YouTube", "url": "https://www.youtube.com/watch?v=9m9OGGx4eOQ" },
+    { "title": "預售屋禁轉售未解藏雷！網示警3年後恐再限貸 - udn房地產", "url": "https://house.udn.com/house/story/123589/9948450" },
+    { "title": "央行房市管制4大鬆綁 不限第2戶貸款成數、上調豪宅線 - 經濟日報", "url": "https://money.udn.com/money/story/5621/9946643" },
+    { "title": "預售屋解約紀錄怎麼查？2023年新制與實價標示說明 - 有數", "url": "https://youshu.tw/articles/presale-cancellation-data-explained/" },
+    { "title": "預售屋解約潮席捲台灣：制度失衡下的消費者危機與改革呼籲 - 消基會", "url": "https://www.consumers.org.tw/product-detail-3944076.html" },
+    { "title": "預售屋想賠錢賣也不行！禁換約卡死買方「全台解約衝5150件」- ETtoday", "url": "https://house.ettoday.net/news/3289729" },
+    { "title": "央行信用管制放寬後，房貸與理財型房貸怎麼變？2026數據整理", "url": "https://xmy.tw/articles/taiwan-mortgage-credit-control-data-2026" },
+    { "title": "房貸成數不足怎麼辦？律師教你爭取無賠解約與降低違約金 - 遠雄房地產", "url": "https://www.farglory-realty.com.tw/life-proposal/expert_law_presale-loan/" },
+    { "title": "預售屋貸款不足只能補現金？！30%解約門檻、建商分期與已繳房款", "url": "https://94m.com.tw/articles/defe62" },
+    { "title": "8.79億違約金的真相：建商止血，購屋者斷頭！- PChome生活新聞", "url": "https://news.pchome.com.tw/living/m00363/20261215/index-79732070066250363009.html" },
+    { "title": "千戶解約「違約金入袋8.8億」興富發揭買家下車真相 - ETtoday房產雲", "url": "https://house.ettoday.net/news/3290826" },
+    { "title": "賠錢也要退？全台預售屋解約榜揭曉！專家直言「投資風向變了」- 工商時報", "url": "https://www.ctee.com.tw/news/20261008700844-430601" },
+    { "title": "限貸令衝擊！10個月預售屋解約2400件 首購族認賠退屋 - ETtoday", "url": "https://house.ettoday.net/news/3024977" },
+    { "title": "預售屋解約潮讓建商違約收入暴增！興富發前三季賺8.79億 網嘆禁轉規則建商得利 - udn", "url": "https://house.udn.com/house/story/123589/9938663" },
+    { "title": "台灣2026年預售屋解約案達5150件，興富發違約金收入8.79億 - Gate", "url": "https://www.gate.com/zh-tw/news/detail/taiwan-pre-sale-housing-cancellations-hit-5150-cases-in-2026-hsing-fu-fa-26261985" },
+    { "title": "預售屋千戶解約違約金「入袋8.8億」興富發猜測買家下車背後1關鍵 - 三立", "url": "https://www.setn.com/news/1957885" },
+    { "title": "預售屋解約後加價賣！六都43件僅6件下跌 - 591新聞", "url": "https://news.591.com.tw/news/13097" },
+    { "title": "六都預售屋解約案驚見建商加價賣！蛋黃區漲價出售比率高達37% - udn", "url": "https://house.udn.com/house/story/123589/9885177" },
+    { "title": "8.79億違約金的真相：建商止血，購屋者斷頭 - 品傳媒", "url": "https://pinnews.com.tw/archives/164044" },
+    { "title": "全台待售新成屋突破11.2萬宅 4年增逾6成重劃區壓力升 - 經濟日報", "url": "https://money.udn.com/money/story/5612/9743399" },
+    { "title": "銀行貸不到那麼多，房子還買得下去嗎？從近期判決看貸款成數爭議 - 律所專欄", "url": "https://cdlawoffice.com.tw/%E9%8A%80%E8%A1%8C%E8%B2%B8%E4%B8%8D%E5%88%B0%E9%82%A3%E9%BA%BC%E5%A4%9A%EF%BC%8C%E6%88%BF%E5%AD%90%E9%82%84%E8%B2%B7%E5%BE%97%E4%B8%8B%E5%8E%BB%E5%97%8E%EF%BC%9F%E5%BE%9E%E8%BF%91%E6%9C%9F%E5%88%A4/" },
+    { "title": "楊金龍開釋政策原因可以無償解約？專家提醒「有3前提」- 太平洋房屋", "url": "https://www.tainan3353225.com.tw/news.aspx?ID=7494" },
+    { "title": "央行升息半碼、取消第2戶房貸成數上限 千萬房貸月付約多644元", "url": "https://finance.biggo.com.tw/news/22763c57-14fa-4950-a3e9-5a94c6d567d1" },
+    { "title": "第2戶房貸成數解禁別急著換屋！房仲揭「先買後賣」3大資金風險", "url": "https://life.tw/article/%E7%AC%AC2%E6%88%B6%E6%88%BF%E8%B2%B8%E6%88%90%E6%95%B8%E8%A7%A3%E7%A6%81%E5%88%A5%E6%80%A5%E8%91%97%E6%8F%9B%E5%B1%8B-%E6%88%BF%E4%BB%B2%E6%8F%AD-%E5%85%88%E8%B2%B7%E5%BE%8C%E8%B3%A3-3%E5%A4%A7%E8%B3%87%E9%87%91%E9%A2%A8%E9%9A%AA-3271210" },
+    { "title": "2027房價會跌嗎？央行升息半碼＋房市鬆綁，4位專家預測與買房判斷", "url": "https://www.inn-taipei.com/housing-market-outlook-should-you-buy-guide/" },
+    { "title": "【2026/12/17 央行新制整理】12/18起刪除第2戶成數上限＋升息半碼 - Mobile01", "url": "https://www.mobile01.com/topicdetail.php?f=473&t=7324476" },
+    { "title": "鬆綁不代表安心交屋！網指「3年前簽約也沒限貸」建議備足自備款 - udn", "url": "https://house.udn.com/house/story/123591/9949448" },
+    { "title": "2026房市四大變數曝 36萬戶完工交屋潮要來了 - 經濟日報", "url": "https://money.udn.com/money/story/5621/9225405" },
+    { "title": "年輕人買房要小心～預售屋解約潮大爆發！新青安推上車 - VillaNews", "url": "https://www.villanews.tw/political-news/newsinfo/yu-shou-wu-jie-yue-chao-da-bao-fa-xin-qing-an-tui-shang-che-jin-zhuan-shou-suo-si-xing-fu-fa-kao-wei-yue-jin-zhuan8yi" },
+    { "title": "台中、桃園拉警報！交屋潮＋使照爆量，賣壓區全圖解 - 賣厝阿明", "url": "https://54aming.com/news/70d4b9" },
+    { "title": "六都使照年減5% 賴正鎰指「好事」：建商正忙清庫存 - ETtoday房產雲", "url": "https://house.ettoday.net/news/3267377" },
+    { "title": "〈房產〉全台六都住宅前三季使照核發年減5.4% 新屋供給量縮近5000宅 - 鉅亨網", "url": "https://news.cnyes.com/news/id/6650008" },
+    { "title": "央行一手升息、一手鬆綁！第2戶房貸7成上限今天起取消 - 住展找房", "url": "https://www.myhousingex.com.tw/agents/8LXXWQCQ/posts/wGzwB29R" },
+    { "title": "〈央行理監事會〉預售交屋、換屋壓力可望紓解 H2房市量能有望溫和 - 鉅亨網", "url": "https://news.cnyes.com/news/id/6609285" },
+    { "title": "台北8千萬才算豪宅！央行調高房貸認定門檻 七都受惠排行榜出爐 - 三立", "url": "https://www.setn.com/news/1958005" },
+    { "title": "〈房產〉全台房市冷但豪宅交易占比反加溫 六都豪宅交易占比全面攀升 - 鉅亨網", "url": "https://news.cnyes.com/news/id/6693736" },
+    { "title": "平均地權條例修正簡介及解約實價登錄說明 - 新北市政府地政局（PDF）", "url": "https://www-ws.land.ntpc.gov.tw/001/Upload/403/relfile/9020/9194/adba9411-e9fb-41e0-9ad1-767857771c3e.pdf" },
+    { "title": "常見問題 - 內政部不動產交易實價查詢服務網", "url": "https://lvr.land.moi.gov.tw/jsp/qa.jsp" },
+    { "title": "北市預售屋三大蛋黃區漲幅逾1成！大坪數當道、36坪以上成交近6成", "url": "https://life.tw/article/%E5%8C%97%E5%B8%82%E9%A0%90%E5%94%AE%E5%B1%8B%E4%B8%89%E5%A4%A7%E8%9B%8B%E9%BB%83%E5%8D%80%E6%BC%B2%E5%B9%85%E9%80%BE1%E6%88%90-%E5%A4%A7%E5%9D%AA%E6%95%B8%E7%95%B6%E9%81%93-36%E5%9D%AA%E4%BB%A5%E4%B8%8A%E6%88%90%E4%BA%A4%E8%BF%916%E6%88%90-3020486" }
+  ]
+}

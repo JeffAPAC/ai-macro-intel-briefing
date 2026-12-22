@@ -9,8 +9,6 @@ on:
     - cron: "27 22 * * *" # 06:27 Taiwan, after the US close is final
     - cron: "17 23 * * *" # 07:17 Taiwan
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -18,12 +16,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-intel-briefing
+  group: morning-brief
   cancel-in-progress: false
 
 jobs:
   update-data:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -48,24 +45,12 @@ jobs:
             exit 0
           fi
           git commit -m "chore(briefing): morning brief $(TZ=Asia/Taipei date +%F)"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do # the housing data may push at the same moment
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
 
-  deploy-pages:
-    needs: [update-data]
-    if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+  deploy:
+    needs: update-data
+    uses: ./.github/workflows/deploy.yml

@@ -1,0 +1,51 @@
+name: House prices
+
+on:
+  schedule:
+    # GitHub 排程常延遲數小時，所以清晨就開始；避開最擁擠的 :00/:30。
+    - cron: "37 21 * * *" # 台灣 05:37，趕在早上看晨報之前
+    # 補跑：早上失敗或實價登錄網站不穩（每月 1/11/21 發布日）時再抓一次；資料沒變就不會產生新 commit。
+    - cron: "47 7 * * *" # 台灣 15:47
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: house-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch data and generate reports
+        run: python3 house/scripts/run_all.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add house/data house/site/data
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "chore(house): daily data and reports $(TZ=Asia/Taipei date +%F)"
+          for attempt in 1 2 3; do # the morning brief may push at the same moment
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+  deploy:
+    needs: update-data
+    uses: ./.github/workflows/deploy.yml

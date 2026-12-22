@@ -1,1 +1,1 @@
-"""AI 總經晨報: fetch, rank and publish one morning brief. Standard library only."""
+"""醒來就知道: fetch, rank and publish one morning brief. Standard library only."""
