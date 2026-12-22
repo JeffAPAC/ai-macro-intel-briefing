@@ -1,6 +1,6 @@
 window.DAILY_BRIEF = {
  "date": "2026-12-23",
- "generatedAt": "2026-12-23T05:56:51+08:00",
+ "generatedAt": "2026-12-23T06:22:32+08:00",
  "night": {
   "from": "2026-12-22T18:00:00+08:00",
   "to": "2026-12-23T08:00:00+08:00",
@@ -9,9 +9,9 @@ window.DAILY_BRIEF = {
    "close": "2026-12-23T05:00:00+08:00"
   }
  },
- "headline": "美國會通過晶片出口管制法案，美對進口無煙煤徵100%關稅",
+ "headline": "美國會通過晶片出口管制法案，標普調降輝達信評",
  "headlineUrl": "",
- "summary": "美國國會通過晶片出口管制法案，將法案送交川普，經濟部表示業者將遵守規範。同時，美國對進口無煙煤徵收100%關稅，台灣稅率上限為15%。昨夜美股主要指數全面收黑，標普 500 下跌 0.42%，那斯達克下跌 1.08%，道瓊工業指數下跌 0.04%，費城半導體重挫 4.57%。",
+ "summary": "美國國會通過晶片出口管制法案，引發市場對美中重啟晶片戰的憂慮。標普將輝達信評調降1級至AA-並點名治理缺失。另一方面，輝達執行長黃仁勳透露輝達首次延攬美情報界老將並將擴編團隊以防堵AI晶片流入中國。台股加權指數單日下跌2.16%收在38,667.49點，標普500指數單日下跌0.42%收在7,318.07點。",
  "brief": [
   {
    "label": "美股",
@@ -23,22 +23,22 @@ window.DAILY_BRIEF = {
   },
   {
    "label": "資金",
-   "text": "美債 10 年殖利率 5.01%（+0 bps）、美元指數跌 0.03%、比特幣漲 6.62%。殖利率高於 4.75% 警戒線。"
+   "text": "美債 10 年殖利率 5.01%（+0 bps）、美元指數跌 0.03%、比特幣漲 8.63%。殖利率高於 4.75% 警戒線。"
   },
   {
    "label": "晶片管制",
-   "text": "美國眾議院以331對0票通過晶片出口管制法案，將送交總統川普簽署。"
+   "text": "美國眾議院以331對0票通過晶片出口管制法案，將送交川普。"
   },
   {
-   "label": "無煙煤稅",
-   "text": "美國對進口無煙煤徵收100%關稅，台灣稅率享有15%的上限。"
+   "label": "關稅措施",
+   "text": "美國對進口無煙煤徵收100%關稅，台灣稅率上限為15%。"
   },
   {
-   "label": "黃仁勳動向",
-   "text": "黃仁勳透露輝達緊急接班計畫，並表示暗示自己離卸任還很久。"
+   "label": "AI動態",
+   "text": "OpenAI在代理人籌辦虛擬婚禮後，關閉了實驗性AI模型。"
   }
  ],
- "watch": "美國晶片出口管制法案後續發展及晶片股的盤勢表現。",
+ "watch": "美國晶片出口管制法案後續對全球半導體供應鏈與股價的實際衝擊。",
  "writtenBy": "gemini-3.5-flash-lite",
  "groups": [
   {
@@ -123,7 +123,7 @@ window.DAILY_BRIEF = {
      7318.07
     ],
     "quoteAsOf": "2026-12-23T05:36:55+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "^IXIC",
@@ -157,7 +157,7 @@ window.DAILY_BRIEF = {
      25017.279,
      24745.98
     ],
-    "quoteAsOf": "2026-12-23T05:56:47+08:00",
+    "quoteAsOf": "2026-12-23T06:15:59+08:00",
     "status": "fetched"
    },
    {
@@ -193,7 +193,7 @@ window.DAILY_BRIEF = {
      49781.23
     ],
     "quoteAsOf": "2026-12-23T05:37:05+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "^VIX",
@@ -228,7 +228,7 @@ window.DAILY_BRIEF = {
      17.35
     ],
     "quoteAsOf": "2026-12-23T05:15:01+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "^TWII",
@@ -333,7 +333,7 @@ window.DAILY_BRIEF = {
      347.09
     ],
     "quoteAsOf": "2026-12-23T05:00:02+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "^SOX",
@@ -367,7 +367,7 @@ window.DAILY_BRIEF = {
      10125.62,
      9662.635
     ],
-    "quoteAsOf": "2026-12-23T05:56:48+08:00",
+    "quoteAsOf": "2026-12-23T06:15:59+08:00",
     "status": "fetched"
    },
    {
@@ -403,7 +403,7 @@ window.DAILY_BRIEF = {
      134.93
     ],
     "quoteAsOf": "2026-12-23T05:00:00+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "AMD",
@@ -438,7 +438,7 @@ window.DAILY_BRIEF = {
      475.64
     ],
     "quoteAsOf": "2026-12-23T05:00:01+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "MU",
@@ -473,7 +473,7 @@ window.DAILY_BRIEF = {
      773.915
     ],
     "quoteAsOf": "2026-12-23T05:00:01+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "MSFT",
@@ -508,7 +508,7 @@ window.DAILY_BRIEF = {
      458.91
     ],
     "quoteAsOf": "2026-12-23T05:00:01+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "TSLA",
@@ -543,7 +543,7 @@ window.DAILY_BRIEF = {
      392.16
     ],
     "quoteAsOf": "2026-12-23T05:00:00+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "^TNX",
@@ -578,18 +578,18 @@ window.DAILY_BRIEF = {
      5.011
     ],
     "quoteAsOf": "2026-12-23T03:59:54+08:00",
-    "status": "fetched"
+    "status": "unchanged"
    },
    {
     "symbol": "DX-Y.NYB",
     "name": "美元指數",
     "group": "利率與匯率",
-    "price": 106.133,
+    "price": 106.126,
     "priceDisplay": "106.13",
     "change1d": -0.03,
     "change1dDisplay": "-0.03%",
-    "change5d": 0.39,
-    "change5dDisplay": "+0.39%",
+    "change5d": 0.38,
+    "change5dDisplay": "+0.38%",
     "closes": [
      103.81,
      103.67,
@@ -610,21 +610,21 @@ window.DAILY_BRIEF = {
      106.05,
      106.29,
      106.16,
-     106.133
+     106.126
     ],
-    "quoteAsOf": "2026-12-23T05:46:50+08:00",
+    "quoteAsOf": "2026-12-23T06:12:24+08:00",
     "status": "fetched"
    },
    {
     "symbol": "TWD=X",
     "name": "美元兌新台幣",
     "group": "利率與匯率",
-    "price": 33.095,
-    "priceDisplay": "33.095",
-    "change1d": -0.03,
-    "change1dDisplay": "-0.03%",
-    "change5d": 0.12,
-    "change5dDisplay": "+0.12%",
+    "price": 33.09,
+    "priceDisplay": "33.090",
+    "change1d": -0.04,
+    "change1dDisplay": "-0.04%",
+    "change5d": 0.11,
+    "change5dDisplay": "+0.11%",
     "closes": [
      32.921,
      33.189,
@@ -645,21 +645,21 @@ window.DAILY_BRIEF = {
      33.067,
      33.099,
      33.104,
-     33.095
+     33.09
     ],
-    "quoteAsOf": "2026-12-23T05:54:42+08:00",
+    "quoteAsOf": "2026-12-23T06:19:59+08:00",
     "status": "fetched"
    },
    {
     "symbol": "JPY=X",
     "name": "美元兌日圓",
     "group": "利率與匯率",
-    "price": 161.67,
-    "priceDisplay": "161.67",
-    "change1d": -0.01,
-    "change1dDisplay": "-0.01%",
-    "change5d": -0.06,
-    "change5dDisplay": "-0.06%",
+    "price": 161.627,
+    "priceDisplay": "161.63",
+    "change1d": -0.04,
+    "change1dDisplay": "-0.04%",
+    "change5d": -0.08,
+    "change5dDisplay": "-0.08%",
     "closes": [
      159.262,
      159.215,
@@ -680,21 +680,21 @@ window.DAILY_BRIEF = {
      162.144,
      161.496,
      161.691,
-     161.67
+     161.627
     ],
-    "quoteAsOf": "2026-12-23T05:56:47+08:00",
+    "quoteAsOf": "2026-12-23T06:22:31+08:00",
     "status": "fetched"
    },
    {
     "symbol": "GC=F",
     "name": "黃金期貨",
     "group": "商品與加密",
-    "price": 3614.2,
-    "priceDisplay": "$3,614.20",
-    "change1d": -0.6,
-    "change1dDisplay": "-0.60%",
-    "change5d": -3.31,
-    "change5dDisplay": "-3.31%",
+    "price": 3615.8,
+    "priceDisplay": "$3,615.80",
+    "change1d": -0.55,
+    "change1dDisplay": "-0.55%",
+    "change5d": -3.27,
+    "change5dDisplay": "-3.27%",
     "closes": [
      3561.9,
      3535.8,
@@ -715,21 +715,21 @@ window.DAILY_BRIEF = {
      3734.6,
      3677.9,
      3635.9,
-     3614.2
+     3615.8
     ],
-    "quoteAsOf": "2026-12-23T05:46:26+08:00",
+    "quoteAsOf": "2026-12-23T05:59:52+08:00",
     "status": "fetched"
    },
    {
     "symbol": "CL=F",
     "name": "西德州原油",
     "group": "商品與加密",
-    "price": 84.53,
-    "priceDisplay": "$84.53",
-    "change1d": 3.16,
-    "change1dDisplay": "+3.16%",
-    "change5d": 11.11,
-    "change5dDisplay": "+11.11%",
+    "price": 84.52,
+    "priceDisplay": "$84.52",
+    "change1d": 3.15,
+    "change1dDisplay": "+3.15%",
+    "change5d": 11.09,
+    "change5dDisplay": "+11.09%",
     "closes": [
      82.05,
      83.68,
@@ -750,21 +750,21 @@ window.DAILY_BRIEF = {
      81.51,
      81.25,
      81.94,
-     84.53
+     84.52
     ],
-    "quoteAsOf": "2026-12-23T05:46:35+08:00",
+    "quoteAsOf": "2026-12-23T05:59:52+08:00",
     "status": "fetched"
    },
    {
     "symbol": "BTC-USD",
     "name": "比特幣",
     "group": "商品與加密",
-    "price": 47963.24,
-    "priceDisplay": "$47,963",
-    "change1d": 6.62,
-    "change1dDisplay": "+6.62%",
-    "change5d": 7.13,
-    "change5dDisplay": "+7.13%",
+    "price": 48866.52,
+    "priceDisplay": "$48,867",
+    "change1d": 8.63,
+    "change1dDisplay": "+8.63%",
+    "change5d": 9.14,
+    "change5dDisplay": "+9.14%",
     "closes": [
      52760.891,
      45358.289,
@@ -785,15 +785,15 @@ window.DAILY_BRIEF = {
      47046.84,
      46406.328,
      44984.32,
-     47963.238
+     48866.52
     ],
-    "quoteAsOf": "2026-12-23T05:56:50+08:00",
+    "quoteAsOf": "2026-12-23T06:22:26+08:00",
     "status": "fetched"
    }
   ],
   "coverage": {
-   "fetched": 18,
-   "unchanged": 2,
+   "fetched": 8,
+   "unchanged": 12,
    "cached": 0,
    "unknown": 0,
    "missing": 0
@@ -806,7 +806,7 @@ window.DAILY_BRIEF = {
    "name": "川普",
    "nameEn": "Donald Trump",
    "role": "美國總統",
-   "mentions": 163,
+   "mentions": 162,
    "items": [
     {
      "id": "a3d2abe9a2",
@@ -896,7 +896,7 @@ window.DAILY_BRIEF = {
    "name": "貝森特",
    "nameEn": "Scott Bessent",
    "role": "美國財政部長",
-   "mentions": 18,
+   "mentions": 17,
    "items": [
     {
      "id": "2a5eae85c3",
@@ -958,7 +958,7 @@ window.DAILY_BRIEF = {
    "name": "盧特尼克",
    "nameEn": "Howard Lutnick",
    "role": "美國商務部長",
-   "mentions": 22,
+   "mentions": 21,
    "items": [
     {
      "id": "ea60b591e3",
@@ -1029,7 +1029,7 @@ window.DAILY_BRIEF = {
    "name": "華許",
    "nameEn": "Kevin Warsh",
    "role": "聯準會主席",
-   "mentions": 14,
+   "mentions": 13,
    "items": [
     {
      "id": "3c86d23f40",
@@ -1187,19 +1187,19 @@ window.DAILY_BRIEF = {
      ]
     },
     {
-     "id": "370e074859",
-     "title": "黃仁勳回鍋首受訪談國安角色 稱遵守出口管制只是第一步",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XV0o3MFBxV1FkQW9OZTNYYnFRd29DRURJaUMyam5hUXNiWENGUGRiZG1LUi0yalp4bFdPalRPWmhLemNlTkhwZjNmOUxvaHA1M1poTTN1SWFCUdIBX0FVX3lxTE1OeFV0THJnbEIwSHdwUEFhQW1XSkdLQTV3VjQ3Q19wdjhOWFJYYTU5T0o3LXJ5Smp4Z0NwWEJDaE5aRDllZVpuMF92RjRnaDUxa1l1VXpCTUIxOEtpbWFj?oc=5",
-     "source": "經濟日報",
-     "publishedAt": "2026-12-22T10:45:24+08:00",
+     "id": "32a6155fbf",
+     "title": "影／黃仁勳復職後首度受訪 談美國安責任：遵守出口管制只是第一步",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBYWDB0QTBfVHdWQ19xSXlrQW16ZzdGRFlrODJrTzdsM0NmeVpHbkJremxlMmtCYklEUWlfczBPeUs0T05RTXlQOTBBdmxRREpFSHNR0gFYQVVfeXFMT1hKX3RJWmJKcDBWOVV1QjZJVm9vcXBMSC12V2Z3eVdKSWpvLWdMUUZ1LXJrcmZHZmdPMVBydWlwNEFScWtiYVVCUDBGdHNreThFNUxyandUYQ?oc=5",
+     "source": "UDN",
+     "publishedAt": "2026-12-22T08:27:36+08:00",
      "lang": "zh",
      "kind": "statement",
      "outlets": [
-      "經濟日報",
+      "UDN",
       "中時新聞網",
       "華視新聞網",
       "TechNews 科技新報",
-      "UDN"
+      "中央社 CNA"
      ]
     },
     {
@@ -1216,21 +1216,21 @@ window.DAILY_BRIEF = {
      ]
     },
     {
-     "id": "31ae7fff3c",
-     "title": "【黃仁勳曝輝達緊急接班計畫！坦言不願指定接班人 背後原因曝光】 （#大表哥）",
-     "url": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxOcU9acTlFY3VYbDYyM2Mxdm5aUWI1RldXTmVRS083X0tvTVp3X2M5aTBZWmtqdW9hZU9JYzBLSUlwbkwzSnpyTEp6aVNydjVhV3psdnUwaTVaOU5Oa3VnRHlRcEpYU3p3QmhjM2pIWEM1dVVEenl0RnJSYzBhZTY1SmI5Sm4tU2IyR3RpTElDQlp2UkxPSmVmYzRXQWZqWUlpbWZLQVRuWFMtR21pYW0yRXNZbkdkaFo1U0NqU1R4T29YUG50SnB0NER0d19zYVZnM0FnakxlMzVVTEYyUXJHaUpiVG1MeWxrMFpEOFhKX2lJSGZOMzR0QkdvR3pSWGgxd0QxdUE5Z0tUc29BZXNUOHNyVDE0QTVoa0JMS1pvb09UX1lZaHF1NzJfMk1mNzgxanlIc1N0ZUVaR2ZkOVJ2aTFBQ3NBQktFbjhZZlFJdnhQd0lVb1I5ZHI3ekxKa3g2bXRtd2FpVTZzOW5Sd3d6OTVlTDdNQTRKbzN3bjFOZzVkY09oUnF3VXU3dWhlOFZvS0JoekpuYVhQLWFfUWtBTkVaLUYwZGdNaWVueGhDRjJWeXpLTXhBVG9ISi1IenNFMnJTTFhHSGN5ZG9GZWpRZWVn?oc=5",
-     "source": "Facebook",
-     "publishedAt": "2026-12-23T05:05:00+08:00",
+     "id": "e9597f5172",
+     "title": "防堵AI晶片流入中國！黃仁勳曝輝達「首次延攬美情報界老將」將擴編團隊",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE54eXViSXdxZW5oMVU1cWxfM2I0QXJkSy1pOEg4eDB2bWtELUN3blpMaGgtODFuZkloTDlMaXpWa1dwTlBBQnJDZEcwcGdFM0E?oc=5",
+     "source": "鉅亨網",
+     "publishedAt": "2026-12-23T05:32:13+08:00",
      "lang": "zh",
      "kind": "coverage",
      "outlets": [
-      "Facebook",
-      "Yahoo新聞",
-      "ETtoday新聞雲"
+      "鉅亨網",
+      "ETtoday新聞雲",
+      "CMoney"
      ]
     }
    ],
-   "note": "黃仁勳表示輝達遵守出口管制只是第一步，並承諾將嚴防晶片走私。"
+   "note": "黃仁勳表示輝達首次延攬美情報界老將並將擴編團隊，以防堵AI晶片流入中國。"
   },
   {
    "id": "su",
@@ -1350,43 +1350,44 @@ window.DAILY_BRIEF = {
      ]
     },
     {
-     "id": "37bfb4fd4c",
-     "title": "馬斯克：特斯拉(TSLA.O)已從零起步發展至年產約200萬輛汽車；SpaceX(SPCX",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYWo0MW9tVTlMdDZFNWI3cnJQNy1IZmxwQkxSOVZmOXFvd041aEg3aVN4TVNiakhlckEtWU1rcEhjTGR1dC1QSVhaYXR2ZnkzNFFXd29iMUlNZTFKTzJtanFmaEtWTkRFRmNUQktWZThlcVhuWUNvVW1oLWZPYWNYS24zeXlZMVN3UnBUdWRNZzdtNlZoS01NNl93?oc=5",
-     "source": "富途牛牛",
-     "publishedAt": "2026-12-23T00:37:38+08:00",
+     "id": "2c49393864",
+     "title": "馬斯克兌現送股承諾920萬美國兒童獲贈股票",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1uVUxJUW5QM1dBXzV5dkJDWEdqeXJJQmc3WUU5a0NQVHl0M3VYdXRBV2tvSHd3UEE4ZXczNzAzXzlNUVpsSV9GMnkwaDFwM2otX0llRlNBcjNVRm9sS2hjZmNJNGZYdw?oc=5",
+     "source": "華人今日網",
+     "publishedAt": "2026-12-22T10:23:19+08:00",
      "lang": "zh",
      "kind": "statement",
      "outlets": [
-      "富途牛牛"
+      "華人今日網",
+      "ETtoday新聞雲"
      ]
     },
     {
-     "id": "8b190c4245",
-     "title": "Anthropic限制Claude研究功能！輝達馬斯克批評 引爆抵制潮",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE0tN0dSUkFHd250ejU2eDQ2amlnLXhBSGJvTGlWNXlHQ1J0RjBWd05yMGxDdzNGY0dsSXJjNkxUenFfS09yak5DWNIBTEFVX3lxTE5DcGlxdkY1OEVpM3V4dlJ1S3ZhOHlob1pYeWR6dzNuZjRPSFE1N1hyWlRTdk1yUHVNOGM2MGgtd1lDN2t0Q09PdEJFZWo?oc=5",
-     "source": "三立新聞",
-     "publishedAt": "2026-12-22T12:10:00+08:00",
+     "id": "024d87ccd1",
+     "title": "馬斯克預言：AI智慧恐達人類萬兆倍 人類將成「備援系統」",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFByeGgzOVFlQkRFRENkbnVRVzV2ekdZZ0pNT1JjZDZvMHpQbnNsbzJhY21NcHhjVW92ZV9Dcl9vNmJkMW1NeHYxWmFtU3ZxSkRNY0gtbngwTmdkTG9XRFHSAUtBVV95cUxQNWFpWVhCZ3VOOGNJd2k4SjIxLS1HQUVXTHVtaFlTUU5zMHBYSnU2RHQxdHVpMl9kYnVjTmRGV2p4NWV1c2ZsdmpLWXc?oc=5",
+     "source": "ETtoday新聞雲",
+     "publishedAt": "2026-12-23T06:17:00+08:00",
      "lang": "zh",
      "kind": "statement",
      "outlets": [
-      "三立新聞"
+      "ETtoday新聞雲"
      ]
     },
     {
-     "id": "ccdf358249",
-     "title": "馬斯克送上萬元紅包！920萬個小孩「川普帳戶」已收到2股 SpaceX 股票",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xTzJhUG1nbTYyUG56VjZyOWpaTFZLVmNaWFZhRGVqXzJoSWFxR0dpWE5PZFdRa0JRaFhKYXNMYXpWWHY0SlFwY3A3czMxOXg0d1drOXRENnppZ2hL0gFiQVVfeXFMT0NCNkNzZmxLbE5DdTNKVWlva21MM3RnZUxYRzB0aGQtSW5QdTFPemhvaG5WeU9QdXU3U3ZBazdwWVFxc3FUd0lxWU5hNFZ5U3pnS2NVM04xSElrbEhfT0p3c0E?oc=5",
+     "id": "b805be8b78",
+     "title": "馬斯克與SpaceX贈股 920萬美國兒童喜收耶誕大禮",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTnBDeWRqSTYzcmVFcnVjT0pHR01DejQ3MkVKMFQtVklYYjMwbGxVSFhqZllPd05RUVJ0amQwdnlIWWNQQkUtUWUydzNPWldyZWs2VnFiOGRmNHJnVU5sUFl0bWlUVVB3Ymk4VXhxSktqdS0taWF4Y0c5Vl95MndrMmV4NXctQTRDM2Nfd2pha0XSAV9BVV95cUxNT3VLZFB1dUl1alFSNE1aVFdHaXB0dXU5VHhPSUlqckdlbWo3ZG5aT000akQ0V1MtUlo3NGtOYlFoM0MzQWw2VHRVYXp4bHE2NThRTUhDV3FjYXkxWnhQcw?oc=5",
      "source": "經濟日報",
-     "publishedAt": "2026-12-22T09:34:53+08:00",
+     "publishedAt": "2026-12-22T09:12:30+08:00",
      "lang": "zh",
      "kind": "coverage",
      "outlets": [
       "經濟日報",
-      "LINE TODAY",
-      "CMoney",
-      "工商時報",
-      "ETtoday新聞雲"
+      "星島頭條",
+      "singtao.ca",
+      "on.cc東網",
+      "自由時報"
      ]
     }
    ]
@@ -1397,7 +1398,7 @@ window.DAILY_BRIEF = {
    "name": "納德拉",
    "nameEn": "Satya Nadella",
    "role": "微軟董事長暨執行長",
-   "mentions": 27,
+   "mentions": 25,
    "items": [
     {
      "id": "4169792f7f",
@@ -1601,9 +1602,9 @@ window.DAILY_BRIEF = {
      "titleZh": "艾利森已在皮埃爾飯店拋售房產"
     },
     {
-     "id": "0addd4bcbc",
+     "id": "82e99bc9f4",
      "title": "Larry Ellison Sells Longevity Wellness Hotel Brand to Montage",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNZmFFUHJVWTV6UTBBYVB0SkhsVjhtTm83YmNqdFg2dDRISWpDYVVJVWlDR0hjNkdkUjdjMXN2eWpidlVMVGpFSXlVaHhxdlZZbHlpenlPWFpBTVBza19rQm5QNk5KMzNqckpfUXc0VW41bXF2UlJ3WGx0bTZqMUtKR2hnSmNBSl9qRHdYSGdkR0MybFJyNm5HZkF2NlRhQ1QxRklhTzY4ZlNvZWU0U25HRVctTDhXaDhGR3BuWHZMQTF1Um8xNDdzQzdCbkpEc0E?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPN283emlSWnBoWWU0YUQtWEZmekpLd0w1QzBsdWQwNHhhQng1OXlCT0RLcE84SmlScDE4NG9GajE0Sm9lWjhlQUVULWZEdENYN01BM3V0RXlOc2FIZ180UFJiMHFINGJoR3ZyajJGOE1zMTNrZm42dzNQOXJkdkJsbjhzVGc1QlpWTURBSXpncktyV1Qxa2tweUJxYUwzZU5zcGFWVkx5enlQS0JFRzc0Unl3?oc=5",
      "source": "Bloomberg.com",
      "publishedAt": "2026-12-23T04:30:00+08:00",
      "lang": "en",
@@ -1611,7 +1612,7 @@ window.DAILY_BRIEF = {
      "outlets": [
       "Bloomberg.com"
      ],
-     "titleZh": "艾利森將 Longevity 養生酒店品牌出售給 Montage"
+     "titleZh": "艾利森將長壽養生飯店品牌出售給 Montage"
     }
    ]
   },
@@ -1621,7 +1622,7 @@ window.DAILY_BRIEF = {
    "name": "奧特曼",
    "nameEn": "Sam Altman",
    "role": "OpenAI 執行長",
-   "mentions": 61,
+   "mentions": 60,
    "items": [
     {
      "id": "58d98931a2",
@@ -1663,23 +1664,20 @@ window.DAILY_BRIEF = {
      "titleZh": "隨著 OpenAI 推出 GPT-6.2 Cyber，奧特曼表示 AI 能保障網際網路安全"
     },
     {
-     "id": "f76789783b",
-     "title": "Claims emerge of a “doomsday bunker” at OpenAI CEO Sam Altman’s USD 30 million compound",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcGxnV3FNNVVfb1NFYUFYbU1JSm5aLVRGRVYtVDlIOFM3MDdRSnF3UmFHRlZJNWFzMHJiWXhEemdiMzNsWkN6TWVIaWl3RGZjZEdHY2J3T29UOHJJQTNIa2U0U2dKcGJQOVF3ZTdzVUQyNkZYUWFGLVF6eUEtNXQ0dVo1Y3RtYzFDdjRvLWtBRlUzWFBiNGNZTjdfM3VFY21veVh6bHRXcm5pczNMTnhIS19qdlNqanQwQ3g1NVBR?oc=5",
-     "source": "SteelRadar",
-     "publishedAt": "2026-12-23T00:03:02+08:00",
+     "id": "a236c85c85",
+     "title": "Sam Altman ‘building doomsday bunker’ at his California estate",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOFp0Mm1XTzJaRjVxcE1HVnZhVGp4dVRVSzNIcDk0WVA2MkR4bnpadW5NRFJSTkhBUmZZZUpTYjEtNDNNMXV3WS1fTFBibzM1WVQ5N2tNVnp1Y0RmS2ZCQkwwdGxTaU9vYzZJQUlyWkJWeUhHQm5hTkxRaWI0cVJSUHEwdDFlbHh4bjRvZkV0Uy1JRHlGTE9F?oc=5",
+     "source": "The Times",
+     "publishedAt": "2026-12-23T03:01:12+08:00",
      "lang": "en",
      "kind": "coverage",
      "outlets": [
-      "SteelRadar",
-      "www.techtimes.co.uk",
-      "WPDE",
-      "News.com.au",
-      "The Cairns Post",
-      "Erithazhal News",
-      "WRGB"
+      "The Times",
+      "Futurism",
+      "Kursiv Media Узбекистан",
+      "Firstpost"
      ],
-     "titleZh": "傳出 OpenAI 執行長奧特曼價值3000萬美元的豪宅莊園中設有「末日地堡」"
+     "titleZh": "奧特曼「在其加州莊園建造末日避難所」"
     }
    ]
   },
@@ -1689,21 +1687,8 @@ window.DAILY_BRIEF = {
    "name": "阿莫戴",
    "nameEn": "Dario Amodei",
    "role": "Anthropic 執行長",
-   "mentions": 4,
+   "mentions": 3,
    "items": [
-    {
-     "id": "7d86017733",
-     "title": "Amodei Rejects 10% Chance Of AI Causing Human Extinction",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZVFsTmdyWWx5VUVXVGFUMUJEbWR3ME9rZTljZVViMVpoclp3dWtiQ2EtdGdwdlRwUlB3UW5SNGh5eTY4SDZLRFl3N0xVa2ZRb2VHU0d0cGJfNkt3dnlMcDlJUUV5UWZSdjVkZURRZTFMdkNUREJXRDBaRjZCaVRDbHMxQ3M?oc=5",
-     "source": "LEADERSHIP Newspapers",
-     "publishedAt": "2026-12-22T06:01:54+08:00",
-     "lang": "en",
-     "kind": "statement",
-     "outlets": [
-      "LEADERSHIP Newspapers"
-     ],
-     "titleZh": "阿莫戴拒絕 AI 導致人類滅絕有 10% 機率的說法"
-    },
     {
      "id": "37960e31aa",
      "title": "Anthropic co-founder Daniela Amodei becomes richest self-made woman in America",
@@ -1716,6 +1701,19 @@ window.DAILY_BRIEF = {
       "Georgia Today"
      ],
      "titleZh": "Anthropic 共同創辦人達妮埃拉·阿莫戴（Daniela Amodei）成為美國白手起家最富有女性"
+    },
+    {
+     "id": "542e2dea59",
+     "title": "Ross Gerber Says AI Needs Someone With an ‘Ethical Base’ — ‘It’s Not Elon Musk,’ Warns Against Relying Solely on Anthropic's Dario Amodei",
+     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOTXpqUm1QRDFUVHN3YTF6VEUzV2Q4bTVaaWhCSkc4aWN6NEVodEtiZ05wUGlJMVUtbmxLdG1wZVlpOHhhQzZPVHl3MlRoSzhXSHFEMnpERExEY3lJWFdMUnd1eURhaTRuZFdvcFphV2U1amxUbzNCLWZ0MGJ0Wl9DaVdtMWxiVVNoVWpnQTVRdDJvdlV1bHJBNHlPUi1PcUFWT3JBdDlhNDJJSDIwOXhDRkVPSVpMc3BpVW5KbU1CVFlBNHpIbnVkWXBDbzJsTFI5UXc5WjFGbFMtRGtlLVNjTmxPNWxIY1FuX21qUVFhQUlFcTdoYzJXQk5FNVZUaU9ROVJTc21uaV9fbk9DRTJhaHg1NmpISFpI?oc=5",
+     "source": "TradingView",
+     "publishedAt": "2026-12-22T17:00:14+08:00",
+     "lang": "en",
+     "kind": "coverage",
+     "outlets": [
+      "TradingView"
+     ],
+     "titleZh": "Ross Gerber 表示 AI 需要具備「道德基礎」的人——「不是馬斯克」，並警告不要僅依賴 Anthropic 的阿莫戴"
     }
    ]
   },
@@ -1799,6 +1797,26 @@ window.DAILY_BRIEF = {
  ],
  "stories": [
   {
+   "id": "263a41d0d1",
+   "title": "美國會通過晶片出口管制法案 東京威力科創、尼康恐受波及",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1hVHV0N3ZtWDkzMGlqcHg5M2RpeE9iZzVzZzdHMVVOOEVsdnQxaFp2WFVHMzBQYmVIWnl5TUY1aUM2Z3JxUXlwTmpvODBwQlV6aGtPSXN1ZjVKUURENHJHc0gyZ1U2ZzEyN3RTczdXdVJmZmN1SGpzRFlOYm1zUdIBX0FVX3lxTE9ZNndLZ1JuTGZvMmtrV092ZWlOdVRpQ2xpWDBmMGE0ak9WbXRETUNhTWFaYU5PZm5WdGFpZ0U2X0FZeEZqOXhSV1ppdVdSUHJEelFKeFMyTkRtamlBTFpj?oc=5",
+   "source": "經濟日報",
+   "publishedAt": "2026-12-22T17:12:39+08:00",
+   "lang": "zh",
+   "topic": "policy",
+   "outlets": [
+    "經濟日報",
+    "中華新聞雲／中華日報",
+    "UDN",
+    "中央社 CNA",
+    "TechNews 科技新報",
+    "udn",
+    "自由財經",
+    "公視新聞"
+   ],
+   "people": []
+  },
+  {
    "id": "ff9195bdac",
    "title": "美國會通過晶片出口管制法案 經部：業者將遵守規範",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBMMTcxLVRhNE9YYVNId2ZMVWRfemRQMnIzd2Z6WGtLVFQ3RVVBRTA1MUlsTm04WG52YkRmMzhUM1VUUzVXdkdGOERRcEM3UTZFclZuSEJJUlpCQdIBX0FVX3lxTE5mMVJDLVlvSkQyRWZ6SnliYzJsUlZwYlh2ZjNtM2F0eTJRa1Qyd0hobmo1N1hCNlI3c2hLcGQzT09PS2lnSFlDTXJielR1VEhORlI1c1BzQUFCRmx3MEVB?oc=5",
@@ -1808,23 +1826,33 @@ window.DAILY_BRIEF = {
    "topic": "policy",
    "outlets": [
     "經濟日報",
+    "聯合報數位版",
     "國語日報社",
-    "壹蘋新聞網",
-    "中央社 CNA",
     "Yahoo股市",
-    "中華新聞雲／中華日報",
-    "品傳媒",
-    "華視新聞網",
-    "UDN",
-    "TechNews 科技新報",
     "Newtalk新聞",
-    "udn",
-    "自由財經",
-    "公視新聞",
-    "BBC",
-    "理財周刊"
+    "自由財經"
    ],
    "people": []
+  },
+  {
+   "id": "80315548a9",
+   "title": "OpenAI shuts down experimental AI model after agents organized virtual wedding",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZlk1TTYwdEZ4Nl9zQkFzVmNibnU5WktQbDMzUjBLTnlzbXFCeUF6c29hSE9zblhjOTNDd1Bvb19mWGthaEVkWGV1YktuQUR4elBLSDMxWFExTnV3VHhFYlNqcWxQeTQ0X0RwZ0szZFVjTGRXcWdlWGpnYlJHOXVBcnZXNnJYTzkwdVFiRkNOYjZJWU5wajk4VE9GYUFQRmJDcERkdzJsZ2ZPWVpvUlotNHlhZFFpOXVDNWpybHZ3SzMtczUwSVhiQy1RYk1jZlc0TUh3M2txaXhGWjlFdHZqVFV1ZlZ3bVNyNnc?oc=5",
+   "source": "Scripps News",
+   "publishedAt": "2026-12-23T03:50:58+08:00",
+   "lang": "en",
+   "topic": "ai",
+   "outlets": [
+    "Scripps News",
+    "1News",
+    "The American Bazaar",
+    "crossroadstoday.com",
+    "PC Guide",
+    "TV News Check",
+    "People.com"
+   ],
+   "people": [],
+   "titleZh": "OpenAI 在代理人籌辦虛擬婚禮後關閉實驗性 AI 模型"
   },
   {
    "id": "1d714a2588",
@@ -1845,6 +1873,55 @@ window.DAILY_BRIEF = {
    ],
    "people": [],
    "titleZh": "白宮 AI 工作小組表示美國已有法律保護美國公民"
+  },
+  {
+   "id": "440f4d2034",
+   "title": "晶片出口管制法案衝擊AI類股 美股開低",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcXNPVzh2RzRJSTZpRGdJUC1fejlwR2RJMmp6WlZQRGhwUUNVVHBhYVJESW96SWVDLXhXUlhZMlp3aHQ1b2RMNm5SbDYzekQzam93MWdVajRwQ0EzRkpPRGVrVC1fSENhcnNMNlhMMjVXTElSTThDOEg4US1ieVlINDRXNNIBYkFVX3lxTE1kb2VEZUd5bnBvVnV3Y0dpY295OHphbUhabENzOWFmUHVKOUdPMEc4TDBfLXNyS2R1YkE3aVBZQUo2by1UclJsQmZRTFpCYmtPd1BQVllUMllFaExlLWlhdGtB?oc=5",
+   "source": "經濟日報",
+   "publishedAt": "2026-12-22T23:00:41+08:00",
+   "lang": "zh",
+   "topic": "policy",
+   "outlets": [
+    "經濟日報",
+    "壹蘋新聞網",
+    "Yahoo新聞",
+    "中央社 CNA"
+   ],
+   "people": []
+  },
+  {
+   "id": "02b5931b31",
+   "title": "美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9MZ1U1SUkycWZyOWs3eS1iU3lnbXdDY1VYay12UHVzSUhpYzFMWjU5Qm5leFdtWnFmUDdNcFBQSFU0QjB1dTAyNEZURmxKUk9UU2xkLVB6Z0VHRVNt0gFiQVVfeXFMTXBUT1dOTEtsZlJMTmRVM0VBOFg2bDdCRGRsVUhTSTFyeFdTS00xODF1VzZ3cENnbER1aGVxQ3c0RGdUTE9ZWkgtZkd2MXFLQ19uZk95NHVCa2JLcWFkYTBrWWc?oc=5",
+   "source": "經濟日報",
+   "publishedAt": "2026-12-22T22:55:12+08:00",
+   "lang": "zh",
+   "topic": "macro",
+   "outlets": [
+    "經濟日報",
+    "ETtoday新聞雲",
+    "世界新聞網",
+    "UDN"
+   ],
+   "people": []
+  },
+  {
+   "id": "e9597f5172",
+   "title": "防堵AI晶片流入中國！黃仁勳曝輝達「首次延攬美情報界老將」將擴編團隊",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE54eXViSXdxZW5oMVU1cWxfM2I0QXJkSy1pOEg4eDB2bWtELUN3blpMaGgtODFuZkloTDlMaXpWa1dwTlBBQnJDZEcwcGdFM0E?oc=5",
+   "source": "鉅亨網",
+   "publishedAt": "2026-12-23T05:32:13+08:00",
+   "lang": "zh",
+   "topic": "chips",
+   "outlets": [
+    "鉅亨網",
+    "ETtoday新聞雲",
+    "CMoney"
+   ],
+   "people": [
+    "huang"
+   ]
   },
   {
    "id": "31ae7fff3c",
@@ -1885,27 +1962,6 @@ window.DAILY_BRIEF = {
    "titleZh": "美國眾議院以331對0票通過晶片出口管制，將法案送交川普"
   },
   {
-   "id": "36720885f7",
-   "title": "US House approves broad chips export-control legislation, sends bill to Trump",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVzhFcjJmc2tHUzBQMFlTbWhvUHlWbC1KVzJNYURTRGNBNUd6dEtKd1hSTHlzLVA4b1lsZU41d1ZMcWplX0Y0M1VNOHVROV82NG51MVo2aWlsNmgxUEFobzhUeno3M2tZUjRRZUxRQlg1OEUxZFBkZzh3YzM1NlMwcGJEby16Tk9PSmNvbnBXbnU0c29JbVB4OWI5bmlqQQ?oc=5",
-   "source": "Reuters",
-   "publishedAt": "2026-12-22T18:33:10+08:00",
-   "lang": "en",
-   "topic": "policy",
-   "outlets": [
-    "Reuters",
-    "Yahoo Finance",
-    "THE ELEC, Korea Electronics Industry Media",
-    "The Business Times",
-    "The Business Journal",
-    "ABC News - Breaking News, Latest News and Videos"
-   ],
-   "people": [
-    "trump"
-   ],
-   "titleZh": "美國眾議院批准廣泛的晶片出口管制立法，將法案送交川普"
-  },
-  {
    "id": "a8cbcbef9c",
    "title": "美對進口無煙煤徵100％關稅 台灣稅率上限15％",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TWF9tcVNpVTFHX0VGMTRSS3ByOE1ZeGFXRkNKT28xTjYyb0RiTkVkWGhGSFhKQ05aX0dMRHVSOC1yQXlPSEYydGR6ZnZTc2NRelZWbE5uck0zdng2TmNJ?oc=5",
@@ -1921,16 +1977,31 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "e9597f5172",
-   "title": "防堵AI晶片流入中國！黃仁勳曝輝達「首次延攬美情報界老將」將擴編團隊",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE54eXViSXdxZW5oMVU1cWxfM2I0QXJkSy1pOEg4eDB2bWtELUN3blpMaGgtODFuZkloTDlMaXpWa1dwTlBBQnJDZEcwcGdFM0E?oc=5",
-   "source": "鉅亨網",
-   "publishedAt": "2026-12-23T05:32:13+08:00",
+   "id": "8e3cd8bfee",
+   "title": "美祭出口管制重燃晶片戰疑慮 歐股收高不受影響",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0xNlo3d3Y5bURkc2RJYlBVaHI4NEpUcmpTcXNMbTM2Y1E3cHJuc29RZnBkYkxSYzdCWUhxMHpqX2VlemJmWlZEUnpaVERhMm5NRkNHUlhudVZQei1fMHFmb3VQVlFjYWlULVRMcXJPRFBFVGtj0gFfQVVfeXFMTS02cjJNZ3BibURXcWxFODNTbTRMTlVoVFpnNmJHUUVIelYyTkg1SGJ2emlxaFdiU1FkR1c2OTJlenlZZ1lnSV8waXdYSldSUjhqTUxDaTNjQ1RPYXBhcnM?oc=5",
+   "source": "經濟日報",
+   "publishedAt": "2026-12-23T02:00:19+08:00",
+   "lang": "zh",
+   "topic": "policy",
+   "outlets": [
+    "經濟日報",
+    "Rti 中央廣播電臺",
+    "UDN"
+   ],
+   "people": []
+  },
+  {
+   "id": "a5fbb0be5c",
+   "title": "重擊輝達！標普下調信評「降1級至AA-」 點名黃仁勳的治理缺失",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9XU2J6aVk0UHFRUWlfSXY3dUtudjZIYjFFVVd5WFd0MnRleG00Q1U3bGY1Q2dMS0NXaGhRZENWVllPNDhYdl8xRjdCMA?oc=5",
+   "source": "三立新聞",
+   "publishedAt": "2026-12-23T06:00:51+08:00",
    "lang": "zh",
    "topic": "chips",
    "outlets": [
-    "鉅亨網",
-    "CMoney"
+    "三立新聞",
+    "ETtoday新聞雲"
    ],
    "people": [
     "huang"
@@ -1951,21 +2022,6 @@ window.DAILY_BRIEF = {
    "people": [
     "huang"
    ]
-  },
-  {
-   "id": "4e851748e2",
-   "title": "美參眾兩院通過晶片出口管制 經部：我國業者與國際客戶共同遵守管制",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaOU5oQ1NGTl9JZmpnQlV5TXRHYWVIbkhvZC1OSDNlSWQ2WGdSNUhHT3luWHg5YmpQV3FfMjFKOWNFemlUTG04cTd5bHc5ZzFzZ2tnbDlzLW92Z9IBX0FVX3lxTE9qdkF6bnZTLUcxZ0d1ZUYyOEdLZ3Bpd0VTakdDVFM0ZldfNnpKNWJXRnNzZUpwM25oS2ltbnQzWk9kSVdLeDQ4S204VGhsaE1fWXpfTHh0b0NYLUhZT2Uw?oc=5",
-   "source": "經濟日報",
-   "publishedAt": "2026-12-22T15:40:15+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "經濟日報",
-    "工商時報",
-    "鏡週刊Mirror Media"
-   ],
-   "people": []
   },
   {
    "id": "5866cb61c7",
@@ -2015,32 +2071,16 @@ window.DAILY_BRIEF = {
    ]
   },
   {
-   "id": "efd472733e",
-   "title": "川普還沒簽字 晶片股先倒一片！輝達盤前跌逾4%、ASML警告恐適得其反",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ZYXFfYlRyZVIybF9TYmkxYnMwazh1ZmJ6U09CSUQ3UnV6MDRMcFlWUEVZR2xrN2kydUQ5RndzNDlwZUR6eVVFQlFVbmg2QzQ?oc=5",
+   "id": "9ce2bd1ff5",
+   "title": "〈台股盤前要聞〉台灣11月失業率3.31%連三降、外資轉賣158億元並砍台積電",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90Wm1nQkQxX0psT211RExSWFZTRkYxMElBRVc2S3FsZnE0ZmJKaDZpMElleTNtRnhfZFFxOXBSck1rWk9KOGhxYy1NU1dMWlE?oc=5",
    "source": "鉅亨網",
-   "publishedAt": "2026-12-22T22:13:19+08:00",
+   "publishedAt": "2026-12-23T05:11:32+08:00",
    "lang": "zh",
    "topic": "chips",
    "outlets": [
     "鉅亨網",
-    "AASTOCKS.com"
-   ],
-   "people": [
-    "trump"
-   ]
-  },
-  {
-   "id": "2a8af3ff31",
-   "title": "美晶片出口管制引發擔憂 標普那指收黑輝達挫逾4%",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3N1loNGJJcFd2R1JFNTNibjRTd2NjTFQ4UzRvZWlPYkJOYWxFeVhMMWpJanpNX1ZRN20xTG10dTFuQmhhX3Q2RkxrRTVpYzhBOWd6UENOVmVBRThLNHNXenF0OU5OZw?oc=5",
-   "source": "民視財經網",
-   "publishedAt": "2026-12-23T05:49:26+08:00",
-   "lang": "zh",
-   "topic": "policy",
-   "outlets": [
-    "民視財經網",
-    "LINE TODAY"
+    "CMoney"
    ],
    "people": []
   },
@@ -2087,18 +2127,22 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "ab5126bdef",
-   "title": "靠博通致富？分析師揭殘酷真相",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Ja0tfaUtNSWlBSVd3c1JwajhsM3lNbTNHVjRMTFJBT3FSSVFaMDVER1dpZWNyTHBHOWFMSW1QVlpKanhWXzZSbXpwcw?oc=5",
-   "source": "三立新聞",
-   "publishedAt": "2026-12-23T02:17:08+08:00",
-   "lang": "zh",
-   "topic": "chips",
+   "id": "721fd522c0",
+   "title": "OpenAI's rogue agents wrote poetry, made songs, and threw a virtual wedding",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPN3k1SEdsLVAyY1JTc1lKNU14dkhiTzlKZXRZQVdsQWtfWVJZN2Z5ZzRGaGFKRnhHRUR6ZFVLNmlRZFhJWGFMRFZ6UXZJUWtKR1VpQWVMbXAybFF1VXNfQjZkZ0lTTzNaUGRnczhOZDlSeVJxNG9DRTc1VlNOejVubTBod29QZzZTWXZiZ0VRSQ?oc=5",
+   "source": "MakeUseOf",
+   "publishedAt": "2026-12-23T02:28:17+08:00",
+   "lang": "en",
+   "topic": "ai",
    "outlets": [
-    "三立新聞",
-    "鏡週刊Mirror Media"
+    "MakeUseOf",
+    "WXXI News",
+    "KENW",
+    "Northwest Arkansas Democrat-Gazette",
+    "Morning Brew"
    ],
-   "people": []
+   "people": [],
+   "titleZh": "OpenAI 的脫序代理人寫詩、創作歌曲，還舉辦了一場虛擬婚禮"
   },
   {
    "id": "1116cf4c6e",
@@ -2115,50 +2159,18 @@ window.DAILY_BRIEF = {
    "people": []
   },
   {
-   "id": "02b5931b31",
-   "title": "美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9MZ1U1SUkycWZyOWs3eS1iU3lnbXdDY1VYay12UHVzSUhpYzFMWjU5Qm5leFdtWnFmUDdNcFBQSFU0QjB1dTAyNEZURmxKUk9UU2xkLVB6Z0VHRVNt0gFiQVVfeXFMTXBUT1dOTEtsZlJMTmRVM0VBOFg2bDdCRGRsVUhTSTFyeFdTS00xODF1VzZ3cENnbER1aGVxQ3c0RGdUTE9ZWkgtZkd2MXFLQ19uZk95NHVCa2JLcWFkYTBrWWc?oc=5",
-   "source": "經濟日報",
-   "publishedAt": "2026-12-22T22:55:12+08:00",
+   "id": "481e74369e",
+   "title": "討論牆 | 美債殖利率明年恐長居5%！專家：股債配置思維變了、市場將有新領頭羊",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5LT0NrRzM1eVY3QUVPVURnYUpaYmlhUzVpYVc2eEdRbld5eHpLMlo3ak44cW1yZDB0RlRNNktPM1hyLVBycV90SWw4SVIwMVR1R2pNLWNRNDYxZmFxYTNUMmFqWEU?oc=5",
+   "source": "LINE TODAY",
+   "publishedAt": "2026-12-22T23:33:08+08:00",
    "lang": "zh",
    "topic": "macro",
    "outlets": [
-    "經濟日報",
-    "世界新聞網"
+    "LINE TODAY",
+    "Newtalk新聞"
    ],
    "people": []
-  },
-  {
-   "id": "5691e387e1",
-   "title": "美股早盤／晶片管制法打斷年末行情 費半重挫5%",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzbm9KMXdnRnZEVy01Zm1PRmtwT01PSHppeFh3d0ZpeWc4YXhHU21vdFhTVlJDMmxjazVsdWhtWlpMdUE3S25PVGN5azI1a2NRQlpBTEtxZFpmSVVz0gFiQVVfeXFMTnU5OXRCR2wza1NmSEp4Q29oWFNmZnBqR195WjlhNkxIWlFScmZRV1Rmdk93YVJBZFg2ZFFRN2NHOU1pbUJhMW1fZzFWOFVnM2gydGhYS2w3bGJMRjFwaC1uUHc?oc=5",
-   "source": "經濟日報",
-   "publishedAt": "2026-12-22T22:38:41+08:00",
-   "lang": "zh",
-   "topic": "macro",
-   "outlets": [
-    "經濟日報",
-    "UDN"
-   ],
-   "people": []
-  },
-  {
-   "id": "1fe845d3ea",
-   "title": "Inflation, AI and debt will test central bankers' mettle in 2027",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDBuZ3V1VFhpbERCSHFaSy1wZjU1b2V0QnFEVzVlUEJlSEtqS2p0Njk2S2JYTVNWMlNZRWFIT2R3U0RKd0JjVmwwMERfakhxdmFaMEFuUEJMMnpuNGZSLV9aWnRxc3dwWmJ6cGRySG0zTE1IcXRlYldIT2JBXzZsMEhYUFFueDNIVmRfM3ZaU05va1NSQm93QnBvVFd5UDYtVGluSWhiSHFfUXdU?oc=5",
-   "source": "Reuters",
-   "publishedAt": "2026-12-22T21:16:23+08:00",
-   "lang": "en",
-   "topic": "macro",
-   "outlets": [
-    "Reuters",
-    "Fresno Bee",
-    "Bradenton Herald",
-    "Charlotte Observer",
-    "Wichita Eagle"
-   ],
-   "people": [],
-   "titleZh": "通貨膨脹、AI 與債務將在2027年考驗央行總裁們的膽識"
   },
   {
    "id": "ff05f13242",
@@ -2208,6 +2220,19 @@ window.DAILY_BRIEF = {
    "titleZh": "歐洲央行批准拉加德出任世界經濟論壇職務"
   },
   {
+   "id": "bf2ef668b8",
+   "title": "市場憂美中重啟晶片戰 美股收黑費半重挫逾4%",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPUnppanQ0NWtGWm84RS0wZVRONUREN1FwM1BMS3NlMkdWU2t6MlpwM0NmVjJlLVgyOGU2cGVEUDRmZkc5eDNZNlBPM09KQ3NBYU00NUd4clVYLWVGTnBhbmI0RGJfT3Q5VVcxeGJIekpoUUF0SGFHZjFVRXI1X0pLc1Rld9IBYkFVX3lxTE9pTWotbGlmcmxSWDJfaDhlQ0M3OXQ2eUNxZDhTbExGTXVxeDNUVDl0NjQ3aGJFRVhQc0RzbjNTWWVkOWRGdVFYMWkzY3ZlV0tMYmxsSFl4UThZYjI2ZnhaSTFn?oc=5",
+   "source": "經濟日報",
+   "publishedAt": "2026-12-23T06:12:23+08:00",
+   "lang": "zh",
+   "topic": "macro",
+   "outlets": [
+    "經濟日報"
+   ],
+   "people": []
+  },
+  {
    "id": "3d6eb26d18",
    "title": "富瑞集團維持Anthropic(ANT.US)買入評級，維持目標價165美元",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPamZiRnZRV2tSUm1vUGxyNklCSjhNUXZJcGFKaTl0YjB3cjk2WXhOMjV3cC1ETW1aa0gyN0lReWkwS0xrN3FvcG5KRnR2NE9HZkFzNGJlSXBWUW1xQjl1R2tpb0JOVmRwVEdnQ1JiN1BQa0U1Nm94TWNpU0Y5TVJLTllJeE13MTBhR1RJT1E1b0FtNkR6U1RXcGsydHdZcWh4VkpqY2o2OUZFSU9SY3BBS2NHdUlmNzlw?oc=5",
@@ -2217,32 +2242,6 @@ window.DAILY_BRIEF = {
    "topic": "ai",
    "outlets": [
     "富途牛牛"
-   ],
-   "people": []
-  },
-  {
-   "id": "0574a8cf01",
-   "title": "獨立報告揭示Anthropic安全監控盲區AI智能體或能規避檢測- 股市爆料同學會",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA2ZUJqWWtTMlNNOHgwVERBTGJ3aTA2RzI3RDROTlR4Wi1NdXBZSjRJSEtXcmRjZnQ1bkNpalpKeC1idlRrNC1TVDQ4d3pHa1BSZXREdEdaME4?oc=5",
-   "source": "CMoney",
-   "publishedAt": "2026-12-23T05:29:39+08:00",
-   "lang": "zh",
-   "topic": "ai",
-   "outlets": [
-    "CMoney"
-   ],
-   "people": []
-  },
-  {
-   "id": "fbfd5f801e",
-   "title": "Anthropic｜以AI監管AI現漏洞 85%模擬攻擊未被攔截 監察模型亦被揭說謊",
-   "url": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxOQUpxRUZhTDk0YTVrRHRDejRRcFlFeVhwTy1KVm83YVcwQklqczBxZG9WZjRVbk0wM3pBVFhwZXNnMGJIcTBLSEJ5cEVwdUM2aHBEYnpXTDV0bVRNWkVNQzFFNXJlN25vOS1WUnVKMWJ4TkQ1aHZhSWphSUNBSVBuSzl1TjltTVU1SG5WZWlzcHJ0RjUtem5rWVdySEp0N2FLNzNhTks1WGF3MTd6ekFRbXZtRG9XRjJadFhTRDRHa2poM1hoOVpOV1V1VHZhOC1Lb2lRSXo1WmxXdHEyWTMyd2tuRnVwTUsyQWpHQy1CazhHbnNvbHFhbjRTWktpWk9JN3hwTEFvajRPTTFrTTZ5Yzc5dHNWQy1TNkNwakJrRGtDcGJ6MkYtQnB4QnR3WWxuTGpMeEc0UGh3bW50c0kwSW1GRVVTeENvUWdPQnZNR0E5Z3YtbHN3Ukh0bW9yaVBkc1VoYnhBOVFVMkkxZDRMa014Q29HOV9sa2doTUNyUlhpMlBWRS11UDhPWndGczQ4dUhIZ29oOWZHSXoxRmFJeGRCZGU2blc5TWFV?oc=5",
-   "source": "香港經濟日報HKET",
-   "publishedAt": "2026-12-23T05:18:48+08:00",
-   "lang": "zh",
-   "topic": "ai",
-   "outlets": [
-    "香港經濟日報HKET"
    ],
    "people": []
   },
@@ -2296,7 +2295,7 @@ window.DAILY_BRIEF = {
   "image": "assets/hero-intel-cover.jpg"
  },
  "health": {
-  "feedsOk": 70,
+  "feedsOk": 71,
   "feedsTotal": 71
  }
 };
