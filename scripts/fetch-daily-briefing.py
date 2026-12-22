@@ -15,16 +15,18 @@ import os
 from datetime import datetime
 from typing import Any
 
-from morning import compose, market, news, publish, store, tw_kols
+from morning import compose, gemini, market, news, publish, store, tw_kols
 
 # The Nasdaq composite prints its final value about 75 minutes after the winter close (05:00 in Taiwan).
 READY_AT = (6, 20)
 
 
-def is_ready(day: dict[str, Any], now: datetime) -> bool:
-    """True when today's brief was built after the US close and its feeds worked."""
+def is_ready(day: dict[str, Any], now: datetime, wants_ai: bool = False) -> bool:
+    """True when today's brief was built after the US close, its feeds worked and the AI summary, if wanted, is there."""
     built = store.parse_time(day.get("generatedAt"))
     if built is None or built.date() != now.date():
+        return False
+    if wants_ai and day.get("writtenBy") == "rules":
         return False
     health = day.get("health", {})
     return (built.hour, built.minute) >= READY_AT and health.get("feedsOk", 0) * 2 >= health.get("feedsTotal", 1)
@@ -51,6 +53,12 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     if feeds_ok == 0:
         raise SystemExit("No news feed could be read; keeping the previous brief.")
 
+    items = [i for v in voices for i in v["items"]] + stories
+    gemini.reuse_translations(items, previous)
+    if api_key:
+        gemini.translate(items, people["people"], api_key)
+    gemini.localise(items)
+
     start, end = compose.night_window(now)
     title, title_url = compose.headline(board, stories)
     day: dict[str, Any] = {
@@ -68,15 +76,16 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     }
 
     print("[3/4] Summary")
-    written = compose.synthesize(board, voices, stories, api_key) if api_key else None
+    written = gemini.write_summary(board, voices, stories, api_key) if api_key else None
     if written:
-        day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=written["brief"], watch=written["watch"], writtenBy=written["model"])
+        day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=compose.market_lines(board, now, markets["us10yWarning"]) + written["brief"],
+                   watch=written["watch"], writtenBy=written["model"])
         for voice in voices:
             if voice["items"] and voice["id"] in written["voices"]:
                 voice["note"] = written["voices"][voice["id"]]
-        for story in stories:
-            if story["lang"] == "en" and story["id"] in written["translations"]:
-                story["titleZh"] = written["translations"][story["id"]]
+    elif api_key and previous.get("writtenBy", "rules") != "rules" and is_ready(previous, now):
+        # Gemini is busy, but it already wrote about this same night after the US close.
+        day.update({key: previous[key] for key in ("headline", "headlineUrl", "summary", "brief", "watch", "writtenBy")})
     print(f"      by {day['writtenBy']}: {day['headline']}")
     return day
 
@@ -99,10 +108,10 @@ def main() -> int:
             print(f"Wrote {store.TW_KOLS_JS.relative_to(store.ROOT)}")
         return 0
 
-    if args.skip_if_ready and is_ready(previous, now):
+    api_key = "" if args.no_gemini else os.environ.get("GEMINI_API_KEY", "").strip()
+    if args.skip_if_ready and is_ready(previous, now, bool(api_key)):
         print("Today's brief is already complete.")
         return 0
-    api_key = "" if args.no_gemini else os.environ.get("GEMINI_API_KEY", "").strip()
     day = build(now, previous, api_key)
     print("[4/4] Taiwan finance YouTubers")
     tw_payload, ok, total = tw_kols.refresh(store.load_config("tw-kols"), store.load_tw_kols(), now)

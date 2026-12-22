@@ -3,11 +3,12 @@
 import json
 import re
 import unittest
+import urllib.error
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, market, news, publish, store
+from morning import compose, gemini, market, news, publish, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -153,7 +154,43 @@ class ComposeTests(unittest.TestCase):
 
     def test_malformed_model_output_is_rejected(self):
         for raw in (None, [], {"headline": 1}, {"headline": "x", "summary": "s", "brief": "y"}, {"headline": "x", "brief": [{"label": "a", "text": "b"}]}):
-            self.assertIsNone(compose.validate_synthesis(raw))
+            self.assertIsNone(gemini.validate(raw))
+
+
+class GeminiTests(unittest.TestCase):
+    def ask(self, replies):
+        """Run ask() against scripted replies: an int is an HTTP error."""
+        calls = []
+
+        def fake(model, *_):
+            calls.append(model)
+            reply = replies[len(calls) - 1]
+            if isinstance(reply, int):
+                raise urllib.error.HTTPError("", reply, "", None, None)
+            return reply
+        with patch.object(gemini, "request", fake):
+            return gemini.ask("p", "k", lambda r: r, waits=(0, 0)), calls
+
+    def test_busy_model_falls_back_and_bad_key_stops(self):
+        (answer, model), calls = self.ask([503, 429, {"ok": 1}])
+        self.assertEqual((answer, model, len(calls)), ({"ok": 1}, gemini.MODELS[2], 3))
+        self.assertEqual(self.ask([403]), ((None, ""), gemini.MODELS[:1]))
+
+    def test_only_text_not_in_traditional_chinese_is_translated(self):
+        items = [item("Musk says yes", lang="en"), item("马斯克说可以"), item("馬斯克說可以"), item("特朗普談芯片")]
+        with patch.object(gemini, "request", lambda *_: {"0": "馬斯克說好", "1": "馬斯克說可以", "9": "多的"}):
+            gemini.translate(items, [], "k")
+        gemini.localise(items)
+        self.assertEqual([i.get("titleZh") for i in items], ["馬斯克說好", "馬斯克說可以", None, "川普談晶片"])
+
+    def test_post_signature_is_dropped(self):
+        self.assertEqual(item("Iran lost!!! President DONALD J. TRUMP", lang="en")["title"], "Iran lost!!!")
+
+    def test_translations_survive_a_rerun(self):
+        saved = {**item("Musk says yes", lang="en"), "titleZh": "馬斯克說好"}
+        fresh = item("Musk says yes", lang="en")
+        gemini.reuse_translations([fresh], {"voices": [{"items": [saved]}]})
+        self.assertEqual(news.shown(fresh), "馬斯克說好")
 
 
 class PublishTests(unittest.TestCase):
