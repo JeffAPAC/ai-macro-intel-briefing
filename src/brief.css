@@ -71,7 +71,6 @@ h1 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.38 var(--serif); text-wrap: pretty; 
 .person { break-inside: avoid; padding: 20px 0; border-top: 1px solid var(--line); }
 .person h3 { font: 700 1.2rem/1.4 var(--serif); display: inline; margin-right: 8px; }
 .person .role { color: var(--soft); font-size: .88rem; }
-.person .note-line { margin: 8px 0 2px; font-weight: 500; }
 .person ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
 .person li, .news li { overflow-wrap: anywhere; line-height: 1.55; }
 .meta { display: block; color: var(--faint); font-size: .82rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
