@@ -162,7 +162,7 @@
   function renderOverview() {
     const { meta, project: pj, nangang: ng, rates, news, latestDaily, thermometer, alerts } = state.data;
     const todayStr = (meta.updated || "").slice(0, 10);
-    $("#updated").textContent = `最後更新：${fmtPub(meta.updated)}（實登至 ${meta.coverage?.latest_presale_trade || "—"}）`;
+    $("#updated").textContent = `最後更新：${fmtPub(meta.updated)}（實登至 ${meta.coverage?.latest_presale_trade || "—"}${meta.lvr_stale ? "，今日實價登錄網站無回應，沿用上次資料" : ""}）`;
 
     // Watchlist alert banners
     const alEl = $("#ov-alerts");

@@ -2,7 +2,7 @@
 
 ## 1. Token-Saving Data Reading Rule（必守）
 - 每次回答房市／建案分析、比價、最新動態問題時，**一律先只讀取 `site/data/ai_digest.md`**（約 4 KB，已彙整所有最新 KPI、健康檢查訊號、房市溫度計、利率／土建融／政策與競品摘要）。
-- **禁止**在未先讀 `ai_digest.md` 前一次掃描多個大型 JSON（`nangang.json`、`news.json`、`national.json` 合計逾 300 KB），也**不要**重複重跑網路爬蟲（GitHub Actions 每日 08:30 已自動更新資料）。
+- **禁止**在未先讀 `ai_digest.md` 前一次掃描多個大型 JSON（`nangang.json`、`news.json`、`national.json` 合計逾 300 KB），也**不要**重複重跑網路爬蟲（GitHub Actions 每日 08:17 自動更新、15:47 補跑）。
 - 只有在回答需要逐筆原始明細時，才按需開啟對應單一檔案：
   - 中研硯 23 戶逐筆明細 / 銷控矩陣：`site/data/project.json`
   - 南港 22 建案 / 近期 250 筆成交：`site/data/nangang.json`

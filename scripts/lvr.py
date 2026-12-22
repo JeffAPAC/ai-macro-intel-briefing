@@ -19,9 +19,12 @@ import gzip
 import io
 import json
 import re
+import time
+import urllib.error
+import urllib.request
 import zipfile
 
-from common import DATA, PING, RAW, http_get, read_json, roc_to_date, today_tw, write_json
+from common import DATA, PING, RAW, UA, http_get, read_json, roc_to_date, today_tw, write_json
 
 BASE = "https://plvr.land.moi.gov.tw"
 csv.field_size_limit(10**8)
@@ -273,8 +276,34 @@ def _needs_extra(name: str) -> bool:
     return name.startswith("S") and name[1:] >= EXTRA_START_SEASON
 
 
+class SiteUnreachable(RuntimeError):
+    """plvr.land.moi.gov.tw did not answer the quick probe (e.g. release-day outage)."""
+
+
+def site_reachable(timeout: int = 30, tries: int = 3, log=print) -> bool:
+    """Quick probe so an outage fails in ~2 min instead of 300 s x 3 retries per file.
+
+    Any HTTP answer (even an error status) means the server is up."""
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(BASE + "/DownloadOpenData", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout):
+                return True
+        except urllib.error.HTTPError:
+            return True
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i + 1 < tries:
+                time.sleep(10 * (i + 1))
+    log(f"  實價登錄網站無回應：{last}")
+    return False
+
+
 def update_sources(start_season: str, log=print) -> dict:
     """Ensure all raw sources (and focus extras >= 113S1) exist."""
+    if not site_reachable(log=log):
+        raise SiteUnreachable(f"{BASE} unreachable")
     today = today_tw()
     state = read_json(STATE, {"sources": {}})
     src = state["sources"]

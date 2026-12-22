@@ -55,7 +55,17 @@ def build(res, news, rates, lvr_state, cfg, log=print):
     tstr = today.isoformat()
     state = read_json(STATE, {})
     first_run = not state
-    prev_serials = state.get("ng_serials", {})
+    # Same-day reruns (e.g. the afternoon backup run) diff against the start-of-day baseline,
+    # so they don't overwrite the morning report with "nothing new".
+    if state.get("base_day") == tstr:
+        prev_serials = state.get("base_serials", {})
+        first_run = bool(state.get("base_first"))
+    else:
+        prev_serials = state.get("ng_serials", {})
+        state.update(base_day=tstr, base_serials=prev_serials, base_first=first_run, base_lvr_changed=False)
+    if lvr_state.get("current_changed"):
+        state["base_lvr_changed"] = True
+    lvr_state["current_changed"] = bool(state.get("base_lvr_changed"))  # sticky for the day (also used by alerts)
     cur_serials = res["_ng_serials"]
     lookup = res["_ng_lookup"]
     aliases = set(cfg["my_project"]["aliases"])

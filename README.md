@@ -32,7 +32,7 @@ scripts/
 data/                        # 壓縮後的歷史原始檔與狀態（讓每日執行只需增量抓取）
 site/                        # 靜態網頁與產出的 JSON / ai_digest.md（部署到 GitHub Pages）
 AGENTS.md                    # AI 代理省 Token 讀取規則與雲端實戰包對照
-.github/workflows/daily.yml  # 每天台灣時間 08:30 自動更新並部署
+.github/workflows/daily.yml  # 每天台灣時間 08:17 自動更新並部署，15:47 補跑一次
 ```
 
 ## 本機執行

@@ -2,8 +2,12 @@ name: Daily Update & Deploy Pages
 
 on:
   schedule:
-    # 每天台灣時間 08:30（UTC 00:30）自動執行
-    - cron: "30 0 * * *"
+    # GitHub 排程在整點／半點最擁擠，常延遲數小時甚至被略過，因此避開 :00/:30。
+    # 主要：每天台灣時間 08:17（UTC 00:17）
+    - cron: "17 0 * * *"
+    # 補跑：每天台灣時間 15:47（UTC 07:47）。早上若失敗或實價登錄網站不穩（每月 1/11/21 發布日），
+    # 下午會再抓一次；資料沒變就不會產生新 commit。
+    - cron: "47 7 * * *"
   workflow_dispatch:
   push:
     branches: ["main"]
@@ -25,6 +29,7 @@ concurrency:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -49,6 +54,8 @@ jobs:
           git add data/ site/data/
           if ! git diff --cached --quiet; then
             git commit -m "chore: daily data & report update ($(TZ=Asia/Taipei date +%Y-%m-%d))"
+            # 若排程執行期間 main 有新 commit，先 rebase 再推，避免 push 被拒
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."

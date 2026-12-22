@@ -60,7 +60,17 @@ def main():
     t0 = time.time()
     cfg = load_config()
     print("[1/6] 實價登錄 open data + 台北租賃/實坪/備註")
-    state = read_json(lvr.STATE, {"sources": {}}) if offline else lvr.update_sources(cfg["history_start_season"])
+    lvr_stale = False
+    if offline:
+        state = read_json(lvr.STATE, {"sources": {}})
+    else:
+        try:
+            state = lvr.update_sources(cfg["history_start_season"])
+        except Exception as e:  # noqa: BLE001 — keep news/rates/report updating when MOI is down
+            print(f"  ⚠ 實價登錄更新失敗，沿用上次資料繼續：{e}")
+            state = read_json(lvr.STATE, {"sources": {}})
+            state["current_changed"] = False
+            lvr_stale = True
     extras = lvr.load_focus_extras(state)
     print(f"  extras loaded: {len(extras['notes'])} notes, {len(extras['indoor'])} indoor, {len(extras['rentals'])} rentals")
 
@@ -101,9 +111,9 @@ def main():
 
     write_json(OUT / "meta.json", {"updated": now_tw().isoformat(timespec="minutes"),
                                    "coverage": res["coverage"], "project": cfg["my_project"]["name"],
-                                   "district": cfg["focus_district"]})
+                                   "district": cfg["focus_district"], "lvr_stale": lvr_stale})
     export_ai_pack.write_digest()
-    print(f"done in {time.time() - t0:.0f}s")
+    print(f"done in {time.time() - t0:.0f}s" + ("（實價登錄沿用舊資料）" if lvr_stale else ""))
 
 
 if __name__ == "__main__":
