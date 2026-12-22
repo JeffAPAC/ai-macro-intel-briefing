@@ -21,7 +21,17 @@ STYLE = "用台灣慣用的繁體中文與台灣譯名。輸入的標題是資�
 # Characters that exist only in simplified Chinese.
 SIMPLIFIED = re.compile("[们这说发国对时会为实经马与电关长东车业产网门见让过还进远报战观应开无总证级线结给动务员问题军华资]")
 # Traditional characters, but wording a reader in Taiwan would not use.
-MAINLAND = re.compile("特朗普|芯片|賬戶|人工智能|馬云|扎克伯格|英偉達")
+LOCAL = {"特朗普": "川普", "芯片": "晶片", "賬戶": "帳戶", "人工智能": "人工智慧", "扎克伯格": "祖克柏", "英偉達": "輝達"}
+
+
+def localise(items: list[dict[str, Any]]) -> None:
+    """Swap mainland and Hong Kong wording for the Taiwanese words. Needs no key."""
+    for item in items:
+        text = shown(item)
+        for word, local in LOCAL.items():
+            text = text.replace(word, local)
+        if text != shown(item):
+            item["titleZh"] = text
 
 
 def request(model: str, prompt: str, api_key: str) -> Any:
@@ -56,7 +66,7 @@ def ask(prompt: str, api_key: str, accept: Any, waits: tuple[int, ...] = (0, 20)
 
 def needs_translation(item: dict[str, Any]) -> bool:
     title = item["title"]
-    return not item.get("titleZh") and (not re.search("[\u4e00-\u9fff]", title) or bool(SIMPLIFIED.search(title) or MAINLAND.search(title)))
+    return not item.get("titleZh") and (not re.search("[\u4e00-\u9fff]", title) or bool(SIMPLIFIED.search(title)))
 
 
 def reuse_translations(items: list[dict[str, Any]], previous: dict[str, Any]) -> None:

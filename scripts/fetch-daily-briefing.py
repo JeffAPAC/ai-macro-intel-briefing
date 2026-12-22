@@ -57,6 +57,7 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     gemini.reuse_translations(items, previous)
     if api_key:
         gemini.translate(items, people["people"], api_key)
+    gemini.localise(items)
 
     start, end = compose.night_window(now)
     title, title_url = compose.headline(board, stories)
