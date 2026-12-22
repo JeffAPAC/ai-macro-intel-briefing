@@ -54,6 +54,7 @@ def is_web_url(url: str) -> bool:
 
 
 def make_item(title: str, url: str, source: str, stamp: str | None, lang: str) -> dict[str, Any] | None:
+    title = re.sub(r"\s*President DONALD J\. TRUMP\s*$", "", title)  # his signature under every post
     # Google News appends " - Publisher" to every title.
     for suffix in (f" - {source}", f" | {source}", f"｜{source}"):
         if source and title.endswith(suffix):

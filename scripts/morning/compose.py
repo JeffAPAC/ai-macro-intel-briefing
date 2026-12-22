@@ -114,7 +114,7 @@ def summary(market: dict[str, Any], voices: list[dict[str, Any]], stories: list[
     return "\n".join(f"{x}。" for x in sentences)
 
 
-def thirty_seconds(market: dict[str, Any], voices: list[dict[str, Any]], now: datetime, us10y_warning: float) -> list[dict[str, str]]:
+def market_lines(market: dict[str, Any], now: datetime, us10y_warning: float) -> list[dict[str, str]]:
     quotes = confirmed(market["quotes"])
     lines: list[dict[str, str]] = []
 
@@ -133,6 +133,11 @@ def thirty_seconds(market: dict[str, Any], voices: list[dict[str, Any]], now: da
         if quotes.get("^TNX", {}).get("price", 0) >= us10y_warning:
             text += f"殖利率高於 {us10y_warning}% 警戒線。"
         lines.append({"label": "資金", "text": text})
+    return lines
+
+
+def thirty_seconds(market: dict[str, Any], voices: list[dict[str, Any]], now: datetime, us10y_warning: float) -> list[dict[str, str]]:
+    lines = market_lines(market, now, us10y_warning)
     if top := loudest(voices):
         said_items = [i for i in top[0]["items"] if i["kind"] != "coverage"] or top[0]["items"]
         lead = next((i for i in said_items if i["lang"] == "zh"), said_items[0])

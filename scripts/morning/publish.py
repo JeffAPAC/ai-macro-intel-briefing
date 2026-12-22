@@ -29,7 +29,7 @@ def digest(day: dict[str, Any], links: bool = True) -> str:
         return f"[{text}]({item['url']})" if links else text
 
     lines = [f"# {day['date']} AI 總經晨報", "", f"**{md(day['headline'])}**", "",
-             f"更新：{day['generatedAt'][:16].replace('T', ' ')}（台灣時間）· [看網頁版]({SITE_URL})", "", "## 昨晚總結", "", md(day["summary"]).replace("\n", "\n\n"), "", "## 數字與發言", ""]
+             f"更新：{day['generatedAt'][:16].replace('T', ' ')}（台灣時間）· [看網頁版]({SITE_URL})", "", "## 昨晚總結", "", md(day["summary"]).replace("\n", "\n\n"), "", "## 數字與重點", ""]
     lines += [f"- **{md(b['label'])}**：{md(b['text'])}" for b in day["brief"]]
     if day.get("watch"):
         lines.append(f"- **今天留意**：{md(day['watch'])}")

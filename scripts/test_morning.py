@@ -182,6 +182,9 @@ class GeminiTests(unittest.TestCase):
             gemini.translate(items, [], "k")
         self.assertEqual([i.get("titleZh") for i in items], ["馬斯克說好", "馬斯克說可以", None, "川普談晶片"])
 
+    def test_post_signature_is_dropped(self):
+        self.assertEqual(item("Iran lost!!! President DONALD J. TRUMP", lang="en")["title"], "Iran lost!!!")
+
     def test_translations_survive_a_rerun(self):
         saved = {**item("Musk says yes", lang="en"), "titleZh": "馬斯克說好"}
         fresh = item("Musk says yes", lang="en")
