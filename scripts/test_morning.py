@@ -236,6 +236,10 @@ class TwKolsTests(unittest.TestCase):
         for p in cfg["profiles"]:
             self.assertTrue(p["channelId"].startswith("UC"), p["id"])
             self.assertTrue(p["featuredVideos"], p["id"])
+            # The stance map must not say something the table's own stance does not.
+            allowed = {"bullish": {"bullish", "hold"}}.get(p["stance"], {p["stance"]})
+            self.assertIn(p["stanceMap"]["group"], allowed, p["id"])
+            self.assertTrue(p["stanceMap"]["name"] and p["stanceMap"]["why"], p["id"])
         self.assertEqual(tw_kols.classify_topic("EP475｜後量子密碼是什麼？"), "資安與政策")
         self.assertEqual(tw_kols.classify_topic("要買南亞還是台塑化？"), "台股與半導體")
         self.assertEqual(tw_kols.classify_topic("0050 受益人數破 400 萬"), "ETF與配置")

@@ -151,6 +151,45 @@
       profiles.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
   }
 
+  // Left to right on the map, most cautious first.
+  const STANCE_GROUPS = [
+    { key: "bearish", label: "偏空", hint: "先保守", icon: "M12 4v15M5 12l7 7 7-7" },
+    { key: "cautious", label: "謹慎", hint: "有疑慮，先小心", icon: "M12 4v10M12 19v.5" },
+    { key: "neutral", label: "中性", hint: "只看數據", icon: "M5 9h14M5 15h14" },
+    { key: "hold", label: "長線持有", hint: "不猜短期漲跌", icon: "M4 12h15M13 6l6 6-6 6" },
+    { key: "bullish", label: "偏多", hint: "看好後市", icon: "M12 20V5M5 12l7-7 7 7" },
+  ];
+
+  function renderStanceMap() {
+    const profiles = (DATA.profiles || []).filter((p) => p.stanceMap);
+    const groups = STANCE_GROUPS.map((g) => ({ ...g, people: profiles.filter((p) => p.stanceMap.group === g.key) }));
+
+    document.getElementById("twkol-stance-summary").textContent =
+      `${profiles.length} 位裡：` + groups.filter((g) => g.people.length).reverse().map((g) => `${g.people.length} 位${g.label}`).join("、") + "。";
+
+    document.getElementById("twkol-stance-map").innerHTML = groups
+      .map(
+        (g) => `
+        <section class="stance-col stance-col-${g.key}">
+          <header class="stance-col-head">
+            <svg class="stance-col-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${g.icon}"/></svg>
+            <h3>${g.label}<span>${g.people.length} 位</span></h3>
+            <p>${g.hint}</p>
+          </header>
+          ${g.people
+            .map(
+              (p) => `
+              <a class="stance-person" href="#kol-card-${escapeHtml(p.id)}">
+                <strong>${escapeHtml(p.stanceMap.name)}</strong>
+                <span>${escapeHtml(p.stanceMap.why)}</span>
+              </a>`
+            )
+            .join("")}
+        </section>`
+      )
+      .join("");
+  }
+
   function renderProfiles() {
     const q = state.profileQuery.trim().toLowerCase();
     const filtered = (DATA.profiles || []).filter((p) => {
@@ -425,6 +464,7 @@
   }
 
   renderStaticSections();
+  renderStanceMap();
   renderKpis();
   renderProfiles();
   renderPersonalLogs();
