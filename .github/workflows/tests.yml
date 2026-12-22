@@ -19,4 +19,6 @@ jobs:
       - name: Try the live sources
         # Shows what the real feeds return. An outage at a news site must not block a pull request.
         continue-on-error: true
-        run: python3 scripts/fetch-daily-briefing.py --dry-run --no-gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # empty for pull requests from forks
+        run: python3 scripts/fetch-daily-briefing.py --dry-run

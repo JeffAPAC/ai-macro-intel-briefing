@@ -51,7 +51,7 @@
     $("summary").textContent = day.summary;
     if (day.writtenBy !== "rules") {
       $("by").hidden = false;
-      $("by").textContent = "總結由 AI 根據新聞標題整理，可能有誤，請以原文為準。";
+      $("by").textContent = "總結與翻譯由 AI 根據新聞標題整理，可能有誤，請以原文為準。";
     }
     const hours = Math.floor((Date.now() - built) / 36e5);
     if (hours >= 26) {
@@ -96,7 +96,7 @@
     const caught = $("caught");
     const show = (event, dot) => {
       sky.querySelectorAll(".dot").forEach((d) => d.setAttribute("aria-pressed", String(d === dot)));
-      caught.replaceChildren(el("span", {}, clock(event.publishedAt)), event.who && !event.title.includes(event.who) ? `${event.who}：` : "", link(event.url, event.titleZh || event.title));
+      caught.replaceChildren(el("span", {}, clock(event.publishedAt)), event.who && !(event.titleZh || event.title).includes(event.who) ? `${event.who}：` : "", link(event.url, event.titleZh || event.title));
     };
     if (!events.length) {
       caught.textContent = "這段時間沒有收到新的發言或新聞。";
@@ -133,7 +133,8 @@
       el("ul", {}, ...voice.items.map((item) => {
         const more = item.outlets.length > 1 ? `，另有 ${item.outlets.length - 1} 家報導` : "";
         const kind = item.kind === "coverage" ? KIND.coverage : el("b", {}, KIND[item.kind]);
-        return el("li", {}, link(item.url, item.title), el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
+        return el("li", {}, link(item.url, item.titleZh || item.title),
+          item.titleZh ? el("span", { class: "orig" }, item.title) : null, el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
       })));
   }
 

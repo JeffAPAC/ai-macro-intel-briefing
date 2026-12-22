@@ -94,6 +94,11 @@ def fetch_feed(url: str, source: str = "", lang: str = "en") -> list[dict[str, A
         return None
 
 
+def shown(item: dict[str, Any]) -> str:
+    """The title as readers see it."""
+    return item.get("titleZh") or item["title"]
+
+
 def recent(items: list[dict[str, Any]], now: datetime, window: timedelta) -> list[dict[str, Any]]:
     return [i for i in items if (at := parse_time(i["publishedAt"])) and now - window <= at <= now + timedelta(minutes=5)]
 

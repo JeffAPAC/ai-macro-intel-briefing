@@ -94,7 +94,7 @@ h1 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.38 var(--serif); text-wrap: pretty; 
 .news h3 { font-size: 1rem; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .news ul { list-style: none; margin: 0; padding: 0; }
 .news li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.news .orig { display: block; color: var(--faint); font-size: .82rem; }
+.orig { display: block; color: var(--faint); font-size: .82rem; }
 
 .weekly { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 36px; align-items: center; }
 .weekly img { width: 100%; height: auto; display: block; border-radius: 4px; }

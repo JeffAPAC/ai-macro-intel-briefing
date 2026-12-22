@@ -9,6 +9,7 @@ from typing import Any
 from xml.sax.saxutils import escape
 
 from .market import confirmed
+from .news import shown
 from .store import (ARCHIVE_DIR, DAILY_JS, DIGEST_MD, FEED_XML, HISTORY_JSON, REPO_URL, SITE_URL, parse_time, write_js)
 
 HISTORY_FIELDS = {"sp500": "^GSPC", "nasdaq": "^IXIC", "tsmc": "2330.TW", "taiex": "^TWII",
@@ -24,7 +25,7 @@ def md(text: str) -> str:
 def digest(day: dict[str, Any], links: bool = True) -> str:
     """The brief as Markdown. Without links it stays small enough for an AI assistant to read in one go."""
     def title(item: dict[str, Any]) -> str:
-        text = md(item.get("titleZh") or item["title"])
+        text = md(shown(item))
         return f"[{text}]({item['url']})" if links else text
 
     lines = [f"# {day['date']} AI 總經晨報", "", f"**{md(day['headline'])}**", "",
