@@ -24,6 +24,8 @@ GROUPS = {
 }
 TOPICS = {"aiSemis": "美股與 AI、半導體", "taiwanStock": "台股與台積電", "ratesBonds": "利率與債市", "housingEtf": "房市或 ETF"}
 
+# The lite model wrote generic lines that were not in the videos, so it is not used here.
+MODELS = [m for m in dict.fromkeys(gemini.MODELS) if "lite" not in m]
 # The free tier takes 8 hours of YouTube video a day: 10 channels x 2 videos x 24 minutes.
 VIDEOS_PER_CHANNEL = 2
 CLIP_MINUTES = 24
@@ -103,7 +105,7 @@ def validate(raw: Any, videos: list[dict[str, Any]]) -> dict[str, Any] | None:
         if at is not None and said:
             evidence.append({"title": source["title"], "date": source["publishedAt"][:10], "said": said,
                              "at": f"{at // 60}:{at % 60:02d}", "url": f"{source['url']}&t={at}s"})
-    label, why = text(raw.get("label"), 26), text(raw.get("why"), 26)
+    label, why = text(raw.get("label"), 26).rstrip("。"), text(raw.get("why"), 26).rstrip("。")
     if raw.get("group") not in GROUPS or not label or not why or not evidence:
         return None
     topics = raw.get("topics") if isinstance(raw.get("topics"), dict) else {}
@@ -125,14 +127,19 @@ def reason(exc: urllib.error.HTTPError) -> str:
     return " ".join(quotas) or (message[1][:200] if message else "")
 
 
-def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str) -> dict[str, Any] | None:
-    """Have the first model that is free watch the videos. None when no model gave a usable answer."""
+def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str, spent: set[str]) -> dict[str, Any] | None:
+    """Have the first model that is free watch the videos. None when no model gave a usable answer.
+
+    `spent` collects the models whose requests for today ran out.
+    """
     media = [{"fileData": {"fileUri": v["url"]},
               "videoMetadata": {"startOffset": "0s", "endOffset": f"{CLIP_MINUTES * 60}s", "fps": 0.1}} for v in videos]
     prompt = prompt_for(profile, videos)
     for wait in (0, 70):
+        if not (left := [m for m in MODELS if m not in spent]):
+            return None
         time.sleep(wait)
-        for model in dict.fromkeys(gemini.MODELS):
+        for model in left:
             try:
                 raw = gemini.request(model, prompt, api_key, media, timeout=300, mediaResolution="MEDIA_RESOLUTION_LOW")
                 if (answer := validate(raw, videos)) is not None:
@@ -140,12 +147,14 @@ def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str) -
                     return answer
                 print(f"  [warn] {profile['id']} {model}: answer did not have the expected shape", file=sys.stderr)
             except urllib.error.HTTPError as exc:
-                print(f"  [warn] {profile['id']} {model}: HTTP {exc.code} {reason(exc)}", file=sys.stderr)
+                print(f"  [warn] {profile['id']} {model}: HTTP {exc.code} {(why := reason(exc))}", file=sys.stderr)
+                if "PerDay" in why:
+                    spent.add(model)
                 if exc.code not in (*gemini.BUSY, 404):
                     # One private, members-only or upcoming video fails the whole request, so try them one at a time.
                     if len(videos) == 1:
                         return None
-                    return next((a for v in videos if (a := watch(profile, [v], api_key))), None)
+                    return next((a for v in videos if (a := watch(profile, [v], api_key, spent))), None)
             except Exception as exc:
                 print(f"  [warn] {profile['id']} {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
     return None
@@ -174,13 +183,13 @@ def stance_date(profile: dict[str, Any]) -> str:
     return profile.get("stanceDate") or max(v["date"] for v in profile["featuredVideos"])
 
 
-def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: datetime, api_key: str) -> str:
+def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: datetime, api_key: str, spent: set[str]) -> str:
     """Review one channel and return its status: updated, no-video, unclear, unsure or failed."""
     seen_to, status = profile.get("stanceCheck", {}).get("seenTo", ""), "failed"
     profile.setdefault("stanceDate", stance_date(profile))
     if entries is not None:
         videos = new_videos(profile, entries, now)
-        answer = watch(profile, videos, api_key) if videos else None
+        answer = watch(profile, videos, api_key, spent) if videos else None
         if not videos:
             status = "no-video"
         elif answer and not answer["clear"]:
@@ -189,7 +198,7 @@ def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: d
             status = "updated"
             if answer["group"] != profile["stanceMap"]["group"]:
                 time.sleep(PAUSE)
-                second = watch(profile, videos, api_key)
+                second = watch(profile, videos, api_key, spent)
                 if second is None:
                     status = "failed"
                 elif second.get("group") != answer["group"]:
@@ -210,6 +219,7 @@ def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> 
         for profile in config["profiles"]:
             profile.pop("stanceChange", None)
     results: dict[str, str] = {}
+    spent: set[str] = set()
     for profile in pending(config["profiles"], now):
         if only and profile["id"] not in only.split(","):
             continue
@@ -218,9 +228,9 @@ def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> 
         except Exception as exc:
             print(f"  [warn] {profile['id']} feed: {exc}", file=sys.stderr)
             entries = None
-        results[profile["id"]] = status = review(profile, entries, now, api_key)
+        results[profile["id"]] = status = review(profile, entries, now, api_key, spent)
         print(f"      {profile['id']}: {status}, {profile['stanceMap']['group']} · {profile['stanceMap']['why']}", flush=True)
-        if status != "no-video":
+        if status not in ("no-video", "failed"):
             time.sleep(PAUSE)
     if any(status != "failed" for status in results.values()):
         config["stanceReview"] = {"on": today}

@@ -1,5 +1,6 @@
 """Run with: python3 -m unittest discover -s scripts"""
 
+import io
 import json
 import re
 import unittest
@@ -265,7 +266,7 @@ class StanceTests(unittest.TestCase):
 
     def review(self, profile, *answers, entries=None):
         with patch.object(gemini, "request", side_effect=answers):
-            return stances.review(profile, self.VIDEOS if entries is None else entries, self.NOW, "key")
+            return stances.review(profile, self.VIDEOS if entries is None else entries, self.NOW, "key", set())
 
     def test_a_change_needs_two_viewings_that_agree(self):
         moved, unsure = self.profile(), self.profile()
@@ -282,6 +283,12 @@ class StanceTests(unittest.TestCase):
             profile = self.profile()
             self.assertEqual(self.review(profile, *answers, entries=entries), expected)
             self.assertEqual((profile["stanceMap"], profile["stanceDate"]), (self.profile()["stanceMap"], "2026-12-20"))
+
+    def test_a_model_without_requests_left_is_not_asked_again(self):
+        body = b'{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}'
+        errors = [urllib.error.HTTPError("u", 429, "", {}, io.BytesIO(body)) for _ in stances.MODELS]
+        self.assertFalse([m for m in stances.MODELS if "lite" in m])
+        self.assertEqual(self.review(self.profile(), *errors), "failed")  # one more request would raise StopIteration
 
     def test_answers_that_cannot_be_checked_are_refused(self):
         for bad in ({"evidence": []}, {"evidence": [{"video": 2, "at": "1:00", "said": "他說買"}]}, {"evidence": [{"video": 1, "at": "59:00", "said": "他說買"}]},
