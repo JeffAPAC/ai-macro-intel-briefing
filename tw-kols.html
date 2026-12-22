@@ -38,7 +38,8 @@
 
     <nav class="section-nav" aria-label="台灣財經 YT 分頁導覽">
       <div class="container section-nav-inner">
-        <a href="#kol-consensus" class="nav-link active" data-section="kol-consensus">共識與分歧</a>
+        <a href="#kol-stance-map" class="nav-link active" data-section="kol-stance-map">一圖看多空</a>
+        <a href="#kol-consensus" class="nav-link" data-section="kol-consensus">共識與分歧</a>
         <a href="#kol-matrix" class="nav-link" data-section="kol-matrix">10 大立場矩陣</a>
         <a href="#kol-profiles" class="nav-link" data-section="kol-profiles">精選必看實錄</a>
         <a href="#kol-personal-log" class="nav-link" data-section="kol-personal-log">我的收看紀錄本</a>
@@ -62,6 +63,20 @@
         </p>
 
         <div class="kpi-strip kol-kpi-strip" id="twkol-kpi-strip"></div>
+      </div>
+    </section>
+
+    <!-- Stance map: who leans which way, readable without the table -->
+    <section id="kol-stance-map" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">誰看多、誰看空？一張圖看懂</h2>
+            <p class="stance-map-summary" id="twkol-stance-summary"></p>
+          </div>
+        </div>
+        <div class="stance-map" id="twkol-stance-map"></div>
+        <p class="subsection-note"><span class="stance-map-axis-note">越靠右越看多，越靠左越保守。</span>點名字可看完整說法。依近期影片整理，不是投資建議。</p>
       </div>
     </section>
 

@@ -19,6 +19,112 @@ html[data-theme="dark"] .btn-nav-active {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+/* Stance map: people stack up from an axis that runs from bearish to bullish */
+.stance-map-summary {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.stance-map {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stance-col {
+  --tone: var(--ink-muted);
+  --tone-soft: var(--bg-tinted);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+
+html[data-theme="dark"] .stance-col-neutral { --tone-soft: var(--surface); }
+.stance-col-bearish { --tone: var(--crimson); --tone-soft: var(--crimson-soft); }
+.stance-col-cautious { --tone: var(--amber); --tone-soft: var(--amber-soft); }
+.stance-col-hold,
+.stance-col-bullish { --tone: var(--emerald); --tone-soft: var(--emerald-soft); }
+
+.stance-col-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  border-top: 6px solid var(--tone);
+  padding-top: 12px;
+}
+
+.stance-col-hold .stance-col-head {
+  border-top-style: double;
+}
+
+.stance-col-icon {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stance-col-hold .stance-col-icon {
+  background: var(--tone-soft);
+  stroke: var(--tone);
+}
+
+.stance-col-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.stance-col-head h3 span {
+  margin-left: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.stance-col-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.stance-person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 84px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--tone-soft);
+  color: var(--ink);
+}
+
+.stance-person:hover {
+  text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
+.stance-person strong {
+  font-size: 1.02rem;
+}
+
+.stance-person span {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
 .matrix-jump-link {
   font-weight: 700;
   color: var(--ink);
@@ -349,6 +455,19 @@ html[data-theme="dark"] .btn-primary {
 }
 
 @media (max-width: 820px) {
+  .stance-map {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .stance-col {
+    flex-direction: column;
+  }
+  .stance-person {
+    min-height: 0;
+  }
+  .stance-map-axis-note {
+    display: none;
+  }
   .personal-logs-list {
     grid-template-columns: 1fr;
   }
