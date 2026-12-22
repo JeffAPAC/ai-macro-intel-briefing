@@ -129,6 +129,7 @@
   function voiceCard(voice) {
     return el("article", { class: "person" },
       el("h3", {}, voice.name), el("span", { class: "role" }, voice.role),
+      voice.note ? el("p", { class: "note-line" }, voice.note) : null,
       el("ul", {}, ...voice.items.map((item) => {
         const more = item.outlets.length > 1 ? `，另有 ${item.outlets.length - 1} 家報導` : "";
         const kind = item.kind === "coverage" ? KIND.coverage : el("b", {}, KIND[item.kind]);

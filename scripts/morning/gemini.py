@@ -108,18 +108,19 @@ def write_summary(market: dict[str, Any], voices: list[dict[str, Any]], stories:
     facts = {
         "行情": [f"{q['name']} {q['priceDisplay']}（{q['quoteAsOf'][5:10]}）單日 {q['change1dDisplay']} 五日 {q['change5dDisplay']}"
                for q in confirmed(market["quotes"]).values()],
-        "人物": {f"{v['name']}（{v['role']}）": [shown(i) for i in v["items"]] for v in voices if v["items"]},
+        "人物": {v["id"]: {"姓名": v["name"], "職稱": v["role"], "標題": [shown(i) for i in v["items"]]} for v in voices if v["items"]},
         "新聞": [f"{shown(s)}（{len(s['outlets'])} 家）" for s in stories if s["topic"] != "creators"],
     }
     prompt = (
-        f"你是台灣讀者的晨報編輯。只能根據下面的行情與新聞標題寫，不得補充標題沒有的事實、數字或因果，尤其不可以替任何人編出他沒說過的話。{STYLE}"
+        f"你是台灣讀者的晨報編輯。只能根據下面的行情與新聞標題寫，不得補充標題沒有的事實、數字或因果，也不可以替任何人編出他沒說過的話。{STYLE}"
         "句子短而直接，不打招呼，不給投資建議。\n"
         "因果關係最容易寫錯：兩件事同一晚發生，不代表有關。只有某一則標題自己寫明 A 造成 B，才能寫 A 帶動、推升、影響 B；"
         "否則分成兩句，各寫各的。股市那句只寫漲跌，不寫原因。行情括號內是報價日期，不要寫「昨天」或「今天」收盤，日期重要時直接寫幾月幾日。\n輸出 JSON：\n"
         '{"headline": "昨夜最重要的一件事，28 字內，只用標題寫明的事實", '
         '"summary": "給剛睡醒的人看的一段總結，120 到 180 字，像跟朋友說話：昨晚發生什麼、為什麼重要、對台灣有什麼關係。先寫新聞，再另起一句寫股市", '
         '"brief": [{"label": "四字內", "text": "50 字內，寫清楚誰做了什麼、數字多少"}] 共 3 則新聞，不要寫股價指數漲跌（頁面另外會列），也不要重複 summary 的句子。label 是主題，不下判斷, '
-        '"watch": "今天最該留意的一件事，40 字內"}\n\n'
+        '"watch": "今天最該留意的一件事，40 字內", '
+        '"voices": {"人物 id": "用第三人稱轉述這個人說了什麼，45 字內，一次只寫一件事，不要用「我」，也不要把兩句話拼成一句。標題只是在報導他、沒有他的發言時，略過這個人"}}\n\n'
         + json.dumps(facts, ensure_ascii=False)
     )
     written, model = ask(prompt, api_key, validate)
@@ -135,4 +136,6 @@ def validate(raw: Any) -> dict[str, Any] | None:
              if isinstance(b, dict) and isinstance(b.get("label"), str) and isinstance(b.get("text"), str)]
     if not texts.get("headline") or not texts.get("summary") or not brief:
         return None
-    return {**texts, "brief": brief[:3], "watch": raw["watch"] if isinstance(raw.get("watch"), str) else ""}
+    notes = raw.get("voices")
+    return {**texts, "brief": brief[:3], "watch": raw["watch"] if isinstance(raw.get("watch"), str) else "",
+            "voices": {k: v for k, v in notes.items() if isinstance(v, str) and v.strip()} if isinstance(notes, dict) else {}}

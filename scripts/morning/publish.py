@@ -37,6 +37,8 @@ def digest(day: dict[str, Any], links: bool = True) -> str:
     active = [v for v in day["voices"] if v["items"]]
     for voice in active:
         lines.append(f"### {voice['name']}（{voice['role']}）")
+        if voice.get("note"):
+            lines.append(md(voice["note"]))
         lines += [f"- {KIND_LABEL[i['kind']]}：{title(i)}（{md(i['source'])}，{i['publishedAt'][5:16].replace('T', ' ')}）"
                   for i in voice["items"]]
         lines.append("")

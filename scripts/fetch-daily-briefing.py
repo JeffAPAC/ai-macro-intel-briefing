@@ -80,6 +80,9 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     if written:
         day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=compose.market_lines(board, now, markets["us10yWarning"]) + written["brief"],
                    watch=written["watch"], writtenBy=written["model"])
+        for voice in voices:
+            if voice["items"] and voice["id"] in written["voices"]:
+                voice["note"] = written["voices"][voice["id"]]
     elif api_key and previous.get("writtenBy", "rules") != "rules" and is_ready(previous, now):
         # Gemini is busy, but it already wrote about this same night after the US close.
         day.update({key: previous[key] for key in ("headline", "headlineUrl", "summary", "brief", "watch", "writtenBy")})
