@@ -1,0 +1,192 @@
+// 我的自選股: the reader picks stocks, and the page shows only what is about them.
+// The list stays in this browser. Nothing is sent anywhere; the page downloads news for every stock and picks here.
+(() => {
+  "use strict";
+  const { el, link, when } = window.BRIEF_TOOLS || {};
+  if (!el) return; // the brief itself did not load
+  const $ = (id) => document.getElementById(id);
+  const KEY = "intel_stocks";
+  const LIMIT = 30;
+  const SUGGESTED = [["2330", "台積電"], ["2317", "鴻海"], ["2454", "聯發科"], ["0050", "元大台灣50"], ["NVDA", "輝達"]];
+  const input = $("mine-input");
+  const options = $("mine-options");
+  const note = "名單只存在這台裝置的瀏覽器，不會上傳。";
+
+  let mine = read();
+  let data = null;
+  let loading = null;
+  let byCode = new Map();
+  let matches = [];
+  let active = 0;
+
+  function read() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      return Array.isArray(saved) ? [...new Set(saved.filter((c) => typeof c === "string" && /^[0-9A-Z.-]{1,8}$/.test(c)))].slice(0, LIMIT) : [];
+    } catch { return []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch { return false; }
+  }
+
+  // The file covers every listed stock, so it is only fetched once the reader uses this section.
+  function load() {
+    loading ||= fetch("src/data/stocks.json", { cache: "no-cache" }).then((response) => {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }).then((json) => {
+      data = json;
+      byCode = new Map(data.stocks.map((s) => [s.code, s]));
+    }).catch((error) => { loading = null; throw error; });
+    return loading;
+  }
+
+  const plain = (text) => text.toUpperCase().replaceAll("臺", "台").replace(/\s+/g, "");
+  function search(text) {
+    const wanted = plain(text);
+    if (!wanted) return [];
+    const score = (s) => {
+      const name = plain(s.name);
+      if (s.code === wanted || name === wanted) return 0;
+      if (s.code.startsWith(wanted)) return 1;
+      if (name.startsWith(wanted)) return 2;
+      return name.includes(wanted) ? 3 : 9;
+    };
+    // Among equals, stocks people trade most come first; ETFs with long codes last.
+    const busy = new Map(data.newsCodes.map((code, place) => [code, place]));
+    return data.stocks.map((s) => [score(s), busy.get(s.code) ?? 999, s]).filter(([points]) => points < 9)
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2].code.localeCompare(b[2].code)).slice(0, 7).map(([, , s]) => s);
+  }
+
+  function close() {
+    matches = [];
+    options.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+  }
+  function paintOptions() {
+    options.replaceChildren(...matches.map((s, i) => el("li", {
+      role: "option", id: `mine-option-${i}`, "aria-selected": String(i === active),
+      onmousedown: (event) => event.preventDefault(), // keep the focus in the box
+      onclick: () => add(s.code),
+    }, el("b", {}, s.code), el("span", {}, s.name), el("span", {}, mine.includes(s.code) ? "已加入" : s.board))));
+    options.hidden = !matches.length;
+    input.setAttribute("aria-expanded", String(matches.length > 0));
+    if (matches.length) input.setAttribute("aria-activedescendant", `mine-option-${active}`);
+    else input.removeAttribute("aria-activedescendant");
+  }
+  async function suggest() {
+    try { await load(); } catch { $("mine-status").textContent = "股票清單沒有載入，請稍後再試。"; return; }
+    matches = search(input.value);
+    active = 0;
+    paintOptions();
+    $("mine-status").textContent = input.value.trim() && !matches.length ? "找不到這檔。目前有上市、上櫃股票、ETF 和 30 檔常見美股。" : "";
+  }
+
+  async function add(code) {
+    input.value = "";
+    close();
+    if (mine.includes(code)) { $("mine-status").textContent = "這檔已經在名單裡。"; return; }
+    if (mine.length >= LIMIT) { $("mine-status").textContent = `最多放 ${LIMIT} 檔，請先移除一檔。`; return; }
+    mine.push(code);
+    $("mine-status").textContent = save() ? "" : "這個瀏覽器不允許儲存，關掉頁面後名單會消失。";
+    await show();
+  }
+  function remove(code) {
+    mine = mine.filter((c) => c !== code);
+    save();
+    $("mine-status").textContent = `已移除 ${byCode.get(code)?.name || code}。`;
+    show();
+    input.focus({ preventScroll: true });
+  }
+
+  function newsOf(code) {
+    return (data.newsByCode[code] || []).map((i) => data.news[i]).filter(Boolean);
+  }
+  function card(code) {
+    const stock = byCode.get(code);
+    const drop = el("button", { type: "button", onclick: () => remove(code), "aria-label": `移除 ${stock?.name || code}` }, "移除");
+    if (!stock) return el("article", { class: "stock" }, el("div", { class: "stock-head" }, el("h3", {}, code), drop), el("p", { class: "none" }, "這次的資料裡沒有這檔，可能已下市或改代號。"));
+    const news = newsOf(code);
+    const notices = data.notices.filter((n) => n.code === code).slice(0, 5);
+    const change = stock.change;
+    const direction = change > 0 ? "up" : change < 0 ? "down" : "";
+    const head = el("div", { class: "stock-head" }, el("h3", {}, stock.name, el("small", {}, code)),
+      el("span", {}, stock.price === null ? "沒有成交價" : `${stock.board === "美股" ? "$" : ""}${stock.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`),
+      change === null ? null : el("b", { class: direction }, `${change > 0 ? "▲" : change < 0 ? "▼" : ""} ${Math.abs(change).toFixed(2)}%`), drop);
+    const items = [
+      ...news.map((n) => el("li", {}, n.who && !n.title.includes(n.who) ? `${n.who}：` : "", link(n.url, n.title.length > 160 ? `${n.title.slice(0, 90)}…` : n.title),
+        el("span", { class: "meta" }, n.who ? el("b", {}, "名人發言 ") : null, `${when(n.at)}，${n.source}${n.outlets > 1 ? `等 ${n.outlets} 家` : ""}`))),
+      ...notices.map((n) => el("li", {}, n.text ? el("details", {}, el("summary", {}, n.title), el("p", {}, n.text)) : n.title,
+        el("span", { class: "meta" }, el("b", {}, "公司公告"), ` ${when(n.at)}`))),
+    ];
+    const more = link(`https://news.google.com/search?q=${encodeURIComponent(stock.board === "美股" ? stock.name : `${stock.name.replace(/\*|-KY.*$/g, "")} ${code}`)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`, "到 Google 新聞找");
+    const searched = data.newsCodes.includes(code);
+    return el("article", { class: "stock" }, head, items.length ? el("ul", {}, ...items) : null,
+      items.length && (news.length || searched) ? null
+        : el("p", { class: "none" }, searched ? "過去 24 小時沒有看到相關新聞或公告。" : `${items.length ? "" : "近幾天沒有公告。"}這檔不在成交值前幾百大，沒有自動找新聞，可以`, searched ? null : more, searched ? null : "。"));
+  }
+
+  function paint() {
+    const empty = !mine.length;
+    $("mine-try").hidden = !empty;
+    $("mine-list").hidden = empty;
+    if (empty) {
+      $("mine-try").replaceChildren("加入你的股票，每天先看到跟它有關的消息：",
+        ...SUGGESTED.map(([code, name]) => el("button", { type: "button", onclick: () => add(code) }, name)));
+      $("mine-stamp").textContent = "";
+      $("mine-note").textContent = note;
+      $("mine-brief")?.remove();
+      return;
+    }
+    if (!data) return;
+    // Stocks with something to read come first; otherwise the reader's own order.
+    const count = (code) => newsOf(code).length + data.notices.filter((n) => n.code === code).length;
+    const withNews = mine.filter((code) => count(code));
+    $("mine-list").replaceChildren(...withNews.map(card), ...mine.filter((code) => !count(code)).map(card));
+    const old = Date.now() - Date.parse(data.updated) >= 26 * 36e5;
+    $("mine-stamp").textContent = `${when(data.updated)} 更新${old ? "，今天的還沒更新" : ""}`;
+    const day = (iso) => (iso ? `${Number(iso.slice(5, 7))}/${Number(iso.slice(8))}` : "未知");
+    const held = new Set(mine.map((code) => byCode.get(code)?.board).filter(Boolean));
+    const prices = Object.entries(data.priceDates).filter(([board]) => held.has(board)).map(([board, date]) => `${board} ${day(date)}`);
+    const taiwan = held.has("上市") || held.has("上櫃");
+    $("mine-note").textContent = [prices.length ? `股價是${prices.join("、")} 的收盤或最新價。` : "",
+      taiwan && data.noticesThrough ? `公司公告來自證交所與櫃買中心，目前到 ${day(data.noticesThrough)}。` : "",
+      "新聞依標題有沒有提到公司名稱挑選，可能有漏。", note].join("");
+
+    // One line in the summary at the top, so the reader knows before scrolling.
+    const line = withNews.length ? `${withNews.slice(0, 4).map((code) => byCode.get(code)?.name || code).join("、")}${withNews.length > 4 ? `等 ${withNews.length} 檔` : ""}有新消息` : "你的股票沒有新消息";
+    $("mine-brief")?.remove();
+    $("brief").prepend(el("div", { id: "mine-brief" }, el("dt", {}, "自選股"), el("dd", {}, el("a", { href: "#mine" }, line))));
+  }
+
+  async function show() {
+    paint();
+    if (!mine.length || data) return;
+    $("mine-status").textContent = "讀取你的股票消息…";
+    try {
+      await load();
+      $("mine-status").textContent = "";
+      paint();
+    } catch {
+      $("mine-status").textContent = "自選股的消息沒有載入，請重新整理。";
+    }
+  }
+
+  input.addEventListener("focus", () => { load().catch(() => {}); });
+  input.addEventListener("input", (event) => { if (!event.isComposing) suggest(); });
+  input.addEventListener("compositionend", suggest); // Chinese input methods
+  input.addEventListener("blur", close);
+  input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") close();
+    else if (event.key === "Enter" && matches.length) { event.preventDefault(); add(matches[active].code); }
+    else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && matches.length) {
+      event.preventDefault();
+      active = (active + (event.key === "ArrowDown" ? 1 : matches.length - 1)) % matches.length;
+      paintOptions();
+    }
+  });
+  window.addEventListener("storage", (event) => { if (event.key === KEY) { mine = read(); show(); } }); // another tab
+  show();
+})();

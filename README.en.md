@@ -11,6 +11,7 @@ Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Stre
 ## What is on the page
 
 - **Last night in one paragraph:** read this and you are caught up. Beside it, a heat map shows stocks, the TSMC ADR, currencies, gold, and Bitcoin at a glance.
+- **My stocks:** type a code or name to see the news, company filings, and closing price of your own Taiwan or US stocks first. The list stays in your browser.
 - **While you slept:** a timeline from 6 p.m. to 8 a.m. Taiwan time, with US trading hours marked.
 - **Who spoke:** 28 people who move markets, from Trump, Musk, and Huang to Nadella, Altman, Warsh, and C.C. Wei. The page separates original posts, statements, and general coverage.
 - **Markets:** 20 quotes with one-month trends.
