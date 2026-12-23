@@ -161,6 +161,7 @@ PAGE = """<!doctype html>
   <header class="top wrap">
     <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
+      <a href="../premarket/">台股盤前</a>
       <a href="../house/">台灣房價</a>
       <a href="index.html">往期晨報</a>
       <a href="../weekly.html">每週深度</a>
@@ -253,6 +254,7 @@ INDEX = """<!doctype html>
   <header class="top wrap">
     <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
+      <a href="../premarket/">台股盤前</a>
       <a href="../house/">台灣房價</a>
       <a href="index.html" aria-current="page">往期晨報</a>
       <a href="../weekly.html">每週深度</a>
@@ -289,6 +291,7 @@ def llms_txt(days: list[dict[str, str]]) -> str:
              "美股盤後、台積電 ADR、台股、AI 新聞和台灣房價重點。由程式彙整公開新聞與行情，總結可能由 AI 整理，非投資建議。", "",
              "## 主要頁面", "",
              f"- [今天的財經早報]({SITE_URL}): 每天早上更新的完整晨報",
+             f"- [台股盤前新聞]({SITE_URL}premarket/): 每天開盤前整理國際、台股大盤、產業與個股新聞",
              f"- [往期財經早報]({SITE_URL}daily/index.html): 每一天的晨報，依日期查",
              f"- [台灣房價]({SITE_URL}house/): 各縣市、行政區的實價登錄房價走勢",
              f"- [每週深度分析]({SITE_URL}weekly.html): 川普、AI、Fed 與半導體的每週整理",

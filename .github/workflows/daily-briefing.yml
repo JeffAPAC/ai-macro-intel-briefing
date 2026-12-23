@@ -63,7 +63,7 @@ jobs:
       group: morning-brief
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +80,13 @@ jobs:
         continue-on-error: true # the brief is published either way
         timeout-minutes: 5
         run: python3 scripts/update-stocks.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
+      - name: News before the Taiwan market opens
+        continue-on-error: true # the brief is published either way
+        timeout-minutes: 6
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 scripts/update-premarket.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
