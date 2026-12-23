@@ -56,6 +56,21 @@
       </div>
     </section>
 
+    <section class="wrap block mine" id="mine" aria-labelledby="mine-title">
+      <div class="block-head">
+        <h2 id="mine-title">我的自選股</h2>
+        <p class="stamp" id="mine-stamp"></p>
+      </div>
+      <div class="mine-add">
+        <input id="mine-input" type="text" role="combobox" aria-expanded="false" aria-controls="mine-options" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="20" placeholder="輸入代號或名稱，例如 2330、鴻海" aria-label="加入股票，輸入代號或名稱" />
+        <ul id="mine-options" role="listbox" aria-label="符合的股票" hidden></ul>
+      </div>
+      <p class="mine-try" id="mine-try"></p>
+      <p class="quiet" id="mine-status" aria-live="polite"></p>
+      <div class="mine-list" id="mine-list"></div>
+      <p class="note" id="mine-note"></p>
+    </section>
+
     <section class="night" aria-labelledby="night-title">
       <div class="wrap">
         <div class="night-head">
@@ -112,6 +127,7 @@
 
   <script src="src/data/daily.js"></script>
   <script src="src/brief.js"></script>
+  <script src="src/mine.js"></script>
   <script src="src/share.js"></script>
 </body>
 </html>

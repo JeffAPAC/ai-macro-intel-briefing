@@ -21,11 +21,12 @@
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
+| `scripts/update-stocks.py`, `scripts/morning/stocks.py`, `src/mine.js` | 我的自選股: prices, company announcements and headlines for every listed stock go into `src/data/stocks.json`; the browser picks the reader's. The list stays in `localStorage`. Names that are everyday words, aliases and blocked headlines are in `config/stocks.json` |
 | `scripts/build-site.py` | Assembles `_site/` from both parts and sets the public address in every page |
 | `house/scripts/home_brief.py` | Writes `house/site/data/home.json`, the housing highlights on the daily page |
 | `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |
 
-Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`, and the part of `README.md` between the `today` markers.
+Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`, and the part of `README.md` between the `today` markers.
 
 ## Rules
 - Check a person's current job in a recent source before editing `config/people.json`, and update `verifiedOn`. Keep the count in both READMEs and `index.html` in step; a test checks it.

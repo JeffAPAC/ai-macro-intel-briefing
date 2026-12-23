@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import clock, compose, gemini, market, news, pages, publish, scorecard, stances, store
+from morning import clock, compose, gemini, market, news, pages, publish, scorecard, stances, stocks, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -370,6 +370,71 @@ class StanceTests(unittest.TestCase):
         done["stanceCheck"] = {"on": "2026-12-27", "status": "unclear", "seenTo": ""}
         failed["stanceCheck"] = {"on": "2026-12-27", "status": "failed", "seenTo": ""}
         self.assertEqual(stances.pending([done, failed], "2026-12-27"), [failed])
+
+
+class StockTests(unittest.TestCase):
+    CONFIG = {"commonWords": ["統一"], "notStocks": ["東南亞"], "aliases": {"2330": ["台積"]}, "us": [{"symbol": "ARM", "name": "安謀", "aliases": ["Arm"]}],
+              "blockedPatterns": store.load_config("stocks")["blockedPatterns"]}
+    LISTED = [{"code": c, "name": n} for c, n in (("2330", "台積電"), ("1303", "南亞"), ("2408", "南亞科"), ("1216", "統一"), ("2327", "國巨*"), ("2434", "統懋"), ("0050", "元大台灣50"))]
+
+    def find(self, title):
+        return stocks.Matcher(self.LISTED, {s["code"] for s in self.LISTED}, self.CONFIG).find(title)
+
+    def test_longer_names_win(self):
+        self.assertEqual(self.find("南亞科營收創高"), ["2408"])
+        self.assertEqual(self.find("東南亞設廠，南亞受惠"), ["1303"])
+        self.assertEqual(self.find("Alarm maker beats Arm"), ["ARM"])
+
+    def test_an_everyday_word_needs_its_code(self):
+        self.assertEqual(self.find("兩岸統一議題升溫"), [])
+        self.assertEqual(self.find("統一(1216)11月營收"), ["1216"])
+
+    def test_a_share_count_is_not_a_code(self):
+        self.assertEqual(self.find("遠百(2443)、群創(2434)"), [])
+        self.assertEqual(self.find("0050大跌，國巨也跌"), ["2327", "0050"])
+
+    def test_trading_tables_and_foreign_tickers_are_dropped(self):
+        titles = ["《外資賣超21-8》國巨*(910)", "精測電子(300567.SZ)增資", "台积电发债", "《其他電》盟立通過資本支出"]
+        self.assertEqual([i["title"] for i in stocks.readable([item(t) for t in titles], self.CONFIG)], titles[-1:])
+
+    def test_change_is_against_the_previous_close(self):
+        self.assertEqual(stocks.row("2330", "台積電", "2,065.00", "-80.0000", "1", "上市", None)["change"], -3.73)
+        self.assertIsNone(stocks.row("1", "停牌", "--", "0", "0", "上市", None)["price"])
+
+    def test_taiwan_year(self):
+        self.assertEqual(stocks.roc_date("1151223"), "2026-12-23")
+        self.assertIsNone(stocks.roc_date(""))
+
+    def test_announcements_keep_three_days(self):
+        old = [{"code": "1", "title": "a", "at": f"2026-12-{d}T10:00:00+08:00", "text": ""} for d in (18, 19, 21)]
+        merged = stocks.merge_notices([old[2], {**old[2], "title": "b"}], old, NOW)
+        self.assertEqual([(n["title"], n["at"][8:10]) for n in merged], [("a", "21"), ("b", "21"), ("a", "19")])
+
+    def test_the_copy_with_the_full_text_replaces_the_early_one(self):
+        early = {"code": "1", "title": "甲 公司公告", "at": "2026-12-21T10:00:00+08:00", "text": ""}
+        full = {**early, "title": "甲公司公告", "text": "1.事實發生日"}
+        for new, old in (([early], [full]), ([full], [early]), ([full, early], [])):
+            self.assertEqual(stocks.merge_notices(new, old, NOW), [full])
+
+    def test_broken_lines_are_joined(self):
+        self.assertEqual(stocks.one_line("取得Foxconn EV \r\nHoldings B.V.股權"), "取得Foxconn EV Holdings B.V.股權")
+        self.assertEqual(stocks.one_line("簽訂\r\n合約"), "簽訂合約")
+
+    def test_what_a_person_said_comes_first_and_urls_are_stored_once(self):
+        said = {**item("黃仁勳：台積很重要"), "who": "黃仁勳", "outlets": ["A"]}
+        plain = [item("台積電與南亞科合作", "B")]
+        news_items, index = stocks.pick_news([*plain, said], stocks.Matcher(self.LISTED, {"2330", "2408"}, self.CONFIG), [], 4)
+        self.assertEqual([news_items[i].get("who") for i in index["2330"]], ["黃仁勳", None])
+        self.assertEqual(len(news_items), 2)
+
+    def test_the_published_file_is_consistent(self):
+        data = json.loads(store.STOCKS_JSON.read_text(encoding="utf-8"))
+        codes = [s["code"] for s in data["stocks"]]
+        self.assertEqual(len(codes), len(set(codes)))
+        for code, places in data["newsByCode"].items():
+            self.assertIn(code, codes)
+            self.assertTrue(all(0 <= p < len(data["news"]) for p in places))
+        self.assertTrue(all(news.is_web_url(n["url"]) for n in data["news"]))
 
 
 class ScorecardTests(unittest.TestCase):

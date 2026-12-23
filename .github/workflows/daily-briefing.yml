@@ -76,6 +76,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/fetch-daily-briefing.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
+      - name: News for the reader's own stocks
+        continue-on-error: true # the brief is published either way
+        timeout-minutes: 5
+        run: python3 scripts/update-stocks.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

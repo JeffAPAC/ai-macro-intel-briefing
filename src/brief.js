@@ -257,6 +257,8 @@
         el("p", {}, edition.subtitle), el("a", { class: "go", href: "weekly.html" }, "讀這一期")));
   }
 
+  window.BRIEF_TOOLS = { el, link, when }; // for mine.js
+
   toggle($("updown"), "updown", "intel_updown", { tw: "改成綠漲紅跌", us: "改成紅漲綠跌" });
   renderLead();
   renderNight();
