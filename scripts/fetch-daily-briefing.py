@@ -17,8 +17,9 @@ from typing import Any
 
 from morning import compose, gemini, market, news, publish, store, tw_kols
 
-# The Nasdaq composite prints its final value about 75 minutes after the winter close (05:00 in Taiwan).
-READY_AT = (6, 20)
+# The automatic build starts at 06:00, an hour after the winter close (05:00 in Taiwan). Closing prices have settled by
+# then: on 2026-12-23 the quotes at 05:56 and 06:22 were the same, only the Nasdaq time stamp still moved.
+READY_AT = (6, 0)
 
 
 def is_ready(day: dict[str, Any], now: datetime, wants_ai: bool = False) -> bool:

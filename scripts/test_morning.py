@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, gemini, market, news, pages, publish, stances, store
+from morning import clock, compose, gemini, market, news, pages, publish, stances, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -24,6 +24,18 @@ def quote(symbol, price=100.0, day=1.0, as_of=NEW, status="fetched", name="æ¨™çš
 
 def item(title, source="A", url=None, at="2026-12-22T05:00:00+08:00", lang="zh"):
     return news.make_item(title, url or f"https://example.com/{source}/{title}", source, at, lang)
+
+
+class ClockTest(unittest.TestCase):
+    def wait(self, time):
+        found = clock.wait_for(datetime.fromisoformat(f"2026-12-24T{time}:00+08:00"))
+        return None if found is None else found.total_seconds() / 60
+
+    def test_an_early_start_waits_for_six(self):
+        self.assertEqual((self.wait("00:10"), self.wait("05:17"), self.wait("06:00")), (350, 43, 0))
+
+    def test_a_late_start_still_builds_in_the_morning_only(self):
+        self.assertEqual((self.wait("10:40"), self.wait("14:00"), self.wait("17:17"), self.wait("00:09")), (0, None, None, None))
 
 
 class MarketTests(unittest.TestCase):
