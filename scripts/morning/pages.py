@@ -206,6 +206,7 @@ def write_days(out: Path, history: list[dict[str, Any]], cards: set[str], archiv
             image=image, share=share_links(url, day["headline"]),
             tiles=f'<ul class="tiles">{tiles(moves)}</ul>' if moves else "", body=body(day["rest"]), days="".join(around)), encoding="utf-8")
     (out / "daily" / "index.html").write_text(index_page(days), encoding="utf-8")
+    (out / "llms.txt").write_text(llms_txt(days), encoding="utf-8")
     return [d["date"] for d in days]
 
 
@@ -279,6 +280,24 @@ def index_page(days: list[dict[str, str]]) -> str:
                   "hasPart": [{"@type": "NewsArticle", "headline": d["headline"][:110], "url": f"{SITE_URL}daily/{d['date']}.html",
                                "datePublished": f"{d['date']}T06:00:00+08:00"} for d in reversed(days[-30:])]})
     return INDEX.format(url=url, image=SITE_URL + STATIC_CARD, ld=ld, items=f'<ul class="archive-list">{items}</ul>')
+
+
+def llms_txt(days: list[dict[str, str]]) -> str:
+    """llms.txt: a plain map of the site for AI assistants, with the latest briefs, so an AI can find and cite the right page."""
+    lines = ["# 醒來就知道 WakeBriefing", "",
+             "> 台灣的免費每日財經早報，每天早上 6 點（台灣時間）自動整理：川普、馬斯克、黃仁勳等關鍵人物昨晚說了什麼，"
+             "美股盤後、台積電 ADR、台股、AI 新聞和台灣房價重點。由程式彙整公開新聞與行情，總結可能由 AI 整理，非投資建議。", "",
+             "## 主要頁面", "",
+             f"- [今天的財經早報]({SITE_URL}): 每天早上更新的完整晨報",
+             f"- [往期財經早報]({SITE_URL}daily/index.html): 每一天的晨報，依日期查",
+             f"- [台灣房價]({SITE_URL}house/): 各縣市、行政區的實價登錄房價走勢",
+             f"- [每週深度分析]({SITE_URL}weekly.html): 川普、AI、Fed 與半導體的每週整理",
+             f"- [台灣財經 YouTuber 看多看空紀錄]({SITE_URL}tw-kols.html): 財經 YouTuber 的多空判斷與勝率",
+             f"- [關於我們]({SITE_URL}about.html)",
+             f"- [RSS 訂閱]({SITE_URL}feed.xml)", "",
+             "## 最新晨報", ""]
+    lines += [f"- [{d['date']} {d['headline']}]({SITE_URL}daily/{d['date']}.html): {short(d['summary'], 120)}" for d in reversed(days[-14:])]
+    return "\n".join(lines) + "\n"
 
 
 def short(text: str, limit: int = 110) -> str:

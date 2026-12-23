@@ -67,6 +67,17 @@ class SiteTests(unittest.TestCase):
             for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL):
                 json.loads(block)
 
+    def test_ai_assistants_get_a_map_of_the_site(self):
+        text = (self.out / "llms.txt").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("# "))
+        self.assertIn("https://example.com/daily/index.html", text)
+        newest = max(p.stem for p in (ROOT / "archive").glob("????-??-??.md"))
+        self.assertIn(f"https://example.com/daily/{newest}.html", text)
+
+    def test_indexnow_key_is_published(self):
+        key = build_site.indexnow.KEY
+        self.assertEqual((self.out / f"{key}.txt").read_text(encoding="utf-8"), key)
+
     def test_raw_housing_data_is_not_published(self):
         self.assertFalse((self.out / "house" / "raw").exists() or list(self.out.rglob("*.csv.gz")))
 
