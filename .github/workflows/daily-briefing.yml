@@ -2,25 +2,66 @@ name: Morning brief
 
 on:
   schedule:
-    # GitHub often starts scheduled jobs late, by hours at busy times (this repo's old 00:00 UTC job
-    # ran at 04:00-06:00). Several early, off-the-hour starts make one land before breakfast in Taiwan.
-    # Once a brief contains the US close, later runs exit without changing anything.
-    - cron: "17 17,19,21 * * *" # 01:17, 03:17, 05:17 Taiwan
-    - cron: "27 22 * * *" # 06:27 Taiwan, after the US close is final
-    - cron: "17 23 * * *" # 07:17 Taiwan
+    # The brief is built at 06:00 Taiwan (22:00 UTC). GitHub starts scheduled jobs 4 to 8 hours late here and
+    # drops some, so one start at 22:00 cannot work. These begin the afternoon before: the first to arrive after
+    # 00:10 Taiwan waits for 06:00 (scripts/morning/clock.py) and the others leave at once.
+    - cron: "17 9-21 * * *" # 17:17 to 05:17 Taiwan
+    # A second chance when a feed or Gemini failed at 06:00. Exits without changes once the brief is complete.
+    - cron: "27 22,23 * * *" # 06:27, 07:27 Taiwan
   workflow_dispatch:
+    inputs:
+      at_six:
+        description: "Wait until 06:00 Taiwan, like an automatic start"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pages: write
   id-token: write
 
-concurrency:
-  group: morning-brief
-  cancel-in-progress: false
-
 jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      go: ${{ steps.clock.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: clock
+        shell: bash # with pipefail, so a crash in the clock fails the job instead of skipping the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOMATIC: ${{ github.event_name == 'schedule' || inputs.at_six }}
+        run: |
+          if [ "$AUTOMATIC" != true ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$(TZ=Asia/Taipei date +%-H)" -lt 6 ]; then
+            # One waiting run is enough. If this check fails, wait as well: the second build changes nothing.
+            earlier=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-briefing.yml/runs?status=in_progress&event=schedule" \
+              --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID)] | length" || echo 0)
+            if [ "$earlier" -gt 0 ]; then
+              echo "An earlier run is already waiting for 06:00."
+              echo "go=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          cd scripts
+          python3 -m morning.clock | tee -a "$GITHUB_OUTPUT"
+
   update-data:
+    needs: wait
+    if: needs.wait.outputs.go == 'true'
+    concurrency:
+      group: morning-brief
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,11 +75,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: python3 scripts/fetch-daily-briefing.py ${{ github.event_name == 'schedule' && '--skip-if-ready' || '' }}
+        run: python3 scripts/fetch-daily-briefing.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: News for the reader's own stocks
         continue-on-error: true # the brief is published either way
         timeout-minutes: 5
-        run: python3 scripts/update-stocks.py ${{ github.event_name == 'schedule' && '--skip-if-ready' || '' }}
+        run: python3 scripts/update-stocks.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

@@ -35,7 +35,7 @@ Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and tran
 
 ## Limits
 
-- GitHub can start scheduled jobs hours late. The page shows when it was really updated.
+- The brief is built at 6 a.m. Taiwan time. GitHub can start scheduled jobs hours late, so starts are queued from the afternoon before and the first one waits for 6 a.m. If none arrives in time, the brief is late. The page shows when it was really updated.
 - X has no free read access, so Musk's statements come from news coverage.
 - Statements are detected by the verbs in a headline, so some are mislabeled. Check the source before you quote one.
 - Quotes can be delayed. A quote that could not be refreshed is labeled and is never used to draw a conclusion.

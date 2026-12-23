@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, gemini, market, news, pages, publish, scorecard, stances, stocks, store
+from morning import clock, compose, gemini, market, news, pages, publish, scorecard, stances, stocks, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -24,6 +24,18 @@ def quote(symbol, price=100.0, day=1.0, as_of=NEW, status="fetched", name="標�
 
 def item(title, source="A", url=None, at="2026-12-22T05:00:00+08:00", lang="zh"):
     return news.make_item(title, url or f"https://example.com/{source}/{title}", source, at, lang)
+
+
+class ClockTest(unittest.TestCase):
+    def wait(self, time):
+        found = clock.wait_for(datetime.fromisoformat(f"2026-12-24T{time}:00+08:00"))
+        return None if found is None else found.total_seconds() / 60
+
+    def test_an_early_start_waits_for_six(self):
+        self.assertEqual((self.wait("00:10"), self.wait("05:17"), self.wait("06:00")), (350, 43, 0))
+
+    def test_a_late_start_still_builds_in_the_morning_only(self):
+        self.assertEqual((self.wait("10:40"), self.wait("14:00"), self.wait("17:17"), self.wait("00:09")), (0, None, None, None))
 
 
 class MarketTests(unittest.TestCase):
@@ -397,6 +409,16 @@ class StockTests(unittest.TestCase):
         old = [{"code": "1", "title": "a", "at": f"2026-12-{d}T10:00:00+08:00", "text": ""} for d in (18, 19, 21)]
         merged = stocks.merge_notices([old[2], {**old[2], "title": "b"}], old, NOW)
         self.assertEqual([(n["title"], n["at"][8:10]) for n in merged], [("a", "21"), ("b", "21"), ("a", "19")])
+
+    def test_the_copy_with_the_full_text_replaces_the_early_one(self):
+        early = {"code": "1", "title": "甲 公司公告", "at": "2026-12-21T10:00:00+08:00", "text": ""}
+        full = {**early, "title": "甲公司公告", "text": "1.事實發生日"}
+        for new, old in (([early], [full]), ([full], [early]), ([full, early], [])):
+            self.assertEqual(stocks.merge_notices(new, old, NOW), [full])
+
+    def test_broken_lines_are_joined(self):
+        self.assertEqual(stocks.one_line("取得Foxconn EV \r\nHoldings B.V.股權"), "取得Foxconn EV Holdings B.V.股權")
+        self.assertEqual(stocks.one_line("簽訂\r\n合約"), "簽訂合約")
 
     def test_what_a_person_said_comes_first_and_urls_are_stored_once(self):
         said = {**item("黃仁勳：台積很重要"), "who": "黃仁勳", "outlets": ["A"]}

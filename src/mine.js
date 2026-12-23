@@ -117,7 +117,7 @@
     const items = [
       ...news.map((n) => el("li", {}, n.who && !n.title.includes(n.who) ? `${n.who}：` : "", link(n.url, n.title.length > 160 ? `${n.title.slice(0, 90)}…` : n.title),
         el("span", { class: "meta" }, n.who ? el("b", {}, "名人發言 ") : null, `${when(n.at)}，${n.source}${n.outlets > 1 ? `等 ${n.outlets} 家` : ""}`))),
-      ...notices.map((n) => el("li", {}, n.text ? el("details", {}, el("summary", {}, n.title), el("p", {}, n.text)) : n.title,
+      ...notices.map((n) => el("li", {}, n.text ? el("details", {}, el("summary", {}, n.title), el("p", {}, n.text)) : link("https://mops.twse.com.tw/mops/#/web/t05st02", n.title),
         el("span", { class: "meta" }, el("b", {}, "公司公告"), ` ${when(n.at)}`))),
     ];
     const more = link(`https://news.google.com/search?q=${encodeURIComponent(stock.board === "美股" ? stock.name : `${stock.name.replace(/\*|-KY.*$/g, "")} ${code}`)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`, "到 Google 新聞找");
@@ -151,7 +151,7 @@
     const prices = Object.entries(data.priceDates).filter(([board]) => held.has(board)).map(([board, date]) => `${board} ${day(date)}`);
     const taiwan = held.has("上市") || held.has("上櫃");
     $("mine-note").textContent = [prices.length ? `股價是${prices.join("、")} 的收盤或最新價。` : "",
-      taiwan && data.noticesThrough ? `公司公告來自證交所與櫃買中心，目前到 ${day(data.noticesThrough)}。` : "",
+      taiwan && data.noticesThrough ? `公司公告來自公開資訊觀測站，目前到 ${day(data.noticesThrough)}。` : "",
       "新聞依標題有沒有提到公司名稱挑選，可能有漏。", note].join("");
 
     // One line in the summary at the top, so the reader knows before scrolling.

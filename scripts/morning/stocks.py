@@ -12,13 +12,14 @@ import json
 import re
 import sys
 import time
+import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from typing import Any
 
 from . import gemini, market
-from .net import http_get
+from .net import USER_AGENT, http_get
 from .news import allowed, fetch_feed, google_news, merge_coverage, recent, shown
 from .store import parse_time
 
@@ -26,9 +27,11 @@ TWSE_CSV = "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY_ALL?response=c
 TWSE_JSON = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
 TPEX_JSON = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes"
 NOTICES = ("https://openapi.twse.com.tw/v1/opendata/t187ap04_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O")
+MOPS = "https://mops.twse.com.tw/mops/api/t05st02"  # the filing system itself: same day, but titles only
 NEWS_WINDOW = timedelta(hours=24)
 NOTICE_DAYS = 3
 NOTICE_LENGTH = 500
+FILING_PAUSE = 10  # seconds; the filing system turns away quick visitors, so it gets two calls a run and no retry
 RETRY_AFTER = 15  # seconds
 SOLO = 10  # the most traded stocks get a query of their own, because one search returns 100 results at most
 BATCH = 8
@@ -100,13 +103,28 @@ def attempt(label: str, read: Callable[[], list[Any]]) -> list[Any]:
         return []
 
 
+def one_line(title: str) -> str:
+    """Long titles come broken into lines. English words keep a space where the break was."""
+    return re.sub(r"\s*[\r\n]+\s*", "", re.sub(r"(?<=[!-~])\s*[\r\n]+\s*(?=[!-~])", " ", title)).strip()
+
+
+def filed_on(day: date) -> list[dict[str, Any]]:
+    """Every announcement in the filing system's list for one day, which starts at 17:30 the evening before."""
+    body = json.dumps({"year": str(day.year - 1911), "month": f"{day.month:02}", "day": f"{day.day:02}"}).encode()
+    call = urllib.request.Request(MOPS, data=body, headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(call, timeout=30) as response:
+        rows = (json.loads(response.read()).get("result") or {}).get("data") or []
+    return [{"code": code, "title": one_line(title), "at": f"{roc_date(on)}T{clock}+08:00", "text": ""}
+            for on, clock, code, _, title, *_ in rows if roc_date(on)]
+
+
 def notices(url: str) -> list[dict[str, Any]]:
     """Material announcements that companies must file with the exchange. The two exchanges name some columns differently."""
     out = []
     for raw in json.loads(http_get(url, 60)):
         entry = {key.strip(): value for key, value in raw.items()}
         code, day = entry.get("公司代號") or entry.get("SecuritiesCompanyCode"), roc_date(entry.get("發言日期", ""))
-        title = re.sub(r"\s*[\r\n]+\s*", "", entry.get("主旨") or "").strip()  # long titles are broken into lines
+        title = one_line(entry.get("主旨") or "")
         if not (code and day and title):
             continue
         clock = str(entry.get("發言時間") or "0").zfill(6)
@@ -117,9 +135,13 @@ def notices(url: str) -> list[dict[str, Any]]:
 
 
 def merge_notices(new: list[dict[str, Any]], old: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
-    """The exchanges publish one day at a time, so the last few days are kept from earlier runs."""
+    """Each source covers a day or two, so the last few days are kept from earlier runs. The copy with the full text wins."""
     first = (now - timedelta(days=NOTICE_DAYS)).date().isoformat()
-    known = {(n["code"], n["at"], n["title"]): n for n in [*old, *new] if n["at"][:10] >= first}
+    known: dict[tuple[str, ...], dict[str, Any]] = {}
+    for notice in [*old, *new]:
+        key = (notice["code"], notice["at"], re.sub(r"\s", "", notice["title"]))
+        if notice["at"][:10] >= first and (notice["text"] or key not in known):
+            known[key] = notice
     return sorted(known.values(), key=lambda n: n["at"], reverse=True)
 
 
@@ -259,6 +281,11 @@ def build(config: dict[str, Any], feeds: dict[str, Any], day: dict[str, Any], pr
     news, index = pick_news(items, matcher, feeds.get("preferredSources", []), config["perStock"])
 
     fresh = [n for url in NOTICES for n in attempt("Announcements", lambda u=url: notices(u))]
+    fresh += attempt("Filing system", lambda: filed_on(now.date() - timedelta(days=1)))
+    time.sleep(FILING_PAUSE)
+    fresh += attempt("Filing system", lambda: filed_on(now.date()))
+    listed = {s["code"] for s in taiwan}
+    fresh = [n for n in fresh if n["code"] in listed]  # the filing system also has companies that are not traded here
     filed = merge_notices(fresh, previous.get("notices", []), now)
     return {"updated": now.isoformat(), "health": {"newsOk": len(read), "newsTotal": len(plan)},
             "priceDates": {b: max((s["date"] for s in stocks if s["board"] == b and s["date"]), default=None) for b in boards},
