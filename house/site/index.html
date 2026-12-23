@@ -20,10 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=20261223">
+  <link rel="stylesheet" href="style.css?v=20261224">
   <script src="vendor/chart-4.4.4.umd.js" defer></script>
   <script src="share.js?v=20261222" defer></script>
   <script src="research.js?v=20261222" defer></script>
+  <script src="outlook.js?v=20261223" defer></script>
   <script src="explore.js?v=20261222" defer></script>
   <script src="app.js?v=20261222" defer></script>
 </head>
@@ -44,6 +45,7 @@
       <a href="insight/index.html">買房真相</a>
       <a href="#market" data-view="market">縣市走勢</a>
       <a href="#rates" data-view="rates">利率・政策</a>
+      <a href="#outlook" data-view="outlook">房仲怎麼看</a>
       <a href="#research" data-view="research">解約潮專題</a>
       <a href="#nangang" data-view="nangang">南港</a>
       <a href="#project" data-view="project">中研硯</a>
@@ -112,6 +114,11 @@
       <div class="card" id="thermo-nat"></div>
       <div class="card" id="thermo-ng"></div>
     </div>
+
+    <a class="res-teaser mt" href="#outlook">
+      <div><strong>2027 房價怎麼走？台灣各大房仲的看法並排比</strong><p>永慶、信義、住商、台灣房屋、21世紀、中信與房仲公會對 2026、2027 的價、量、預售屋與中古屋看法，每句附原文連結，還有 2026 預測對答案。</p></div>
+      <span class="res-teaser-cta">看房仲怎麼說</span>
+    </a>
 
     <div class="grid g2 mt">
       <a class="res-teaser" href="#research">
@@ -446,6 +453,37 @@
       <div class="card"><div class="report-list" id="rep-list"></div></div>
       <div class="card report" id="rep-body"><div class="skeleton">選擇一份報告</div></div>
     </div>
+  </section>
+
+  <!-- ================= 房仲怎麼看 ================= -->
+  <section class="view outlook" id="view-outlook">
+    <h2 class="title" id="ol-title">台灣房仲怎麼看 2026、2027 房市</h2>
+    <p class="lede" id="ol-lede"></p>
+    <p class="note" id="ol-updated"></p>
+
+    <div class="card mt">
+      <h3>先知道這個背景</h3>
+      <ul class="ol-list" id="ol-bg"></ul>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card"><h3>大家都同意的</h3><ul class="ol-list" id="ol-consensus"></ul></div>
+      <div class="card"><h3>看法不一樣的</h3><ul class="ol-list" id="ol-disagree"></ul></div>
+    </div>
+
+    <h2 class="sec mt">2027 年一張表看完</h2>
+    <div class="tbl-wrap" id="ol-table"></div>
+
+    <h2 class="sec mt">2026 年對答案</h2>
+    <div class="card" id="ol-score"></div>
+
+    <div class="row between sec-row mt">
+      <h2 class="sec">每一家說了什麼</h2>
+      <div class="seg" id="ol-year"><button data-v="all" class="on">全部</button><button data-v="2027">2027</button><button data-v="2026">2026</button></div>
+    </div>
+    <div class="grid g2" id="ol-cards"><div class="skeleton">載入中…</div></div>
+    <p class="note" id="ol-missing"></p>
+    <p class="note">內容整理自公開報導，是各機構當時的看法，不是本站預測，也不是投資建議。發現說錯或有新的看法，歡迎<a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=broker-view.yml" target="_blank" rel="noopener">開 issue 補充</a>。</p>
   </section>
 
   <!-- ================= 深度調研 ================= -->

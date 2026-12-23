@@ -4,7 +4,12 @@
 
 Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Street closes. If you live in Taiwan, all of it happens while you sleep. This project turns the night into one page every morning. The page itself is in Traditional Chinese.
 
-### [Open today's brief](https://wakebriefing.com/) · [Taiwan housing prices](https://wakebriefing.com/house/) · [RSS](https://wakebriefing.com/feed.xml) · [中文說明](README.md)
+[![Morning brief](https://github.com/JeffAPAC/ai-macro-intel-briefing/actions/workflows/daily-briefing.yml/badge.svg)](https://github.com/JeffAPAC/ai-macro-intel-briefing/actions/workflows/daily-briefing.yml)
+[![GitHub stars](https://img.shields.io/github/stars/JeffAPAC/ai-macro-intel-briefing?style=flat&color=b94a14)](https://github.com/JeffAPAC/ai-macro-intel-briefing/stargazers)
+[![MIT license](https://img.shields.io/badge/license-MIT-0c7551)](LICENSE)
+![No server, no packages](https://img.shields.io/badge/no%20server-no%20packages-1c2a5c)
+
+### [Open today's brief](https://wakebriefing.com/) · [Taiwan housing prices](https://wakebriefing.com/house/) · [What brokers expect for 2027](house/BROKER_OUTLOOK.md) · [RSS](https://wakebriefing.com/feed.xml) · [中文說明](README.md)
 
 [![The daily page: headline on the left, key numbers on the right, a timeline of the night below](docs/screenshot.jpg)](https://wakebriefing.com/)
 
@@ -16,6 +21,7 @@ Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Stre
 - **Who spoke:** 28 people who move markets, from Trump, Musk, and Huang to Nadella, Altman, Warsh, and C.C. Wei. The page separates original posts, statements, and general coverage.
 - **Markets:** 20 quotes with one-month trends.
 - **Housing:** same-project price change, mortgage rate, latest policy, and housing news in Taiwan, with a [full lookup site](house/README.md) under `/house/`.
+- **What brokers expect:** Taiwan's large brokerages (Yungching, Sinyi, HB Housing, Taiwan Realty, Century 21, CTBC Realty) and broker associations on prices, volume, presale, and resale homes for 2026 and 2027, side by side, each line with its date and source, plus a check of last year's forecasts. In Chinese: [`house/BROKER_OUTLOOK.md`](house/BROKER_OUTLOOK.md).
 - **News:** duplicate coverage is merged, and stories carried by more outlets rank higher.
 
 Every day has its own page with a preview image, ready to share. The plain text of past days is in [`archive/`](archive).
@@ -41,3 +47,11 @@ Optionally, add a `GEMINI_API_KEY` secret and Gemini writes the summary and tran
 - Quotes can be delayed. A quote that could not be refreshed is labeled and is never used to draw a conclusion.
 
 This is not investment advice. Headlines belong to their publishers. The code is under the [MIT license](LICENSE).
+
+## Contributing
+
+Send a new forecast with its source through the [broker view form](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=broker-view.yml), suggest a person to follow, or report a wrong translation. Code changes: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). If the brief saves you time in the morning, a ⭐ helps other early risers find it.

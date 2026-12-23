@@ -161,6 +161,7 @@
     news: { needs: ["news"], render: renderNews },
     reports: { needs: ["repIndex"], render: renderReports },
     research: { needs: [], render: () => window.ResearchView?.onShow(), always: true },
+    outlook: { needs: [], render: () => window.OutlookView?.onShow(), always: true },
     method: { needs: [], render: () => {} },
   };
   const pending = {};
