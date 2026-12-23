@@ -39,6 +39,7 @@
     <nav class="section-nav" aria-label="台灣財經 YT 分頁導覽">
       <div class="container section-nav-inner">
         <a href="#kol-stance-map" class="nav-link active" data-section="kol-stance-map">一圖看多空</a>
+        <a href="#kol-scorecard" class="nav-link" data-section="kol-scorecard">準確度成績單</a>
         <a href="#kol-consensus" class="nav-link" data-section="kol-consensus">共識與分歧</a>
         <a href="#kol-matrix" class="nav-link" data-section="kol-matrix">10 大立場矩陣</a>
         <a href="#kol-profiles" class="nav-link" data-section="kol-profiles">精選必看實錄</a>
@@ -78,6 +79,24 @@
         </div>
         <div class="stance-map" id="twkol-stance-map"></div>
         <p class="subsection-note"><span class="stance-map-axis-note">越靠右越看多，越靠左越保守。</span><span id="twkol-stance-updated"></span>點名字可看他在影片裡怎麼說。由 AI 依影片內容整理，不是投資建議。</p>
+      </div>
+    </section>
+
+    <!-- Scorecard: were the bullish and bearish views right four weeks later? -->
+    <section id="kol-scorecard" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">誰看得準？準確度成績單</h2>
+            <p class="stance-map-summary" id="twkol-score-summary"></p>
+          </div>
+        </div>
+        <ol class="score-list" id="twkol-score-list"></ol>
+        <p class="subsection-note" id="twkol-score-unscored"></p>
+        <details class="score-rules">
+          <summary>怎麼計分？</summary>
+          <ul id="twkol-score-rules"></ul>
+        </details>
       </div>
     </section>
 
@@ -291,6 +310,7 @@
   </footer>
 
   <script src="src/data/tw-kols.js"></script>
+  <script src="src/data/tw-scorecard.js"></script>
   <script src="src/tw-kols.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ CONFIG = ROOT / "config"
 DAILY_JS = ROOT / "src" / "data" / "daily.js"
 EDITIONS_JS = ROOT / "src" / "data" / "editions.js"
 TW_KOLS_JS = ROOT / "src" / "data" / "tw-kols.js"
+SCORECARD_JS = ROOT / "src" / "data" / "tw-scorecard.js"
 HISTORY_JSON = ROOT / "src" / "data" / "history.json"
 DIGEST_MD = ROOT / "src" / "data" / "ai_digest.md"
 ARCHIVE_DIR = ROOT / "archive"
@@ -75,6 +76,10 @@ def load_editions() -> dict[str, Any]:
 
 def load_tw_kols() -> dict[str, Any]:
     return read_js(TW_KOLS_JS) if TW_KOLS_JS.exists() else {}
+
+
+def load_scorecard() -> dict[str, Any]:
+    return read_js(SCORECARD_JS) if SCORECARD_JS.exists() else {}
 
 
 def load_history() -> list[dict[str, Any]]:
