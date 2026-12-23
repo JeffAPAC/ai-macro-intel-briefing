@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weekly review of the YouTubers' stances: config/tw-kols.json in, the same file and the page data out.
 
-    python3 scripts/update-stances.py                 review every channel not yet reviewed today
+    python3 scripts/update-stances.py                 review every channel still due in this review
     python3 scripts/update-stances.py --only gooaye   review one channel (comma-separated for more)
     python3 scripts/update-stances.py --dry-run       print the result, write nothing
 
@@ -29,7 +29,7 @@ def main() -> int:
     now, config = store.now_tst(), store.load_config("tw-kols")
     results = stances.run(config, now, api_key, args.only)
     if not results:
-        print("Every channel was already reviewed today.")
+        print("No channel was reviewed: all are done, or it is too late in the day.")
         return 0
     if args.dry_run:
         print(json.dumps([p for p in config["profiles"] if p["id"] in results], ensure_ascii=False, indent=1))

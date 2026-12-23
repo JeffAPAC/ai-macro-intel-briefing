@@ -211,7 +211,7 @@
     const waiting = reviewed ? profiles.filter((p) => p.stanceCheck?.on !== reviewed || p.stanceCheck.status === "failed").length : 0;
     if (waiting) document.getElementById("twkol-stance-changes").append(`（還有 ${waiting} 位的新影片等待整理）`);
     document.getElementById("twkol-stance-updated").textContent =
-      "立場每週日更新" + (reviewed ? `，上次 ${shortDate(reviewed)}。` : "。");
+      "立場每週末更新" + (reviewed ? `，上次 ${shortDate(reviewed)}。` : "。");
 
     document.getElementById("twkol-stance-map").innerHTML = groups
       .map(

@@ -1,6 +1,6 @@
 window.TW_KOLS_DATA = {
  "updatedAt": "2026-12-23 06:22 TST",
- "periodNote": "影片清單每日更新，立場每週日依新影片更新",
+ "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "consensusSummary": {
   "consensusTitle": "台灣財經圈三大共識（12/22 整理）",
   "consensusPoints": [

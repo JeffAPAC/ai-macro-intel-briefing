@@ -16,7 +16,7 @@
 | `scripts/morning/` | `market` quotes, `news` feeds and attribution, `compose` rule-based summary, `gemini` optional translation and AI summary, `publish` outputs, `store` paths and clock |
 | `index.html`, `src/brief.*` | Daily page, reads `src/data/daily.js` |
 | `tw-kols.html`, `src/tw-kols.*` | YouTuber stances, reads `src/data/tw-kols.js`, which is built from `config/tw-kols.json` |
-| `scripts/update-stances.py`, `scripts/morning/stances.py` | Sunday review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
+| `scripts/update-stances.py`, `scripts/morning/stances.py` | Weekend review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
