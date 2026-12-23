@@ -199,3 +199,19 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .board td { padding-left: 6px; }
 }
 @media print { .night, .top nav, .tabs { display: none; } }
+
+/* 台股盤前 */
+.pre { max-width: 960px; padding: 28px 0 0; }
+.pre .summary { max-width: 46em; }
+.pre .tiles { margin: 26px 0 0; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pre h2:not(.sum-label) { margin-top: 44px; }
+.pre-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.pre-list li { padding: 13px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; line-height: 1.55; }
+.pre-list li > a { font-size: 1.06rem; font-weight: 500; }
+.pre-list .moves { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.pre-list .up { color: var(--up); } .pre-list .down { color: var(--down); }
+.pre-days { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 0; list-style: none; }
+.pre-days a { color: var(--sun); font-weight: 700; }
+.pre-home .summary { max-width: 52em; font-size: 1.06rem; }
+.pre-home .go { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--sun); }
+@media (max-width: 860px) { .pre .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

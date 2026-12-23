@@ -31,8 +31,8 @@ SPEECH_EN = re.compile(rf"^(?:['’]s)?\W{{0,2}}(?:[\w’'.-]+\s+){{0,3}}?{VERBS
 SPEECH_EN_BEFORE = re.compile(r"\b(?:says|said|per|according to)\s+(?:[\w’'.-]+\s+){0,4}$", re.I)
 
 
-def google_news(query: str, lang: str) -> str:
-    return f"https://news.google.com/rss/search?q={urllib.parse.quote(query + ' when:1d')}&{LOCALES[lang]}"
+def google_news(query: str, lang: str, days: int = 1) -> str:
+    return f"https://news.google.com/rss/search?q={urllib.parse.quote(f"{query} when:{days}d")}&{LOCALES[lang]}"
 
 
 def clean(raw: str | None) -> str:

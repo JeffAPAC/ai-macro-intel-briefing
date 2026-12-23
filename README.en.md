@@ -22,6 +22,7 @@ Trump posts at 2 a.m., Jensen Huang gives an interview, the Fed talks, Wall Stre
 - **Markets:** 20 quotes with one-month trends.
 - **Housing:** same-project price change, mortgage rate, latest policy, and housing news in Taiwan, with a [full lookup site](house/README.md) under `/house/`.
 - **What brokers expect:** Taiwan's large brokerages (Yungching, Sinyi, HB Housing, Taiwan Realty, Century 21, CTBC Realty) and broker associations on prices, volume, presale, and resale homes for 2026 and 2027, side by side, each line with its date and source, plus a check of last year's forecasts. In Chinese: [`house/BROKER_OUTLOOK.md`](house/BROKER_OUTLOOK.md).
+- **Before the Taiwan open:** some 25 headlines on the market, policy, supply chains, and companies at [`/premarket/`](https://wakebriefing.com/premarket/), with the last move of each stock they name.
 - **News:** duplicate coverage is merged, and stories carried by more outlets rank higher.
 
 Every day has its own page with a preview image, ready to share. The plain text of past days is in [`archive/`](archive).

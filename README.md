@@ -13,7 +13,7 @@
 
 ### [打開今天的晨報](https://wakebriefing.com/)
 
-[台灣房價真相](https://wakebriefing.com/house/) · [房仲怎麼看 2027](house/BROKER_OUTLOOK.md) · [財經 YouTuber 多空圖](https://wakebriefing.com/tw-kols.html) · [RSS 訂閱](https://wakebriefing.com/feed.xml) · [自己做一份](#自己做一份) · [English](README.en.md)
+[台股盤前新聞](https://wakebriefing.com/premarket/) · [台灣房價真相](https://wakebriefing.com/house/) · [房仲怎麼看 2027](house/BROKER_OUTLOOK.md) · [財經 YouTuber 多空圖](https://wakebriefing.com/tw-kols.html) · [RSS 訂閱](https://wakebriefing.com/feed.xml) · [自己做一份](#自己做一份) · [English](README.en.md)
 
 [![晨報首頁：左邊是標題和昨晚總結，右邊是行情色塊，下面是昨晚的時間軸](docs/screenshot.jpg)](https://wakebriefing.com/)
 
@@ -56,6 +56,7 @@
 - **昨晚總結**：最上面一段話，睡醒看這段就夠。
 - **行情色塊**：美股、台積電 ADR、匯率、黃金、比特幣一眼看漲跌，顏色越深動得越多。
 - **我的自選股**：輸入代號或名稱，先看到你的股票的新聞、公司公告和收盤價。上市、上櫃、ETF 和常見美股都可以，名單只存在你的瀏覽器。
+- **台股盤前**：開盤前該看的二十幾則新聞，分成大盤、國際、產業、個股，旁邊附上提到的股票前一天漲跌。
 - **一鍵分享**：每天都有自己的網址和預覽圖，可以直接傳到 LINE 或 Threads。
 - **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
 - **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
