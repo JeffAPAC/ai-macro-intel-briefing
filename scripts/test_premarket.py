@@ -1,12 +1,20 @@
 """Run with: python3 -m unittest discover -s scripts"""
 
+import importlib.util
+import io
 import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import patch
 
 from morning import premarket, premarket_page, store
 
+spec = importlib.util.spec_from_file_location("update_premarket", Path(__file__).parent / "update-premarket.py")
+script = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(script)
 NOW = datetime.fromisoformat("2026-12-24T06:05:00+08:00")
 CONFIG = store.load_config("premarket")
 STOCKS = {"newsCodes": ["2317", "2330", "2002"], "stocks": [
@@ -74,7 +82,7 @@ class PremarketTests(unittest.TestCase):
         at = next(n for n, e in enumerate(events) if e.get("picked"))
         good = {"summary": "總結", "picks": [{"n": n, "section": "market"} for n in range(len(events)) if n != at] + [{"n": 999, "section": "market"}, {"n": 1, "section": "x"}]}
         for answer, works in ((good, True), ({"summary": "總結", "picks": good["picks"][:3]}, False), (["x"], False)):
-            with patch.object(premarket.gemini, "ask", lambda prompt, key, accept: (accept(answer), "m")):
+            with patch.object(premarket.gemini, "ask", lambda prompt, key, accept, waits: (accept(answer), "m")):
                 written = premarket.ask_gemini(events, [pick], [], CONFIG, "key")
             self.assertEqual(bool(written), works)
             if works:
@@ -82,8 +90,7 @@ class PremarketTests(unittest.TestCase):
                 self.assertIn(pick["url"], [i["url"] for i in written["items"]])
 
     def edition(self, title="鴻海擴產 <script>alert(1)</script>"):
-        with patch.object(premarket, "collect", lambda *a: ([item(title)], 1, 1)):
-            return premarket.edition(CONFIG, {}, [], {}, STOCKS, store.load_config("stocks"), {}, NOW, "")
+        return premarket.edition(CONFIG, [], {}, STOCKS, store.load_config("stocks"), {}, NOW, "", ([item(title)], 1, 1))
 
     def test_feed_text_is_escaped_and_moves_are_shown(self):
         made = json.loads(json.dumps(self.edition()))
@@ -96,9 +103,25 @@ class PremarketTests(unittest.TestCase):
         self.assertIn("鴻海擴產", premarket_page.fill_home(home, [made], "2026-12-24"))
         self.assertEqual(premarket_page.fill_home(home, [made], "2026-12-25"), "<main></main>")
 
-    def test_a_failed_collection_keeps_the_old_edition(self):
-        with patch.object(premarket, "collect", lambda *a: ([], 1, 9)):
-            self.assertIsNone(premarket.edition(CONFIG, {}, [], {}, STOCKS, store.load_config("stocks"), {}, NOW, ""))
+    def run_script(self, found, answer):
+        with tempfile.TemporaryDirectory() as folder, patch.object(premarket, "FOLDER", Path(folder)), patch.object(store, "ROOT", Path(folder)), \
+                patch.object(store, "now_tst", lambda: NOW), patch.object(premarket, "collect", lambda *a: found), \
+                patch.object(premarket, "ask_gemini", answer), patch.dict("os.environ", {"GEMINI_API_KEY": "key"}), \
+                patch("sys.argv", ["update-premarket.py"]), redirect_stdout(io.StringIO()):
+            try:
+                script.main()
+            except TimeoutError:
+                pass
+            return [json.loads(p.read_text(encoding="utf-8")) for p in Path(folder).glob("*.json")]
+
+    def test_a_failed_collection_writes_nothing(self):
+        self.assertEqual(self.run_script(([], 1, 9), lambda *a: None), [])
+
+    def test_a_model_that_never_answers_still_leaves_an_edition(self):
+        def stuck(*args):
+            raise TimeoutError
+
+        self.assertEqual([e["writtenBy"] for e in self.run_script(([item("鴻海擴產")], 1, 1), stuck)], ["rules"])
 
 
 if __name__ == "__main__":
