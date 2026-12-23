@@ -335,6 +335,14 @@ class StanceTests(unittest.TestCase):
         self.assertFalse([m for m in stances.MODELS if "lite" in m])
         self.assertEqual(self.review(self.profile(), *errors), "failed")  # one more request would raise StopIteration
 
+    def test_a_busy_channel_is_tried_again_in_the_same_run(self):
+        config = {"profiles": [self.profile()]}
+        busy = [OSError("busy")] * len(stances.MODELS)
+        with patch.object(stances.tw_kols, "fetch_channel_entries", return_value=self.VIDEOS), \
+                patch.object(gemini, "request", side_effect=[*busy, self.raw("cautious")]):
+            self.assertEqual(stances.run(config, self.NOW, "key"), {"x": "updated"})
+        self.assertEqual(config["stanceReview"], {"on": "2026-12-27"})
+
     def test_answers_that_cannot_be_checked_are_refused(self):
         for bad in ({"evidence": []}, {"evidence": [{"video": 2, "at": "1:00", "said": "他說買"}]}, {"evidence": [{"video": 1, "at": "59:00", "said": "他說買"}]},
                     {"group": "moon"}, {"why": "这样说"}):
