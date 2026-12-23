@@ -194,6 +194,14 @@ a:hover {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+/* Links to other pages must read as buttons, not as labels. */
+a.btn-ghost {
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-color: var(--navy);
+  white-space: nowrap;
+}
+
 .edition-select:hover,
 .btn-ghost:hover {
   border-color: var(--border-strong);
@@ -1479,6 +1487,26 @@ html[data-theme="dark"] .seg-btn.active {
 }
 
 @media (max-width: 560px) {
+  .masthead .masthead-top {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .masthead-controls {
+    flex: 1 0 100%;
+    gap: 6px;
+  }
+  .edition-picker-wrap,
+  .edition-select {
+    width: 100%;
+  }
+  .masthead-controls a.btn-ghost {
+    flex: 1 1 auto;
+    padding: 6px;
+    text-align: center;
+    font-size: 0.82rem;
+  }
   .container {
     padding: 0 16px;
   }

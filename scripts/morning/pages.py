@@ -159,6 +159,7 @@ PAGE = """<!doctype html>
       <a href="../house/">台灣房價</a>
       <a href="../weekly.html">每週深度</a>
       <a href="../tw-kols.html">台灣財經 YT</a>
+      <a href="../about.html">關於我們</a>
     </nav>
   </header>
   <main class="wrap day">

@@ -27,8 +27,10 @@ h2 { font: 700 1.5rem/1.3 var(--serif); }
 .brand { font: 900 1.25rem/1.2 var(--serif); }
 .brand small { font: 700 .8rem/1 var(--sans); color: var(--soft); margin-left: 6px; }
 .brand:hover { text-decoration: none; }
-.top nav { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; font-size: .9rem; color: var(--soft); }
-.top nav > * { padding: 6px 0; white-space: nowrap; }
+.top nav { display: flex; flex-wrap: wrap; gap: 8px 10px; font-weight: 700; }
+.top nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; white-space: nowrap;
+  border: 1.5px solid var(--sun); border-radius: 6px; background: color-mix(in srgb, var(--sun) 14%, var(--card)); }
+.top nav a:hover, .top nav a[aria-current] { background: var(--sun); color: var(--paper); text-decoration: none; }
 
 .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; padding: 28px 0 52px; align-items: start; }
 .stamp { color: var(--soft); font-size: .95rem; margin-bottom: 14px; }
@@ -69,6 +71,11 @@ details[open] summary { color: var(--faint); font-size: .82rem; }
 .day li { overflow-wrap: anywhere; line-height: 1.65; }
 .day li a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; }
 .day p { margin-top: 12px; } .day .stamp { margin: 0 0 14px; }
+.about h2 { margin-top: 44px; }
+.about p, .about ul { margin: 12px 0 0; font-size: 1.06rem; line-height: 1.85; }
+.about ul { padding-left: 1.2em; }
+.about li + li { margin-top: 8px; }
+.about li a, .about p a { color: var(--sun); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 .scroll { overflow-x: auto; margin-top: 12px; }
 .day table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .day th, .day td { text-align: right; white-space: nowrap; padding: 8px 0 8px 14px; border-top: 1px solid var(--line); }
@@ -181,7 +188,8 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .voices, .board, .mine-list { columns: 1; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news, .weekly, .house-news { grid-template-columns: minmax(0, 1fr); }
-  .top nav { gap: 2px 16px; }
+  .top nav { flex: 1 0 100%; gap: 6px; font-size: clamp(.78rem, 3.6vw, .95rem); }
+  .top nav a { flex: 1 1 auto; padding: 0 6px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tick.minor { display: none; }
 }

@@ -19,6 +19,7 @@
 | `scripts/update-stances.py`, `scripts/morning/stances.py` | Weekend review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
 | `scripts/morning/scorecard.py` | Hit rate of the bullish and bearish views, settled against the index after four weeks; writes `src/data/tw-scorecard.js` |
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
+| `about.html` | 關於我們, static; uses `src/brief.css` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
 | `scripts/update-stocks.py`, `scripts/morning/stocks.py`, `src/mine.js` | 我的自選股: prices, company announcements and headlines for every listed stock go into `src/data/stocks.json`; the browser picks the reader's. The list stays in `localStorage`. Names that are everyday words, aliases and blocked headlines are in `config/stocks.json` |

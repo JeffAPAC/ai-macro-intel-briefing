@@ -106,7 +106,7 @@ def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, 
 <p class="crumbs">{trail}</p>
 {body}
 </main>
-<footer>資料來源：內政部實價登錄開放資料、中央銀行。單價已扣除車位，排除特殊交易與已解約案件。僅供參考，不構成投資建議。</footer>
+<footer>資料來源：內政部實價登錄開放資料、中央銀行。單價已扣除車位，排除特殊交易與已解約案件。僅供參考，不構成投資建議。<a href="../../about.html">關於我們</a></footer>
 </body>
 </html>
 """

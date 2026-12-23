@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>關於我們｜醒來就知道 WakeBriefing</title>
+  <meta name="description" content="我們是一群熱愛財經、也熱愛分享的人。醒來就知道，是我們一起做的每日晨報。" />
+  <link rel="canonical" href="https://wakebriefing.com/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="關於我們｜醒來就知道 WakeBriefing" />
+  <meta property="og:description" content="我們是一群熱愛財經、也熱愛分享的人。醒來就知道，是我們一起做的每日晨報。" />
+  <meta property="og:url" content="https://wakebriefing.com/about.html" />
+  <meta property="og:image" content="https://wakebriefing.com/assets/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="feed.xml" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <script>
+    // Follow the device theme, and set it before the first paint.
+    (() => {
+      const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.documentElement.dataset.updown = read("intel_updown") || "tw";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/brief.css" />
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./">醒來就知道 <small lang="en">WakeBriefing</small></a>
+    <nav aria-label="網站">
+      <a href="house/">台灣房價</a>
+      <a href="weekly.html">每週深度</a>
+      <a href="tw-kols.html">台灣財經 YT</a>
+      <a href="about.html" aria-current="page">關於我們</a>
+    </nav>
+  </header>
+
+  <main class="wrap day about">
+    <h1>我們是一群熱愛財經、也熱愛分享的人</h1>
+    <p>「醒來就知道」是我們一起做出來的。我們自己每天都在追市場，也想把看到的重點分享給更多人。</p>
+
+    <h2>為什麼做這個網站</h2>
+    <p>川普半夜發文、黃仁勳受訪、聯準會放話、美股收盤，常常都發生在台灣人睡覺的時候。早上起來要翻好幾個網站，才拼得出昨晚發生了什麼。</p>
+    <p>所以我們把這些事整理成一頁。你睡醒打開，看最上面那段總結就夠；想知道更多，再往下看。</p>
+
+    <h2>你可以在這裡看到</h2>
+    <ul>
+      <li><a href="./">今日晨報</a>：昨晚總結、名人發言、美股與台股行情、新聞，還有你的自選股。</li>
+      <li><a href="house/">台灣房價</a>：用實價登錄查各區行情，算預算買得到哪裡。</li>
+      <li><a href="weekly.html">每週深度</a>：一期一期的長篇分析，附原始來源。</li>
+      <li><a href="tw-kols.html">台灣財經 YT</a>：財經 YouTuber 誰看多、誰看空，以及事後準不準。</li>
+    </ul>
+
+    <h2>我們怎麼整理</h2>
+    <ul>
+      <li><strong>附上出處</strong>：新聞和名人發言都能點回原文，你可以自己確認。</li>
+      <li><strong>程式和 AI 幫忙</strong>：資料由程式自動彙整，部分翻譯、總結和觀點由 AI 整理，可能會有錯。</li>
+      <li><strong>免費公開</strong>：不用註冊就能看，<a href="https://github.com/JeffAPAC/ai-macro-intel-briefing">程式碼也公開</a>。</li>
+      <li><strong>只分享，不報明牌</strong>：這裡的內容都不是投資建議，買賣請自己判斷。</li>
+    </ul>
+
+    <h2>跟我們說</h2>
+    <p>看到錯誤、想加功能，或覺得少追蹤了誰，都歡迎<a href="https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new/choose">留言告訴我們</a>（需要 GitHub 帳號）。</p>
+  </main>
+
+  <footer class="wrap">
+    <p>新聞標題版權屬原媒體。非投資建議。</p>
+  </footer>
+</body>
+</html>
