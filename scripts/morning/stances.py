@@ -33,6 +33,9 @@ LOOKBACK_DAYS = 7
 FEATURED_KEPT = 3
 # One review is about 110,000 tokens and the free tier counts tokens per minute.
 PAUSE = 45
+RETRY_PAUSE = 30
+# Results are saved at the end, so stop well before the workflow's 90 minutes. A later start takes the rest.
+MAX_SECONDS = 55 * 60
 
 
 def pending(profiles: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
@@ -135,28 +138,24 @@ def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str, s
     media = [{"fileData": {"fileUri": v["url"]},
               "videoMetadata": {"startOffset": "0s", "endOffset": f"{CLIP_MINUTES * 60}s", "fps": 0.1}} for v in videos]
     prompt = prompt_for(profile, videos)
-    for wait in (0, 70):
-        if not (left := [m for m in MODELS if m not in spent]):
-            return None
-        time.sleep(wait)
-        for model in left:
-            try:
-                raw = gemini.request(model, prompt, api_key, media, timeout=300, mediaResolution="MEDIA_RESOLUTION_LOW")
-                if (answer := validate(raw, videos)) is not None:
-                    print(f"      {profile['id']} seen by {model}: {answer.get('group', 'no stance')}")
-                    return answer
-                print(f"  [warn] {profile['id']} {model}: answer did not have the expected shape", file=sys.stderr)
-            except urllib.error.HTTPError as exc:
-                print(f"  [warn] {profile['id']} {model}: HTTP {exc.code} {(why := reason(exc))}", file=sys.stderr)
-                if "PerDay" in why:
-                    spent.add(model)
-                if exc.code not in (*gemini.BUSY, 404):
-                    # One private, members-only or upcoming video fails the whole request, so try them one at a time.
-                    if len(videos) == 1:
-                        return None
-                    return next((a for v in videos if (a := watch(profile, [v], api_key, spent))), None)
-            except Exception as exc:
-                print(f"  [warn] {profile['id']} {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
+    for model in [m for m in MODELS if m not in spent]:
+        try:
+            raw = gemini.request(model, prompt, api_key, media, timeout=300, mediaResolution="MEDIA_RESOLUTION_LOW")
+            if (answer := validate(raw, videos)) is not None:
+                print(f"      {profile['id']} seen by {model}: {answer.get('group', 'no stance')}")
+                return answer
+            print(f"  [warn] {profile['id']} {model}: answer did not have the expected shape", file=sys.stderr)
+        except urllib.error.HTTPError as exc:
+            print(f"  [warn] {profile['id']} {model}: HTTP {exc.code} {(why := reason(exc))}", file=sys.stderr)
+            if "PerDay" in why:
+                spent.add(model)
+            if exc.code not in (*gemini.BUSY, 404):
+                # One private, members-only or upcoming video fails the whole request, so try them one at a time.
+                if len(videos) == 1:
+                    return None
+                return next((a for v in videos if (a := watch(profile, [v], api_key, spent))), None)
+        except Exception as exc:
+            print(f"  [warn] {profile['id']} {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
     return None
 
 
@@ -197,8 +196,11 @@ def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: d
         elif answer:
             status = "updated"
             if answer["group"] != profile["stanceMap"]["group"]:
-                time.sleep(PAUSE)
-                second = watch(profile, videos, api_key, spent)
+                second = None
+                for _ in range(3):  # the first viewing is already paid for, so try a little harder
+                    time.sleep(PAUSE)
+                    if second := watch(profile, videos, api_key, spent):
+                        break
                 if second is None:
                     status = "failed"
                 elif second.get("group") != answer["group"]:
@@ -220,18 +222,26 @@ def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> 
             profile.pop("stanceChange", None)
     results: dict[str, str] = {}
     spent: set[str] = set()
-    for profile in pending(config["profiles"], now):
-        if only and profile["id"] not in only.split(","):
-            continue
-        try:
-            entries = tw_kols.fetch_channel_entries(profile, now, limit=15)
-        except Exception as exc:
-            print(f"  [warn] {profile['id']} feed: {exc}", file=sys.stderr)
-            entries = None
-        results[profile["id"]] = status = review(profile, entries, now, api_key, spent)
-        print(f"      {profile['id']}: {status}, {profile['stanceMap']['group']} · {profile['stanceMap']['why']}", flush=True)
-        if status not in ("no-video", "failed"):
-            time.sleep(PAUSE)
+    started = time.monotonic()
+    queue = [p for p in pending(config["profiles"], now) if not only or p["id"] in only.split(",")]
+    feeds: dict[str, list[dict[str, Any]]] = {}
+    while queue:  # busy channels go to the back; the free models are often busy for minutes at a time
+        for profile in queue:
+            if len(spent) == len(MODELS) or time.monotonic() - started > MAX_SECONDS:
+                print("  [warn] out of requests or time; the other channels wait for the next start", file=sys.stderr)
+                queue = []
+                break
+            try:
+                if profile["id"] not in feeds:
+                    feeds[profile["id"]] = tw_kols.fetch_channel_entries(profile, now, limit=15)
+            except Exception as exc:
+                print(f"  [warn] {profile['id']} feed: {exc}", file=sys.stderr)
+            status = review(profile, feeds.get(profile["id"]), now, api_key, spent)
+            results[profile["id"]] = status
+            print(f"      {profile['id']}: {status}, {profile['stanceMap']['group']} · {profile['stanceMap']['why']}", flush=True)
+            if status != "no-video":
+                time.sleep(PAUSE if status != "failed" else RETRY_PAUSE)
+        queue = [p for p in queue if results[p["id"]] == "failed"]
     if any(status != "failed" for status in results.values()):
         config["stanceReview"] = {"on": today}
     return results

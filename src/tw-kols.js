@@ -208,6 +208,8 @@
         ? `<strong>這次有 ${changed.length} 位改變看法：</strong>` +
           changed.map((p) => `${escapeHtml(p.stanceMap.name)}（${escapeHtml(changeText(p))}）`).join("、")
         : "這次沒有人改變看法。";
+    const waiting = reviewed ? profiles.filter((p) => p.stanceCheck?.on !== reviewed || p.stanceCheck.status === "failed").length : 0;
+    if (waiting) document.getElementById("twkol-stance-changes").append(`（還有 ${waiting} 位的新影片等待整理）`);
     document.getElementById("twkol-stance-updated").textContent =
       "立場每週日更新" + (reviewed ? `，上次 ${shortDate(reviewed)}。` : "。");
 
