@@ -19,11 +19,12 @@
 | `scripts/update-stances.py`, `scripts/morning/stances.py` | Sunday review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
+| `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
 | `scripts/build-site.py` | Assembles `_site/` from both parts and sets the public address in every page |
 | `house/scripts/home_brief.py` | Writes `house/site/data/home.json`, the housing highlights on the daily page |
 | `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |
 
-Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`.
+Generated, never edited by hand: `src/data/daily.js`, `history.json`, `ai_digest.md`, `archive/`, `feed.xml`, and the part of `README.md` between the `today` markers.
 
 ## Rules
 - Check a person's current job in a recent source before editing `config/people.json`, and update `verifiedOn`. Keep the count in both READMEs and `index.html` in step; a test checks it.

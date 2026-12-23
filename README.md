@@ -1,16 +1,45 @@
+<div align="center">
+
 # 醒來就知道 WakeBriefing
 
 **一覺醒來，財經、房市、名人發言一次看完。**
 
-川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤、台積電 ADR 換算多少。這些事都發生在台灣人睡覺的時候。這個專案每天早上把它們整理成一頁，先看一段總結，想深入再往下讀。
+[![每日晨報](https://github.com/JeffAPAC/ai-macro-intel-briefing/actions/workflows/daily-briefing.yml/badge.svg)](https://github.com/JeffAPAC/ai-macro-intel-briefing/actions/workflows/daily-briefing.yml)
+[![GitHub stars](https://img.shields.io/github/stars/JeffAPAC/ai-macro-intel-briefing?style=flat&color=b94a14)](https://github.com/JeffAPAC/ai-macro-intel-briefing/stargazers)
+[![MIT 授權](https://img.shields.io/badge/license-MIT-0c7551)](LICENSE)
+![免伺服器、免套件](https://img.shields.io/badge/免伺服器-免安裝套件-1c2a5c)
 
-### [打開今天的晨報](https://wakebriefing.com/)　·　[台灣房價真相](https://wakebriefing.com/house/)　·　[RSS 訂閱](https://wakebriefing.com/feed.xml)　·　[English](README.en.md)
+### [打開今天的晨報](https://wakebriefing.com/)
 
-[![晨報首頁：今天的標題，下面是昨晚總結，下方是昨晚的時間軸](docs/screenshot.jpg)](https://wakebriefing.com/)
+[台灣房價真相](https://wakebriefing.com/house/) · [財經 YouTuber 多空圖](https://wakebriefing.com/tw-kols.html) · [RSS 訂閱](https://wakebriefing.com/feed.xml) · [自己做一份](#自己做一份) · [English](README.en.md)
+
+[![晨報首頁：左邊是標題和昨晚總結，右邊是行情色塊，下面是昨晚的時間軸](docs/screenshot.jpg)](https://wakebriefing.com/)
+
+</div>
+
+## 今天的晨報
+
+<!-- today -->
+**2026-12-23｜美國會通過晶片出口管制法案，標普調降輝達信評**
+
+美國國會通過晶片出口管制法案，引發市場對美中重啟晶片戰的憂慮。標普將輝達信評調降1級至AA-並點名治理缺失。另一方面，輝達執行長黃仁勳透露輝達首次延攬美情報界老將並將擴編團隊以防堵AI晶片流入中國。台股加權指數單日下跌2.16%收在38,667.49點，標普500指數單日下跌0.42%收在7,318.07點。
+
+| 標普 500 | 那斯達克 | 費城半導體 | 輝達 | 台積電 ADR | 台股加權 |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 🟢 -0.42% | 🟢 -1.08% | 🟢 -4.57% | 🟢 -4.60% | 🟢 -3.06% | 🟢 -2.16% |
+
+<sub>台股習慣：紅漲綠跌</sub>
+
+[看今天的完整內容](https://wakebriefing.com/daily/2026-12-23.html)
+<!-- /today -->
+
+川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤。這些事都發生在台灣人睡覺的時候，這個專案每天早上把它們整理成一頁。
 
 ## 每天早上你會看到
 
-- **昨晚總結**：最上面一段話，睡醒看這段就夠。旁邊附美股、台積電 ADR 換算台股價、利率與匯率、誰說話了。
+- **昨晚總結**：最上面一段話，睡醒看這段就夠。
+- **行情色塊**：美股、台積電 ADR、匯率、黃金、比特幣一眼看漲跌，顏色越深動得越多。
+- **一鍵分享**：每天都有自己的網址和預覽圖，可以直接傳到 LINE 或 Threads。
 - **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
 - **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
 - **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
@@ -20,7 +49,7 @@
 
 想查房價，打開[台灣房價真相](https://wakebriefing.com/house/)：用實價登錄查各區行情、比較建案、算預算買得到哪裡。說明在 [`house/README.md`](house/README.md)。
 
-過去每一天都留在 [`archive/`](archive)，直接在 GitHub 上就能讀。
+過去每一天都有自己的網頁，原始文字留在 [`archive/`](archive)。
 
 ## 追蹤哪 28 位
 
@@ -70,7 +99,7 @@ GitHub Actions：Morning brief（每天清晨）
   ├─ 報價     Yahoo Finance，比特幣以 CoinGecko 備援
   ├─ 人物     Google 新聞中英文搜尋，加上川普 Truth Social 存檔（只留談到經濟、政策或 AI 的貼文）、聯準會演講
   ├─ 新聞     Google 新聞、OpenAI 與聯準會官網、YouTube 與 Podcast
-  └─ 產出     網頁資料、archive/ 每日存檔、feed.xml、ai_digest.md
+  └─ 產出     網頁資料、每天一頁、archive/ 每日存檔、feed.xml、ai_digest.md
 
 GitHub Actions：House prices（每天清晨與下午）
   └─ 房市     內政部實價登錄、央行利率、房市新聞，產出在 house/site/data/

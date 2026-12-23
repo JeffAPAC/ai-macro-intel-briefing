@@ -17,7 +17,8 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
-from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST
+from morning import pages
+from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
 OUT = ROOT / "_site"
 PAGES = ("index.html", "weekly.html", "tw-kols.html")
@@ -30,7 +31,7 @@ def normalise(url: str) -> str:
     return url.replace("http://", "https://", 1).rstrip("/") + "/"
 
 
-def build(url: str, out: Path = OUT) -> None:
+def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     subprocess.run([sys.executable, str(ROOT / "house" / "scripts" / "build_pages.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "house" / "scripts" / "home_brief.py"), "--if-missing"], check=True)
     shutil.rmtree(out, ignore_errors=True)
@@ -42,8 +43,16 @@ def build(url: str, out: Path = OUT) -> None:
     shutil.copytree(ROOT / "house" / "site", out / "house")
     (out / "house" / "robots.txt").unlink(missing_ok=True)  # only the one at the root counts
 
+    history = load_history()
+    known = {h["date"]: h for h in history}
+    drawn = pages.draw_cards(out, history) if cards else set()
+    days = pages.write_days(out, history, drawn)
+    day, home = load_daily(), out / "index.html"
+    home.write_text(pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known)), encoding="utf-8")
+
     today = datetime.now(TST).date().isoformat()
     urls = "".join(f"<url><loc>{url}{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>" for p in PAGES)
+    urls += "".join(f"<url><loc>{url}daily/{d}.html</loc><lastmod>{d}</lastmod></url>" for d in days)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      f"{urls}</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\nSitemap: {url}house/sitemap.xml\n", encoding="utf-8")
@@ -61,8 +70,10 @@ def build(url: str, out: Path = OUT) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--url", default="", help="public address of the site")
-    url = normalise(parser.parse_args().url or SITE_URL)
-    build(url)
+    parser.add_argument("--cards", action="store_true", help="draw link preview images; needs Chrome and a Chinese font")
+    args = parser.parse_args()
+    url = normalise(args.url or SITE_URL)
+    build(url, cards=args.cards)
     print(f"Built {OUT.relative_to(ROOT)}/ for {url}")
     return 0
 

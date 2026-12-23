@@ -58,9 +58,38 @@
       $("stale").hidden = false;
       $("stale").textContent = `這份晨報是 ${Math.floor(hours / 24)} 天前產生的，今天的還沒更新。`;
     }
-    const lines = day.watch ? [...day.brief, { label: "今天留意", text: day.watch }] : day.brief;
+    renderShare();
+    const tiles = day.tiles || [];
+    $("tiles").hidden = !tiles.length;
+    $("tiles").replaceChildren(...tiles.map((t) => el("li", { class: `${t.dir} l${t.level}` },
+      el("span", {}, t.name), el("b", {}, t.change), el("small", {}, t.note || t.price))));
+    // The tiles already show these numbers. After a US holiday the sentence stays, because it says which day the prices are from.
+    const covered = tiles.length ? ["資金", ...(day.night.us ? ["美股"] : [])] : [];
+    const brief = day.brief.filter((line) => !covered.includes(line.label));
+    const lines = day.watch ? [...brief, { label: "今天留意", text: day.watch }] : brief;
     $("brief").replaceChildren(...lines.map((line) =>
       el("div", {}, el("dt", {}, line.label), el("dd", {}, line.url ? link(line.url, line.text) : line.text))));
+  }
+
+  // Links lead to the page of this day, so what a friend opens tomorrow is still what was shared.
+  function renderShare() {
+    const url = new URL(`daily/${day.date}.html`, document.querySelector('link[rel="canonical"]').href).href;
+    const target = encodeURIComponent(url);
+    const text = encodeURIComponent(`${day.headline}｜醒來就知道`);
+    $("share").replaceChildren(
+      link(`https://social-plugins.line.me/lineit/share?url=${target}`, "LINE 分享"),
+      link(`https://www.threads.com/intent/post?text=${text}&url=${target}`, "Threads 分享"),
+      el("button", { type: "button", "data-copy": url }, "複製連結"));
+  }
+
+  // A whole Truth Social post can run to a thousand characters; show its start and let the reader open the rest.
+  const LONG = 160;
+  const short = (text) => (text.length > LONG ? `${text.slice(0, 90)}…` : text);
+  function headlineOf(item) {
+    const text = item.titleZh || item.title;
+    const original = item.titleZh ? el("span", { class: "orig" }, item.title) : null;
+    if (text.length <= LONG) return [link(item.url, text), original];
+    return [el("details", {}, el("summary", {}, short(text)), el("p", {}, link(item.url, text)), original)];
   }
 
   function renderNight() {
@@ -96,7 +125,7 @@
     const caught = $("caught");
     const show = (event, dot) => {
       sky.querySelectorAll(".dot").forEach((d) => d.setAttribute("aria-pressed", String(d === dot)));
-      caught.replaceChildren(el("span", {}, clock(event.publishedAt)), event.who && !(event.titleZh || event.title).includes(event.who) ? `${event.who}：` : "", link(event.url, event.titleZh || event.title));
+      caught.replaceChildren(el("span", {}, clock(event.publishedAt)), event.who && !(event.titleZh || event.title).includes(event.who) ? `${event.who}：` : "", link(event.url, short(event.titleZh || event.title)));
     };
     if (!events.length) {
       caught.textContent = "這段時間沒有收到新的發言或新聞。";
@@ -115,7 +144,7 @@
       const dot = el("button", {
         type: "button", class: `dot ${event.type}`, "aria-pressed": "false",
         style: `left:clamp(8px, ${event.position}%, calc(100% - 8px));bottom:${46 + level * 17}px`,
-        "aria-label": `${clock(event.publishedAt)} ${event.who} ${event.titleZh || event.title}`,
+        "aria-label": `${clock(event.publishedAt)} ${event.who} ${short(event.titleZh || event.title)}`,
       });
       dot.addEventListener("mouseenter", () => show(event, dot));
       dot.addEventListener("focus", () => show(event, dot));
@@ -133,8 +162,7 @@
       el("ul", {}, ...voice.items.map((item) => {
         const more = item.outlets.length > 1 ? `，另有 ${item.outlets.length - 1} 家報導` : "";
         const kind = item.kind === "coverage" ? KIND.coverage : el("b", {}, KIND[item.kind]);
-        return el("li", {}, link(item.url, item.titleZh || item.title),
-          item.titleZh ? el("span", { class: "orig" }, item.title) : null, el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
+        return el("li", {}, ...headlineOf(item), el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
       })));
   }
 

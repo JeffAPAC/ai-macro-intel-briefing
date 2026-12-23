@@ -42,6 +42,40 @@ h1 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.38 var(--serif); text-wrap: pretty; 
 .brief dt { font-weight: 700; color: var(--sun); }
 .brief dd { font-size: 1.02rem; overflow-wrap: anywhere; }
 
+/* Heat map: the stronger the move, the more solid the tile. Same red and green in both themes, so white text stays readable. */
+.tiles { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-variant-numeric: tabular-nums; }
+.tiles li { --tone: #7a849b; background: color-mix(in srgb, var(--tone) var(--mix, 14%), var(--card)); border-radius: 6px; padding: 10px; line-height: 1.35; min-width: 0; }
+[data-updown="tw"] .tiles .up, [data-updown="us"] .tiles .down { --tone: #c22f2b; }
+[data-updown="tw"] .tiles .down, [data-updown="us"] .tiles .up { --tone: #0c7551; }
+.tiles .l1 { --mix: 20%; } .tiles .l2 { --mix: 42%; } .tiles .l3 { --mix: 100%; color: #fff; }
+.tiles span { display: block; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[hidden] { display: none !important; }
+.tiles b { display: block; font-size: 1.12rem; white-space: nowrap; }
+.tiles small { display: block; font-size: .76rem; white-space: nowrap; }
+
+.share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; font-size: .9rem; font-weight: 700; }
+.share a, .share button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 7px 14px; }
+.share a:hover, .share button:hover { border-color: var(--sun); text-decoration: none; }
+
+details summary { cursor: pointer; }
+details[open] summary { color: var(--faint); font-size: .82rem; }
+
+.day { max-width: 760px; padding: 28px 0 0; }
+.day .tiles { margin: 28px 0 0; }
+.day h2:not(.sum-label) { margin-top: 44px; }
+.day h3 { font: 700 1.15rem/1.4 var(--serif); margin-top: 26px; }
+.day ul:not(.tiles) { margin: 10px 0 0; padding-left: 1.2em; }
+.day li + li { margin-top: 8px; } .day .tiles li + li { margin-top: 0; }
+.day li { overflow-wrap: anywhere; line-height: 1.65; }
+.day li a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; }
+.day p { margin-top: 12px; } .day .stamp { margin: 0 0 14px; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+.day table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.day th, .day td { text-align: right; white-space: nowrap; padding: 8px 0 8px 14px; border-top: 1px solid var(--line); }
+.day th { border: 0; font-size: .85rem; font-weight: 400; color: var(--faint); }
+.day th:first-child, .day td:first-child { text-align: left; padding-left: 0; }
+.days { display: flex; justify-content: space-between; margin-top: 44px; font-weight: 700; color: var(--sun); }
+
 .night { color: #eef1fb; background: linear-gradient(90deg, var(--night-1), var(--night-2) 58%, var(--night-3) 82%, var(--night-4)); padding: 34px 0 30px; }
 .night-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; }
 .legend { font-size: .85rem; color: #d6dcf2; }
@@ -122,6 +156,7 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news, .weekly, .house-news { grid-template-columns: minmax(0, 1fr); }
   .top nav { gap: 2px 16px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tick.minor { display: none; }
 }
 @media (max-width: 480px) {

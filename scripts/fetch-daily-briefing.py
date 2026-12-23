@@ -68,6 +68,7 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
         "headline": title, "headlineUrl": title_url,
         "summary": compose.summary(board, voices, stories, now, markets["us10yWarning"]),
         "brief": compose.thirty_seconds(board, voices, now, markets["us10yWarning"]),
+        "tiles": compose.tiles(board, markets["us10yWarning"]),
         "watch": "", "writtenBy": "rules",
         "groups": people["groups"], "topics": feeds["topics"],
         "market": board, "voices": voices, "stories": stories,

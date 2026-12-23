@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -134,6 +135,28 @@ def market_lines(market: dict[str, Any], now: datetime, us10y_warning: float) ->
             text += f"殖利率高於 {us10y_warning}% 警戒線。"
         lines.append({"label": "資金", "text": text})
     return lines
+
+
+# Read left to right: the US night, then Taiwan, then money.
+TILES = ("^GSPC", "^IXIC", "^SOX", "NVDA", "TSM", "^TWII", "^TNX", "DX-Y.NYB", "TWD=X", "GC=F", "CL=F", "BTC-USD")
+
+
+def tiles(market: dict[str, Any], us10y_warning: float) -> list[dict[str, Any]]:
+    """The night as coloured tiles. `level` 1 to 3 is how strong the move was; a quote kept from an earlier run is left out."""
+    quotes = confirmed(market["quotes"])
+    out = []
+    for quote in (quotes[s] for s in TILES if s in quotes):
+        change = quote.get("change1d") or 0
+        # The bond moves in percentage points: 5 bps is an ordinary day, 15 bps a violent one.
+        size = abs(change) * 20 if quote["symbol"] == "^TNX" else abs(change)
+        # Judge by what is printed, so a tile that reads 0 is never coloured.
+        flat = not re.search(r"[1-9]", quote["change1dDisplay"])
+        tile = {"name": quote["name"].removesuffix("殖利率").strip(), "price": quote["priceDisplay"], "change": quote["change1dDisplay"],
+                "dir": "flat" if flat else "up" if change > 0 else "down", "level": 0 if flat else 1 if size < 1 else 2 if size < 3 else 3}
+        if quote["symbol"] == "^TNX" and quote["price"] >= us10y_warning:
+            tile["note"] = "高於警戒線"
+        out.append(tile)
+    return out
 
 
 def thirty_seconds(market: dict[str, Any], voices: list[dict[str, Any]], now: datetime, us10y_warning: float) -> list[dict[str, str]]:

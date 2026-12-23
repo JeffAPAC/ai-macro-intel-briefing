@@ -32,10 +32,13 @@ jobs:
           python-version: "3.12"
       - id: pages
         uses: actions/configure-pages@v5
+      - name: Chinese font for the preview images
+        continue-on-error: true # without it, pages use the general preview image
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-cjk-extra
       - name: Build _site
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: python3 scripts/build-site.py --url "$PAGES_URL"
+        run: python3 scripts/build-site.py --url "$PAGES_URL" --cards
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
