@@ -238,6 +238,75 @@
       .join("");
   }
 
+  // One row per channel: a hit rate once there are enough results, and a mark for every scored view.
+  function renderScorecard() {
+    const card = window.TW_SCORECARD;
+    if (!card) return document.getElementById("kol-scorecard").remove();
+    const weeks = card.days / 7;
+    const scored = card.calls.filter((c) => c.group === "bullish" || c.group === "bearish");
+    const settled = scored.filter((c) => "hit" in c);
+    const percent = (part, all) => `${Math.round((part / all) * 100)}%`;
+    const signed = (n) => `${n > 0 ? "+" : ""}${n.toFixed(1)}%`;
+    const dueDate = (c) => {
+      const day = new Date(`${c.date}T00:00:00Z`);
+      day.setUTCDate(day.getUTCDate() + card.days);
+      return day.toISOString().slice(0, 10);
+    };
+
+    const rows = (DATA.profiles || []).map((p) => {
+      const calls = scored.filter((c) => c.id === p.id).sort((a, b) => a.date.localeCompare(b.date));
+      const done = calls.filter((c) => "hit" in c);
+      const hits = done.filter((c) => c.hit).length;
+      return { p, calls, done: done.length, hits, rate: done.length >= card.minimum ? hits / done.length : -1 };
+    });
+    rows.sort((a, b) => b.rate - a.rate || b.done - a.done || b.calls.length - a.calls.length);
+
+    const next = scored.filter((c) => !("hit" in c)).map(dueDate).sort()[0];
+    document.getElementById("twkol-score-summary").textContent = settled.length
+      ? `已對答案 ${settled.length} 次，說中 ${settled.filter((c) => c.hit).length} 次。如果每次都猜漲，會中 ${settled.filter((c) => c.change > 0).length} 次。`
+      : scored.length
+        ? `已記下 ${scored.length} 次看多或看空，${shortDate(next)} 起開始對答案。`
+        : `剛開始記錄。每週末記下誰看多、誰看空，${weeks} 週後對答案。`;
+
+    const leans = (p) => p.stanceMap?.group === "bullish" || p.stanceMap?.group === "bearish";
+    const groupLabel = (p) => STANCE_GROUPS.find((g) => g.key === p.stanceMap?.group)?.label || "";
+    const unscored = rows.filter((r) => !r.calls.length && !leans(r.p)).map((r) => `${r.p.stanceMap?.name || r.p.name}（${groupLabel(r.p)}）`);
+    document.getElementById("twkol-score-unscored").textContent = unscored.length
+      ? `目前不計分：${unscored.join("、")}。他們沒有說會漲或會跌，改口後就開始記。` : "";
+
+    document.getElementById("twkol-score-list").innerHTML = rows
+      .filter((r) => r.calls.length || leans(r.p))
+      .map(({ p, calls, done, hits, rate }) => {
+        const marks = calls.map((c) => {
+          const up = c.group === "bullish";
+          const state = "hit" in c ? (c.hit ? "hit" : "miss") : "wait";
+          const result = state === "wait" ? `${shortDate(dueDate(c))} 對答案` : state === "hit" ? "說中" : "沒說中";
+          const move = "change" in c ? `，大盤${state === "wait" ? "目前" : ""} ${signed(c.change)}` : "";
+          const text = `${shortDate(c.date)} ${up ? "看多" : "看空"}，${result}${move}`;
+          return `<a class="score-mark is-${state}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${text}。他說：${c.said}`)}" aria-label="${escapeHtml(text)}">
+            <b>${state === "hit" ? "✓" : state === "miss" ? "✗" : "…"}</b>${up ? "看多" : "看空"}<small>${shortDate(c.date)}</small></a>`;
+        });
+        const value = rate >= 0 ? percent(hits, done) : done ? `${done} 次中 ${hits}` : calls.length ? "等待對答案" : `目前${groupLabel(p)}`;
+        const note = rate >= 0 ? `${done} 次說中 ${hits} 次` : done ? `滿 ${card.minimum} 次才算命中率` : "";
+        return `
+          <li class="score-row">
+            <div class="score-who"><strong>${escapeHtml(p.stanceMap?.name || p.name)}</strong><small>對照${escapeHtml(card.markets[card.channels[p.id]] || "")}</small></div>
+            <div class="score-value ${rate >= 0 ? "has-rate" : ""}">${value}${note ? `<small>${note}</small>` : ""}</div>
+            <div class="score-marks">${marks.join("") || `<span class="score-empty">等週末整理新影片，確認後開始記</span>`}</div>
+          </li>`;
+      })
+      .join("");
+
+    document.getElementById("twkol-score-rules").innerHTML = [
+      "只記影片裡親口說過、找得到時間點的看法，每人每週最多一次。早期只看標題整理的立場不算。",
+      `從影片當天的大盤收盤價算起，${weeks} 週後看多而大盤漲，或看空而大盤跌，就算說中。`,
+      "專講美股的頻道對照那斯達克指數，其他人對照台股加權指數。",
+      "「謹慎」「中性」「長線持有」沒有說會漲或會跌，所以不計分。",
+      `滿 ${card.minimum} 次才顯示命中率。次數少時，運氣的影響很大。`,
+      "立場由 AI 看影片判斷，可能有誤，點每次紀錄可以看原片。這不是投資建議。",
+    ].map((rule) => `<li>${rule}</li>`).join("");
+  }
+
   function renderProfiles() {
     const q = state.profileQuery.trim().toLowerCase();
     const filtered = (DATA.profiles || []).filter((p) => {
@@ -525,6 +594,7 @@
 
   renderStaticSections();
   renderStanceMap();
+  renderScorecard();
   renderKpis();
   renderProfiles();
   renderPersonalLogs();

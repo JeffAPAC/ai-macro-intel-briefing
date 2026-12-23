@@ -15,7 +15,7 @@ import os
 from datetime import datetime
 from typing import Any
 
-from morning import compose, gemini, market, news, publish, store, tw_kols
+from morning import compose, gemini, market, news, publish, scorecard, store, tw_kols
 
 # The automatic build starts at 06:00, an hour after the winter close (05:00 in Taiwan). Closing prices have settled by
 # then: on 2026-12-23 the quotes at 05:56 and 06:22 were the same, only the Nasdaq time stamp still moved.
@@ -116,13 +116,16 @@ def main() -> int:
         return 0
     day = build(now, previous, api_key)
     print("[4/4] Taiwan finance YouTubers")
-    tw_payload, ok, total = tw_kols.refresh(store.load_config("tw-kols"), store.load_tw_kols(), now)
+    kols = store.load_config("tw-kols")
+    tw_payload, ok, total = tw_kols.refresh(kols, store.load_tw_kols(), now)
+    card = scorecard.update(kols, now)
     print(f"      {ok}/{total} channels, {len(tw_payload['recentVideos'])} archived videos")
     if args.dry_run:
         print("\n" + publish.digest(day))
         return 0
     publish.write_all(day, store.load_history())
     tw_kols.write(tw_payload)
+    scorecard.write(card)
     print(f"Wrote {store.DAILY_JS.relative_to(store.ROOT)}, {store.TW_KOLS_JS.relative_to(store.ROOT)} and archive/{day['date']}.md")
     return 0
 
