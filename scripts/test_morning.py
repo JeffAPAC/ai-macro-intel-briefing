@@ -311,7 +311,7 @@ class StanceTests(unittest.TestCase):
 
     def review(self, profile, *answers, entries=None):
         with patch.object(gemini, "request", side_effect=answers):
-            return stances.review(profile, self.VIDEOS if entries is None else entries, self.NOW, "key", set())
+            return stances.review(profile, self.VIDEOS if entries is None else entries, self.NOW, "2026-12-27", "key", set())
 
     def test_a_change_needs_two_viewings_that_agree(self):
         moved, unsure = self.profile(), self.profile()
@@ -335,6 +335,11 @@ class StanceTests(unittest.TestCase):
         self.assertFalse([m for m in stances.MODELS if "lite" in m])
         self.assertEqual(self.review(self.profile(), *errors), "failed")  # one more request would raise StopIteration
 
+    def test_the_weekend_is_one_review_and_afternoons_are_left_alone(self):
+        self.assertEqual(stances.review_day({"stanceReview": {"on": "2026-12-26"}}, self.NOW), "2026-12-26")
+        self.assertEqual(stances.review_day({"stanceReview": {"on": "2026-12-20"}}, self.NOW), "2026-12-27")
+        self.assertEqual(stances.run({"profiles": [self.profile()]}, self.NOW.replace(hour=15), "key"), {})
+
     def test_a_busy_channel_is_tried_again_in_the_same_run(self):
         config = {"profiles": [self.profile()]}
         busy = [OSError("busy")] * len(stances.MODELS)
@@ -352,7 +357,7 @@ class StanceTests(unittest.TestCase):
         done, failed = self.profile(), self.profile()
         done["stanceCheck"] = {"on": "2026-12-27", "status": "unclear", "seenTo": ""}
         failed["stanceCheck"] = {"on": "2026-12-27", "status": "failed", "seenTo": ""}
-        self.assertEqual(stances.pending([done, failed], self.NOW), [failed])
+        self.assertEqual(stances.pending([done, failed], "2026-12-27"), [failed])
 
 
 if __name__ == "__main__":

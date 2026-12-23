@@ -33,15 +33,25 @@ LOOKBACK_DAYS = 7
 FEATURED_KEPT = 3
 # One review is about 110,000 tokens and the free tier counts tokens per minute.
 PAUSE = 45
-RETRY_PAUSE = 30
+# Each model takes 20 requests a day and a refused one (HTTP 503) counts, so wait a while before the next.
+RETRY_PAUSE = 120
 # Results are saved at the end, so stop well before the workflow's 90 minutes. A later start takes the rest.
 MAX_SECONDS = 55 * 60
+# The quota resets at 15:00 in Taiwan (16:00 in winter). Requests after that would come out of the next morning's brief.
+LAST_REQUEST = (14, 45)
+# Starts this close together belong to one review: Saturday and Sunday each bring a day's quota.
+REVIEW_DAYS = 2
 
 
-def pending(profiles: list[dict[str, Any]], now: datetime) -> list[dict[str, Any]]:
-    """Channels not reviewed today, longest-unreviewed first, so a spent quota never hits the same one every week."""
-    today = now.date().isoformat()
-    left = [p for p in profiles if p.get("stanceCheck", {}).get("on") != today or p["stanceCheck"]["status"] == "failed"]
+def review_day(config: dict[str, Any], now: datetime) -> str:
+    """The date of the review this run belongs to: the one under way, or a new one from today."""
+    day = config.get("stanceReview", {}).get("on", "")
+    return day if day >= (now - timedelta(days=REVIEW_DAYS)).date().isoformat() else now.date().isoformat()
+
+
+def pending(profiles: list[dict[str, Any]], day: str) -> list[dict[str, Any]]:
+    """Channels this review has not finished, longest-unreviewed first, so a spent quota never hits the same one every week."""
+    left = [p for p in profiles if p.get("stanceCheck", {}).get("on") != day or p["stanceCheck"]["status"] == "failed"]
     return sorted(left, key=lambda p: p.get("stanceCheck", {}).get("seenTo", ""))
 
 
@@ -159,13 +169,13 @@ def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str, s
     return None
 
 
-def apply(profile: dict[str, Any], answer: dict[str, Any], videos: list[dict[str, Any]], now: datetime) -> None:
+def apply(profile: dict[str, Any], answer: dict[str, Any], videos: list[dict[str, Any]], day: str) -> None:
     """Write a clear answer into the profile. Topics the videos did not touch keep their text and date."""
     old_group, old_date = profile["stanceMap"]["group"], stance_date(profile)
     dates = profile.get("topicDates") or {key: old_date for key in TOPICS}
     newest = max(e["date"] for e in answer["evidence"])
     if answer["group"] != old_group and profile.get("stanceCheck"):  # the first review only sets the starting point
-        profile["stanceChange"] = {"from": old_group, "to": answer["group"], "on": now.date().isoformat()}
+        profile["stanceChange"] = {"from": old_group, "to": answer["group"], "on": day}
     profile["stance"] = "bullish" if answer["group"] == "hold" else answer["group"]
     profile["stanceLabel"] = answer["label"]
     profile["stanceMap"].update(group=answer["group"], why=answer["why"])
@@ -182,7 +192,7 @@ def stance_date(profile: dict[str, Any]) -> str:
     return profile.get("stanceDate") or max(v["date"] for v in profile["featuredVideos"])
 
 
-def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: datetime, api_key: str, spent: set[str]) -> str:
+def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: datetime, day: str, api_key: str, spent: set[str]) -> str:
     """Review one channel and return its status: updated, no-video, unclear, unsure or failed."""
     seen_to, status = profile.get("stanceCheck", {}).get("seenTo", ""), "failed"
     profile.setdefault("stanceDate", stance_date(profile))
@@ -206,28 +216,30 @@ def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: d
                 elif second.get("group") != answer["group"]:
                     status = "unsure"
             if status == "updated":
-                apply(profile, answer, videos, now)
+                apply(profile, answer, videos, day)
         if videos and status != "failed":
             seen_to = max(v["publishedAt"] for v in videos)
     if status != "failed" or profile.get("stanceCheck"):
-        profile["stanceCheck"] = {"on": now.date().isoformat(), "status": status, "seenTo": seen_to}
+        profile["stanceCheck"] = {"on": day, "status": status, "seenTo": seen_to}
     return status
 
 
 def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> dict[str, str]:
-    """Review every channel still due today, updating `config` in place."""
-    today = now.date().isoformat()
-    if config.get("stanceReview", {}).get("on") != today:
+    """Review every channel still due, updating `config` in place."""
+    day = review_day(config, now)
+    if config.get("stanceReview", {}).get("on") != day:
         for profile in config["profiles"]:
             profile.pop("stanceChange", None)
     results: dict[str, str] = {}
     spent: set[str] = set()
     started = time.monotonic()
-    queue = [p for p in pending(config["profiles"], now) if not only or p["id"] in only.split(",")]
+    queue = [p for p in pending(config["profiles"], day) if not only or p["id"] in only.split(",")]
     feeds: dict[str, list[dict[str, Any]]] = {}
     while queue:  # busy channels go to the back; the free models are often busy for minutes at a time
         for profile in queue:
-            if len(spent) == len(MODELS) or time.monotonic() - started > MAX_SECONDS:
+            elapsed = time.monotonic() - started
+            clock = now + timedelta(seconds=elapsed)
+            if len(spent) == len(MODELS) or elapsed > MAX_SECONDS or (clock.hour, clock.minute) >= LAST_REQUEST:
                 print("  [warn] out of requests or time; the other channels wait for the next start", file=sys.stderr)
                 queue = []
                 break
@@ -236,12 +248,12 @@ def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> 
                     feeds[profile["id"]] = tw_kols.fetch_channel_entries(profile, now, limit=15)
             except Exception as exc:
                 print(f"  [warn] {profile['id']} feed: {exc}", file=sys.stderr)
-            status = review(profile, feeds.get(profile["id"]), now, api_key, spent)
+            status = review(profile, feeds.get(profile["id"]), now, day, api_key, spent)
             results[profile["id"]] = status
             print(f"      {profile['id']}: {status}, {profile['stanceMap']['group']} · {profile['stanceMap']['why']}", flush=True)
             if status != "no-video":
                 time.sleep(PAUSE if status != "failed" else RETRY_PAUSE)
         queue = [p for p in queue if results[p["id"]] == "failed"]
     if any(status != "failed" for status in results.values()):
-        config["stanceReview"] = {"on": today}
+        config["stanceReview"] = {"on": day}
     return results
