@@ -1,0 +1,276 @@
+"""One shareable page per day, its preview image, and today's text inside the home page.
+
+People land here from a LINE or Threads link and from search engines, neither of which runs the home page's JavaScript.
+Pages are rebuilt from archive/ and history.json on every publish, so nothing here is stored in the repo.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote
+
+from .store import ARCHIVE_DIR, SITE_URL
+
+LONG = 160  # longer items, usually a whole Truth Social post, start folded
+CARD_DAYS = 3  # preview images are drawn for the newest days; older pages use the general one
+WEEKDAYS = "一二三四五六日"
+STATIC_CARD = "assets/social-card.png"
+
+_LINK = re.compile(r"\[((?:\\.|[^\]\\])*)\]\((https?://[^)\s]+)\)")
+_BOLD = re.compile(r"\*\*((?:\\.|[^*\\])+)\*\*")
+
+
+def plain(text: str) -> str:
+    """Undo publish.md(): Markdown escapes back to the original characters, without links or bold."""
+    text = _BOLD.sub(r"\1", _LINK.sub(r"\1", text))
+    return re.sub(r"\\(.)", r"\1", text).replace("&lt;", "<")
+
+
+def inline(text: str) -> str:
+    """Our own Markdown to HTML. Everything that came from a feed is escaped."""
+    out, at = [], 0
+    for match in _LINK.finditer(text):
+        out.append(_bold(text[at:match.start()]))
+        out.append(f'<a href="{html.escape(match[2])}" target="_blank" rel="noopener noreferrer">{html.escape(plain(match[1]))}</a>')
+        at = match.end()
+    return "".join(out) + _bold(text[at:])
+
+
+def _bold(text: str) -> str:
+    out, at = [], 0
+    for match in _BOLD.finditer(text):
+        out += [html.escape(plain(text[at:match.start()])), f"<strong>{html.escape(plain(match[1]))}</strong>"]
+        at = match.end()
+    return "".join(out) + html.escape(plain(text[at:]))
+
+
+def _item(text: str) -> str:
+    visible = plain(text)
+    if len(visible) <= LONG:
+        return f"<li>{inline(text)}</li>"
+    return f"<li><details><summary>{html.escape(visible[:90])}…</summary>{inline(text)}</details></li>"
+
+
+def body(markdown: str) -> str:
+    """The sections of an archived day as HTML. Understands only what publish.digest() writes."""
+    out: list[str] = []
+    items: list[str] = []
+    rows: list[list[str]] = []
+
+    def flush() -> None:
+        if items:
+            out.append("<ul>" + "".join(map(_item, items)) + "</ul>")
+            items.clear()
+        if rows:
+            head, *rest = rows
+            out.append('<div class="scroll"><table><thead><tr>' + "".join(f'<th scope="col">{inline(c)}</th>' for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>" for row in rest) + "</tbody></table></div>")
+            rows.clear()
+
+    for line in markdown.splitlines():
+        if line.startswith("- "):
+            if rows:
+                flush()
+            items.append(line[2:])
+        elif line.startswith("| "):
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+            if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                rows.append(cells)
+        elif heading := re.match(r"(##|###) (.+)", line):
+            flush()
+            level = len(heading[1])
+            out.append(f"<h{level}>{inline(heading[2])}</h{level}>")
+        elif line.strip() and items and not line.startswith("過去 24 小時"):
+            items[-1] += " " + line.strip()  # a quoted post with several paragraphs
+        elif line.strip():
+            flush()
+            out.append(f"<p>{inline(line)}</p>")
+    flush()
+    return "\n".join(out)
+
+
+def parse(path: Path) -> dict[str, str]:
+    """Split an archived day into its headline, summary and the rest."""
+    text = path.read_text(encoding="utf-8")
+    headline = re.search(r"^\*\*(.+)\*\*$", text, re.MULTILINE)
+    summary = re.search(r"^## 昨晚總結\n(.+?)(?=^## )", text, re.MULTILINE | re.DOTALL)
+    rest = text[summary.end():] if summary else text[headline.end():] if headline else text
+    return {"date": path.stem, "headline": plain(headline[1]) if headline else path.stem,
+            "summary": plain(summary[1]).strip() if summary else "", "rest": rest}
+
+
+def day_label(date: str) -> str:
+    from datetime import date as Date
+    day = Date.fromisoformat(date)
+    return f"{day.year} 年 {day.month} 月 {day.day} 日 星期{WEEKDAYS[day.weekday()]}"
+
+
+def tiles(moves: list[dict[str, Any]]) -> str:
+    return "".join(f'<li class="{t["dir"]} l{t["level"]}"><span>{html.escape(t["name"])}</span><b>{html.escape(t["change"])}</b>'
+                   f'<small>{html.escape(t["price"])}</small></li>' for t in moves)
+
+
+def share_links(url: str, headline: str) -> str:
+    text = quote(f"{headline}｜醒來就知道", safe="")
+    target = quote(url, safe="")
+    return (f'<p class="share"><a href="https://social-plugins.line.me/lineit/share?url={target}" target="_blank" rel="noopener">LINE 分享</a>'
+            f'<a href="https://www.threads.com/intent/post?text={text}&amp;url={target}" target="_blank" rel="noopener">Threads 分享</a>'
+            f'<button type="button" data-copy="{html.escape(url)}">複製連結</button></p>')
+
+
+PAGE = """<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{headline}｜{date} 醒來就知道</title>
+  <meta name="description" content="{description}" />
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="醒來就知道 WakeBriefing" />
+  <meta property="og:title" content="{headline}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{image}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+  <script>
+    (() => {{
+      let updown = "tw";
+      try {{ updown = localStorage.getItem("intel_updown") || updown; }} catch {{ /* private mode */ }}
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.updown = updown;
+    }})();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/brief.css" />
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
+    <nav aria-label="網站">
+      <a href="../house/">台灣房價</a>
+      <a href="../weekly.html">每週深度</a>
+      <a href="../tw-kols.html">台灣財經 YT</a>
+    </nav>
+  </header>
+  <main class="wrap day">
+    <p class="stamp">{label}</p>
+    <h1>{headline}</h1>
+    <h2 class="sum-label">昨晚總結</h2>
+    <p class="summary">{summary}</p>
+    {share}
+    {tiles}
+    {body}
+    <nav class="days" aria-label="前後日期">{days}</nav>
+  </main>
+  <footer class="wrap"><p>新聞與行情由程式自動彙整，標題版權屬原媒體，總結可能由 AI 整理而有誤，請點回原文確認。非投資建議。</p></footer>
+  <script src="../src/share.js"></script>
+</body>
+</html>
+"""
+
+
+def write_days(out: Path, history: list[dict[str, Any]], cards: set[str], archive: Path = ARCHIVE_DIR) -> list[str]:
+    """Write daily/<date>.html for every archived day. Returns the dates, newest last."""
+    (out / "daily").mkdir(parents=True, exist_ok=True)
+    known = {h["date"]: h for h in history}
+    days = [parse(p) for p in sorted(archive.glob("????-??-??.md"))]
+    for index, day in enumerate(days):
+        date, url = day["date"], f"{SITE_URL}daily/{day['date']}.html"
+        around = []
+        if index:
+            around.append(f'<a href="{days[index - 1]["date"]}.html">前一天</a>')
+        around.append(f'<a href="{days[index + 1]["date"]}.html">後一天</a>' if index + 1 < len(days) else '<a href="../">今天的完整晨報</a>')
+        moves = known.get(date, {}).get("tiles") or []
+        (out / "daily" / f"{date}.html").write_text(PAGE.format(
+            headline=html.escape(day["headline"]), date=date, label=day_label(date), url=url,
+            description=html.escape(short(day["summary"])), summary=html.escape(day["summary"]),
+            image=card_url(date, cards, known), share=share_links(url, day["headline"]),
+            tiles=f'<ul class="tiles">{tiles(moves)}</ul>' if moves else "", body=body(day["rest"]), days="".join(around)), encoding="utf-8")
+    return [d["date"] for d in days]
+
+
+def short(text: str, limit: int = 110) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def card_url(date: str, cards: set[str], known: dict[str, dict[str, Any]]) -> str:
+    if date not in cards:
+        return SITE_URL + STATIC_CARD
+    # Chat apps cache an image by its address, and a day's brief can be rewritten after the US close.
+    version = re.sub(r"\D", "", known[date].get("generatedAt", "")[:16])
+    return f"{SITE_URL}cards/{date}.png?v={version}"
+
+
+CARD = """<!doctype html><html lang="zh-Hant" data-updown="tw"><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+body {{ width: 1200px; height: 630px; overflow: hidden; padding: 52px 60px; color: #fff; display: flex; flex-direction: column;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", sans-serif; background: linear-gradient(115deg, #0c1430, #1c2a5c 60%, #6b4a7c 88%, #c96a4a); }}
+header {{ display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; }}
+header span:last-child {{ font-weight: 400; color: #dbe1f6; }}
+h1 {{ font: 900 {size}px/1.35 "Noto Serif TC", "Noto Serif CJK TC", "Noto Sans CJK TC", serif; margin: auto 0; }}
+ul {{ list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }}
+li {{ border-radius: 10px; padding: 16px 16px 14px; background: #34416f; }}
+li.up {{ background: #c22f2b; }} li.down {{ background: #0c7551; }}
+li span {{ display: block; font-size: 22px; white-space: nowrap; }} li b {{ font-size: 32px; }} li small {{ display: none; }}
+</style><header><span>醒來就知道</span><span>{label}</span></header><h1>{headline}</h1><ul>{tiles}</ul></html>"""
+
+
+def chrome() -> str | None:
+    """A Chrome to draw with, when this machine has one and can write Chinese."""
+    browser = next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser"))), None)
+    if not browser or not shutil.which("fc-list"):
+        return None
+    fonts = subprocess.run(["fc-list", ":lang=zh-tw"], capture_output=True, text=True, check=False).stdout
+    return browser if fonts.strip() else None
+
+
+def draw_cards(out: Path, history: list[dict[str, Any]]) -> set[str]:
+    """Draw the preview image of the newest days. A failure only means the general image is used."""
+    browser = chrome()
+    if not browser:
+        print("No Chrome or no Chinese font here; pages use the general preview image.")
+        return set()
+    (out / "cards").mkdir(parents=True, exist_ok=True)
+    drawn = set()
+    with tempfile.TemporaryDirectory() as temp:
+        for entry in [h for h in history if h.get("headline")][-CARD_DAYS:]:
+            headline = entry["headline"]
+            size = 74 if len(headline) <= 28 else 60 if len(headline) <= 48 else 48
+            source, target = Path(temp) / "card.html", out / "cards" / f"{entry['date']}.png"
+            source.write_text(CARD.format(size=size, headline=html.escape(headline), label=day_label(entry["date"]),
+                                          tiles=tiles((entry.get("tiles") or [])[:6])), encoding="utf-8")
+            try:
+                subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={temp}/profile",
+                                "--window-size=1200,630", f"--screenshot={target}", source.as_uri()], capture_output=True, timeout=60, check=True)
+            except (subprocess.SubprocessError, OSError) as error:
+                print(f"Preview image for {entry['date']} failed: {error}")
+            if target.is_file() and target.stat().st_size:
+                drawn.add(entry["date"])
+    return drawn
+
+
+def fill_home(page: str, day: dict[str, Any], image: str) -> str:
+    """Put today's words into the home page itself, for search engines and link previews. brief.js then takes over."""
+    headline, summary = html.escape(day["headline"]), html.escape(day["summary"])
+    for pattern, value in (
+        (r'(<meta name="description" content=")[^"]*', html.escape(short(day["summary"]))),
+        (r'(<meta property="og:title" content=")[^"]*', f"{headline}｜醒來就知道"),
+        (r'(<meta property="og:description" content=")[^"]*', html.escape(short(day["summary"]))),
+        (r'(<meta property="og:image" content=")[^"]*', image),
+        (r'(<h1 id="headline">)[^<]*', headline),
+        (r'(<p class="summary" id="summary">)[^<]*', summary),
+    ):
+        page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
+        if not count:
+            raise ValueError(f"index.html no longer has {pattern}")
+    return page

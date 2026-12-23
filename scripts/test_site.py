@@ -38,6 +38,16 @@ class SiteTests(unittest.TestCase):
         kept = [str(p.relative_to(self.out)) for p in self.out.rglob("*") if p.suffix in build_site.TEXT and "https://wakebriefing.com" in p.read_text(encoding="utf-8")]
         self.assertEqual(kept, [])
 
+    def test_every_archived_day_has_a_page_and_the_home_page_carries_today(self):
+        days = {p.stem for p in (ROOT / "archive").glob("*.md")}
+        self.assertEqual(days, {p.stem for p in (self.out / "daily").glob("*.html")})
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        for day in days:
+            self.assertIn(f"https://example.com/daily/{day}.html", sitemap)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("讀取今天的晨報", home)
+        self.assertNotIn('id="summary"></p>', home)
+
     def test_raw_housing_data_is_not_published(self):
         self.assertFalse((self.out / "house" / "raw").exists() or list(self.out.rglob("*.csv.gz")))
 

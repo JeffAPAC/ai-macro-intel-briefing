@@ -132,6 +132,93 @@
     "text": "OpenAI在代理人籌辦虛擬婚禮後，關閉了實驗性AI模型。"
    }
   ],
-  "generatedAt": "2026-12-23T06:22:32+08:00"
+  "generatedAt": "2026-12-23T06:22:32+08:00",
+  "tiles": [
+   {
+    "name": "標普 500",
+    "price": "7,318.07",
+    "change": "-0.42%",
+    "dir": "down",
+    "level": 1
+   },
+   {
+    "name": "那斯達克",
+    "price": "24,745.98",
+    "change": "-1.08%",
+    "dir": "down",
+    "level": 2
+   },
+   {
+    "name": "費城半導體",
+    "price": "9,662.64",
+    "change": "-4.57%",
+    "dir": "down",
+    "level": 3
+   },
+   {
+    "name": "輝達",
+    "price": "$134.93",
+    "change": "-4.60%",
+    "dir": "down",
+    "level": 3
+   },
+   {
+    "name": "台積電 ADR",
+    "price": "$347.09",
+    "change": "-3.06%",
+    "dir": "down",
+    "level": 3
+   },
+   {
+    "name": "台股加權",
+    "price": "38,667.49",
+    "change": "-2.16%",
+    "dir": "down",
+    "level": 2
+   },
+   {
+    "name": "美債 10 年",
+    "price": "5.01%",
+    "change": "+0 bps",
+    "dir": "flat",
+    "level": 0,
+    "note": "高於警戒線"
+   },
+   {
+    "name": "美元指數",
+    "price": "106.13",
+    "change": "-0.03%",
+    "dir": "down",
+    "level": 1
+   },
+   {
+    "name": "美元兌新台幣",
+    "price": "33.090",
+    "change": "-0.04%",
+    "dir": "down",
+    "level": 1
+   },
+   {
+    "name": "黃金期貨",
+    "price": "$3,615.80",
+    "change": "-0.55%",
+    "dir": "down",
+    "level": 1
+   },
+   {
+    "name": "西德州原油",
+    "price": "$84.52",
+    "change": "+3.15%",
+    "dir": "up",
+    "level": 3
+   },
+   {
+    "name": "比特幣",
+    "price": "$48,867",
+    "change": "+8.63%",
+    "dir": "up",
+    "level": 3
+   }
+  ]
  }
 ]

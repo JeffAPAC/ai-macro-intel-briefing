@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, gemini, market, news, publish, stances, store
+from morning import compose, gemini, market, news, pages, publish, stances, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -210,6 +210,50 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(root.findtext(".//item/title"), "2026-12-22｜a & b")
 
 
+class TileTests(unittest.TestCase):
+    def tiles(self, *quotes):
+        return compose.tiles({"quotes": list(quotes)}, 4.75)
+
+    def test_colour_follows_what_is_printed(self):
+        bond = {**quote("^TNX", 5.01, 0.001), "change1dDisplay": "+0 bps"}
+        flat, up, down = self.tiles(quote("^GSPC", day=0.5), quote("^SOX", day=-4.57), bond)[::-1]
+        self.assertEqual((flat["dir"], flat["level"], flat["note"]), ("flat", 0, "高於警戒線"))
+        self.assertEqual((up["dir"], up["level"]), ("down", 3))
+        self.assertEqual((down["dir"], down["level"]), ("up", 1))
+
+    def test_a_cached_quote_gets_no_tile(self):
+        self.assertEqual(self.tiles(quote("^GSPC", status="cached")), [])
+
+
+class PageTests(unittest.TestCase):
+    def test_feed_text_cannot_become_markup(self):
+        nasty = 'a|b [c](d) *e* <img src=x onerror=alert(1)> "q"'
+        text = f"## 新聞\n\n- [{publish.md(nasty)}](https://example.com/?a=1&b=2)（{publish.md('<b>台')}）"
+        out = pages.body(text)
+        self.assertNotIn("<img", out)
+        self.assertNotIn("<b>", out)
+        self.assertIn('href="https://example.com/?a=1&amp;b=2"', out)
+        self.assertIn("a|b [c](d) *e* &lt;img", out)
+
+    def test_table_and_long_post(self):
+        out = pages.body("| 項目 | 價格 |\n| :-- | --: |\n| A \\| B | 1 |\n\n- " + "長" * 300 + "\n\n第二段")
+        self.assertIn("<td>A | B</td><td>1</td>", out)
+        self.assertEqual(out.count("<details>"), 1)
+        self.assertIn("第二段", out)
+        self.assertNotIn(":--", out)
+
+    def test_readme_keeps_everything_outside_the_markers(self):
+        day = {"date": "2026-12-22", "headline": "頭條", "summary": "總結", "tiles": sample_tiles()}
+        out = publish.readme_today("前<!-- today -->\n舊\n<!-- /today -->後", day)
+        self.assertTrue(out.startswith("前<!-- today -->\n**2026-12-22｜頭條**") and out.endswith("<!-- /today -->後"))
+        self.assertNotIn("舊", out)
+        self.assertEqual(publish.readme_today("沒有標記", day), "沒有標記")
+
+
+def sample_tiles():
+    return compose.tiles({"quotes": [quote("^GSPC", day=1.2)]}, 4.75)
+
+
 class ConfigTests(unittest.TestCase):
     def test_people_are_complete_and_unique(self):
         config = store.load_config("people")
@@ -223,7 +267,8 @@ class ConfigTests(unittest.TestCase):
     def test_docs_quote_the_real_number_of_people(self):
         count = len(store.load_config("people")["people"])
         for name in ("README.md", "index.html"):
-            self.assertEqual(set(re.findall(r"(\d+) 位", (ROOT / name).read_text(encoding="utf-8"))), {str(count)}, name)
+            text = re.sub(r"<!-- today -->.*<!-- /today -->", "", (ROOT / name).read_text(encoding="utf-8"), flags=re.DOTALL)
+            self.assertEqual(set(re.findall(r"(\d+) 位", text)), {str(count)}, name)
 
 
 class TwKolsTests(unittest.TestCase):

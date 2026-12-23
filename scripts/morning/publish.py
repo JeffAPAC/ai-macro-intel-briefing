@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 from email.utils import format_datetime
 from typing import Any
@@ -10,7 +11,7 @@ from xml.sax.saxutils import escape
 
 from .market import confirmed
 from .news import shown
-from .store import (ARCHIVE_DIR, DAILY_JS, DIGEST_MD, FEED_XML, HISTORY_JSON, REPO_URL, SITE_URL, parse_time, write_js)
+from .store import (ARCHIVE_DIR, DAILY_JS, DIGEST_MD, FEED_XML, HISTORY_JSON, README_MD, SITE_URL, parse_time, write_js)
 
 HISTORY_FIELDS = {"sp500": "^GSPC", "nasdaq": "^IXIC", "tsmc": "2330.TW", "taiex": "^TWII",
                   "nvda": "NVDA", "btc": "BTC-USD", "us10y": "^TNX", "dxy": "DX-Y.NYB"}
@@ -25,7 +26,7 @@ def md(text: str) -> str:
 def digest(day: dict[str, Any], links: bool = True) -> str:
     """The brief as Markdown. Without links it stays small enough for an AI assistant to read in one go."""
     def title(item: dict[str, Any]) -> str:
-        text = md(shown(item))
+        text = md(" ".join(shown(item).split()))  # a post can have paragraphs, a list item cannot
         return f"[{text}]({item['url']})" if links else text
 
     lines = [f"# {day['date']} 醒來就知道", "", f"**{md(day['headline'])}**", "",
@@ -67,7 +68,8 @@ def update_history(history: list[dict[str, Any]], day: dict[str, Any]) -> list[d
         saved = parse_time(stamps.get(field))
         if quote and at and (saved is None or at > saved):
             entry[field], stamps[field] = quote["price"], quote["quoteAsOf"]
-    entry.update({"quoteAsOf": stamps, "headline": day["headline"], "summary": day["summary"], "brief": day["brief"], "generatedAt": day["generatedAt"]})
+    entry.update({"quoteAsOf": stamps, "headline": day["headline"], "summary": day["summary"], "brief": day["brief"],
+                  "tiles": day.get("tiles", []), "generatedAt": day["generatedAt"]})
     rows = [h for h in history if h["date"] != day["date"]] + [entry]
     return sorted(rows, key=lambda h: h["date"])[-90:]
 
@@ -76,7 +78,7 @@ def rss(history: list[dict[str, Any]]) -> str:
     items = []
     for entry in [h for h in reversed(history) if h.get("headline")][:14]:
         body = f"<p>{escape(entry.get('summary', '')).replace(chr(10), '<br>')}</p>" + "".join(f"<p><b>{escape(b['label'])}</b>：{escape(b['text'])}</p>" for b in entry["brief"])
-        link = f"{REPO_URL}/blob/main/archive/{entry['date']}.md"
+        link = f"{SITE_URL}daily/{entry['date']}.html"
         items.append(f"<item><title>{escape(entry['date'] + '｜' + entry['headline'])}</title><link>{link}</link>"
                      f"<guid isPermaLink=\"false\">morning-{entry['date']}</guid>"
                      f"<pubDate>{format_datetime(datetime.fromisoformat(entry['generatedAt']))}</pubDate>"
@@ -84,6 +86,16 @@ def rss(history: list[dict[str, Any]]) -> str:
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>醒來就知道</title>'
             f"<link>{SITE_URL}</link><description>一覺醒來，昨晚的 AI、名人發言與全球市場一次看完。</description>"
             "<language>zh-TW</language>\n" + "\n".join(items) + "\n</channel></rss>\n")
+
+
+def readme_today(readme: str, day: dict[str, Any]) -> str:
+    """Today's brief on the front page of the repo, between two markers. A fork that removed them is left alone."""
+    lines = [f"**{day['date']}｜{md(day['headline'])}**", "", md(day["summary"]).replace("\n", "\n\n")]
+    if moves := day.get("tiles", [])[:6]:
+        lines += ["", "| " + " | ".join(t["name"] for t in moves) + " |", "|" + " :-: |" * len(moves),
+                  "| " + " | ".join({"up": "🔴 ", "down": "🟢 "}.get(t["dir"], "") + t["change"] for t in moves) + " |", "", "<sub>台股習慣：紅漲綠跌</sub>"]
+    lines += ["", f"[看今天的完整內容]({SITE_URL}daily/{day['date']}.html)"]
+    return re.sub(r"(<!-- today -->\n).*?(<!-- /today -->)", lambda m: m[1] + "\n".join(lines) + "\n" + m[2], readme, count=1, flags=re.DOTALL)
 
 
 def write_all(day: dict[str, Any], history: list[dict[str, Any]]) -> None:
@@ -94,3 +106,4 @@ def write_all(day: dict[str, Any], history: list[dict[str, Any]]) -> None:
     (ARCHIVE_DIR / f"{day['date']}.md").write_text(digest(day), encoding="utf-8")
     HISTORY_JSON.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     FEED_XML.write_text(rss(history), encoding="utf-8")
+    README_MD.write_text(readme_today(README_MD.read_text(encoding="utf-8"), day), encoding="utf-8")
