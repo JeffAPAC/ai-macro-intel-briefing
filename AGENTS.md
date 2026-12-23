@@ -21,9 +21,9 @@
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `about.html` | 關於我們, static; uses `src/brief.css` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
-| `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
+| `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/` and the `daily/index.html` list of all days, preview images in `cards/`, today's text inside the home page |
 | `scripts/update-stocks.py`, `scripts/morning/stocks.py`, `src/mine.js` | 我的自選股: prices, company announcements and headlines for every listed stock go into `src/data/stocks.json`; the browser picks the reader's. The list stays in `localStorage`. Names that are everyday words, aliases and blocked headlines are in `config/stocks.json` |
-| `scripts/build-site.py` | Assembles `_site/` from both parts and sets the public address in every page |
+| `scripts/build-site.py` | Assembles `_site/` from both parts, writes one `sitemap.xml` with every page (housing included) and sets the public address in every page |
 | `house/site/data/broker_outlook.json`, `house/site/outlook.js` | 房仲怎麼看 (`/house/#outlook`): hand-curated brokerage views, each with a date and source link. After editing the JSON run `python3 house/scripts/broker_outlook.py` to rewrite `house/BROKER_OUTLOOK.md`; a test checks they match |
 | `house/scripts/home_brief.py` | Writes `house/site/data/home.json`, the housing highlights on the daily page |
 | `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |

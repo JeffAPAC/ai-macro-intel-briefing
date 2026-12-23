@@ -7,6 +7,7 @@ Pages are rebuilt from archive/ and history.json on every publish, so nothing he
 from __future__ import annotations
 
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -129,16 +130,20 @@ PAGE = """<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{headline}｜{date} 醒來就知道</title>
+  <title>{headline}｜{short_date} 財經早報｜醒來就知道</title>
   <meta name="description" content="{description}" />
   <link rel="canonical" href="{url}" />
+  <meta name="robots" content="max-image-preview:large" />
   <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="醒來就知道 WakeBriefing" />
   <meta property="og:title" content="{headline}" />
   <meta property="og:description" content="{description}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="article:published_time" content="{published}" />
+  <script type="application/ld+json">{ld}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
   <script>
@@ -157,6 +162,7 @@ PAGE = """<!doctype html>
     <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
       <a href="../house/">台灣房價</a>
+      <a href="index.html">往期晨報</a>
       <a href="../weekly.html">每週深度</a>
       <a href="../tw-kols.html">台灣財經 YT</a>
       <a href="../about.html">關於我們</a>
@@ -191,12 +197,88 @@ def write_days(out: Path, history: list[dict[str, Any]], cards: set[str], archiv
             around.append(f'<a href="{days[index - 1]["date"]}.html">前一天</a>')
         around.append(f'<a href="{days[index + 1]["date"]}.html">後一天</a>' if index + 1 < len(days) else '<a href="../">今天的完整晨報</a>')
         moves = known.get(date, {}).get("tiles") or []
+        published = f"{date}T06:00:00+08:00"  # the brief is built at 06:00 Taiwan
+        image = card_url(date, cards, known)
         (out / "daily" / f"{date}.html").write_text(PAGE.format(
-            headline=html.escape(day["headline"]), date=date, label=day_label(date), url=url,
-            description=html.escape(short(day["summary"])), summary=html.escape(day["summary"]),
-            image=card_url(date, cards, known), share=share_links(url, day["headline"]),
+            headline=html.escape(day["headline"]), short_date=f"{int(date[5:7])}/{int(date[8:])}", label=day_label(date), url=url,
+            description=html.escape(short(day["summary"])), summary=html.escape(day["summary"]), published=published,
+            ld=article_ld(day, url, image, published, known.get(date, {}).get("generatedAt") or published),
+            image=image, share=share_links(url, day["headline"]),
             tiles=f'<ul class="tiles">{tiles(moves)}</ul>' if moves else "", body=body(day["rest"]), days="".join(around)), encoding="utf-8")
+    (out / "daily" / "index.html").write_text(index_page(days), encoding="utf-8")
     return [d["date"] for d in days]
+
+
+def ld_json(data: dict[str, Any]) -> str:
+    """JSON-LD for a <script> element; feed text can hold "</script>", so < is escaped."""
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def article_ld(day: dict[str, str], url: str, image: str, published: str, modified: str) -> str:
+    """Tells search engines that a day's page is a dated news article, so results can show its date and picture."""
+    org = {"@type": "Organization", "name": "醒來就知道 WakeBriefing", "url": SITE_URL}
+    return ld_json({"@context": "https://schema.org", "@type": "NewsArticle", "headline": day["headline"][:110],
+                    "description": short(day["summary"]), "image": [image], "datePublished": published, "dateModified": modified,
+                    "inLanguage": "zh-Hant-TW", "mainEntityOfPage": url, "author": org, "publisher": org,
+                    "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}})
+
+
+INDEX = """<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>往期財經早報｜每日美股、台股、AI 新聞整理｜醒來就知道</title>
+  <meta name="description" content="醒來就知道每天早上的財經早報都在這裡：每一天的重點新聞、美股盤後與台股行情、關鍵人物發言，依日期查。" />
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="醒來就知道 WakeBriefing" />
+  <meta property="og:title" content="往期財經早報｜醒來就知道" />
+  <meta property="og:description" content="每一天的重點新聞、美股盤後與台股行情，依日期查。" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{image}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{ld}</script>
+  <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+  <script>
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/brief.css" />
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
+    <nav aria-label="網站">
+      <a href="../house/">台灣房價</a>
+      <a href="index.html" aria-current="page">往期晨報</a>
+      <a href="../weekly.html">每週深度</a>
+      <a href="../tw-kols.html">台灣財經 YT</a>
+      <a href="../about.html">關於我們</a>
+    </nav>
+  </header>
+  <main class="wrap day">
+    <h1>往期財經早報</h1>
+    <p class="summary">每天早上 6 點的晨報都留在這裡，最新的在最上面。</p>
+    {items}
+  </main>
+  <footer class="wrap"><p>新聞與行情由程式自動彙整，標題版權屬原媒體，總結可能由 AI 整理而有誤，請點回原文確認。非投資建議。</p></footer>
+</body>
+</html>
+"""
+
+
+def index_page(days: list[dict[str, str]]) -> str:
+    """daily/index.html: every archived day, newest first, so readers and search engines can reach each one."""
+    items = "".join(f'<li><a href="{d["date"]}.html"><strong>{html.escape(day_label(d["date"]))}</strong>　{html.escape(d["headline"])}</a>'
+                    f'<p>{html.escape(short(d["summary"], 80))}</p></li>' for d in reversed(days))
+    url = f"{SITE_URL}daily/index.html"
+    ld = ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "往期財經早報", "url": url, "inLanguage": "zh-Hant-TW",
+                  "hasPart": [{"@type": "NewsArticle", "headline": d["headline"][:110], "url": f"{SITE_URL}daily/{d['date']}.html",
+                               "datePublished": f"{d['date']}T06:00:00+08:00"} for d in reversed(days[-30:])]})
+    return INDEX.format(url=url, image=SITE_URL + STATIC_CARD, ld=ld, items=f'<ul class="archive-list">{items}</ul>')
 
 
 def short(text: str, limit: int = 110) -> str:
@@ -261,10 +343,12 @@ def draw_cards(out: Path, history: list[dict[str, Any]]) -> set[str]:
 
 
 def fill_home(page: str, day: dict[str, Any], image: str) -> str:
-    """Put today's words into the home page itself, for search engines and link previews. brief.js then takes over."""
+    """Put today's words into the home page itself, for search engines and link previews. brief.js then takes over.
+
+    The search description stays the one written in index.html: it says what the site is, which earns more clicks
+    from a results page than one day's news, and each day's news has its own page with its own description."""
     headline, summary = html.escape(day["headline"]), html.escape(day["summary"])
     for pattern, value in (
-        (r'(<meta name="description" content=")[^"]*', html.escape(short(day["summary"]))),
         (r'(<meta property="og:title" content=")[^"]*', f"{headline}｜醒來就知道"),
         (r'(<meta property="og:description" content=")[^"]*', html.escape(short(day["summary"]))),
         (r'(<meta property="og:image" content=")[^"]*', image),
