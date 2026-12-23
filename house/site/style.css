@@ -602,3 +602,15 @@ table.plain th { cursor: default; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 .hb.split .hb-t { background: linear-gradient(var(--ink-3), var(--ink-3)) 50% / 1px 100% no-repeat; }
 .search-card .note { margin-bottom: 0; }
+
+/* ---------- broker outlook view (#view-outlook) ---------- */
+.ol-list { margin: 6px 0 0; padding-left: 1.2em; }
+.ol-list li { margin: 6px 0; line-height: 1.65; }
+.ol-src { display: block; font-size: .76rem; color: var(--ink-3); margin-top: 2px; }
+.ol-table td, .ol-table th { vertical-align: top; text-align: left; line-height: 1.55; min-width: 120px; }
+.ol-table td:first-child { min-width: 140px; }
+.ol-card h3 { margin: 0; }
+.ol-people { margin-top: 4px; }
+.ol-views { list-style: none; padding: 0; margin: 10px 0 0; }
+.ol-views li { padding: 10px 0; border-top: 1px solid var(--line); }
+.ol-views li p { margin: 6px 0 2px; line-height: 1.7; }

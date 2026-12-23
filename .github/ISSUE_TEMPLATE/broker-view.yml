@@ -1,0 +1,35 @@
+name: 補充房仲或專家的房市看法
+description: 看到新的 2026、2027 房市預測？貼上原文，我們加進「房仲怎麼看」。
+title: "房仲觀點："
+labels: [housing]
+body:
+  - type: input
+    id: who
+    attributes:
+      label: 誰說的
+      placeholder: 例如：某某房屋，某某某（研究中心主任）
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 原文連結
+      description: 新聞、報告或官方新聞稿的網址。沒有連結的說法不會收錄。
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 講的是哪一塊
+      multiple: true
+      options: [房價, 交易量, 預售屋, 中古屋, 區域, 利率與政策, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 重點
+      description: 一兩句話就好，數字請照原文。
+    validations:
+      required: true

@@ -8,10 +8,12 @@
 [![GitHub stars](https://img.shields.io/github/stars/JeffAPAC/ai-macro-intel-briefing?style=flat&color=b94a14)](https://github.com/JeffAPAC/ai-macro-intel-briefing/stargazers)
 [![MIT 授權](https://img.shields.io/badge/license-MIT-0c7551)](LICENSE)
 ![免伺服器、免套件](https://img.shields.io/badge/免伺服器-免安裝套件-1c2a5c)
+[![網站](https://img.shields.io/badge/網站-wakebriefing.com-0c7551)](https://wakebriefing.com/)
+[![歡迎 PR](https://img.shields.io/badge/PR-歡迎-b94a14)](CONTRIBUTING.md)
 
 ### [打開今天的晨報](https://wakebriefing.com/)
 
-[台灣房價真相](https://wakebriefing.com/house/) · [財經 YouTuber 多空圖](https://wakebriefing.com/tw-kols.html) · [RSS 訂閱](https://wakebriefing.com/feed.xml) · [自己做一份](#自己做一份) · [English](README.en.md)
+[台灣房價真相](https://wakebriefing.com/house/) · [房仲怎麼看 2027](house/BROKER_OUTLOOK.md) · [財經 YouTuber 多空圖](https://wakebriefing.com/tw-kols.html) · [RSS 訂閱](https://wakebriefing.com/feed.xml) · [自己做一份](#自己做一份) · [English](README.en.md)
 
 [![晨報首頁：左邊是標題和昨晚總結，右邊是行情色塊，下面是昨晚的時間軸](docs/screenshot.jpg)](https://wakebriefing.com/)
 
@@ -35,6 +37,20 @@
 
 川普半夜發了文、黃仁勳受訪、聯準會放話、美股收盤。這些事都發生在台灣人睡覺的時候，這個專案每天早上把它們整理成一頁。
 
+## 為什麼做這個
+
+美股在台灣的半夜開盤，影響隔天台股的消息幾乎都在睡覺時發生。早上打開手機，要在 X、新聞 App、財經 YouTuber 和群組之間來回翻，還分不清哪句是本人說的、哪句是記者轉述。
+
+這個專案把那段時間濃縮成一頁：先給一段總結，再列出誰說了什麼、行情怎麼動、房市有什麼新消息，每一則都能點回原文。全部放在 GitHub 上公開，你可以 Fork 一份，換成自己關心的人和市場。
+
+| | 自己滑 App 和社群 | 付費財經電子報 | 醒來就知道 |
+| :-- | :-- | :-- | :-- |
+| 要讀多少 | 看你滑多久 | 一整封信 | 先看一段總結，想深入再點 |
+| 分得出本人說的還是轉述 | 很難 | 看編輯 | 每則標明，附原文 |
+| 台股、房市一起看 | 要另外找 | 通常沒有 | 同一頁 |
+| 費用 | 免費 | 每月付費 | 免費、開源 |
+| 可以改成自己的版本 | 不行 | 不行 | Fork 就能改 |
+
 ## 每天早上你會看到
 
 - **昨晚總結**：最上面一段話，睡醒看這段就夠。
@@ -44,11 +60,21 @@
 - **你睡著的時候**：一條從晚上 6 點到早上 8 點的時間軸，看得出每件事幾點發生、美股當時開盤了沒。
 - **誰說話了**：28 位會影響市場的人物。分得出「本人貼文」、「發言」和「相關報導」，每一則都能點回原文。
 - **行情**：20 項跨市場報價與近一個月走勢。預設紅漲綠跌，也可以改成美股的綠漲紅跌。
-- **房市重點**：同建案房價漲幅、房貸利率、房市溫度、最新政策與房市新聞。
+- **房市重點**：同建案房價漲幅、房貸利率、房市溫度、最新政策與房市新聞，還有各大房仲對 2027 年的看法比較。
 - **新聞**：同一件事的報導會合併，越多家媒體報導排得越前面。
 - **每週深度**：另有[一期一期的長篇分析](https://wakebriefing.com/weekly.html)，附可逐筆查證的來源。
 
 想查房價，打開[台灣房價真相](https://wakebriefing.com/house/)：用實價登錄查各區行情、比較建案、算預算買得到哪裡。說明在 [`house/README.md`](house/README.md)。
+
+### 房仲怎麼看 2026、2027
+
+永慶、信義、住商、台灣房屋、21世紀、中信房屋與房仲公會對 2027 年的看法，整理成一張表：
+
+- **大家都同意**：2027 年房價以盤整為主，區域分化更明顯，成交量要看銀行貸不貸得到。
+- **看法不同**：交易量從永慶估的年減 4%，到台北市仲介公會估的成長 10%；預售屋信義代銷看「價盤量增」，永慶提醒完工潮與解約物件的供給壓力。
+- **2026 年對答案**：去年底的預測，哪些說中、哪些差很多。
+
+每句話都附日期和原文連結。[看網站互動版](https://wakebriefing.com/house/#outlook)，或直接讀 [`house/BROKER_OUTLOOK.md`](house/BROKER_OUTLOOK.md)。
 
 過去每一天都有自己的網頁，原始文字留在 [`archive/`](archive)。
 
@@ -131,6 +157,16 @@ python3 -m unittest discover -s scripts             # 跑測試
 
 內容自動彙整自公開來源，新聞標題版權屬原媒體。**這不是投資建議。**
 
+## 一起讓它更好
+
+最容易上手的幾件事，不用會寫程式：
+
+- **補房仲或專家的看法**：看到新的 2027 預測，[用這個表單](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=broker-view.yml)貼上原文連結。
+- **建議追蹤的人物**：[開一個 issue](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=person.yml)。
+- **回報錯誤**：翻譯錯、標錯「本人發言」、數字不對，都歡迎開 issue。
+
+想改程式，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
 ## 授權
 
-程式碼採 [MIT](LICENSE) 授權，歡迎拿去改。覺得有用的話，按一顆星星，讓更多早起的人看到。
+程式碼採 [MIT](LICENSE) 授權，歡迎拿去改。覺得有用的話，按右上角的 ⭐ Star，讓更多早起的人看到；也歡迎把[今天的晨報](https://wakebriefing.com/)分享給同樣在看盤的朋友。
