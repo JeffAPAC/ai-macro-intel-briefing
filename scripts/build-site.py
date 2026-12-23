@@ -10,6 +10,7 @@ The deploy workflow passes the address GitHub Pages reports, so changing the dom
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -50,9 +51,15 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     day, home = load_daily(), out / "index.html"
     home.write_text(pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known)), encoding="utf-8")
 
+    # One sitemap with every page, the housing pages included, so Search Console needs a single address.
+    # A page gets a date only when it really changes that day; Google ignores lastmod that is always "today".
     today = datetime.now(TST).date().isoformat()
-    urls = "".join(f"<url><loc>{url}{'' if p == 'index.html' else p}</loc><lastmod>{today}</lastmod></url>" for p in PAGES)
-    urls += "".join(f"<url><loc>{url}daily/{d}.html</loc><lastmod>{d}</lastmod></url>" for d in days)
+    urls = f"<url><loc>{url}</loc><lastmod>{today}</lastmod></url><url><loc>{url}daily/index.html</loc><lastmod>{today}</lastmod></url>"
+    urls += "".join(f"<url><loc>{url}{p}</loc></url>" for p in PAGES if p != "index.html")
+    urls += "".join(f"<url><loc>{url}daily/{d}.html</loc><lastmod>{d}</lastmod></url>" for d in reversed(days))
+    house = out / "house" / "sitemap.xml"
+    if house.is_file():
+        urls += "".join(re.findall(r"<url>.*?</url>", house.read_text(encoding="utf-8"), re.DOTALL))
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      f"{urls}</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\nSitemap: {url}house/sitemap.xml\n", encoding="utf-8")

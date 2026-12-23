@@ -70,6 +70,7 @@ details[open] summary { color: var(--faint); font-size: .82rem; }
 .day li + li { margin-top: 8px; } .day .tiles li + li { margin-top: 0; }
 .day li { overflow-wrap: anywhere; line-height: 1.65; }
 .day li a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; }
+.archive-list { list-style: none; padding-left: 0 !important; } .archive-list p { margin: 2px 0 0; color: var(--soft); font-size: .92em; }
 .day p { margin-top: 12px; } .day .stamp { margin: 0 0 14px; }
 .about h2 { margin-top: 44px; }
 .about p, .about ul { margin: 12px 0 0; font-size: 1.06rem; line-height: 1.85; }

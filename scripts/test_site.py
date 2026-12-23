@@ -1,6 +1,7 @@
 """The brief and the housing site must work together at any address, at a domain root or under a subpath."""
 
 import importlib.util
+import json
 import re
 import tempfile
 import unittest
@@ -40,13 +41,31 @@ class SiteTests(unittest.TestCase):
 
     def test_every_archived_day_has_a_page_and_the_home_page_carries_today(self):
         days = {p.stem for p in (ROOT / "archive").glob("*.md")}
-        self.assertEqual(days, {p.stem for p in (self.out / "daily").glob("*.html")})
+        self.assertEqual(days, {p.stem for p in (self.out / "daily").glob("2*.html")})
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         for day in days:
             self.assertIn(f"https://example.com/daily/{day}.html", sitemap)
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("讀取今天的晨報", home)
         self.assertNotIn('id="summary"></p>', home)
+
+    def test_search_engines_can_reach_every_page(self):
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+        self.assertEqual(len(locs), len(set(locs)))
+        for page in ("", "daily/index.html", "weekly.html", "tw-kols.html", "about.html", "house/", "house/area/index.html"):
+            self.assertIn(f"https://example.com/{page}", locs)
+        archive = (self.out / "daily" / "index.html").read_text(encoding="utf-8")
+        for day in (ROOT / "archive").glob("*.md"):
+            self.assertIn(f'href="{day.stem}.html"', archive)
+
+    def test_every_page_tells_search_engines_what_it_is(self):
+        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
+            page = (self.out / name).read_text(encoding="utf-8")
+            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"'):
+                self.assertIn(tag, page, f"{name} lacks {tag}")
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL):
+                json.loads(block)
 
     def test_raw_housing_data_is_not_published(self):
         self.assertFalse((self.out / "house" / "raw").exists() or list(self.out.rglob("*.csv.gz")))
