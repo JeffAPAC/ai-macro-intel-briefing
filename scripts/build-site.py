@@ -21,7 +21,7 @@ from morning import pages
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
 OUT = ROOT / "_site"
-PAGES = ("index.html", "weekly.html", "tw-kols.html")
+PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html")
 FOLDERS = ("assets", "src", "archive")
 TEXT = {".html", ".xml", ".txt", ".md"}
 
