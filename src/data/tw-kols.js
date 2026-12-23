@@ -1,6 +1,9 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-23 06:22 TST",
+ "updatedAt": "2026-12-24 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
+ "stanceReview": {
+  "on": "2026-12-23"
+ },
  "consensusSummary": {
   "consensusTitle": "台灣財經圈三大共識（12/22 整理）",
   "consensusPoints": [
@@ -531,7 +534,98 @@ window.TW_KOLS_DATA = {
  ],
  "recentVideos": [
   {
-   "id": "twkol-6705893",
+   "id": "twkol-725890",
+   "kolId": "miula",
+   "kolName": "M 觀點（Miula）",
+   "category": "usTech",
+   "categoryLabel": "矽谷科技與美股戰略",
+   "topicTag": "美股與AI",
+   "title": "伊朗無人機裡有輝達晶片，就得怪輝達？這是外行還是刻意扭曲？",
+   "publishedAt": "2026-12-23 18:44",
+   "url": "https://www.youtube.com/watch?v=yHL-g2RVt8E",
+   "summary": "本集 AI 節目由 AI 製作 (Miula 監製) ｜ 章節時間碼： ｜ 0:00 破題 ｜ 0:59 事件經過 ｜ 2:24 薩克斯的反駁 ｜ 3:25 制裁禁運和出口管制 ｜ 5:26 蘋果手機比喻 ｜ 6:11 結語 ｜ 部分畫面與人物照片來源（Wikimedia Commons）： ｜ - Jensen Huang：Anderseidesvik (",
+   "isShort": false
+  },
+  {
+   "id": "twkol-2746733",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "我要RICH！【王老先聲】第249封快遞",
+   "publishedAt": "2026-12-23 16:58",
+   "url": "https://www.youtube.com/watch?v=kgPf4OiuRW0",
+   "summary": "您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ ----------------------------------------------------------------------------------------------------------------------",
+   "isShort": false
+  },
+  {
+   "id": "twkol-2861962",
+   "kolId": "gooaye",
+   "kolName": "Gooaye 股癌（謝孟恭）",
+   "category": "semis",
+   "categoryLabel": "AI 與半導體實戰",
+   "topicTag": "市場綜合",
+   "title": "EP725 | 🍰",
+   "publishedAt": "2026-12-23 16:30",
+   "url": "https://www.youtube.com/watch?v=7eP65rtRN_8",
+   "summary": "我的 grok bot 總機是小梅 ｜ 【股癌 × KÄRCHER 凱馳｜怎羊蒸輕鬆？】 ｜ 投資講究報酬率，打掃更要講究效率！ ｜ 有了小孩之後，除了在意家裡乾不乾淨，清潔方式也值得講究。與其花大把時間打掃，不如把時間留給自己和家人。 ｜ 來自德國、擁有超過 90 年清潔專業的 KÄRCHER 凱馳，推出【蒸輕鬆 SC 3 Deluxe 全能蒸氣清洗機】！",
+   "isShort": false
+  },
+  {
+   "id": "twkol-1195601",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "你問我就答｜【浦男搜股】EP.448",
+   "publishedAt": "2026-12-23 14:58",
+   "url": "https://www.youtube.com/watch?v=5a_I8iYHqcM",
+   "summary": "#浦男搜股 #台股 #加權指數 #櫃買指數 #記憶體 #欣興 #景碩 #載板 #ABF #封裝 #封測 #金像電 #台光電 #PCB #CPO #台積電 #鴻海 #聯發科 #銅箔基板 #臻鼎KY #世芯KY #健鼎 #FED #公債殖利率 #伺服器 #金居 #台燿 #順達 #貿聯 #志聖 #萬潤 #聯電 #華邦電 #華碩 #光寶科 #京元電 #穩懋 #矽光子",
+   "isShort": false
+  },
+  {
+   "id": "twkol-5940579",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "聯發科、創意、世芯要買誰？【一分鐘短影片】#世芯 #聯發科 #創意",
+   "publishedAt": "2026-12-23 14:00",
+   "url": "https://www.youtube.com/shorts/6XuDxPVsBV4",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #nvidia #asic #世芯 #聯發科 #ai #google #amazon #trainium3 #麥格理 #特斯拉ai5 #野村 #外資 #2028#老王不只三分 鐘 #浦惠投",
+   "isShort": true
+  },
+  {
+   "id": "twkol-5959432",
+   "kolId": "yutinghao",
+   "kolName": "游庭皓的財經皓角",
+   "category": "macro",
+   "categoryLabel": "總經與盤前速讀",
+   "topicTag": "市場綜合",
+   "title": "2026/12/23(三)賣壓又來了 反彈盡頭?AI爆發 資源大短缺 誰能破瓶頸?【早晨財經速解讀】",
+   "publishedAt": "2026-12-23 09:10",
+   "url": "https://www.youtube.com/watch?v=vuKev1H6jSA",
+   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 市場總覽 ｜ 02:10 台廠衝擊 ｜ 03:50 中方反制 ｜ 07:00 焦點轉移 ｜ 08:00 GPT-Ada ｜ 12:20 美股追蹤 ｜ 14:30 台灣經濟外溢",
+   "isShort": false
+  },
+  {
+   "id": "twkol-1382645",
+   "kolId": "jcinsight",
+   "kolName": "財女珍妮（JC 趨勢財經）",
+   "category": "usTech",
+   "categoryLabel": "每日美股與半導體追蹤",
+   "topicTag": "台股與半導體",
+   "title": "2026/12/23(三) 費半再崩，輝達被降評，CUDA 護城河鬆動了嗎？",
+   "publishedAt": "2026-12-23 09:01",
+   "url": "https://www.youtube.com/watch?v=LsgJdlzlk8U",
+   "summary": "【Growin｜AI 財報分析與投資研究工具】 ｜ Growin 提供 AI 財報摘要（深入版、完整報告版）、產業趨勢與投資主題等功能，幫助投資人更有效率地研究公司，掌握企業成長動能與產業發展方向。 ｜ 🔎 Growin 功能體驗 ｜ 🔹 個股分析 - 台股 AI 財報摘要（精簡版）growin.pse.is/9ywa4v",
+   "isShort": false
+  },
+  {
+   "id": "twkol-6830382",
    "kolId": "oldwang",
    "kolName": "老王愛說笑",
    "category": "strategy",
@@ -544,7 +638,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7446183",
+   "id": "twkol-6179585",
    "kolId": "stockhermit",
    "kolName": "股市隱者",
    "category": "semis",
@@ -570,7 +664,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7384878",
+   "id": "twkol-9529505",
    "kolId": "stockhermit",
    "kolName": "股市隱者",
    "category": "semis",
@@ -596,7 +690,7 @@ window.TW_KOLS_DATA = {
    "isShort": true
   },
   {
-   "id": "twkol-3347462",
+   "id": "twkol-8019295",
    "kolId": "yutinghao",
    "kolName": "游庭皓的財經皓角",
    "category": "macro",
@@ -609,7 +703,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7099710",
+   "id": "twkol-3676411",
    "kolId": "jcinsight",
    "kolName": "財女珍妮（JC 趨勢財經）",
    "category": "usTech",
@@ -622,7 +716,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-5863502",
+   "id": "twkol-8697282",
    "kolId": "miula",
    "kolName": "M 觀點（Miula）",
    "category": "usTech",
@@ -635,7 +729,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7340",
+   "id": "twkol-8924876",
    "kolId": "miula",
    "kolName": "M 觀點（Miula）",
    "category": "usTech",
@@ -648,7 +742,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-6621331",
+   "id": "twkol-6605327",
    "kolId": "macromicro",
    "kolName": "MacroMicro 財經M平方",
    "category": "macro",
@@ -661,7 +755,7 @@ window.TW_KOLS_DATA = {
    "isShort": true
   },
   {
-   "id": "twkol-5848652",
+   "id": "twkol-3572701",
    "kolId": "upright",
    "kolName": "又上財經學院（闕又上）",
    "category": "strategy",
@@ -687,7 +781,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-1885959",
+   "id": "twkol-156123",
    "kolId": "yutinghao",
    "kolName": "游庭皓的財經皓角",
    "category": "macro",
@@ -700,7 +794,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-4852531",
+   "id": "twkol-4174146",
    "kolId": "jcinsight",
    "kolName": "財女珍妮（JC 趨勢財經）",
    "category": "usTech",
@@ -713,7 +807,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-4939650",
+   "id": "twkol-3221440",
    "kolId": "macromicro",
    "kolName": "MacroMicro 財經M平方",
    "category": "macro",
@@ -726,7 +820,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-8226103",
+   "id": "twkol-4923760",
    "kolId": "gooaye",
    "kolName": "Gooaye 股癌（謝孟恭）",
    "category": "semis",
@@ -739,7 +833,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-4397666",
+   "id": "twkol-7542515",
    "kolId": "macromicro",
    "kolName": "MacroMicro 財經M平方",
    "category": "macro",
@@ -752,7 +846,7 @@ window.TW_KOLS_DATA = {
    "isShort": true
   },
   {
-   "id": "twkol-1019143",
+   "id": "twkol-1756047",
    "kolId": "upright",
    "kolName": "又上財經學院（闕又上）",
    "category": "strategy",
@@ -765,7 +859,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-9201789",
+   "id": "twkol-7877803",
    "kolId": "yutinghao",
    "kolName": "游庭皓的財經皓角",
    "category": "macro",
@@ -778,7 +872,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7236046",
+   "id": "twkol-2708330",
    "kolId": "jcinsight",
    "kolName": "財女珍妮（JC 趨勢財經）",
    "category": "usTech",
@@ -791,7 +885,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-5859749",
+   "id": "twkol-110036",
    "kolId": "miula",
    "kolName": "M 觀點（Miula）",
    "category": "usTech",
@@ -804,7 +898,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-5745656",
+   "id": "twkol-9122360",
    "kolId": "stockhermit",
    "kolName": "股市隱者",
    "category": "semis",
@@ -843,7 +937,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-3347231",
+   "id": "twkol-765039",
    "kolId": "upright",
    "kolName": "又上財經學院（闕又上）",
    "category": "strategy",
@@ -856,7 +950,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-842230",
+   "id": "twkol-5068844",
    "kolId": "gooaye",
    "kolName": "Gooaye 股癌（謝孟恭）",
    "category": "semis",
@@ -869,7 +963,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7320192",
+   "id": "twkol-3596276",
    "kolId": "macromicro",
    "kolName": "MacroMicro 財經M平方",
    "category": "macro",
@@ -882,7 +976,7 @@ window.TW_KOLS_DATA = {
    "isShort": true
   },
   {
-   "id": "twkol-534663",
+   "id": "twkol-1063532",
    "kolId": "stockhermit",
    "kolName": "股市隱者",
    "category": "semis",
@@ -895,7 +989,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-1751539",
+   "id": "twkol-5986668",
    "kolId": "upright",
    "kolName": "又上財經學院（闕又上）",
    "category": "strategy",
@@ -921,7 +1015,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-7280123",
+   "id": "twkol-8305215",
    "kolId": "gooaye",
    "kolName": "Gooaye 股癌（謝孟恭）",
    "category": "semis",
@@ -947,7 +1041,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-281225",
+   "id": "twkol-5858734",
    "kolId": "zrbros",
    "kolName": "柴鼠兄弟 ZRBros",
    "category": "etf",
@@ -960,7 +1054,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-1859434",
+   "id": "twkol-505369",
    "kolId": "zrbros",
    "kolName": "柴鼠兄弟 ZRBros",
    "category": "etf",
@@ -973,7 +1067,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-9438844",
+   "id": "twkol-5943423",
    "kolId": "mrwaterdrop",
    "kolName": "清流君",
    "category": "etf",
@@ -986,7 +1080,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-4476584",
+   "id": "twkol-6646990",
    "kolId": "mrwaterdrop",
    "kolName": "清流君",
    "category": "etf",
@@ -999,7 +1093,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-115566",
+   "id": "twkol-5436183",
    "kolId": "zrbros",
    "kolName": "柴鼠兄弟 ZRBros",
    "category": "etf",
@@ -1012,7 +1106,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-3859861",
+   "id": "twkol-3726369",
    "kolId": "zrbros",
    "kolName": "柴鼠兄弟 ZRBros",
    "category": "etf",
@@ -1025,7 +1119,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-1040517",
+   "id": "twkol-9407201",
    "kolId": "mrwaterdrop",
    "kolName": "清流君",
    "category": "etf",
@@ -1038,7 +1132,7 @@ window.TW_KOLS_DATA = {
    "isShort": false
   },
   {
-   "id": "twkol-6031009",
+   "id": "twkol-411831",
    "kolId": "mrwaterdrop",
    "kolName": "清流君",
    "category": "etf",
@@ -1055,8 +1149,5 @@ window.TW_KOLS_DATA = {
   "channelsOk": 10,
   "channelsTotal": 10,
   "fetchedCount": 40
- },
- "stanceReview": {
-  "on": "2026-12-23"
  }
 };
