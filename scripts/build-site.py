@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
+import indexnow
 from morning import pages
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
@@ -62,6 +63,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
         urls += "".join(re.findall(r"<url>.*?</url>", house.read_text(encoding="utf-8"), re.DOTALL))
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      f"{urls}</urlset>\n", encoding="utf-8")
+    (out / f"{indexnow.KEY}.txt").write_text(indexnow.KEY, encoding="utf-8")  # proves to IndexNow that the pings are ours
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {url}sitemap.xml\nSitemap: {url}house/sitemap.xml\n", encoding="utf-8")
 
     for path in out.rglob("*"):
