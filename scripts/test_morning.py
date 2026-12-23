@@ -5,11 +5,11 @@ import json
 import re
 import unittest
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import compose, gemini, market, news, pages, publish, stances, stocks, store
+from morning import compose, gemini, market, news, pages, publish, scorecard, stances, stocks, store
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime.fromisoformat("2026-12-22T06:30:00+08:00")
@@ -413,6 +413,68 @@ class StockTests(unittest.TestCase):
             self.assertIn(code, codes)
             self.assertTrue(all(0 <= p < len(data["news"]) for p in places))
         self.assertTrue(all(news.is_web_url(n["url"]) for n in data["news"]))
+
+
+class ScorecardTests(unittest.TestCase):
+    NOW = datetime(2027, 1, 25, 7, 0, tzinfo=store.TST)
+
+    def config(self, group="bullish", status="updated", on="2026-12-26", category="macro"):
+        return {"profiles": [{"id": "x", "category": category, "stanceMap": {"group": group}, "stanceCheck": {"on": on, "status": status},
+                              "stanceEvidence": [{"date": "2026-12-26", "said": "拉回可以買", "url": "https://www.youtube.com/watch?v=a&t=5s"}]}]}
+
+    def call(self, group="bullish"):
+        calls = []
+        scorecard.record(calls, self.config(group))
+        return calls[0]
+
+    def test_each_review_counts_once_and_only_with_evidence(self):
+        calls = []
+        for config in (self.config(), self.config("bearish"), self.config(on="2027-01-02", status="unclear"), self.config(on="2027-01-09")):
+            scorecard.record(calls, config)
+        self.assertEqual([(c["review"], c["group"]) for c in calls], [("2026-12-26", "bullish"), ("2027-01-09", "bullish")])
+        untimed = self.config(on="2027-01-16")
+        untimed["profiles"][0]["stanceEvidence"] = []
+        scorecard.record(calls, untimed)
+        self.assertEqual(len(calls), 2)
+
+    def test_a_view_is_settled_after_four_weeks_and_then_frozen(self):
+        prices = [("2026-12-24", 90.0), ("2026-12-25", 100.0)]
+        bull, bear, hold = self.call(), self.call("bearish"), self.call("hold")
+        scorecard.settle(bull, prices)
+        self.assertNotIn("start", bull)  # Friday's close counts only once a later one shows the weekend was shut
+        for call in (bull, bear, hold):
+            scorecard.settle(call, [*prices, ("2026-12-28", 98.0)])
+        self.assertEqual((bull["start"], bull["change"], "hit" in bull), (["2026-12-25", 100.0], -2.0, False))
+        for call in (bull, bear, hold):
+            scorecard.settle(call, [*prices, ("2026-12-28", 98.0), ("2027-01-25", 105.0), ("2027-01-26", 80.0)])
+        self.assertEqual((bull["hit"], bear["hit"], bull["latest"]), (True, False, ["2027-01-25", 105.0]))
+        self.assertNotIn("hit", hold)
+        frozen = dict(bull)
+        scorecard.settle(bull, [*prices, ("2027-01-25", 50.0)])
+        self.assertEqual(bull, frozen)
+
+    def test_a_session_under_way_is_not_a_close(self):
+        opened = int(datetime(2027, 1, 25, 9, 0, tzinfo=store.TST).timestamp())
+        result = {"meta": {"gmtoffset": 28800, "currentTradingPeriod": {"regular": {"start": opened, "end": opened + 16200}}},
+                  "timestamp": [opened - 2 * 86400, opened - 86400, opened], "indicators": {"quote": [{"close": [1.0, None, 3.0]}]}}
+        self.assertEqual(scorecard.closes(result, self.NOW.replace(hour=11)), [("2027-01-23", 1.0), ("2027-01-24", None)])
+        self.assertEqual(scorecard.closes(result, self.NOW.replace(hour=16)), [("2027-01-23", 1.0), ("2027-01-24", None), ("2027-01-25", 3.0)])
+        self.assertEqual(scorecard.closes(result, self.NOW + timedelta(days=9)), [("2027-01-23", 1.0), ("2027-01-25", 3.0)])
+
+    def test_a_missing_close_is_waited_for(self):
+        call = self.call()
+        scorecard.settle(call, [("2026-12-24", 90.0), ("2026-12-25", None), ("2026-12-28", 98.0)])
+        self.assertNotIn("start", call)
+        start = [("2026-12-25", 100.0)]
+        scorecard.settle(call, [*start, ("2027-01-22", 101.0), ("2027-01-25", None), ("2027-01-26", 90.0)])
+        self.assertNotIn("hit", call)
+        scorecard.settle(call, [*start, ("2027-01-25", 104.0), ("2027-01-26", 90.0)])
+        self.assertEqual((call["hit"], call["change"]), (True, 4.0))
+
+    def test_a_failed_quote_keeps_the_view_waiting(self):
+        with patch.object(store, "load_scorecard", return_value={}), patch.object(scorecard, "http_get", side_effect=OSError("down")):
+            card = scorecard.update(self.config(category="usTech"), self.NOW)
+        self.assertEqual((card["calls"][0]["market"], "hit" in card["calls"][0]), ("^IXIC", False))
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@
 | `index.html`, `src/brief.*` | Daily page, reads `src/data/daily.js` |
 | `tw-kols.html`, `src/tw-kols.*` | YouTuber stances, reads `src/data/tw-kols.js`, which is built from `config/tw-kols.json` |
 | `scripts/update-stances.py`, `scripts/morning/stances.py` | Weekend review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
+| `scripts/morning/scorecard.py` | Hit rate of the bullish and bearish views, settled against the index after four weeks; writes `src/data/tw-scorecard.js` |
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/`, preview images in `cards/`, today's text inside the home page |
@@ -31,6 +32,7 @@ Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.js
 - Check a person's current job in a recent source before editing `config/people.json`, and update `verifiedOn`. Keep the count in both READMEs and `index.html` in step; a test checks it.
 - A quote kept after a failed fetch (`cached`) may be shown but must not feed a conclusion.
 - A YouTuber's stance changes only on what they say in a video, with a timestamp. With no usable new video, keep the earlier stance and its date. The weekly review writes the stance fields in `config/tw-kols.json`; hand edits there are kept until the next clear review.
+- Entries in `src/data/tw-scorecard.js` are only added, never removed or scored again, so nobody's record can be improved afterwards.
 - Feed text is untrusted: insert it with text nodes, and link only to http(s).
 - Everything a reader sees is in traditional Chinese, including what people said. The original stays below the translation.
 - Times are Taiwan time with an explicit offset.

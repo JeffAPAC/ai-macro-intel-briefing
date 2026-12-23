@@ -14,7 +14,7 @@ import argparse
 import json
 import os
 
-from morning import stances, store, tw_kols
+from morning import scorecard, stances, store, tw_kols
 
 
 def main() -> int:
@@ -37,6 +37,7 @@ def main() -> int:
     store.save_config("tw-kols", config)
     payload = {**store.load_tw_kols(), "profiles": config["profiles"], "stanceReview": config.get("stanceReview", {})}
     tw_kols.write(payload)
+    scorecard.write(scorecard.update(config, now))
     failed = [k for k, status in results.items() if status == "failed"]
     print(f"Reviewed {len(results) - len(failed)}/{len(results)}" + (f"; still due: {', '.join(failed)}" if failed else ""))
     return 0
