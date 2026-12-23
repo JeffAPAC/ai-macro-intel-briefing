@@ -13,7 +13,7 @@
 | :-- | :-- |
 | `config/*.json` | People, quotes and feeds. Most requests are a change here. |
 | `scripts/fetch-daily-briefing.py` | Entry point. `--dry-run`, `--skip-if-ready`, `--no-gemini` |
-| `scripts/morning/` | `market` quotes, `news` feeds and attribution, `compose` rule-based summary, `gemini` optional translation and AI summary, `publish` outputs, `store` paths and clock |
+| `scripts/morning/` | `market` quotes, `news` feeds and attribution, `compose` rule-based summary, `gemini` optional translation and AI summary, `publish` outputs, `store` paths and time, `clock` waits for 06:00 because GitHub starts schedules late |
 | `index.html`, `src/brief.*` | Daily page, reads `src/data/daily.js` |
 | `tw-kols.html`, `src/tw-kols.*` | YouTuber stances, reads `src/data/tw-kols.js`, which is built from `config/tw-kols.json` |
 | `scripts/update-stances.py`, `scripts/morning/stances.py` | Weekend review of each YouTuber's stance; Gemini watches the new videos. `--only ID`, `--dry-run` |
