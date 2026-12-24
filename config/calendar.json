@@ -1,0 +1,453 @@
+{
+ "note": "Official US release dates, copied from the agencies' own schedules on 2026-12-24. time_et is US Eastern time. Add a year's dates when the agencies publish them.",
+ "events": [
+  {
+   "date": "2027-01-08",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2026 年 12 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-01-13",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2026 年 12 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-01-27",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議",
+   "period": "1 月 26–27 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-01-28",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2026 年 12 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-01-28",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2026 Q4 初值",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-02-05",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 1 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-02-11",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 1 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-02-25",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 1 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-02-25",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2026 Q4 第二次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-03-05",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 2 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-03-10",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 2 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-03-17",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議（附經濟預測與點陣圖）",
+   "period": "3 月 16–17 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-03-31",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 2 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-03-31",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2026 Q4 第三次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-04-02",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 3 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-04-13",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 3 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-04-28",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議",
+   "period": "4 月 27–28 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-04-29",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 3 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-04-29",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q1 初值",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-05-07",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 4 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-05-12",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 4 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-05-27",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 4 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-05-27",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q1 第二次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-06-04",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 5 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-06-09",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議（附經濟預測與點陣圖）",
+   "period": "6 月 8–9 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-06-10",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 5 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-06-25",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 5 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-06-25",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q1 第三次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-07-02",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 6 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-07-14",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 6 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-07-28",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議",
+   "period": "7 月 27–28 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-07-29",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 6 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-07-29",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q2 初值",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-08-06",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 7 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-08-11",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 7 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-08-25",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 7 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-08-25",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q2 第二次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-09-03",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 8 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-09-14",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 8 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-09-15",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議（附經濟預測與點陣圖）",
+   "period": "9 月 14–15 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-09-30",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 8 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-09-30",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q2 第三次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-10-08",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 9 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-10-14",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 9 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-10-27",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議",
+   "period": "10 月 26–27 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-10-28",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 9 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-10-28",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q3 初值",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-11-05",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 10 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-11-10",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 10 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-11-17",
+   "time_et": "14:00",
+   "kind": "fomc",
+   "name": "聯準會 FOMC 利率決議（附經濟預測與點陣圖）",
+   "period": "11 月 16–17 日會議",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-11-24",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 10 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-11-24",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q3 第二次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-12-03",
+   "time_et": "08:30",
+   "kind": "jobs",
+   "name": "美國非農就業報告",
+   "period": "2027 年 11 月",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-12-10",
+   "time_et": "08:30",
+   "kind": "cpi",
+   "name": "美國 CPI 消費者物價",
+   "period": "2027 年 11 月",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-12-22",
+   "time_et": "08:30",
+   "kind": "pce",
+   "name": "美國 PCE 物價（個人所得與支出）",
+   "period": "2027 年 11 月",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  },
+  {
+   "date": "2027-12-22",
+   "time_et": "08:30",
+   "kind": "gdp",
+   "name": "美國 GDP",
+   "period": "2027 Q3 第三次估計",
+   "source": "https://www.bea.gov/news/schedule/next-year"
+  }
+ ]
+}
