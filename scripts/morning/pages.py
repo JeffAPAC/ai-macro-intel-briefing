@@ -162,6 +162,8 @@ PAGE = """<!doctype html>
     <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
       <a href="../premarket/">台股盤前</a>
+      <a href="../tsmc-adr.html">台積電 ADR</a>
+      <a href="../calendar.html">財經行事曆</a>
       <a href="../house/">台灣房價</a>
       <a href="index.html">往期晨報</a>
       <a href="../weekly.html">每週深度</a>
@@ -255,6 +257,8 @@ INDEX = """<!doctype html>
     <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
     <nav aria-label="網站">
       <a href="../premarket/">台股盤前</a>
+      <a href="../tsmc-adr.html">台積電 ADR</a>
+      <a href="../calendar.html">財經行事曆</a>
       <a href="../house/">台灣房價</a>
       <a href="index.html" aria-current="page">往期晨報</a>
       <a href="../weekly.html">每週深度</a>
@@ -293,6 +297,8 @@ def llms_txt(days: list[dict[str, str]]) -> str:
              f"- [今天的財經早報]({SITE_URL}): 每天早上更新的完整晨報",
              f"- [台股盤前新聞]({SITE_URL}premarket/): 每天開盤前整理國際、台股大盤、產業與個股新聞",
              f"- [往期財經早報]({SITE_URL}daily/index.html): 每一天的晨報，依日期查",
+             f"- [台積電 ADR 今天]({SITE_URL}tsmc-adr.html): 每天早上的台積電 ADR 漲跌、換算台股價格與溢價紀錄",
+             f"- [財經行事曆]({SITE_URL}calendar.html): 美國 CPI、非農、PCE、GDP、聯準會利率決議的公布日期與台灣時間",
              f"- [台灣房價]({SITE_URL}house/): 各縣市、行政區的實價登錄房價走勢",
              f"- [每週深度分析]({SITE_URL}weekly.html): 川普、AI、Fed 與半導體的每週整理",
              f"- [台灣財經 YouTuber 看多看空紀錄]({SITE_URL}tw-kols.html): 財經 YouTuber 的多空判斷與勝率",

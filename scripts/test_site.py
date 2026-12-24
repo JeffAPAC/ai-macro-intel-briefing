@@ -60,7 +60,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="{day.stem}.html"', archive)
 
     def test_every_page_tells_search_engines_what_it_is(self):
-        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
+        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
             page = (self.out / name).read_text(encoding="utf-8")
             for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"'):
                 self.assertIn(tag, page, f"{name} lacks {tag}")
@@ -73,6 +73,20 @@ class SiteTests(unittest.TestCase):
         self.assertIn("https://example.com/daily/index.html", text)
         newest = max(p.stem for p in (ROOT / "archive").glob("????-??-??.md"))
         self.assertIn(f"https://example.com/daily/{newest}.html", text)
+
+    def test_tsmc_adr_page_answers_the_morning_search(self):
+        page = (self.out / "tsmc-adr.html").read_text(encoding="utf-8")
+        newest = max(p.stem for p in (ROOT / "archive").glob("????-??-??.md"))
+        self.assertIn(f'href="daily/{newest}.html"', page)
+        self.assertRegex(page, r"換算台股約 NT\$[\d,]+")
+        self.assertIn("https://example.com/tsmc-adr.html", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_calendar_page_lists_upcoming_releases_in_taiwan_time(self):
+        page = (self.out / "calendar.html").read_text(encoding="utf-8")
+        self.assertIn("FAQPage", page)
+        self.assertIn("https://example.com/calendar.html", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('href="calendar.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("<!-- calendar:", (self.out / "index.html").read_text(encoding="utf-8"))
 
     def test_indexnow_key_is_published(self):
         key = build_site.indexnow.KEY

@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import indexnow
-from morning import pages, premarket_page
+from morning import adr_page, calendar_page, pages, premarket_page
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
 OUT = ROOT / "_site"
@@ -51,7 +51,10 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     days = pages.write_days(out, history, drawn)
     day, home = load_daily(), out / "index.html"
     editions = premarket_page.write(out)
+    adr = adr_page.write(out)
     text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known))
+    events = calendar_page.write(out, datetime.now(TST).replace(tzinfo=None))
+    text = calendar_page.fill_home(text, events)
     home.write_text(premarket_page.fill_home(text, editions, day["date"]), encoding="utf-8")
 
     # One sitemap with every page, the housing pages included, so Search Console needs a single address.
@@ -63,6 +66,9 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     if editions:
         urls += f"<url><loc>{url}premarket/</loc><lastmod>{editions[-1]['date']}</lastmod></url>"
         urls += "".join(f"<url><loc>{url}premarket/{e['date']}.html</loc><lastmod>{e['date']}</lastmod></url>" for e in reversed(editions))
+    if adr:
+        urls += f"<url><loc>{url}tsmc-adr.html</loc><lastmod>{adr[-1]['date']}</lastmod></url>"
+    urls += f"<url><loc>{url}calendar.html</loc></url>"
     house = out / "house" / "sitemap.xml"
     if house.is_file():
         urls += "".join(re.findall(r"<url>.*?</url>", house.read_text(encoding="utf-8"), re.DOTALL))

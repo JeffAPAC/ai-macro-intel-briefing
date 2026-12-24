@@ -1,0 +1,375 @@
+{
+ "date": "2026-12-25",
+ "generatedAt": "2026-12-25T06:02:22+08:00",
+ "writtenBy": "gemini-3.6-flash",
+ "summary": "早安！觀察最新行情，美股標普500與那斯達克分別上揚0.71%與0.63%，輝達微漲0.72%；不過費半下跌0.90%，台積電ADR跌0.50%，台股加權指數單日下跌1.62%。美中貿易休戰延長6個月，但川普表示很快簽署晶片出口管制法案，輝達更傳出連合規晶片都要對陸停供。籌碼面上，三大法人買超台股246.59億元，國安基金持續護盤，個股則有日月光投控調升美元營收預估、台積電法說即將登場，一起關注！",
+ "tiles": [
+  {
+   "name": "標普 500",
+   "price": "7,430.93",
+   "change": "+0.71%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "那斯達克",
+   "price": "25,187.15",
+   "change": "+0.63%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "費城半導體",
+   "price": "9,743.25",
+   "change": "-0.90%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "輝達",
+   "price": "$141.83",
+   "change": "+0.72%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "台積電 ADR",
+   "price": "$348.11",
+   "change": "-0.50%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "台股加權",
+   "price": "38,040.02",
+   "change": "-1.62%",
+   "dir": "down",
+   "level": 2
+  },
+  {
+   "name": "美債 10 年",
+   "price": "5.03%",
+   "change": "+0 bps",
+   "dir": "flat",
+   "level": 0,
+   "note": "高於警戒線"
+  },
+  {
+   "name": "美元指數",
+   "price": "106.06",
+   "change": "-0.29%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "美元兌新台幣",
+   "price": "32.994",
+   "change": "-0.25%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "黃金期貨",
+   "price": "$3,646.70",
+   "change": "+0.78%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "西德州原油",
+   "price": "$80.93",
+   "change": "-0.44%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "比特幣",
+   "price": "$48,556",
+   "change": "+3.31%",
+   "dir": "up",
+   "level": 3
+  }
+ ],
+ "roundups": [
+  {
+   "title": "〈美股盤後〉美中貿易休戰推升道瓊漲432點！川普證實將簽AI晶片管制法 費半尾盤收黑",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9KMTJLbDByTUxDWkE2aE1fbEgwbnJFeEJ5ZG5DbUZsNlFXcHNvODJ5RjgxWFhYYmhOQ0t2eWtRdUt6ZHB3aHZSOFdqV29NT28?oc=5",
+   "source": "鉅亨網",
+   "at": "2026-12-25T00:07:56+08:00",
+   "outlets": 1,
+   "codes": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "market",
+   "label": "台股大盤與籌碼",
+   "items": [
+    {
+     "title": "三大法人買超台股246.59億元",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBIWTlfUUM2WW1zemdHbjNZY3J2RlFEa0IwS3hkbWg5eGRLUWZ3UTJlVXY5eE5EaXptTENnUEx1NUk2QnhNeFU5OGFXSWRLSHIzSzYwV3o5NExKYkwtVzZIVVRnVkR1dmRnbk9xQVVhZDVlZ1Jza0VVUU40d9IBX0FVX3lxTE5tR1BaUllYR0NsRENVMFJOOUM5cEtEaFAxZllQQ0FRWjktVmhBcEVrQXF0Y1NCQnByTTJadFVoY1RDUlZTQTNJRGt6RGhhYndBSGdTNVRRdHJOUG1UdXpJ?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-24T15:22:32+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "國安基金護盤陷苦戰 本波進場來台股跌逾6％",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NOG9GbTVHRmQyQ0lQUVdPSnBhMk91b3pYc21wcnRFZktrSTZLZ1VRWGRzSGpGbHhPS3Vhd0Q3MEFwX1l3WE9nTXkxaUE2bUJOWC1kT1p6YzJHd9IBX0FVX3lxTFA0OVdVZXJvV1VyV3VCSVlmOWc0bHpKWW45WmJndGM5YWFHTG1pWDZWVHY2aVFhR2FncXNGUmlvc00teEZYV2tHSzk0TE1ON1NLN1o2Rmpxd09YYl9LdVpJ?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-25T04:16:51+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "外資回流新台幣周線終止連三黑",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VWEt4bEtjbld3akcxVDAzTlZnNnVDNFFITFVELUpKUHhBQ0ZMSzM0bDh2SlRoWFN4LWpCTEduU2JrbjZGZ0IzaWxuV25zdDFDNzV6eE03YUMzWExsVjZn?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "15檔績優股外資歲末加碼",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xN2h1Snc5T1FTUlM5dFM5b1Y0bm5wSjktZEtKMkczd0ZwVUtqT1dhdGg3Q1pRX0UyRHpobWNuX3F2NW9oRmdDWnA1VlljOUNPNHpKMEJtY3lCTkx5bVhV?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "12／24盤前｜國安基金規模倍增、官股護盤前十大名單 唯一非電「這1檔」",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0xZTBwOHYxYWRwMVprMnZhNHVYLVY0ZjBnLUN0ZHRzQXJmNExCYU56bnVSMmNqM2pQZzJsdDhQZy1DOWw3LUlTVlZfZ0ZQWFpqb3NiYjFjNG9tQVJGS0hB?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-24T07:47:00+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "global",
+   "label": "國際與政策",
+   "items": [
+    {
+     "title": "川普：美中貿易休戰延長6個月 避免關稅局勢升級",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUmw4U1dfTzd6c3dvazVQVEVQNXQ3U3Y1OXk5S05zTkg5T3V6c3dSeWFYUFhnSzN1YlNaVk4wSFp1aGtOa05YWjBUWTRZbElmdEM5dlBPaFh6bnFZaHluSjhkX0lDcTJyYVd6TlU3bjV3bDEwWmh1Snc2Z0NVTjNFYdIBX0FVX3lxTFBHUVNhU3NIalIxY3JySjZUTUNzeXcxNTdoZGQ3RWlja2I0SkNtN3FnSVNxelg0ajZSelZ0ZWdRRUFNWFgyR0JObTYyVG5KX3p1cGtDa2dPVVBjUWZmNXNR?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-24T08:21:26+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "川普：很快會簽署晶片出口管制法案",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42OGxDM2tjREdjOV95MUVhWFZaT1pKX1phRmJmd0R6ZC00QVNaZ1NmcWJsVVhzVnhJcFZUOEtxekpoSkJqT0JIQW81WWd6NG1JRDdhMHRCX0lWZ9IBX0FVX3lxTE85Q3lqODlvdVdhU3NOLVM3QVF5d0pxajZTVkdmUmtDTHlJSTdNWjVGUVNocGYzLUlyUnNrT29GR1gxZlhVekUybTlIdlN4bEVDaWpjQ21LSVcyQWd3UXg0?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-25T02:45:25+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "反制美晶片管制新法中擬擴大稀土禁令設備商難逃",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PZWNOMEFXSXo2S0FvMnlsXzZFbENOS28yOG83b2FnazU5ZXRSQlAtTWVZVWtEWWxNTXozd2N1LW8ybVRLU3l5VVVjR1RRdk1qbW9BRHFEb0FyeVhZdFVN?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "輝達大陸 AI 生意走到盡頭？連合規晶片都要停供 明年440億美元營收告急",
+     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nTVNpYTc2VFhUa1VVa0NlM1ZKSWxqQlg1NV9mMkpER291Xy1rSDBLU3hCc1NBdkNQZlBEbTREVGhBQXpKcUZxWWpkYWpHaVUxWE5tSHppUGtnWXJa?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-24T11:46:12+08:00",
+     "outlets": 2,
+     "codes": [
+      "NVDA"
+     ]
+    },
+    {
+     "title": "ASML爭取維修中國設備及個案許可",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1SeVRpVnZoZU5VYlBTRUFvYlRYREhZWERfY0RSdE0zeVlvSnZVVEJOWDlURXVpdTM0eHBHRmk3QnRYWUI5d25OaXZxWTJxM2p0YkNWYUtMZjVYTFpIczJz?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 2,
+     "codes": [
+      "ASML"
+     ]
+    },
+    {
+     "title": "SK海力士砸百億美元 投資AI、半導體",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JaFdCVktoMHZkcHQ4cThBS0FsTnFGbG03bG9iN0MybmhBM2g0VUc3cVN1dzB2UHJON1dWN01KSEgwc0t1OTFzUWJaTmVWdU9EaGRqMlZGTFlYYlZIeFpZ?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "與時間賽跑…美企尋找稀土替代來源 以防大陸全面斷供",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jVnh3aExnM1Y1OWM1U25LVUV0UDZnVHRFaXRNTkJKbzB2TnZBM3U3NGVmdFNwN0tQVGJhQ3NOXzBHdXEza0REazhvRHVUZTJVQ0dQcEJPRXVKQWJhbjBj0gFfQVVfeXFMTWNWeHdoTGczVjU5YzVTbktVRXRQNmdUdEVpdE1OQkpvMHZOdkEzdTc0ZWZ0U3A3S1BUYmFDc05fMEd1cTNrRERrOG9EdVRlMlVDR1BwQk9FdUpBYmFuMGM?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-25T03:48:44+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "industry",
+   "label": "產業與供應鏈",
+   "items": [
+    {
+     "title": "AI 禁令升級 一圖看清台灣供應鏈機會與風險",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtREhjNHYyMG9lT2Y4RjFaZ0gwMGQ3ekV3cWlwdUpXeDc0emhtcnByQkh0a0h3ZVA3M0MwR2pra1dUYWlKYVdoRGVmcVh0cnBCUzhJVjJ5U1NPTlpqZnlzSUVRclBkZHFyTXNWUHNReWtnVmtHVWRz?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-24T13:19:40+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "明年台灣PCB產值衝1.57兆 AI帶動量價齊揚",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBRbVozQmVJaUhRS0dSc3pLUEpwMGxBRVlmbkZPc1JCVWNBcmtJOXZaVmhlZm9ndDBvMExEUEctMmV3WWtzUzJkTEl5VHVNemFlaVVOaUItYzJoOGlmY2tn?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "記憶體搶貨熱戰 三星、SK海力士、美光都有動作 台廠受惠",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE05UzBaa1RTWmhhYk5xbl93b1VLV2lFX1dDc2tFRzc4c0JLTGFyNS00c0N2Q21MYmdlRmMwUlI0c3VXLVhFV0pBc2s4ckR1aTdyZnoyTDdOcW16djF1VG9jUkIzM1NvZmZqdTJKM2xiX0dpUWRnQUdLbWVn?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-25T03:39:35+08:00",
+     "outlets": 1,
+     "codes": [
+      "MU"
+     ]
+    },
+    {
+     "title": "大摩展望2027年物理AI三大增長賽道：機器人邊緣算力需求至2050年或增長4萬倍",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBxbWhBa05LbElXdjFjbUpFcXhZWDVDM2pNbjVCTnI0dmNTLUV1MHlNMkxBcHJOWTEwNXlLOUh4R1l1ZUZWOUYyX2pZQVlQZ2c?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-25T00:08:24+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "AI封裝升級台廠搶玻璃載板",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LMUxCOGdfMElQQjQwNnVVNDBCOVdYTERnLVV3Unp3WTR5LW55NHl1T3QtM01BYi1qR2Rkdl9hUnBhU1ROWTAyRzJVd1gtSnZ4eGVxUnVkQzdmTDF5NHYw?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "揖斐電擴產難解渴ABF三雄搶單",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5xOTZTQnVVMi1DcGhDNEotR19tSXQ4QUYxQVdJMHdyU2hzUXM4OUFkS3RYSVVZMUpzTUlhclFvREo4NjNOc19fWXAxUVhsODVqSDBObDl2WEs1WmNGWlJn?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "label": "個股消息",
+   "items": [
+    {
+     "title": "1/14登場！台積電法說3焦點受矚",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05Mkt6YjFXSHVkblc3Z0NYekF5ZHhVLS1ENTg3XzI1MjNnZndYU1VaeE5VRGZxUzVTMWpibTRUNzVLWUo0OTNYTFZOOU9vb2JRM3BQTG1aRDk4LTJSVXhN?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 3,
+     "codes": [
+      "2330"
+     ]
+    },
+    {
+     "title": "日月光投控調升今年美元營收年增達2成 高於原預估13％增長",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xVVp0VnV5WnR5QklqU0Z2QnIwYjVaUDVWdF93TmNCSFQwSmU2OWd2NS1uNUNmcFNsSFZjOF9LcjM2VTlQcm5IOGpXdFQzdDhCZjZZNHZFdEtmR0ZGMS1Z?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-24T17:39:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "3711"
+     ]
+    },
+    {
+     "title": "CSP資本支出下修也不怕？高盛揭鴻海抗震實力喊出400元目標價",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE10QlZMZm9VVUM4RzU3SEZMRDBpUXZwMTVUdHV5ZU1MS09uNFJteVRteFdQclQ1blJPWHE2eGdqYUpHMWt5ZWNQSXJ3M0tfaVJHZ2Jsa2Z3ekhMWXRHWU1j?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-24T11:33:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "2317"
+     ]
+    },
+    {
+     "title": "股王信驊失守萬元 外資看法分歧 高盛下修目標價至18,900元",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Hd0tvRE1kdFdfUVhiTXBZb1U1aDh1YTdNQjdSVTVfUElBMWNhVndqVzFXanZ2a2lqRnF5TFpsc0hEcVBYS2gxTS05NzA5WE1WU2VnNHFTMk9kUdIBX0FVX3lxTE84OWpnX0JJVjdQZ3VVc0ZOZ2FCT1p2cU5jczEyQWlkQTh0ZFFRWXo1aFVvdGc0bm84UkF1cnJEOHFiTXVCb3B2YWJFN2NYdDk5U3M5enpWY1ZGZ21CT2VR?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-25T04:09:39+08:00",
+     "outlets": 2,
+     "codes": [
+      "5274"
+     ]
+    },
+    {
+     "title": "外資點名機器人概念和大拚明年Q4放量出貨",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tdmd2MGVGVHRGTzJaa0tqSHA4NGZWSktJbEFlNmFMS2ZNYzBFLXVvblpEczFnaGRrcmRyLTFldGZ6ZTBBb0hVcldqOUVXRUlha1l0TGJEWDhYRXctdkdv?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-25T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "《其他電》帆宣在手訂單衝1709億元新高2027營運續看升",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NQW5NMVVIak4xQVpBdkdfbmhsSnVEUXk1cU9LQmdnZTd4ZGVueGxMNFFkZzFHN1pFZmozalprbVdDNnZHZGs0VzZ4UGg0cTE5RGlLcl9hb191cjh3a0JN?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-24T11:36:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "6196"
+     ]
+    }
+   ]
+  }
+ ],
+ "stocks": {
+  "2317": {
+   "name": "鴻海",
+   "change": 2.51
+  },
+  "2330": {
+   "name": "台積電",
+   "change": 2.66
+  },
+  "3711": {
+   "name": "日月光投控",
+   "change": 2.32
+  },
+  "5274": {
+   "name": "信驊",
+   "change": -9.13
+  },
+  "6196": {
+   "name": "帆宣",
+   "change": 3.15
+  },
+  "ASML": {
+   "name": "艾司摩爾",
+   "change": -1.5
+  },
+  "MU": {
+   "name": "美光",
+   "change": -1.41
+  },
+  "NVDA": {
+   "name": "輝達",
+   "change": 0.72
+  }
+ },
+ "health": {
+  "feedsOk": 32,
+  "feedsTotal": 32
+ }
+}
