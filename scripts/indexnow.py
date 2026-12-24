@@ -18,7 +18,7 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 def changed(url: str, newest_day: str | None) -> list[str]:
     """The pages a deploy changes: the home page, the archive, 台股盤前, the newest day and the housing home."""
-    pages = [url, f"{url}daily/index.html", f"{url}premarket/", f"{url}tsmc-adr.html", f"{url}house/", f"{url}llms.txt"]
+    pages = [url, f"{url}daily/index.html", f"{url}premarket/", f"{url}tsmc-adr.html", f"{url}calendar.html", f"{url}house/", f"{url}llms.txt"]
     if newest_day:
         pages.insert(1, f"{url}daily/{newest_day}.html")
     return pages
