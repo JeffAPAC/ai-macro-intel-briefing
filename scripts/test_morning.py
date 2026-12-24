@@ -416,6 +416,16 @@ class StockTests(unittest.TestCase):
         for new, old in (([early], [full]), ([full], [early]), ([full, early], [])):
             self.assertEqual(stocks.merge_notices(new, old, NOW), [full])
 
+    def test_a_search_google_refuses_is_tried_again(self):
+        answers = {"a": [[]], "b": [None, None, []], "c": [None, None, None]}
+        with patch.object(stocks, "google_news", side_effect=lambda q, _: q), patch.object(stocks.time, "sleep"), \
+                patch.object(stocks, "fetch_feed", side_effect=lambda q, *_: answers[q].pop(0)):
+            self.assertEqual(stocks.search(["a", "b", "c"]), [[], [], None])
+
+    def test_every_covered_stock_is_in_one_search(self):
+        plan = stocks.queries(self.LISTED, self.CONFIG)
+        self.assertEqual(sorted(c for _, codes in plan for c in codes), sorted([s["code"] for s in self.LISTED] + ["ARM"]))
+
     def test_broken_lines_are_joined(self):
         self.assertEqual(stocks.one_line("取得Foxconn EV \r\nHoldings B.V.股權"), "取得Foxconn EV Holdings B.V.股權")
         self.assertEqual(stocks.one_line("簽訂\r\n合約"), "簽訂合約")

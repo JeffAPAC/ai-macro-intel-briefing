@@ -32,7 +32,7 @@ NEWS_WINDOW = timedelta(hours=24)
 NOTICE_DAYS = 3
 NOTICE_LENGTH = 500
 FILING_PAUSE = 10  # seconds; the filing system turns away quick visitors, so it gets two calls a run and no retry
-RETRY_AFTER = 15  # seconds
+RETRY_AFTER = (15, 45)  # seconds; early in the morning Google often turns away the first round
 SOLO = 10  # the most traded stocks get a query of their own, because one search returns 100 results at most
 BATCH = 8
 
@@ -176,7 +176,8 @@ class Matcher:
         return list(found)
 
 
-def queries(covered: list[dict[str, Any]], config: dict[str, Any]) -> list[str]:
+def queries(covered: list[dict[str, Any]], config: dict[str, Any]) -> list[tuple[str, list[str]]]:
+    """Search texts, each with the codes it looks for."""
     common = set(config["commonWords"])
 
     def term(stock: dict[str, Any]) -> str:
@@ -185,25 +186,27 @@ def queries(covered: list[dict[str, Any]], config: dict[str, Any]) -> list[str]:
             return f'"{stock["code"]}"'
         return f'("{name}" {stock["code"]})' if name in common else f'"{name}"'
 
-    terms = [term(s) for s in covered]
-    us = [s.get("query") or f'"{s["aliases"][0]}"' for s in config["us"]]
+    terms = [(term(s), s["code"]) for s in covered]
+    us = [(s.get("query") or f'"{s["aliases"][0]}"', s["symbol"]) for s in config["us"]]
     groups = [[t] for t in terms[:SOLO]] + [terms[i:i + BATCH] for i in range(SOLO, len(terms), BATCH)]
     groups += [us[i:i + 3] for i in range(0, len(us), 3)]
-    return [" OR ".join(group) for group in groups]
+    return [(" OR ".join(text for text, _ in group), [code for _, code in group]) for group in groups]
 
 
 def search(plan: list[str]) -> list[list[dict[str, Any]] | None]:
-    """Read every query; the ones Google turned away get a second, slower try."""
+    """Read every query; the ones Google turned away get slower tries, one at a time."""
     def load(query: str) -> list[dict[str, Any]] | None:
         return fetch_feed(google_news(query, "zh"), "", "zh")
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         loaded = list(pool.map(load, plan))
-    if failed := [i for i, found in enumerate(loaded) if found is None]:
-        time.sleep(RETRY_AFTER)
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            for i, found in zip(failed, pool.map(lambda i: load(plan[i]), failed)):
-                loaded[i] = found
+    for wait in RETRY_AFTER:
+        failed = [i for i, found in enumerate(loaded) if found is None]
+        if failed:
+            time.sleep(wait)
+        for i in failed:
+            loaded[i] = load(plan[i])
+            time.sleep(1)
     return loaded
 
 
@@ -269,7 +272,9 @@ def build(config: dict[str, Any], feeds: dict[str, Any], day: dict[str, Any], pr
     matcher = Matcher(taiwan, set(codes), config)
 
     plan = queries(covered, config)
-    read = [found for found in search(plan) if found is not None]
+    loaded = search([query for query, _ in plan])
+    read = [found for found in loaded if found is not None]
+    unread = [code for (_, wanted), found in zip(plan, loaded) if found is None for code in wanted]
     if not read:
         return None
     rules = {key: [*feeds.get(key, []), *config.get(key, [])] for key in ("blockedSources", "blockedPhrases")}
@@ -289,7 +294,7 @@ def build(config: dict[str, Any], feeds: dict[str, Any], day: dict[str, Any], pr
     filed = merge_notices(fresh, previous.get("notices", []), now)
     return {"updated": now.isoformat(), "health": {"newsOk": len(read), "newsTotal": len(plan)},
             "priceDates": {b: max((s["date"] for s in stocks if s["board"] == b and s["date"]), default=None) for b in boards},
-            "noticesThrough": filed[0]["at"][:10] if filed else None, "newsCodes": codes + [s["symbol"] for s in config["us"]],
+            "noticesThrough": filed[0]["at"][:10] if filed else None, "newsCodes": codes + [s["symbol"] for s in config["us"]], "newsUnread": unread,
             "stocks": [{key: s[key] for key in ("code", "name", "price", "change", "board")} for s in stocks],
             "news": news, "newsByCode": index, "notices": filed}
 
