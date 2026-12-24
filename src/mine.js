@@ -121,10 +121,11 @@
         el("span", { class: "meta" }, el("b", {}, "公司公告"), ` ${when(n.at)}`))),
     ];
     const more = link(`https://news.google.com/search?q=${encodeURIComponent(stock.board === "美股" ? stock.name : `${stock.name.replace(/\*|-KY.*$/g, "")} ${code}`)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`, "到 Google 新聞找");
-    const searched = data.newsCodes.includes(code);
+    const unread = (data.newsUnread || []).includes(code); // the search itself failed, which is not the same as no news
+    const searched = data.newsCodes.includes(code) && !unread;
     return el("article", { class: "stock" }, head, items.length ? el("ul", {}, ...items) : null,
       items.length && (news.length || searched) ? null
-        : el("p", { class: "none" }, searched ? "過去 24 小時沒有看到相關新聞或公告。" : `${items.length ? "" : "近幾天沒有公告。"}這檔不在成交值前幾百大，沒有自動找新聞，可以`, searched ? null : more, searched ? null : "。"));
+        : el("p", { class: "none" }, searched ? "過去 24 小時沒有看到相關新聞或公告。" : `${items.length ? "" : "近幾天沒有公告。"}${unread ? "今天的新聞搜尋沒有成功" : "這檔不在成交值前幾百大，沒有自動找新聞"}，可以`, searched ? null : more, searched ? null : "。"));
   }
 
   function paint() {
