@@ -222,8 +222,8 @@ def ask_gemini(events: list[dict[str, Any]], picks: list[dict[str, str]], tiles:
     prompt = (
         f"你是台股盤前新聞的編輯，讀者在 9 點開盤前看。{gemini.STYLE}\n"
         "第一件事：從「候選」挑出 20 到 28 則。先看「這位讀者以前挑的新聞」學他在意什麼類型的消息，再挑同類型、對今天台股最有影響的。"
-        "標了（必選）的一定要選。同一件事只選一則。不要選盤中即時報價、個人理財、生活消息。每一區把最重要的排前面。\n"
-        "第二件事：寫一段開盤前總結，120 到 180 字，像跟朋友說話。只能根據你挑的標題和行情寫，不得補充標題沒有的事實、數字或原因，"
+        "標了（必選）的一定要選，其他的補到 24 則以上。同一件事只選一則。不要選盤中即時報價、個人理財、生活消息。每一區把最重要的排前面。\n"
+        "第二件事：寫一段開盤前總結，120 到 180 字，用詞直白，不打招呼、不用「啊」「喔」、不寫「多留意」這類空話。先寫台股加權漲跌多少，再寫最重要的幾件事。只能根據你挑的標題和行情寫，不得補充標題沒有的事實、數字或原因，"
         "也不預測今天漲跌、不給投資建議。兩件事同時發生不代表有因果，標題自己寫明才能寫。不要寫「昨天」或「今天」收盤。\n"
         '輸出 JSON：{"summary": "總結", "picks": [{"n": 候選編號, "section": "分區 id"}]}\n\n' + json.dumps(facts, ensure_ascii=False))
 
@@ -239,7 +239,7 @@ def ask_gemini(events: list[dict[str, Any]], picks: list[dict[str, str]], tiles:
         kept = [e for n, e in enumerate(shortlist) if e.get("picked") and n not in chosen]
         return {"summary": raw["summary"].strip(), "items": [*chosen.values(), *kept]}
 
-    written, model = gemini.ask(prompt, api_key, accept)
+    written, model = gemini.ask(prompt, api_key, accept, waits=(0,))
     return {**written, "model": model} if written else None
 
 
@@ -251,11 +251,11 @@ def plain_summary(items: list[dict[str, Any]], tiles: list[dict[str, Any]]) -> s
     return (f"最近一次收盤：{line}。\n" if line else "") + "重點新聞：" + "；".join(filter(None, heads)) + "。"
 
 
-def edition(config: dict[str, Any], feeds: dict[str, Any], picks: list[dict[str, str]], day: dict[str, Any], stock_data: dict[str, Any],
-            stock_config: dict[str, Any], previous: dict[str, Any], now: datetime, api_key: str) -> dict[str, Any] | None:
-    items, ok, total = collect(config, feeds, now)
-    if ok * 2 < total:
-        return None
+def edition(config: dict[str, Any], picks: list[dict[str, str]], day: dict[str, Any], stock_data: dict[str, Any],
+            stock_config: dict[str, Any], previous: dict[str, Any], now: datetime, api_key: str,
+            found: tuple[list[dict[str, Any]], int, int]) -> dict[str, Any]:
+    """`found` is what collect() returned. Without a key, fixed rules choose."""
+    items, ok, total = found
     namer = Namer(stock_data, stock_config)
     events = rank(items, picks, namer, config, now)
     tiles = day.get("tiles", []) if day.get("date") == now.date().isoformat() else []
@@ -270,10 +270,12 @@ def edition(config: dict[str, Any], feeds: dict[str, Any], picks: list[dict[str,
                 "outlets": len(event["outlets"]), "codes": [c for c in event["codes"] if namer.stocks[c]["change"] is not None][:4]}
 
     sections = [{"id": s["id"], "label": s["label"], "items": [entry(e) for e in chosen if e["section"] == s["id"]]} for s in config["sections"]]
+    morning = (now.replace(hour=0, minute=0).isoformat(), now.replace(hour=9, minute=0).isoformat())
+    # A pick the searches missed has no time, but the owner chose it for today.
+    roundups = [e for e in events if e["roundup"] and (e.get("picked") or morning[0] <= e["publishedAt"] < morning[1])]
     named = {c for s in sections for i in s["items"] for c in i["codes"]}
     return {"date": now.date().isoformat(), "generatedAt": now.isoformat(), "writtenBy": author, "summary": summary, "tiles": tiles,
-            "roundups": [entry(e) for e in sorted((e for e in events if e["roundup"]), key=lambda e: e["publishedAt"], reverse=True)
-                         if e["publishedAt"][11:13] < "09" and e["publishedAt"][:10] == now.date().isoformat()][:3],
+            "roundups": [entry(e) for e in roundups[:3]],
             "sections": [s for s in sections if s["items"]],
             "stocks": {c: {"name": plain_name(namer.stocks[c]["name"]), "change": namer.stocks[c]["change"]} for c in sorted(named)},
             "health": {"feedsOk": ok, "feedsTotal": total}}

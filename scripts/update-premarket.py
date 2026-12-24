@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 from morning import premarket, store
 
@@ -40,19 +41,29 @@ def main() -> int:
         print("This morning's edition is already complete.")
         return 0
     stock_data = json.loads(store.STOCKS_JSON.read_text(encoding="utf-8")) if store.STOCKS_JSON.exists() else {}
-    made = premarket.edition(store.load_config("premarket"), store.load_config("feeds"), picks, store.load_daily(), stock_data,
-                             store.load_config("stocks"), previous, now, api_key)
-    if made is None:
+    config, feeds = store.load_config("premarket"), store.load_config("feeds")
+    found = premarket.collect(config, feeds, now)
+    if found[1] * 2 < found[2]:
         print("Too few searches could be read; keeping the previous edition.")
         return 1
+
+    def make(key: str) -> dict[str, Any]:
+        return premarket.edition(config, picks, store.load_daily(), stock_data, store.load_config("stocks"), previous, now, key, found)
+
+    def save(edition: dict[str, Any]) -> None:
+        premarket.FOLDER.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(edition, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    if api_key and not previous and not args.dry_run:
+        save(make(""))  # a slow model can run into the workflow's time limit; the day has an edition either way
+    made = make(api_key)
     print(f"{made['health']['feedsOk']}/{made['health']['feedsTotal']} searches, {sum(len(s['items']) for s in made['sections'])} headlines, by {made['writtenBy']}")
     if args.dry_run:
         print(made["summary"])
         for section in [{"label": "總整理", "items": made["roundups"]}, *made["sections"]]:
             print(f"\n{section['label']}", *(f"\n  {i['title']}（{i['source']}，{i['outlets']} 家）{i['codes'] or ''}" for i in section["items"]))
         return 0
-    premarket.FOLDER.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(made, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save(made)
     print(f"Wrote {target.relative_to(store.ROOT)}")
     return 0
 
