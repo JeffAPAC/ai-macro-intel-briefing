@@ -142,6 +142,8 @@ PAGE = """<!doctype html>
   <meta property="og:description" content="{description}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="article:published_time" content="{published}" />
   <script type="application/ld+json">{ld}</script>
@@ -232,6 +234,8 @@ INDEX = """<!doctype html>
   <meta property="og:description" content="每一天的重點新聞、美股盤後與台股行情，依日期查。" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{ld}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />

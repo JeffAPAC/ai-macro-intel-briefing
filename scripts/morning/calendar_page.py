@@ -132,6 +132,8 @@ TEMPLATE = """<!doctype html>
   <meta property="og:description" content="{description}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{ld}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="feed.xml" />

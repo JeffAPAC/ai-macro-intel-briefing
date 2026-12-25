@@ -99,9 +99,11 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="{day.stem}.html"', archive)
 
     def test_every_page_tells_search_engines_what_it_is(self):
-        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
+        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "premarket/index.html",
+                     *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
             page = (self.out / name).read_text(encoding="utf-8")
-            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"'):
+            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"',
+                        '<meta property="og:image:width" content="1200" />', '<meta property="og:site_name"', '<meta name="twitter:card"'):
                 self.assertIn(tag, page, f"{name} lacks {tag}")
             for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL):
                 json.loads(block)
