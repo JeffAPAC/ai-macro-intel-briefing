@@ -152,6 +152,15 @@ class SiteTests(unittest.TestCase):
         for target in re.findall(r'(?:href|src)="([^"]+)"', page):
             self.assertRegex(target, r"^(https://|#)", target)
 
+    def test_the_briefs_scripts_and_styles_carry_their_content_hash(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        for name in ("src/brief.css", "src/brief.js", "src/data/daily.js"):
+            self.assertRegex(home, rf'"{re.escape(name)}\?v=[0-9a-f]{{10}}"')
+        day = next((self.out / "daily").glob("2*.html")).read_text(encoding="utf-8")
+        self.assertRegex(day, r'href="\.\./src/brief\.css\?v=[0-9a-f]{10}"')
+        self.assertIn('href="style.css?v=', (self.out / "house" / "index.html").read_text(encoding="utf-8"))  # hand-numbered, untouched
+        self.assertEqual(re.findall(r'\?v=\w+\?', home), [])
+
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# "))

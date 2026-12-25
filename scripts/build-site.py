@@ -10,6 +10,7 @@ The deploy workflow passes the address GitHub Pages reports, so changing the dom
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import shutil
 import subprocess
@@ -60,6 +61,33 @@ NOT_FOUND = """<!doctype html>
 </body>
 </html>
 """
+
+
+ASSET = re.compile(r'((?:href|src)=")([^":?#]+\.(?:css|js))"')
+
+
+def fingerprint(out: Path) -> None:
+    """Add ?v=<content hash> to the brief's own CSS and JS links, so a reader never mixes a new page with an old cached script.
+
+    The housing site under house/ numbers its files by hand and is left alone, and so is any link that already has a query.
+    """
+    hashes: dict[Path, str] = {}
+
+    def versioned(page: Path, match: re.Match[str]) -> str:
+        file = (page.parent / match[2]).resolve()
+        if not file.is_file():
+            return match[0]  # a broken link stays as it was for the link test to report
+        if file not in hashes:
+            hashes[file] = hashlib.sha256(file.read_bytes()).hexdigest()[:10]
+        return f'{match[1]}{match[2]}?v={hashes[file]}"'
+
+    for page in out.rglob("*.html"):
+        if page.relative_to(out).parts[0] == "house":
+            continue
+        text = page.read_text(encoding="utf-8")
+        new = ASSET.sub(lambda m, page=page: versioned(page, m), text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
 
 
 def normalise(url: str) -> str:
@@ -120,6 +148,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
                 new = new.replace(old, url).replace(quote(old, safe=""), quote(url, safe=""))  # share links carry it encoded
             if new != text:
                 path.write_text(new, encoding="utf-8")
+    fingerprint(out)
 
 
 def main() -> int:
