@@ -1,0 +1,36 @@
+# 這個專案只用 Python 標準函式庫，這裡只放開發工具的設定，不是套件定義。
+# ruff 是選用的檢查工具，CI 會跑：
+#   python3 -m pip install ruff && ruff check .
+
+[tool.ruff]
+target-version = "py312"
+line-length = 160
+src = ["scripts", "house/scripts"]
+extend-exclude = ["_site", "exports"]
+
+[tool.ruff.lint]
+select = [
+  "E4", "E7", "E9", # pycodestyle：會出錯或難讀的寫法
+  "F",              # pyflakes：未使用的 import、變數，未定義的名稱
+  "W",              # 行尾空白
+  "B",              # bugbear：常見的邏輯陷阱
+  "I",              # import 排序
+  "UP",             # 改用新版 Python 的寫法
+  "C4",             # 多餘的 list/dict 推導式
+  "PIE",
+  "RUF",
+]
+ignore = [
+  "E501",   # HTML 樣板和中文句子常常很長，不強制換行
+  "B905",   # zip() 長度不同時本來就只取到短的那邊
+  "RUF001", # 中文全形標點是刻意的
+  "RUF002",
+  "RUF003",
+  "RUF005", # 串接 list 的寫法沒有問題
+  "RUF012", # 測試裡的類別屬性
+]
+# 抓網路資料時刻意攔下所有例外（# noqa: BLE001），讓一個來源壞掉不會中斷整份晨報。
+external = ["BLE001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["morning"]
