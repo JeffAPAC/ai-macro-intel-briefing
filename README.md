@@ -166,7 +166,7 @@ python3 -m unittest discover -s scripts             # 跑測試
 - **建議追蹤的人物**：[開一個 issue](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=person.yml)。
 - **回報錯誤**：翻譯錯、標錯「本人發言」、數字不對，都歡迎開 issue。
 
-想改程式，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)；參與討論請遵守[行為準則](CODE_OF_CONDUCT.md)，發現安全問題請照 [`SECURITY.md`](SECURITY.md) 私下回報。
+想改程式，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)；參與討論請遵守[行為準則](CODE_OF_CONDUCT.md)，發現安全問題請照 [`SECURITY.md`](SECURITY.md) 私下回報。每次改了什麼記在 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 常見問題
 

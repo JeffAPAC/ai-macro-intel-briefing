@@ -46,6 +46,7 @@ Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.js
 - Everything a reader sees is in traditional Chinese, including what people said. The original stays below the translation.
 - Times are Taiwan time with an explicit offset.
 - Links between pages are relative, so the site works both under a subpath and at a domain root. Full addresses in source files start with https://wakebriefing.com/; the build replaces it in forks.
+- A change a reader can see gets one line under 未發布 in `CHANGELOG.md`, in traditional Chinese. Daily content updates do not.
 - Run `python3 -m unittest discover -s scripts` and `python3 -m unittest discover -s house/scripts` before you commit. CI also runs `ruff check .` (settings in `pyproject.toml`); install it with `python3 -m pip install ruff` to run it first.
 
 ## Live
