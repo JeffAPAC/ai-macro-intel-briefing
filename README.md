@@ -166,7 +166,41 @@ python3 -m unittest discover -s scripts             # 跑測試
 - **建議追蹤的人物**：[開一個 issue](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=person.yml)。
 - **回報錯誤**：翻譯錯、標錯「本人發言」、數字不對，都歡迎開 issue。
 
-想改程式，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+想改程式，先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)；參與討論請遵守[行為準則](CODE_OF_CONDUCT.md)，發現安全問題請照 [`SECURITY.md`](SECURITY.md) 私下回報。
+
+## 常見問題
+
+<details>
+<summary><b>要付錢嗎？要註冊嗎？</b></summary>
+
+都不用。網站免費、沒有廣告、不用登入。自選股名單只存在你自己的瀏覽器。
+</details>
+
+<details>
+<summary><b>資料從哪裡來？多準？</b></summary>
+
+報價來自 Yahoo Finance，人物發言與新聞來自 Google 新聞、官方網站與公開 RSS，房價來自內政部實價登錄。每一則都附原文連結，限制寫在上面的「先知道這些限制」。
+</details>
+
+<details>
+<summary><b>可以拿來做自己的版本嗎？</b></summary>
+
+可以，程式碼是 MIT 授權。照「自己做一份」的四個步驟 Fork，改 `config/` 裡的 JSON 就能換成你關心的人物和市場。
+</details>
+
+<details>
+<summary><b>這是投資建議嗎？</b></summary>
+
+不是。這裡只整理公開資訊，買賣前請自己判斷。
+</details>
+
+## 相關專案
+
+- [GitHub Trending AI Radar](https://github.com/JeffAPAC/github-trending-ai-radar)：每天自動整理 GitHub 上竄紅的 AI 開源專案，附七個面向的適配度分析。
+
+## Star 趨勢
+
+[![Star History Chart](https://api.star-history.com/svg?repos=JeffAPAC/ai-macro-intel-briefing&type=Date)](https://star-history.com/#JeffAPAC/ai-macro-intel-briefing&Date)
 
 ## 授權
 

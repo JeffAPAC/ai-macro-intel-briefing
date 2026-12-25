@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 打開今天的晨報
+    url: https://wakebriefing.com/
+    about: 先看看今天的頁面，也許答案已經在上面。
+  - name: 台灣房價真相
+    url: https://wakebriefing.com/house/
+    about: 實價登錄查詢、建案比較與房仲看法。

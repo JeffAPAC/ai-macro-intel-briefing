@@ -1,0 +1,32 @@
+name: 回報錯誤
+description: 翻譯錯、把轉述標成本人發言、數字或職稱過期、頁面壞掉
+title: "錯誤："
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪一頁
+      description: 貼上網址，例如 https://wakebriefing.com/daily/2026-12-25.html
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪一類錯誤
+      options:
+        - 翻譯或摘要不對
+        - 把轉述標成本人發言
+        - 數字、報價或職稱過期
+        - 房價或房仲資料
+        - 頁面顯示壞掉
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 哪裡錯了，正確的應該是什麼
+      description: 最好附原文連結或截圖。
+    validations:
+      required: true

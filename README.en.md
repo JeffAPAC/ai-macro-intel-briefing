@@ -51,7 +51,11 @@ This is not investment advice. Headlines belong to their publishers. The code is
 
 ## Contributing
 
-Send a new forecast with its source through the [broker view form](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=broker-view.yml), suggest a person to follow, or report a wrong translation. Code changes: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Send a new forecast with its source through the [broker view form](https://github.com/JeffAPAC/ai-macro-intel-briefing/issues/new?template=broker-view.yml), suggest a person to follow, or report a wrong translation. Code changes: see [`CONTRIBUTING.md`](CONTRIBUTING.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in [`SECURITY.md`](SECURITY.md).
+
+## Related
+
+- [GitHub Trending AI Radar](https://github.com/JeffAPAC/github-trending-ai-radar): the AI repositories rising on GitHub each day, with a seven-dimension project fit analysis.
 
 ## License
 
