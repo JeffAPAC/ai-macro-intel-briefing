@@ -11,7 +11,7 @@
   --surface-subtle: #eef1f6;
   --ink: #131b2e;
   --ink-secondary: #434c5c;
-  --ink-muted: #6c7585;
+  --ink-muted: #5f6878; /* 4.5:1 or better on every light background (WCAG AA) */
   --border: #d5dbe6;
   --border-strong: #b3bdce;
 
@@ -21,7 +21,7 @@
   --crimson-soft: rgba(184, 50, 39, 0.1);
   --emerald: #146c50;
   --emerald-soft: rgba(20, 108, 80, 0.11);
-  --amber: #a86c16;
+  --amber: #965f12; /* 4.5:1 on its own tinted pill */
   --amber-soft: rgba(168, 108, 22, 0.12);
   --gold: #d9652b;
 
