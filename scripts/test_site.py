@@ -5,6 +5,8 @@ import json
 import re
 import tempfile
 import unittest
+from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urldefrag
 
@@ -14,6 +16,41 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build-site.py")
 build_site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_site)
+
+
+class Outline(HTMLParser):
+    """Collects what the markup checks need: unclosed or stray tags, ids, and the ids other attributes point to."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "option", "thead", "tbody", "tfoot"}
+
+    def __init__(self, text: str):
+        super().__init__()
+        self.open, self.stray, self.ids, self.refs = [], [], [], []
+        self.feed(text)
+        self.close()
+        self.unclosed = [tag for tag in self.open if tag not in self.OPTIONAL_END]
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag not in self.VOID:
+            self.open.append(tag)
+        if attrs.get("id"):
+            self.ids.append(attrs["id"])
+        for name in ("aria-labelledby", "aria-describedby", "aria-controls", "for"):
+            self.refs += (attrs.get(name) or "").split()
+        if tag == "a" and (attrs.get("href") or "").startswith("#") and len(attrs["href"]) > 1:
+            self.refs.append(attrs["href"][1:])
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        while self.open and self.open[-1] != tag and self.open[-1] in self.OPTIONAL_END:
+            self.open.pop()
+        if self.open and self.open[-1] == tag:
+            self.open.pop()
+        else:
+            self.stray.append(f"</{tag}> at line {self.getpos()[0]}")
 
 
 class SiteTests(unittest.TestCase):
@@ -81,6 +118,19 @@ class SiteTests(unittest.TestCase):
             target = re.search(r'<a class="skip" href="#([\w-]+)"', text)
             self.assertIsNotNone(target, f"{name} has no skip link")
             self.assertIn(f'id="{target[1]}"', text, f"{name}: the skip link leads nowhere")
+
+    def test_every_page_is_well_formed(self):
+        for page in self.out.rglob("*.html"):
+            outline = Outline(page.read_text(encoding="utf-8"))
+            self.assertEqual((outline.stray, outline.unclosed), ([], []), page.relative_to(self.out))
+
+    def test_ids_are_unique_and_every_reference_finds_one(self):
+        # The housing home page is left out: its #budget style links are views of a single-page app, not ids.
+        for page in self.brief_pages():
+            outline = Outline(page.read_text(encoding="utf-8"))
+            twice = [i for i, n in Counter(outline.ids).items() if n > 1]
+            missing = sorted(set(outline.refs) - set(outline.ids))
+            self.assertEqual((twice, missing), ([], []), page.relative_to(self.out))
 
     def test_every_site_menu_lists_every_section(self):
         expected = {(self.out / href).resolve() for href, _ in NAV}
