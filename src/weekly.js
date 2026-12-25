@@ -43,6 +43,11 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Only http(s) links reach the page, even if a data file is ever wrong (AGENTS.md: link only to http(s)).
+  function safeUrl(url) {
+    return /^https?:\/\//i.test(String(url ?? "")) ? url : "#";
+  }
+
   function getEdition() {
     return DATA.editions.find((e) => e.id === state.editionId) || DATA.editions[0];
   }
@@ -90,7 +95,7 @@
   function renderMasthead() {
     const shareLink = document.getElementById("footer-share-link");
     if (shareLink && DATA.meta.sourceShareUrl) {
-      shareLink.href = DATA.meta.sourceShareUrl;
+      shareLink.href = safeUrl(DATA.meta.sourceShareUrl);
     }
 
     const select = document.getElementById("edition-select");
@@ -549,7 +554,7 @@
         (s) => `
         <li class="source-item">
           <span class="source-num">#${String(s.id).padStart(2, "0")}</span>
-          <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
+          <a class="source-link" href="${escapeHtml(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
         </li>`
       )
       .join("");

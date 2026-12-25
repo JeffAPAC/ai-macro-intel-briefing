@@ -33,6 +33,11 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Only http(s) links reach the page, even if a data file is ever wrong (AGENTS.md: link only to http(s)).
+  function safeUrl(url) {
+    return /^https?:\/\//i.test(String(url ?? "")) ? url : "#";
+  }
+
   const state = {
     category: "all",
     stance: "all",
@@ -283,7 +288,7 @@
           const result = state === "wait" ? `${shortDate(dueDate(c))} 對答案` : state === "hit" ? "說中" : "沒說中";
           const move = "change" in c ? `，大盤${state === "wait" ? "目前" : ""} ${signed(c.change)}` : "";
           const text = `${shortDate(c.date)} ${up ? "看多" : "看空"}，${result}${move}`;
-          return `<a class="score-mark is-${state}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${text}。他說：${c.said}`)}" aria-label="${escapeHtml(text)}">
+          return `<a class="score-mark is-${state}" href="${escapeHtml(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${text}。他說：${c.said}`)}" aria-label="${escapeHtml(text)}">
             <b>${state === "hit" ? "✓" : state === "miss" ? "✗" : "…"}</b>${up ? "看多" : "看空"}<small>${shortDate(c.date)}</small></a>`;
         });
         const value = rate >= 0 ? percent(hits, done) : done ? `${done} 次中 ${hits}` : calls.length ? "等待對答案" : `目前${groupLabel(p)}`;
@@ -348,7 +353,7 @@
                 <button type="button" class="btn-star ${starred ? "active" : ""}" data-star-kol="${escapeHtml(p.id)}">
                   ${starred ? "★ 已收藏" : "☆ 收藏"}
                 </button>
-                <a class="btn-ghost" href="${escapeHtml(p.channelUrl)}" target="_blank" rel="noopener noreferrer">頻道 ↗</a>
+                <a class="btn-ghost" href="${escapeHtml(safeUrl(p.channelUrl))}" target="_blank" rel="noopener noreferrer">頻道 ↗</a>
               </div>
             </div>
 
@@ -364,7 +369,7 @@
               <ul>
                 ${p.stanceEvidence
                   .map(
-                    (e) => `<li>${escapeHtml(e.said)}（<a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(e.title)}">${shortDate(e.date)} 影片 ${escapeHtml(e.at)} ↗</a>）</li>`
+                    (e) => `<li>${escapeHtml(e.said)}（<a href="${escapeHtml(safeUrl(e.url))}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(e.title)}">${shortDate(e.date)} 影片 ${escapeHtml(e.at)} ↗</a>）</li>`
                   )
                   .join("")}
               </ul>
@@ -377,7 +382,7 @@
                   (v) => `
                   <div class="kol-video-item">
                     <div class="kol-video-top">
-                      <a class="kol-video-link" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+                      <a class="kol-video-link" href="${escapeHtml(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
                       <span class="kol-video-date">${escapeHtml(v.date)}</span>
                     </div>
                     <ul class="kol-video-bullets">
@@ -434,7 +439,7 @@
           <h4 class="wire-title">
             ${
               item.url
-                ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} ↗</a>`
+                ? `<a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} ↗</a>`
                 : escapeHtml(item.title)
             }
           </h4>
@@ -487,7 +492,7 @@
             <span class="wire-date">${escapeHtml(v.publishedAt || "")}</span>
           </div>
           <h4 class="wire-title">
-            <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
+            <a href="${escapeHtml(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.title)}</a>
           </h4>
           <p class="wire-summary">${escapeHtml(v.summary || "")}</p>
         </article>`
