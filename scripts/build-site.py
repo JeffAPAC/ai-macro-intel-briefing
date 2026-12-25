@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import indexnow
-from morning import adr_page, calendar_page, pages, premarket_page
+from morning import adr_page, calendar_page, glossary_page, pages, premarket_page
 from morning.layout import FONTS, header
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
@@ -117,6 +117,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known))
     events = calendar_page.write(out, datetime.now(TST).replace(tzinfo=None))
     text = calendar_page.fill_home(text, events)
+    glossary_page.write(out)
     home.write_text(premarket_page.fill_home(text, editions, day["date"]), encoding="utf-8")
     (out / "404.html").write_text(NOT_FOUND.format(url=url, fonts=FONTS, header=header(url)), encoding="utf-8")
 
@@ -131,7 +132,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
         urls += "".join(f"<url><loc>{url}premarket/{e['date']}.html</loc><lastmod>{e['date']}</lastmod></url>" for e in reversed(editions))
     if adr:
         urls += f"<url><loc>{url}tsmc-adr.html</loc><lastmod>{adr[-1]['date']}</lastmod></url>"
-    urls += f"<url><loc>{url}calendar.html</loc></url>"
+    urls += f"<url><loc>{url}calendar.html</loc></url><url><loc>{url}glossary.html</loc></url>"
     house = out / "house" / "sitemap.xml"
     if house.is_file():
         urls += "".join(re.findall(r"<url>.*?</url>", house.read_text(encoding="utf-8"), re.DOTALL))

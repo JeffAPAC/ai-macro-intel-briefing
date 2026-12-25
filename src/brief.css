@@ -218,3 +218,15 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
 .pre-home .summary { max-width: 52em; font-size: 1.06rem; }
 .pre-home .go { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--sun); }
 @media (max-width: 860px) { .pre .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 聽晨報 */
+.listen { align-items: center; margin-top: 10px; }
+.listen button[aria-pressed="true"] { border-color: var(--sun); }
+.listen-status { color: var(--soft); font-weight: 400; }
+/* 財經小辭典: terms in the brief, and the glossary page */
+a.term { text-decoration: underline dotted; text-decoration-color: var(--faint); text-underline-offset: .25em; color: inherit; }
+a.term:hover { text-decoration-color: var(--sun); }
+.term-jump { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; font-size: .92rem; }
+.term-entry { padding-top: 6px; scroll-margin-top: 16px; }
+.term-entry:target h3 { color: var(--sun); }
+.term-short { font-weight: 700; }

@@ -15,6 +15,17 @@ keep the Search Console tag in index.html, robots.txt, sitemap.xml, llms.txt and
   from `config/calendar.json`. Add Taiwan dates (央行理監事會 usually in March, June, September and December;
   主計總處 GDP and CPI) once the official 2027 dates are published, and the next year's US dates each December.
 
+- 財經小辭典 (`glossary.html`, terms linked from the home page) and 聽晨報 (read-aloud button), from a 2026-12-25 study of
+  Taiwanese finance media: MoneyDJ 財經知識庫 (term reference next to the news) and 經濟日報's audio version of its
+  daily 「五件財經大事搶先看」. Covers part of item 7 below; longer explainers can grow from the glossary entries.
+
+## Ideas from the Taiwanese finance media study (2026-12-25), not yet built
+
+- 利多／利空 split for 台股盤前, like 工商時報's daily 「盤前掃描」. Belongs to the premarket owner.
+- Numbered 「五件事」 list on day pages with dated titles, like 經濟日報 (same as item 5 below).
+- A once-a-year ranking or survey built from our own data (天下 2000 大, 今周刊 評鑑 style), e.g. YouTuber hit rates.
+- 數字說話 style single chart (天下 數據圖表), same as item 3 below.
+
 ## Open, best first
 
 1. **Yesterday's numbers: actual vs. previous.** On the morning after a calendar release, show the official figure

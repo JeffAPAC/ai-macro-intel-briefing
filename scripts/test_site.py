@@ -99,7 +99,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="{day.stem}.html"', archive)
 
     def test_every_page_tells_search_engines_what_it_is(self):
-        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "premarket/index.html",
+        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "glossary.html", "premarket/index.html",
                      *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
             page = (self.out / name).read_text(encoding="utf-8")
             for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"',
@@ -181,6 +181,21 @@ class SiteTests(unittest.TestCase):
         self.assertIn("https://example.com/calendar.html", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn('href="calendar.html"', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("<!-- calendar:", (self.out / "index.html").read_text(encoding="utf-8"))
+
+    def test_glossary_page_is_published_and_the_brief_links_to_it(self):
+        page = (self.out / "glossary.html").read_text(encoding="utf-8")
+        self.assertIn("DefinedTermSet", page)
+        self.assertTrue(json.loads((self.out / "glossary.json").read_text(encoding="utf-8")))
+        self.assertIn("https://example.com/glossary.html", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("https://example.com/glossary.html", (self.out / "llms.txt").read_text(encoding="utf-8"))
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="glossary.html"', home)
+        self.assertRegex(home, r'src="src/glossary\.js\?v=[0-9a-f]{10}"')
+
+    def test_home_page_can_read_the_brief_aloud(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="listen" hidden', home)
+        self.assertRegex(home, r'src="src/listen\.js\?v=[0-9a-f]{10}"')
 
     def test_indexnow_key_is_published(self):
         key = build_site.indexnow.KEY
