@@ -75,17 +75,21 @@ def update_history(history: list[dict[str, Any]], day: dict[str, Any]) -> list[d
 
 
 def rss(history: list[dict[str, Any]]) -> str:
+    """RSS 2.0 with the self link and build date that feed validators and readers look for."""
     items = []
-    for entry in [h for h in reversed(history) if h.get("headline")][:14]:
+    entries = [h for h in reversed(history) if h.get("headline")][:14]
+    for entry in entries:
         body = f"<p>{escape(entry.get('summary', '')).replace(chr(10), '<br>')}</p>" + "".join(f"<p><b>{escape(b['label'])}</b>：{escape(b['text'])}</p>" for b in entry["brief"])
         link = f"{SITE_URL}daily/{entry['date']}.html"
         items.append(f"<item><title>{escape(entry['date'] + '｜' + entry['headline'])}</title><link>{link}</link>"
                      f"<guid isPermaLink=\"false\">morning-{entry['date']}</guid>"
                      f"<pubDate>{format_datetime(datetime.fromisoformat(entry['generatedAt']))}</pubDate>"
                      f"<description>{escape(body)}</description></item>")
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>醒來就知道</title>'
+    built = f"<lastBuildDate>{format_datetime(datetime.fromisoformat(entries[0]['generatedAt']))}</lastBuildDate>" if entries else ""
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>醒來就知道</title>'
             f"<link>{SITE_URL}</link><description>一覺醒來，昨晚的 AI、名人發言與全球市場一次看完。</description>"
-            "<language>zh-TW</language>\n" + "\n".join(items) + "\n</channel></rss>\n")
+            f'<language>zh-TW</language><atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>{built}\n'
+            + "\n".join(items) + "\n</channel></rss>\n")
 
 
 def readme_today(readme: str, day: dict[str, Any]) -> str:

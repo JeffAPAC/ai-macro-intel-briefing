@@ -220,6 +220,10 @@ class PublishTests(unittest.TestCase):
         from xml.etree import ElementTree
         root = ElementTree.fromstring(publish.rss(publish.update_history([], self.day([]))))
         self.assertEqual(root.findtext(".//item/title"), "2026-12-22｜a & b")
+        self_link = root.find("channel/{http://www.w3.org/2005/Atom}link")
+        self.assertEqual((self_link.get("rel"), self_link.get("href")), ("self", f"{store.SITE_URL}feed.xml"))
+        self.assertEqual(root.findtext("channel/lastBuildDate"), root.findtext("channel/item/pubDate"))
+        self.assertIsNotNone(ElementTree.fromstring(publish.rss([])).find("channel"))
 
 
 class TileTests(unittest.TestCase):
