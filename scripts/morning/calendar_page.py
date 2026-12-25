@@ -13,6 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from .layout import FONTS, header
 from .pages import ld_json
 from .store import ROOT, SITE_URL
 
@@ -96,7 +97,7 @@ def page(events: list[dict[str, Any]], now: datetime) -> str:
          "dateModified": now.date().isoformat(), "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]})
     faqs = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
-    return TEMPLATE.format(url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer), tables=tables,
+    return TEMPLATE.format(fonts=FONTS, header=header("", "calendar.html"), url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer), tables=tables,
                            description=html.escape(answer + " CPI、非農、PCE、GDP、聯準會利率決議的公布日期與台灣時間。"),
                            today=today, why=why, faqs=faqs)
 
@@ -143,23 +144,12 @@ TEMPLATE = """<!doctype html>
       document.documentElement.dataset.updown = updown;
     }})();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  {fonts}
   <link rel="stylesheet" href="src/brief.css" />
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="./">醒來就知道 <small lang="en">WakeBriefing</small></a>
-    <nav aria-label="網站">
-      <a href="premarket/">台股盤前</a>
-      <a href="tsmc-adr.html">台積電 ADR</a>
-      <a href="calendar.html" aria-current="page">財經行事曆</a>
-      <a href="house/">台灣房價</a>
-      <a href="daily/index.html">往期晨報</a>
-      <a href="weekly.html">每週深度</a>
-      <a href="about.html">關於我們</a>
-    </nav>
-  </header>
-  <main class="wrap day">
+  {header}
+  <main id="main" class="wrap day">
     <h1>財經行事曆：美國重要數據公布時間</h1>
     <p class="summary">{answer}</p>
     <p>時間都已換成台灣時間，美國夏令時間（3 月中到 11 月初）會早一小時。日期抄自美國勞工統計局、經濟分析局與聯準會公布的官方行程，點數據名稱可看原始來源。</p>

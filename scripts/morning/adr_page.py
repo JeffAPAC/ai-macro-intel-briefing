@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from .layout import FONTS, header
 from .pages import ld_json
 from .store import ARCHIVE_DIR, SITE_URL
 
@@ -55,7 +56,7 @@ def page(days: list[dict[str, Any]]) -> str:
                   "description": answer, "inLanguage": "zh-Hant-TW", "dateModified": f"{date}T06:00:00+08:00",
                   "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
                   "about": {"@type": "Corporation", "name": "台積電 TSMC", "tickerSymbol": "TSM"}})
-    return TEMPLATE.format(url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer),
+    return TEMPLATE.format(fonts=FONTS, header=header("", "tsmc-adr.html"), url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer),
                            description=html.escape(answer + " 每天早上 6 點更新，附每日紀錄。"), rows=rows, short=short)
 
 
@@ -87,22 +88,12 @@ TEMPLATE = """<!doctype html>
       document.documentElement.dataset.updown = updown;
     }})();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  {fonts}
   <link rel="stylesheet" href="src/brief.css" />
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="./">醒來就知道 <small lang="en">WakeBriefing</small></a>
-    <nav aria-label="網站">
-      <a href="premarket/">台股盤前</a>
-      <a href="tsmc-adr.html" aria-current="page">台積電 ADR</a>
-      <a href="house/">台灣房價</a>
-      <a href="daily/index.html">往期晨報</a>
-      <a href="weekly.html">每週深度</a>
-      <a href="about.html">關於我們</a>
-    </nav>
-  </header>
-  <main class="wrap day">
+  {header}
+  <main id="main" class="wrap day">
     <h1>台積電 ADR 今天</h1>
     <p class="summary">{answer}</p>
     <p>換算台股＝ADR 美元價 ÷ 5（1 股 ADR 等於 5 股台積電）× 美元兌新台幣匯率。溢價是換算價比台北前一天收盤高或低多少，常被拿來猜台積電今天開盤的方向，但開盤還會受其他消息影響。</p>

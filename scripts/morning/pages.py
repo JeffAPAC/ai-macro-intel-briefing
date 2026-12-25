@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from .layout import FONTS, header
 from .store import ARCHIVE_DIR, SITE_URL
 
 LONG = 160  # longer items, usually a whole Truth Social post, start folded
@@ -154,24 +155,12 @@ PAGE = """<!doctype html>
       document.documentElement.dataset.updown = updown;
     }})();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
-    <nav aria-label="網站">
-      <a href="../premarket/">台股盤前</a>
-      <a href="../tsmc-adr.html">台積電 ADR</a>
-      <a href="../calendar.html">財經行事曆</a>
-      <a href="../house/">台灣房價</a>
-      <a href="index.html">往期晨報</a>
-      <a href="../weekly.html">每週深度</a>
-      <a href="../tw-kols.html">台灣財經 YT</a>
-      <a href="../about.html">關於我們</a>
-    </nav>
-  </header>
-  <main class="wrap day">
+  {header}
+  <main id="main" class="wrap day">
     <p class="stamp">{label}</p>
     <h1>{headline}</h1>
     <h2 class="sum-label">昨晚總結</h2>
@@ -203,6 +192,7 @@ def write_days(out: Path, history: list[dict[str, Any]], cards: set[str], archiv
         published = f"{date}T06:00:00+08:00"  # the brief is built at 06:00 Taiwan
         image = card_url(date, cards, known)
         (out / "daily" / f"{date}.html").write_text(PAGE.format(
+            fonts=FONTS, header=header("../"),
             headline=html.escape(day["headline"]), short_date=f"{int(date[5:7])}/{int(date[8:])}", label=day_label(date), url=url,
             description=html.escape(short(day["summary"])), summary=html.escape(day["summary"]), published=published,
             ld=article_ld(day, url, image, published, known.get(date, {}).get("generatedAt") or published),
@@ -249,24 +239,12 @@ INDEX = """<!doctype html>
   <script>
     document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
-    <nav aria-label="網站">
-      <a href="../premarket/">台股盤前</a>
-      <a href="../tsmc-adr.html">台積電 ADR</a>
-      <a href="../calendar.html">財經行事曆</a>
-      <a href="../house/">台灣房價</a>
-      <a href="index.html" aria-current="page">往期晨報</a>
-      <a href="../weekly.html">每週深度</a>
-      <a href="../tw-kols.html">台灣財經 YT</a>
-      <a href="../about.html">關於我們</a>
-    </nav>
-  </header>
-  <main class="wrap day">
+  {header}
+  <main id="main" class="wrap day">
     <h1>往期財經早報</h1>
     <p class="summary">每天早上 6 點的晨報都留在這裡，最新的在最上面。</p>
     {items}
@@ -285,7 +263,7 @@ def index_page(days: list[dict[str, str]]) -> str:
     ld = ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "往期財經早報", "url": url, "inLanguage": "zh-Hant-TW",
                   "hasPart": [{"@type": "NewsArticle", "headline": d["headline"][:110], "url": f"{SITE_URL}daily/{d['date']}.html",
                                "datePublished": f"{d['date']}T06:00:00+08:00"} for d in reversed(days[-30:])]})
-    return INDEX.format(url=url, image=SITE_URL + STATIC_CARD, ld=ld, items=f'<ul class="archive-list">{items}</ul>')
+    return INDEX.format(fonts=FONTS, header=header("../", "daily/index.html"), url=url, image=SITE_URL + STATIC_CARD, ld=ld, items=f'<ul class="archive-list">{items}</ul>')
 
 
 def llms_txt(days: list[dict[str, str]]) -> str:

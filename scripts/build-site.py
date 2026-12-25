@@ -20,12 +20,46 @@ from urllib.parse import quote
 
 import indexnow
 from morning import adr_page, calendar_page, pages, premarket_page
+from morning.layout import FONTS, header
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
 OUT = ROOT / "_site"
 PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html")
 FOLDERS = ("assets", "src", "archive")
 TEXT = {".html", ".xml", ".txt", ".md"}
+
+
+# GitHub Pages answers every missing address with this page, at whatever depth the address was,
+# so its links are full addresses instead of relative ones.
+NOT_FOUND = """<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>找不到這個頁面｜醒來就知道 WakeBriefing</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="{url}assets/icon.svg" type="image/svg+xml" />
+  <script>
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  {fonts}
+  <link rel="stylesheet" href="{url}src/brief.css" />
+</head>
+<body>
+  {header}
+  <main id="main" class="wrap day">
+    <h1>找不到這個頁面</h1>
+    <p class="summary">網址可能打錯了，或這一頁已經搬家。可以從這裡繼續看：</p>
+    <ul>
+      <li><a href="{url}">今天的晨報</a></li>
+      <li><a href="{url}daily/index.html">往期晨報</a></li>
+      <li><a href="{url}premarket/">台股盤前</a></li>
+      <li><a href="{url}house/">台灣房價</a></li>
+    </ul>
+  </main>
+</body>
+</html>
+"""
 
 
 def normalise(url: str) -> str:
@@ -56,6 +90,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     events = calendar_page.write(out, datetime.now(TST).replace(tzinfo=None))
     text = calendar_page.fill_home(text, events)
     home.write_text(premarket_page.fill_home(text, editions, day["date"]), encoding="utf-8")
+    (out / "404.html").write_text(NOT_FOUND.format(url=url, fonts=FONTS, header=header(url)), encoding="utf-8")
 
     # One sitemap with every page, the housing pages included, so Search Console needs a single address.
     # A page gets a date only when it really changes that day; Google ignores lastmod that is always "today".

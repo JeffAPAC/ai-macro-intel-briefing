@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote, urldefrag
 
+from morning.layout import NAV
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build-site.py")
 build_site = importlib.util.module_from_spec(spec)
@@ -66,6 +68,37 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(tag, page, f"{name} lacks {tag}")
             for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL):
                 json.loads(block)
+
+    def brief_pages(self):
+        """Every page of the brief; the housing site under house/ has its own layout and tests."""
+        return [p for p in self.out.rglob("*.html") if p.relative_to(self.out).parts[0] != "house"]
+
+    def test_every_page_has_a_language_one_title_heading_and_a_skip_link_that_lands(self):
+        for page in self.brief_pages():
+            text, name = page.read_text(encoding="utf-8"), page.relative_to(self.out)
+            self.assertRegex(text, r'<html lang="zh-Hant', name)
+            self.assertEqual(len(re.findall(r"<h1[ >]", text)), 1, name)
+            target = re.search(r'<a class="skip" href="#([\w-]+)"', text)
+            self.assertIsNotNone(target, f"{name} has no skip link")
+            self.assertIn(f'id="{target[1]}"', text, f"{name}: the skip link leads nowhere")
+
+    def test_every_site_menu_lists_every_section(self):
+        expected = {(self.out / href).resolve() for href, _ in NAV}
+        for page in self.brief_pages():
+            menu = re.search(r'<nav aria-label="網站">(.*?)</nav>', page.read_text(encoding="utf-8"), re.DOTALL)
+            if not menu:
+                continue  # the weekly and YouTuber pages have their own masthead
+            links = {(self.out / h.removeprefix("https://example.com/")) if h.startswith("https://") else (page.parent / h)
+                     for h in re.findall(r'href="([^"]+)"', menu[1])}
+            self.assertEqual({p.resolve() for p in links}, expected, page.relative_to(self.out))
+
+    def test_a_missing_address_gets_a_page_with_full_links(self):
+        page = (self.out / "404.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex" />', page)
+        self.assertNotIn("https://example.com/404.html<", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        # The page is served at any depth, so a relative link would point somewhere else.
+        for target in re.findall(r'(?:href|src)="([^"]+)"', page):
+            self.assertRegex(target, r"^(https://|#)", target)
 
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")

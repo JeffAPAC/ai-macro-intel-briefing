@@ -9,6 +9,7 @@ import html
 from pathlib import Path
 from typing import Any
 
+from .layout import FONTS, header
 from .pages import STATIC_CARD, day_label, ld_json, share_links, short, tiles
 from .premarket import load_editions
 from .store import SITE_URL, parse_time
@@ -45,22 +46,12 @@ PAGE = """<!doctype html>
       document.documentElement.dataset.updown = updown;
     }})();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="../">醒來就知道 <small lang="en">WakeBriefing</small></a>
-    <nav aria-label="網站">
-      <a href="./"{current}>台股盤前</a>
-      <a href="../house/">台灣房價</a>
-      <a href="../daily/index.html">往期晨報</a>
-      <a href="../weekly.html">每週深度</a>
-      <a href="../tw-kols.html">台灣財經 YT</a>
-      <a href="../about.html">關於我們</a>
-    </nav>
-  </header>
-  <main class="wrap pre">
+  {header}
+  <main id="main" class="wrap pre">
     <p class="stamp">{label}，{clock} 整理</p>
     <h1>台股盤前新聞</h1>
     <h2 class="sum-label">開盤前先看</h2>
@@ -113,7 +104,7 @@ def page(edition: dict[str, Any], url: str, days: str, newest: bool) -> str:
         sections.append(section("想看完整回顧", edition["roundups"], stocks))
     return PAGE.format(
         title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD, ld=ld_json(ld),
-        current=' aria-current="page"' if newest else "", label=day_label(date), clock=f"{built:%H:%M}", summary=html.escape(edition["summary"]),
+        fonts=FONTS, header=header("../", "premarket/" if newest else ""), label=day_label(date), clock=f"{built:%H:%M}", summary=html.escape(edition["summary"]),
         by="新聞由程式依規則挑選。" if edition["writtenBy"] == "rules" else "新聞由 AI 挑選，總結由 AI 根據標題整理，可能有誤，請以原文為準。",
         share=share_links(f"{SITE_URL}premarket/{date}.html", f"{built.month}/{built.day} 台股盤前新聞"),
         tiles=f'<ul class="tiles">{tiles(chosen)}</ul>' if chosen else "", sections="".join(sections), days=days)

@@ -98,6 +98,24 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Keyboard users jump past the masthead; the link shows only when it has focus. */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 300;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1519,5 +1537,19 @@ html[data-theme="dark"] .seg-btn.active {
   }
   .search-input {
     min-width: 100%;
+  }
+}
+
+/* Motion only for readers who have not asked their device to reduce it. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
