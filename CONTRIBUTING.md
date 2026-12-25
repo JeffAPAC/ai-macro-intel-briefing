@@ -23,6 +23,13 @@ python3 -m unittest discover -s house/scripts
 python3 scripts/build-site.py && python3 -m http.server -d _site 8080
 ```
 
+CI 另外會用 [ruff](https://docs.astral.sh/ruff/) 檢查 Python 程式（設定在 `pyproject.toml`）。ruff 只是開發工具，不是程式的相依套件，想先在本機跑可以：
+
+```bash
+python3 -m pip install ruff
+ruff check .
+```
+
 ## 房仲觀點的收錄原則
 
 - 只收公開說過、有日期、有原文連結的話，照原文意思寫，不加自己的推論。

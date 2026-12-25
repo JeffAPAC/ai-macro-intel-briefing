@@ -21,6 +21,7 @@
 | `weekly.html`, `src/weekly.*` | Weekly deep dive, reads `src/data/editions.js` |
 | `about.html` | 關於我們, static; uses `src/brief.css` |
 | `scripts/import-briefing.py --from-json FILE` | Add a weekly edition |
+| `scripts/morning/layout.py` | The menu, skip link and font links every generated page shares. A new section goes into `NAV` here and by hand into `index.html` and `about.html`; a test checks every menu matches |
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/` and the `daily/index.html` list of all days, preview images in `cards/`, today's text inside the home page |
 | `scripts/update-stocks.py`, `scripts/morning/stocks.py`, `src/mine.js` | 我的自選股: prices, company announcements and headlines for every listed stock go into `src/data/stocks.json`; the browser picks the reader's. The list stays in `localStorage`. Names that are everyday words, aliases and blocked headlines are in `config/stocks.json` |
 | `scripts/update-premarket.py`, `scripts/morning/premarket.py`, `premarket_page.py` | 台股盤前 (`/premarket/` and a block on the home page): one edition a day in `archive/premarket/<date>.json`. Searches, sections, weights and blocked headlines are in `config/premarket.json` |
@@ -45,7 +46,7 @@ Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.js
 - Everything a reader sees is in traditional Chinese, including what people said. The original stays below the translation.
 - Times are Taiwan time with an explicit offset.
 - Links between pages are relative, so the site works both under a subpath and at a domain root. Full addresses in source files start with https://wakebriefing.com/; the build replaces it in forks.
-- Run `python3 -m unittest discover -s scripts` and `python3 -m unittest discover -s house/scripts` before you commit.
+- Run `python3 -m unittest discover -s scripts` and `python3 -m unittest discover -s house/scripts` before you commit. CI also runs `ruff check .` (settings in `pyproject.toml`); install it with `python3 -m pip install ruff` to run it first.
 
 ## Live
 - Site: https://wakebriefing.com/
