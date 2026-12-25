@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 from .market import confirmed
 from .news import shown
-from .store import (ARCHIVE_DIR, DAILY_JS, DIGEST_MD, FEED_XML, HISTORY_JSON, README_MD, SITE_URL, parse_time, write_js)
+from .store import ARCHIVE_DIR, DAILY_JS, DIGEST_MD, FEED_XML, HISTORY_JSON, README_MD, SITE_URL, parse_time, write_js
 
 HISTORY_FIELDS = {"sp500": "^GSPC", "nasdaq": "^IXIC", "tsmc": "2330.TW", "taiex": "^TWII",
                   "nvda": "NVDA", "btc": "BTC-USD", "us10y": "^TNX", "dxy": "DX-Y.NYB"}

@@ -305,17 +305,17 @@ def insights(x: dict, rates: dict | None) -> list[dict]:
         rows = [(y["y"], y["price"], y["area"], sum(by_y[y["y"]]) / len(by_y[y["y"]])) for y in lab["year"] if by_y.get(y["y"])]
         if len(rows) >= 3:
             pay = [(y, payment(p, r)) for y, p, _, r in rows]
-            f, l = pay[0], pay[-1]
+            first, last = pay[0], pay[-1]
             out.append({
                 "slug": "monthly-payment", "tag": "月付壓力",
-                "title": f"買一間中位數預售屋，月付從 {f[1] / 10000:.1f} 萬變 {l[1] / 10000:.1f} 萬",
-                "lead": f"{f[0]} 年全國預售大樓總價中位數 {n0(rows[0][1])} 萬，{l[0]} 年是 {n0(rows[-1][1])} 萬。以貸八成、30 年計算，月付{'增加' if l[1] > f[1] else '減少'} {abs(l[1] / f[1] - 1) * 100:.0f}%。",
-                "stat": f"{n0(l[1])} 元", "stat_label": f"{l[0]} 年中位數預售屋月付",
-                "html": "<h2>各年度月付金 <small>元／月</small></h2>" + bars([(f"{y} 年", v, y == l[0], None) for y, v in pay], " 元", 0)
+                "title": f"買一間中位數預售屋，月付從 {first[1] / 10000:.1f} 萬變 {last[1] / 10000:.1f} 萬",
+                "lead": f"{first[0]} 年全國預售大樓總價中位數 {n0(rows[0][1])} 萬，{last[0]} 年是 {n0(rows[-1][1])} 萬。以貸八成、30 年計算，月付{'增加' if last[1] > first[1] else '減少'} {abs(last[1] / first[1] - 1) * 100:.0f}%。",
+                "stat": f"{n0(last[1])} 元", "stat_label": f"{last[0]} 年中位數預售屋月付",
+                "html": "<h2>各年度月付金 <small>元／月</small></h2>" + bars([(f"{y} 年", v, y == last[0], None) for y, v in pay], " 元", 0)
                         + table([("年度", 0), ("總價中位數(萬)", 1), ("坪數中位數", 1), ("平均房貸利率", 1), ("月付(元)", 1)],
                                 [[y, n0(p), n1(a), f"{r:.2f}%", n0(payment(p, r))] for y, p, a, r in rows])
                         + "<p>總價中位數會受每年推案地點影響，不等於同一間房子的漲幅。預售屋要到交屋才開始繳房貸，實際利率以屆時為準。</p>",
-                "method": f"{rows[0][0]} 年只含 7 月以後；{l[0]} 年統計至 {x['latest']}。利率為央行五大銀行新承做購屋貸款利率的年平均，本息平均攤還、無寬限期。"})
+                "method": f"{rows[0][0]} 年只含 7 月以後；{last[0]} 年統計至 {x['latest']}。利率為央行五大銀行新承做購屋貸款利率的年平均，本息平均攤還、無寬限期。"})
     return out
 
 

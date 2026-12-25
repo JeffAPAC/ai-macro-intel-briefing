@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import csv
 import html
-import json
 import subprocess
 import sys
 import tarfile
@@ -60,7 +59,6 @@ def write_digest(bundle: dict | None = None) -> Path:
     proj = b["project"]
     info = proj.get("info", {})
     stats = proj.get("stats", {})
-    cmp = proj.get("compare", {})
     rental = proj.get("rental", {})
     ng = b["nangang"]
     ng_kpi = ng.get("kpi", {})
@@ -208,7 +206,6 @@ def sync_drive(bundle: dict | None = None) -> None:
     proj = b["project"]
     info = proj["info"]
     stats = proj["stats"]
-    cmp = proj["compare"]
     rental = proj["rental"]
     ng = b["nangang"]
     thermo = b["thermo"]

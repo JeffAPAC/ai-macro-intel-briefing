@@ -161,7 +161,7 @@ class Matcher:
                 if name not in self.names or usable:
                     self.names[name] = code if usable else None
         for spec in config["us"]:
-            self.names.update({alias: spec["symbol"] for alias in spec["aliases"]})
+            self.names.update(dict.fromkeys(spec["aliases"], spec["symbol"]))
         self.names.update(dict.fromkeys(config["notStocks"]))  # 東南亞 is not 南亞
         ordered = sorted(self.names, key=len, reverse=True)
         self.pattern = re.compile("|".join(rf"(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])" if n.isascii() else re.escape(n) for n in ordered))

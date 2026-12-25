@@ -172,7 +172,7 @@ def watch(profile: dict[str, Any], videos: list[dict[str, Any]], api_key: str, s
 def apply(profile: dict[str, Any], answer: dict[str, Any], videos: list[dict[str, Any]], day: str) -> None:
     """Write a clear answer into the profile. Topics the videos did not touch keep their text and date."""
     old_group, old_date = profile["stanceMap"]["group"], stance_date(profile)
-    dates = profile.get("topicDates") or {key: old_date for key in TOPICS}
+    dates = profile.get("topicDates") or dict.fromkeys(TOPICS, old_date)
     newest = max(e["date"] for e in answer["evidence"])
     if answer["group"] != old_group and profile.get("stanceCheck"):  # the first review only sets the starting point
         profile["stanceChange"] = {"from": old_group, "to": answer["group"], "on": day}
@@ -181,7 +181,7 @@ def apply(profile: dict[str, Any], answer: dict[str, Any], videos: list[dict[str
     profile["stanceMap"].update(group=answer["group"], why=answer["why"])
     profile["stanceDate"], profile["stanceEvidence"] = newest, answer["evidence"]
     profile["topicStances"].update(answer["topics"])
-    profile["topicDates"] = {**dates, **{key: newest for key in answer["topics"]}}
+    profile["topicDates"] = {**dates, **dict.fromkeys(answer["topics"], newest)}
     featured = [{"date": v["publishedAt"][:10], "title": v["title"], "url": v["url"], "highlights": answer["points"][v["url"]]}
                 for v in videos if v["url"] in answer["points"]]
     known = {v["url"] for v in featured}

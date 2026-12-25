@@ -14,7 +14,7 @@ import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
-from functools import lru_cache
+from functools import cache
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -102,7 +102,7 @@ def in_print(item: dict[str, Any]) -> bool:
     return clock == "03:00" if item["source"] == "工商時報" else item["source"] == "經濟日報" and clock < "05:30"
 
 
-@lru_cache(maxsize=None)
+@cache
 def words(title: str) -> frozenset[str]:
     return frozenset(t for t in tokens(title) if not re.search(r"\d", t))
 
@@ -145,7 +145,7 @@ def section_of(title: str, codes: list[str], config: dict[str, Any]) -> str:
     return next(s["id"] for s in config["sections"] if re.search(s["match"], title))
 
 
-@lru_cache(maxsize=None)
+@cache
 def figures(title: str) -> frozenset[str]:
     return frozenset(re.findall(r"\d[\d,.]*\d", title))
 
@@ -160,7 +160,7 @@ def same_event(a: dict[str, Any], b: dict[str, Any]) -> bool:
     # Two reports of one announcement rarely share a wording, but they share the company and the figure.
     figure = bool(figures(a["title"]) & figures(b["title"]))
     company = bool(set(a["codes"]) & set(b["codes"]))
-    return company and (figure or shared >= 4) or figure and shared >= 3
+    return (company and (figure or shared >= 4)) or (figure and shared >= 3)
 
 
 def rank(items: list[dict[str, Any]], picks: list[dict[str, str]], namer: Namer, config: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
@@ -202,7 +202,7 @@ def choose(events: list[dict[str, Any]], config: dict[str, Any]) -> list[dict[st
             continue
         full = count[event["section"]] >= limits[event["section"]] or any(c.isdigit() and stocks[c] >= PER_STOCK for c in event["codes"][:1])
         alike = sum(len(words(event["title"]) & words(c["title"])) >= 3 for c in chosen)
-        if event.get("picked") or not full and alike < PER_TOPIC:
+        if event.get("picked") or (not full and alike < PER_TOPIC):
             chosen.append(event)
             count[event["section"]] += 1
             stocks.update(event["codes"][:1])

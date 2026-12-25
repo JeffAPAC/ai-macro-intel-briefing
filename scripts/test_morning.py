@@ -313,7 +313,7 @@ class StanceTests(unittest.TestCase):
 
     def profile(self):
         return {"id": "x", "name": "頻道", "stance": "cautious", "stanceLabel": "謹慎", "stanceDate": "2026-12-20",
-                "stanceMap": {"group": "cautious", "name": "某人", "why": "怕"}, "topicStances": {k: "舊看法" for k in stances.TOPICS},
+                "stanceMap": {"group": "cautious", "name": "某人", "why": "怕"}, "topicStances": dict.fromkeys(stances.TOPICS, "舊看法"),
                 "featuredVideos": [{"date": "2026-12-20", "title": "舊片", "url": "u", "highlights": ["舊"]}],
                 "stanceCheck": {"on": "2026-12-20", "status": "updated", "seenTo": "2026-12-20 19:00"}}
 

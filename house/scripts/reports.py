@@ -40,7 +40,7 @@ def _series_last(series_med, series_cnt, months, upto):
 
 
 def snapshot(res, rates) -> dict:
-    p, ng, nat = res["project"], res["nangang"], res["national"]
+    p, ng = res["project"], res["nangang"]
     return {
         "ref_price": p["ref_price"], "sold": p["sold"], "cancel": p["cancel"],
         "ng_presale_m12": ng["kpi"]["presale"]["m12"], "ng_used_m12": ng["kpi"]["used"]["m12"],

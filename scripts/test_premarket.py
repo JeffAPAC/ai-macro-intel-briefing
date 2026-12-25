@@ -82,7 +82,7 @@ class PremarketTests(unittest.TestCase):
         at = next(n for n, e in enumerate(events) if e.get("picked"))
         good = {"summary": "總結", "picks": [{"n": n, "section": "market"} for n in range(len(events)) if n != at] + [{"n": 999, "section": "market"}, {"n": 1, "section": "x"}]}
         for answer, works in ((good, True), ({"summary": "總結", "picks": good["picks"][:3]}, False), (["x"], False)):
-            with patch.object(premarket.gemini, "ask", lambda prompt, key, accept, waits: (accept(answer), "m")):
+            with patch.object(premarket.gemini, "ask", lambda prompt, key, accept, waits, answer=answer: (accept(answer), "m")):
                 written = premarket.ask_gemini(events, [pick], [], CONFIG, "key")
             self.assertEqual(bool(written), works)
             if works:

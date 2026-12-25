@@ -209,8 +209,8 @@ def analyze(records_iter, cfg: dict, lvr_state: dict, rates: dict | None,
     for code, name in [("ALL", "全國")] + list(CITY.items()):
         row = {"city": name}
         for cls in ("presale", "new", "used"):
-            a = sum((buckets.get((code, cls, m), []) for m in last12), [])
-            b = sum((buckets.get((code, cls, m), []) for m in prev12), [])
+            a = [x for m in last12 for x in buckets.get((code, cls, m), [])]
+            b = [x for m in prev12 for x in buckets.get((code, cls, m), [])]
             row[cls] = {"median": r1(median(a)), "n": len(a), "yoy": pct(median(a), median(b)),
                         "n_yoy": pct(len(a), len(b))}
         if row["used"]["n"] or row["presale"]["n"]:
