@@ -7,6 +7,7 @@ import html
 import re
 import sys
 import xml.etree.ElementTree as ET
+import zlib
 from datetime import datetime
 from typing import Any
 
@@ -82,6 +83,11 @@ def clean_summary(desc: str, fallback: str) -> str:
     return summary if len(summary) >= 12 else fallback
 
 
+def video_id(link: str) -> str:
+    """The same id for the same video on every run. hash() changes with each Python process, which rewrote every id daily."""
+    return f"twkol-{zlib.crc32(link.encode()) % 10_000_000}"
+
+
 def fetch_channel_entries(profile: dict[str, Any], now: datetime, limit: int = 4) -> list[dict[str, Any]]:
     cid = profile.get("channelId")
     if not cid:
@@ -101,7 +107,7 @@ def fetch_channel_entries(profile: dict[str, Any], now: datetime, limit: int = 4
         if not title or not link:
             continue
         items.append({
-            "id": f"twkol-{abs(hash(link)) % 10_000_000}",
+            "id": video_id(link),
             "kolId": profile["id"],
             "kolName": profile["name"],
             "category": profile.get("category", "macro"),
