@@ -192,11 +192,6 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="glossary.html"', home)
         self.assertRegex(home, r'src="src/glossary\.js\?v=[0-9a-f]{10}"')
 
-    def test_home_page_can_read_the_brief_aloud(self):
-        home = (self.out / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="listen" hidden', home)
-        self.assertRegex(home, r'src="src/listen\.js\?v=[0-9a-f]{10}"')
-
     def test_indexnow_key_is_published(self):
         key = build_site.indexnow.KEY
         self.assertEqual((self.out / f"{key}.txt").read_text(encoding="utf-8"), key)

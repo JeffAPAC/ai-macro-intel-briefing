@@ -15,9 +15,9 @@ keep the Search Console tag in index.html, robots.txt, sitemap.xml, llms.txt and
   from `config/calendar.json`. Add Taiwan dates (央行理監事會 usually in March, June, September and December;
   主計總處 GDP and CPI) once the official 2027 dates are published, and the next year's US dates each December.
 
-- 財經小辭典 (`glossary.html`, terms linked from the home page) and 聽晨報 (read-aloud button), from a 2026-12-25 study of
-  Taiwanese finance media: MoneyDJ 財經知識庫 (term reference next to the news) and 經濟日報's audio version of its
-  daily 「五件財經大事搶先看」. Covers part of item 7 below; longer explainers can grow from the glossary entries.
+- 財經小辭典 (`glossary.html`, terms linked from the home page), from a 2026-12-25 study of Taiwanese finance media
+  (MoneyDJ 財經知識庫: a term reference next to the news). Covers part of item 7 below; longer explainers can grow
+  from the glossary entries. A read-aloud button (聽晨報) was tried and removed on 2026-12-26 at the owner's request.
 
 ## Ideas from the Taiwanese finance media study (2026-12-25), not yet built
 
