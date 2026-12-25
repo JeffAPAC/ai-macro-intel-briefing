@@ -2,11 +2,29 @@ name: Tests
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push to the same pull request replaces the run that is still going.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # A development tool only; the scripts themselves still use the standard library alone.
+      - run: python3 -m pip install --quiet ruff==0.16.9
+      - run: ruff check --output-format=github .
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
