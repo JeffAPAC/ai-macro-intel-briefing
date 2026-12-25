@@ -29,6 +29,8 @@
 | `scripts/build-site.py` | Assembles `_site/` from both parts, writes one `sitemap.xml` with every page (housing included) , `llms.txt` (a site map for AI assistants) and the IndexNow key file, and sets the public address in every page |
 | `scripts/morning/adr_page.py` | Writes `tsmc-adr.html`: each morning's 台積電 ADR move, Taiwan-price conversion and premium, read from the archive |
 | `scripts/morning/calendar_page.py` | Writes `calendar.html` and the home page's 接下來要公布 block: US CPI, 非農, PCE, GDP and FOMC dates in Taiwan time, from `config/calendar.json` (official schedules, copied by hand) |
+| `scripts/morning/glossary_page.py`, `config/glossary.json`, `src/glossary.js` | 財經小辭典 (`glossary.html`): hand-written explanations of the terms the brief uses. The build also writes `glossary.json`; `src/glossary.js` links the first mention of each term on the home page. Each word in `aliases` may belong to one term only; a test checks |
+| `src/listen.js` | 聽晨報: the home page's read-aloud button, using the browser's own speech (nothing is sent anywhere) |
 | `docs/content-backlog.md` | Ranked content ideas still to build, and what was built from the list |
 | `scripts/indexnow.py` | After each deploy, tells Bing and other IndexNow search engines which pages changed (ChatGPT search relies on Bing) |
 | `house/site/data/broker_outlook.json`, `house/site/outlook.js` | 房仲怎麼看 (`/house/#outlook`): hand-curated brokerage views, each with a date and source link. After editing the JSON run `python3 house/scripts/broker_outlook.py` to rewrite `house/BROKER_OUTLOOK.md`; a test checks they match |
