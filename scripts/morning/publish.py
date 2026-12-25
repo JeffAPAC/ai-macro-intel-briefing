@@ -105,7 +105,7 @@ def readme_today(readme: str, day: dict[str, Any]) -> str:
 def write_all(day: dict[str, Any], history: list[dict[str, Any]]) -> None:
     ARCHIVE_DIR.mkdir(exist_ok=True)
     history = update_history(history, day)
-    write_js(DAILY_JS, "DAILY_BRIEF", day)
+    write_js(DAILY_JS, "DAILY_BRIEF", day, compact=True)  # loaded by every home page visit, so no indentation
     DIGEST_MD.write_text(digest(day, links=False), encoding="utf-8")
     (ARCHIVE_DIR / f"{day['date']}.md").write_text(digest(day), encoding="utf-8")
     HISTORY_JSON.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

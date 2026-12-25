@@ -62,8 +62,9 @@ def read_js(path: Path) -> dict[str, Any]:
     return json.loads(match.group(1))
 
 
-def write_js(path: Path, name: str, data: dict[str, Any]) -> None:
-    payload = json.dumps(data, ensure_ascii=False, indent=1)
+def write_js(path: Path, name: str, data: dict[str, Any], compact: bool = False) -> None:
+    """Write a `window.NAME = {...};` data file. `compact` drops the indentation, for files every visitor downloads."""
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if compact else json.dumps(data, ensure_ascii=False, indent=1)
     path.write_text(f"window.{name} = {payload};\n", encoding="utf-8")
 
 

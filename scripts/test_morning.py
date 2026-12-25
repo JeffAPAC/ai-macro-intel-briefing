@@ -225,6 +225,16 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(root.findtext("channel/lastBuildDate"), root.findtext("channel/item/pubDate"))
         self.assertIsNotNone(ElementTree.fromstring(publish.rss([])).find("channel"))
 
+    def test_compact_data_file_reads_back_the_same(self):
+        import tempfile
+        day = self.day([quote("^IXIC", 101)])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "daily.js"
+            store.write_js(path, "DAILY_BRIEF", day, compact=True)
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(text.count("\n"), 1)  # every home page visit downloads it, so no indentation
+            self.assertEqual(store.read_js(path), day)
+
 
 class TileTests(unittest.TestCase):
     def tiles(self, *quotes):
