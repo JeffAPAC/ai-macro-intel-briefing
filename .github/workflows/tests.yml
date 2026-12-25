@@ -24,6 +24,9 @@ jobs:
       # A development tool only; the scripts themselves still use the standard library alone.
       - run: python3 -m pip install --quiet ruff==0.16.9
       - run: ruff check --output-format=github .
+      - name: The browser scripts parse
+        # node is already on the runner; --check only parses, it runs nothing.
+        run: for f in src/*.js src/data/*.js house/site/*.js; do node --check "$f"; done
 
   test:
     runs-on: ubuntu-latest
