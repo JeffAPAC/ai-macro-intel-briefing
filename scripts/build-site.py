@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import indexnow
-from morning import adr_page, calendar_page, glossary_page, pages, premarket_page
+from morning import adr_page, ai_learn_page, calendar_page, glossary_page, pages, premarket_page
 from morning.layout import FONTS, header
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
@@ -55,6 +55,7 @@ NOT_FOUND = """<!doctype html>
       <li><a href="{url}">今天的晨報</a></li>
       <li><a href="{url}daily/index.html">往期晨報</a></li>
       <li><a href="{url}premarket/">台股盤前</a></li>
+      <li><a href="{url}ai/">國外 AI 新技術</a></li>
       <li><a href="{url}house/">台灣房價</a></li>
     </ul>
   </main>
@@ -118,6 +119,8 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     events = calendar_page.write(out, datetime.now(TST).replace(tzinfo=None))
     text = calendar_page.fill_home(text, events)
     glossary_page.write(out)
+    ai = ai_learn_page.write(out)
+    text = ai_learn_page.fill_home(text, ai, day["date"])
     home.write_text(premarket_page.fill_home(text, editions, day["date"]), encoding="utf-8")
     (out / "404.html").write_text(NOT_FOUND.format(url=url, fonts=FONTS, header=header(url)), encoding="utf-8")
 
@@ -130,6 +133,9 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     if editions:
         urls += f"<url><loc>{url}premarket/</loc><lastmod>{editions[-1]['date']}</lastmod></url>"
         urls += "".join(f"<url><loc>{url}premarket/{e['date']}.html</loc><lastmod>{e['date']}</lastmod></url>" for e in reversed(editions))
+    newest_ai = f"<lastmod>{ai[-1]['date']}</lastmod>" if ai else ""
+    urls += f"<url><loc>{url}ai/</loc>{newest_ai}</url>"
+    urls += "".join(f"<url><loc>{url}ai/{e['date']}.html</loc><lastmod>{e['date']}</lastmod></url>" for e in reversed(ai))
     if adr:
         urls += f"<url><loc>{url}tsmc-adr.html</loc><lastmod>{adr[-1]['date']}</lastmod></url>"
     urls += f"<url><loc>{url}calendar.html</loc></url><url><loc>{url}glossary.html</loc></url>"

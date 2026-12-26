@@ -14,6 +14,10 @@ on:
         description: "Wait until 06:00 Taiwan, like an automatic start"
         type: boolean
         default: false
+      only_ai:
+        description: "Only build 國外 AI 新技術 (leave the brief, stocks and 台股盤前 as they are)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -72,21 +76,31 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the brief
+        if: ${{ !inputs.only_ai }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/fetch-daily-briefing.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: News for the reader's own stocks
+        if: ${{ !inputs.only_ai }}
         continue-on-error: true # the brief is published either way
         timeout-minutes: 5
         run: python3 scripts/update-stocks.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: News before the Taiwan market opens
+        if: ${{ !inputs.only_ai }}
         continue-on-error: true # the brief is published either way
         timeout-minutes: 8
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/update-premarket.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
+      - name: AI techniques discussed abroad
+        continue-on-error: true # the brief is published either way
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 scripts/update-ai-learn.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

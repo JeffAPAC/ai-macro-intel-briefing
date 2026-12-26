@@ -9,6 +9,7 @@ from __future__ import annotations
 # (address from the site root, label). index.html and about.html carry the same menu by hand; a test keeps them in step.
 NAV = (
     ("premarket/", "台股盤前"),
+    ("ai/", "AI 新技術"),
     ("tsmc-adr.html", "台積電 ADR"),
     ("calendar.html", "財經行事曆"),
     ("house/", "台灣房價"),

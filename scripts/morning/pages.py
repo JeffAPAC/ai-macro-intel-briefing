@@ -278,6 +278,7 @@ def llms_txt(days: list[dict[str, str]]) -> str:
              "## 主要頁面", "",
              f"- [今天的財經早報]({SITE_URL}): 每天早上更新的完整晨報",
              f"- [台股盤前新聞]({SITE_URL}premarket/): 每天開盤前整理國際、台股大盤、產業與個股新聞",
+             f"- [國外 AI 新技術]({SITE_URL}ai/): 每天整理矽谷、開源社群和研究者在討論的 AI 新技術、新工具和做法，附中文說明與學習方式",
              f"- [往期財經早報]({SITE_URL}daily/index.html): 每一天的晨報，依日期查",
              f"- [台積電 ADR 今天]({SITE_URL}tsmc-adr.html): 每天早上的台積電 ADR 漲跌、換算台股價格與溢價紀錄",
              f"- [財經行事曆]({SITE_URL}calendar.html): 美國 CPI、非農、PCE、GDP、聯準會利率決議的公布日期與台灣時間",

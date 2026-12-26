@@ -99,7 +99,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="{day.stem}.html"', archive)
 
     def test_every_page_tells_search_engines_what_it_is(self):
-        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "glossary.html", "premarket/index.html",
+        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "glossary.html", "premarket/index.html", "ai/index.html",
                      *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
             page = (self.out / name).read_text(encoding="utf-8")
             for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"',
