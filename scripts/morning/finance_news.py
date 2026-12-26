@@ -175,7 +175,7 @@ def ask_gemini(pool: list[dict[str, Any]], config: dict[str, Any], api_key: str)
         "5. 一定要用自己的話改寫，不可照抄原文句子，連續超過 10 個字跟原文相同就算照抄。\n"
         f"6. section 從這幾個選一個：{'、'.join(sections)}。\n"
         "輸出 JSON：\n"
-        '{"summary": "今天財經新聞的重點，2 到 3 句、100 字內，像跟朋友說話", '
+        '{"summary": "今天財經新聞的重點，2 到 3 句、100 字內，像跟朋友說話，不要打招呼", '
         '"items": [{"ids": ["候選編號"], "title": "中文標題，自己寫，26 字內", "summary": "發生了什麼，2 句、80 字內", '
         f'"why": "對台灣讀者的意義，一句、40 字內；看不出來就留空字串", "section": "{"、".join(sections)} 選一"}}]}}\n\n'
         + json.dumps(listing, ensure_ascii=False)
