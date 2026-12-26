@@ -1,0 +1,27 @@
+{
+  "lookbackHours": 36,
+  "hackerNews": {
+    "minPoints": 60,
+    "keywords": ["ai", "llm", "llms", "gpt", "chatgpt", "openai", "anthropic", "claude", "gemini", "deepmind", "deepseek", "qwen", "llama", "mistral", "agent", "agents", "agentic", "mcp", "rag", "prompt", "prompting", "inference", "fine-tuning", "fine-tune", "finetuning", "transformer", "diffusion", "embedding", "embeddings", "vibe coding", "copilot", "cursor", "codex", "neural", "machine learning", "model", "models", "token", "tokens", "context window", "reasoning", "hugging face", "ollama", "vllm", "gpu", "cuda", "nvidia"]
+  },
+  "huggingFacePapers": { "minUpvotes": 15, "max": 6 },
+  "feeds": [
+    { "name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "kind": "做法" },
+    { "name": "Hugging Face 部落格", "url": "https://huggingface.co/blog/feed.xml", "kind": "教學" },
+    { "name": "Latent Space", "url": "https://www.latent.space/feed", "kind": "做法" },
+    { "name": "Ahead of AI（Sebastian Raschka）", "url": "https://magazine.sebastianraschka.com/feed", "kind": "研究" },
+    { "name": "OpenAI 官網", "url": "https://openai.com/news/rss.xml", "kind": "官方" },
+    { "name": "Google AI 部落格", "url": "https://blog.google/technology/ai/rss/", "kind": "官方" },
+    { "name": "The Verge", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "kind": "新聞" },
+    { "name": "TechCrunch", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "kind": "新聞" }
+  ],
+  "radar": {
+    "name": "GitHub Trending AI Radar",
+    "digest": "https://raw.githubusercontent.com/JeffAPAC/github-trending-ai-radar/main/src/data/ai_digest.md",
+    "page": "https://jeffapac.github.io/github-trending-ai-radar/",
+    "max": 5
+  },
+  "perSource": 4,
+  "shortlist": 40,
+  "pick": 8
+}

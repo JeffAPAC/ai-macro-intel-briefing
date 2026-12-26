@@ -25,6 +25,7 @@
 | `scripts/morning/pages.py` | Built at publish time, not stored: `daily/<date>.html` from `archive/` and the `daily/index.html` list of all days, preview images in `cards/`, today's text inside the home page |
 | `scripts/update-stocks.py`, `scripts/morning/stocks.py`, `src/mine.js` | 我的自選股: prices, company announcements and headlines for every listed stock go into `src/data/stocks.json`; the browser picks the reader's. The list stays in `localStorage`. Names that are everyday words, aliases and blocked headlines are in `config/stocks.json` |
 | `scripts/update-premarket.py`, `scripts/morning/premarket.py`, `premarket_page.py` | 台股盤前 (`/premarket/` and a block on the home page): one edition a day in `archive/premarket/<date>.json`. Searches, sections, weights and blocked headlines are in `config/premarket.json` |
+| `scripts/update-ai-learn.py`, `scripts/morning/ai_learn.py`, `ai_learn_page.py` | 國外 AI 新技術 (`/ai/` and a block on the home page): one edition a day in `archive/ai/<date>.json`, from Hacker News, Hugging Face daily papers, the owner's GitHub Trending AI Radar digest and the blogs and feeds in `config/ai-learn.json`; Gemini picks and writes 這是什麼 / 為什麼大家在討論 / 怎麼學、怎麼試. Rebuild it alone with the 'Morning brief' workflow's `only_ai` input |
 | `config/premarket-picks.json` | Headlines the owner sent as examples; ranking and the Gemini prompt learn from them, and picks dated today are printed in today's edition. When the owner sends more, save the pasted text to a file outside the repo, run `python3 scripts/update-premarket.py --learn FILE`, then build the day again. Sender names and chat times never go into the repo |
 | `scripts/build-site.py` | Assembles `_site/` from both parts, writes one `sitemap.xml` with every page (housing included) , `llms.txt` (a site map for AI assistants) and the IndexNow key file, and sets the public address in every page |
 | `scripts/morning/adr_page.py` | Writes `tsmc-adr.html`: each morning's 台積電 ADR move, Taiwan-price conversion and premium, read from the archive |
@@ -36,7 +37,7 @@
 | `house/scripts/home_brief.py` | Writes `house/site/data/home.json`, the housing highlights on the daily page |
 | `scripts/export_ai_pack.py` | NotebookLM and Sheets export into `exports/` |
 
-Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.json`, `ai_digest.md`, `archive/`, `archive/premarket/`, `feed.xml`, and the part of `README.md` between the `today` markers.
+Generated, never edited by hand: `src/data/daily.js`, `stocks.json`, `history.json`, `ai_digest.md`, `archive/`, `archive/premarket/`, `archive/ai/`, `feed.xml`, and the part of `README.md` between the `today` markers.
 
 ## Rules
 - Check a person's current job in a recent source before editing `config/people.json`, and update `verifiedOn`. Keep the count in both READMEs and `index.html` in step; a test checks it.

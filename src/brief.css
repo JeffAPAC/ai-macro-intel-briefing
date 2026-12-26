@@ -226,3 +226,17 @@ a.term:hover { text-decoration-color: var(--sun); }
 .term-entry { padding-top: 6px; scroll-margin-top: 16px; }
 .term-entry:target h3 { color: var(--sun); }
 .term-short { font-weight: 700; }
+
+/* 國外 AI 新技術 */
+.ai-item { padding: 18px 0 6px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.ai-item h3 { margin: 6px 0 0; font-size: 1.14rem; line-height: 1.5; }
+.ai-tags { display: flex; gap: 8px; margin: 0; font-size: .8rem; font-weight: 700; }
+.ai-tags span { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--sun); }
+.ai-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 0; line-height: 1.6; }
+.ai-facts dt { font-weight: 700; color: var(--faint); }
+.ai-facts dd { margin: 0; }
+.ai-item .meta { display: block; margin-top: 10px; font-size: .86rem; color: var(--faint); line-height: 1.7; }
+.ai-tip { margin-top: 30px; padding: 4px 20px 10px; border: 2px solid var(--sun); border-radius: 12px; }
+.ai-tip h2 { margin-top: 16px !important; }
+.ai-tip .ai-item { border-top: 0; }
+@media (max-width: 560px) { .ai-facts { grid-template-columns: 1fr; gap: 2px; } .ai-facts dd { margin-bottom: 8px; } }
