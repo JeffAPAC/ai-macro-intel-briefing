@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import indexnow
-from morning import adr_page, ai_learn_page, calendar_page, glossary_page, pages, premarket_page
+from morning import adr_page, ai_export, ai_learn_page, calendar_page, glossary_page, pages, premarket_page
 from morning.layout import FONTS, header
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
 
@@ -120,6 +120,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     text = calendar_page.fill_home(text, events)
     glossary_page.write(out)
     ai = ai_learn_page.write(out)
+    ai_export.write(out, ai)
     text = ai_learn_page.fill_home(text, ai, day["date"])
     home.write_text(premarket_page.fill_home(text, editions, day["date"]), encoding="utf-8")
     (out / "404.html").write_text(NOT_FOUND.format(url=url, fonts=FONTS, header=header(url)), encoding="utf-8")

@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import ai_diagram, ai_learn, ai_learn_page, store
+from morning import ai_diagram, ai_export, ai_learn, ai_learn_page, store
 
 NOW = datetime.fromisoformat("2026-12-26T06:05:00+08:00")
 CONFIG = store.load_config("ai-learn")
@@ -163,6 +163,24 @@ class PageTests(unittest.TestCase):
             self.assertEqual(ai_learn_page.write(Path(folder)), [])
             self.assertIn("第一期", (Path(folder) / "ai" / "index.html").read_text(encoding="utf-8"))
 
+
+    def test_other_ais_get_markdown_and_diagram_files_for_every_edition(self):
+        edition = self.edition()
+        with tempfile.TemporaryDirectory() as folder:
+            ai_export.write(Path(folder), [edition])
+            made = Path(folder) / "ai"
+            latest = (made / "latest.md").read_text(encoding="utf-8")
+            self.assertEqual(latest, (made / "2026-12-26.md").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads((made / "latest.json").read_text(encoding="utf-8"))["date"], "2026-12-26")
+            self.assertEqual(sorted(p.name for p in (made / "diagrams").iterdir()), ["2026-12-26-2.svg", "2026-12-26-3.svg"])
+            svg = (made / "diagrams" / "2026-12-26-2.svg").read_text(encoding="utf-8")
+            self.assertIn("<style>", svg)  # colours travel with the file, it does not need the page's CSS
+        self.assertIn("```mermaid\nflowchart TD\n  n0[\"甲\"]", latest)
+        self.assertIn("n0 --> n1 --> n2", latest)
+        self.assertIn("（今天先試這個）", latest)
+        self.assertEqual(latest.count("```mermaid"), 2)  # the item without a diagram gets none
+        compare = {"type": "compare", "title": "", "left": {"label": "舊", "items": ['說"好"']}, "right": {"label": "新", "items": ["快"]}}
+        self.assertIn('left0["說#quot;好#quot;"]', ai_export.mermaid(compare))
 
 if __name__ == "__main__":
     unittest.main()
