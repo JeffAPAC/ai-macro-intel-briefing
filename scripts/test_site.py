@@ -105,7 +105,9 @@ class SiteTests(unittest.TestCase):
             for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"',
                         '<meta property="og:image:width" content="1200" />', '<meta property="og:site_name"', '<meta name="twitter:card"'):
                 self.assertIn(tag, page, f"{name} lacks {tag}")
-            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL):
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL)
+            self.assertTrue(blocks, f"{name} has no structured data")
+            for block in blocks:
                 json.loads(block)
 
     def brief_pages(self):
