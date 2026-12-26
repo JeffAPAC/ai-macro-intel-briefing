@@ -18,6 +18,10 @@ on:
         description: "Only 國外 AI 新技術: build today's edition if missing, or add its missing diagrams (the brief, stocks and 台股盤前 stay as they are)"
         type: boolean
         default: false
+      only_news:
+        description: "Only 每日財經新聞: build today's edition if missing (the brief, stocks, 台股盤前 and AI stay as they are)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -76,18 +80,18 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the brief
-        if: ${{ !inputs.only_ai }}
+        if: ${{ !inputs.only_ai && !inputs.only_news }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/fetch-daily-briefing.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: News for the reader's own stocks
-        if: ${{ !inputs.only_ai }}
+        if: ${{ !inputs.only_ai && !inputs.only_news }}
         continue-on-error: true # the brief is published either way
         timeout-minutes: 5
         run: python3 scripts/update-stocks.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: News before the Taiwan market opens
-        if: ${{ !inputs.only_ai }}
+        if: ${{ !inputs.only_ai && !inputs.only_news }}
         continue-on-error: true # the brief is published either way
         timeout-minutes: 8
         env:
@@ -95,12 +99,21 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/update-premarket.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
       - name: AI techniques discussed abroad
+        if: ${{ !inputs.only_news }}
         continue-on-error: true # the brief is published either way
         timeout-minutes: 8
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/update-ai-learn.py ${{ (github.event_name == 'schedule' || inputs.at_six || inputs.only_ai) && '--skip-if-ready' || '' }}
+      - name: Taiwan and world finance news
+        if: ${{ !inputs.only_ai }}
+        continue-on-error: true # the brief is published either way
+        timeout-minutes: 6
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 scripts/update-finance-news.py ${{ (github.event_name == 'schedule' || inputs.at_six || inputs.only_news) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
