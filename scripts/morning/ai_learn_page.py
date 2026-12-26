@@ -9,6 +9,7 @@ import html
 from pathlib import Path
 from typing import Any
 
+from .ai_diagram import figure
 from .ai_learn import load_editions
 from .layout import FONTS, header
 from .pages import STATIC_CARD, day_label, ld_json, share_links, short
@@ -78,6 +79,7 @@ def item(entry: dict[str, Any], key: str) -> str:
     return (f'<article class="ai-item" aria-labelledby="{key}">'
             f'<p class="ai-tags"><span>{html.escape(entry["audience"])}</span><span>{html.escape(entry["tag"])}</span></p>'
             f'<h3 id="{key}">{link(first["url"], entry["title"])}</h3>'
+            + figure(entry.get("diagram"))
             + (f'<dl class="ai-facts">{facts}</dl>' if facts else "")
             + f'<p class="meta">來源：{sources}'
             + (f"　{link(discuss, '看網友討論')}" if discuss else "")

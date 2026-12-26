@@ -240,3 +240,13 @@ a.term:hover { text-decoration-color: var(--sun); }
 .ai-tip h2 { margin-top: 16px !important; }
 .ai-tip .ai-item { border-top: 0; }
 @media (max-width: 560px) { .ai-facts { grid-template-columns: 1fr; gap: 2px; } .ai-facts dd { margin-bottom: 8px; } }
+.ai-figure { margin: 14px 0 0; max-width: 520px; }
+.ai-figure .dg { display: block; width: 100%; height: auto; }
+.ai-figure figcaption { margin-top: 6px; font-size: .86rem; font-weight: 700; line-height: 1.5; }
+.ai-figure figcaption span { display: block; font-weight: 400; font-size: .78rem; color: var(--faint); }
+.dg-box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.dg-key { stroke: var(--sun); stroke-width: 2.5; }
+.dg-label { fill: var(--ink); font: 700 15px "Noto Sans TC", sans-serif; }
+.dg-note { fill: var(--soft); font: 400 12px "Noto Sans TC", sans-serif; }
+.dg-line { stroke: var(--faint); stroke-width: 2; }
+.dg-head { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

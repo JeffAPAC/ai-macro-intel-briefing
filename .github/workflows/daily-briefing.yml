@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       only_ai:
-        description: "Only build 國外 AI 新技術 (leave the brief, stocks and 台股盤前 as they are)"
+        description: "Only 國外 AI 新技術: build today's edition if missing, or add its missing diagrams (the brief, stocks and 台股盤前 stay as they are)"
         type: boolean
         default: false
 
@@ -100,7 +100,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: python3 scripts/update-ai-learn.py ${{ (github.event_name == 'schedule' || inputs.at_six) && '--skip-if-ready' || '' }}
+        run: python3 scripts/update-ai-learn.py ${{ (github.event_name == 'schedule' || inputs.at_six || inputs.only_ai) && '--skip-if-ready' || '' }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
