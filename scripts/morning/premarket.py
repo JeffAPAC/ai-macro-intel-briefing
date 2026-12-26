@@ -1,8 +1,12 @@
 """台股盤前: the news a Taiwan stock investor reads before the market opens at 09:00.
 
 Headlines come from the three financial papers through Google News. Which ones matter is learned from
-config/premarket-picks.json, the headlines the site's owner sent in: their words raise the score of similar news,
-and they are the examples Gemini gets. A pick dated today is also printed in today's edition.
+config/premarket-picks.json, the headlines the site's owner sent in: their words raise the score of similar news.
+A pick dated today is also printed in today's edition.
+
+Gemini sees only AI_SOURCES. 經濟日報 states that its content may not be used for AI and 工商時報 blocks AI crawlers
+(checked 2026-12-27), so their headlines are ranked and placed by the rules here alone: Gemini picks from 鉅亨網,
+learns from the owner's 鉅亨網 picks and writes the summary from those; the rules then fill each section.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ FOLDER = ARCHIVE_DIR / "premarket"
 PICKS = CONFIG / "premarket-picks.json"
 SOURCES = {"money.udn.com": "經濟日報", "udn.com": "聯合新聞網", "ctee.com.tw": "工商時報", "cnyes.com": "鉅亨網", "chinatimes.com": "中時新聞網"}
 PAPERS = ("經濟日報", "工商時報", "鉅亨網")
+AI_SOURCES = ("鉅亨網",)  # the papers whose headlines may be sent to Gemini
 SHORTLIST = 160  # what Gemini chooses from; on 2026-12-24 it held 24 of the 26 picks without having seen them
 EXAMPLES = 80  # the newest picks Gemini sees
 PER_STOCK = 1  # other than the US giants, which are in the news every day
@@ -193,12 +198,14 @@ def rank(items: list[dict[str, Any]], picks: list[dict[str, str]], namer: Namer,
     return sorted(events, key=lambda e: e["score"], reverse=True)
 
 
-def choose(events: list[dict[str, Any]], config: dict[str, Any]) -> list[dict[str, Any]]:
-    """Fill every section up to its limit, with no company or topic taking over the page."""
+def choose(events: list[dict[str, Any]], config: dict[str, Any], seed: list[dict[str, Any]] = ()) -> list[dict[str, Any]]:
+    """Fill every section up to its limit, with no company or topic taking over the page. `seed` is already chosen."""
     limits = {s["id"]: s["limit"] for s in config["sections"]}
-    count, stocks, chosen = Counter(), Counter(), []
+    chosen = list(seed)
+    count, stocks = Counter(e["section"] for e in chosen), Counter(c for e in chosen for c in e["codes"][:1])
+    taken = {e["url"] for e in chosen}
     for event in events:
-        if event["roundup"]:
+        if event["roundup"] or event["url"] in taken or (seed and any(same_event(event, c) for c in seed)):
             continue
         full = count[event["section"]] >= limits[event["section"]] or any(c.isdigit() and stocks[c] >= PER_STOCK for c in event["codes"][:1])
         alike = sum(len(words(event["title"]) & words(c["title"])) >= 3 for c in chosen)
@@ -221,8 +228,8 @@ def ask_gemini(events: list[dict[str, Any]], picks: list[dict[str, str]], tiles:
              "候選": {str(n): e["title"] + ("（必選）" if e.get("picked") else "") for n, e in enumerate(shortlist)}}
     prompt = (
         f"你是台股盤前新聞的編輯，讀者在 9 點開盤前看。{gemini.STYLE}\n"
-        "第一件事：從「候選」挑出 20 到 28 則。先看「這位讀者以前挑的新聞」學他在意什麼類型的消息，再挑同類型、對今天台股最有影響的。"
-        "標了（必選）的一定要選，其他的補到 24 則以上。同一件事只選一則。不要選盤中即時報價、個人理財、生活消息。每一區把最重要的排前面。\n"
+        "第一件事：從「候選」挑出 10 到 18 則。先看「這位讀者以前挑的新聞」學他在意什麼類型的消息，再挑同類型、對今天台股最有影響的。"
+        "標了（必選）的一定要選。同一件事只選一則。不要選盤中即時報價、個人理財、生活消息。每一區把最重要的排前面。\n"
         "第二件事：寫一段開盤前總結，120 到 180 字，用詞直白，不打招呼、不用「啊」「喔」、不寫「多留意」這類空話。先寫台股加權漲跌多少，再寫最重要的幾件事。只能根據你挑的標題和行情寫，不得補充標題沒有的事實、數字或原因，"
         "也不預測今天漲跌、不給投資建議。兩件事同時發生不代表有因果，標題自己寫明才能寫。不要寫「昨天」或「今天」收盤。\n"
         '輸出 JSON：{"summary": "總結", "picks": [{"n": 候選編號, "section": "分區 id"}]}\n\n' + json.dumps(facts, ensure_ascii=False))
@@ -234,7 +241,7 @@ def ask_gemini(events: list[dict[str, Any]], picks: list[dict[str, str]], tiles:
         for pick in raw["picks"]:
             if isinstance(pick, dict) and str(pick.get("n")).isdigit() and int(pick["n"]) < len(shortlist) and pick.get("section") in labels:
                 chosen.setdefault(int(pick["n"]), {**shortlist[int(pick["n"])], "section": pick["section"]})
-        if len(chosen) < 12 or not raw["summary"].strip():
+        if len(chosen) < 6 or not raw["summary"].strip():
             return None
         kept = [e for n, e in enumerate(shortlist) if e.get("picked") and n not in chosen]
         return {"summary": raw["summary"].strip(), "items": [*chosen.values(), *kept]}
@@ -259,8 +266,10 @@ def edition(config: dict[str, Any], picks: list[dict[str, str]], day: dict[str, 
     namer = Namer(stock_data, stock_config)
     events = rank(items, picks, namer, config, now)
     tiles = day.get("tiles", []) if day.get("date") == now.date().isoformat() else []
-    written = ask_gemini(events, picks, tiles, config, api_key) if api_key else None
-    chosen = written["items"] if written else choose(events, config)
+    readable = [e for e in events if e["source"] in AI_SOURCES]
+    examples = [p for p in picks if as_item(p)["source"] in AI_SOURCES]
+    written = ask_gemini(readable, examples, tiles, config, api_key) if api_key and readable else None
+    chosen = choose(events, config, written["items"]) if written else choose(events, config)
     summary, author = (written["summary"], written["model"]) if written else (plain_summary(chosen, tiles), "rules")
     if not written and previous.get("date") == now.date().isoformat() and previous.get("writtenBy", "rules") != "rules":
         summary, author = previous["summary"], previous["writtenBy"]  # the model is busy now but wrote about this morning already

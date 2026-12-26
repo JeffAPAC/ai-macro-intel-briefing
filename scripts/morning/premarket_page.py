@@ -107,7 +107,7 @@ def page(edition: dict[str, Any], url: str, days: str, newest: bool) -> str:
     return PAGE.format(
         title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD, ld=ld_json(ld),
         fonts=FONTS, header=header("../", "premarket/" if newest else ""), label=day_label(date), clock=f"{built:%H:%M}", summary=html.escape(edition["summary"]),
-        by="新聞由程式依規則挑選。" if edition["writtenBy"] == "rules" else "新聞由 AI 挑選，總結由 AI 根據標題整理，可能有誤，請以原文為準。",
+        by="新聞由程式依規則挑選。" if edition["writtenBy"] == "rules" else "鉅亨網的新聞由 AI 挑選，經濟日報與工商時報的新聞由程式依規則挑選；總結由 AI 根據鉅亨網標題整理，可能有誤，請以原文為準。",
         share=share_links(f"{SITE_URL}premarket/{date}.html", f"{built.month}/{built.day} 台股盤前新聞"),
         tiles=f'<ul class="tiles">{tiles(chosen)}</ul>' if chosen else "", sections="".join(sections), days=days)
 

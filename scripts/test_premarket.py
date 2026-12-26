@@ -89,6 +89,22 @@ class PremarketTests(unittest.TestCase):
                 self.assertEqual(len(written["items"]), len(events))
                 self.assertIn(pick["url"], [i["url"] for i in written["items"]])
 
+    def test_gemini_sees_only_cnyes_and_the_rules_place_the_other_papers(self):
+        found = [item("稀土管制升溫", "鉅亨網"), item("記憶體報價再漲", "經濟日報"), item("光通訊訂單滿載", "工商時報")]
+        picks = [{"date": "2026-12-01", "title": "外資大買", "url": "https://money.udn.com/money/story/1"},
+                 {"date": "2026-12-01", "title": "台股創高", "url": "https://news.cnyes.com/news/id/1"}]
+        seen = {}
+
+        def ask(events, examples, tiles, config, key):
+            seen.update(sources={e["source"] for e in events}, examples=[p["title"] for p in examples])
+            return {"summary": "總結", "items": [{**events[0], "section": "global"}], "model": "m"}
+
+        with patch.object(premarket, "ask_gemini", ask):
+            made = premarket.edition(CONFIG, picks, {}, STOCKS, store.load_config("stocks"), {}, NOW, "key", (found, 1, 1))
+        self.assertEqual(seen, {"sources": {"鉅亨網"}, "examples": ["台股創高"]})
+        self.assertEqual(made["writtenBy"], "m")
+        self.assertEqual({i["source"] for s in made["sections"] for i in s["items"]}, {"鉅亨網", "經濟日報", "工商時報"})
+
     def edition(self, title="鴻海擴產 <script>alert(1)</script>"):
         return premarket.edition(CONFIG, [], {}, STOCKS, store.load_config("stocks"), {}, NOW, "", ([item(title)], 1, 1))
 
