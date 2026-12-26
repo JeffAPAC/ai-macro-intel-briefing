@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-26 06:00 TST",
+ "updatedAt": "2026-12-27 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-23"
@@ -533,6 +533,45 @@ window.TW_KOLS_DATA = {
   }
  ],
  "recentVideos": [
+  {
+   "id": "twkol-3561590",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "營收創新高還跌？空頭市場怎麼存活？【王老先聲】#產業面 #基本面 #技術分析",
+   "publishedAt": "2026-12-26 19:00",
+   "url": "https://www.youtube.com/shorts/TJEFjCA23VY",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #產業面 #基本面 #技術分析 #空頭市場 #本益比 #多頭市場 #本益比估值 #分析師老王 #shorts #老王不只三分鐘 #浦惠投顧 #王老先聲 #老王愛說笑 #分析師老王",
+   "isShort": true
+  },
+  {
+   "id": "twkol-7123763",
+   "kolId": "gooaye",
+   "kolName": "Gooaye 股癌（謝孟恭）",
+   "category": "semis",
+   "categoryLabel": "AI 與半導體實戰",
+   "topicTag": "市場綜合",
+   "title": "EP726 | 🎄",
+   "publishedAt": "2026-12-26 17:00",
+   "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg",
+   "summary": "were so back ｜ 本集節目由【佳銥國際 2027 全明星年菜大集合】贊助播出 ｜ 你各位捏軟陣線的，年菜開盤啦！前兩年有跟過的就知道，熱門那幾道很快就沒了。股票錯過今天，明天還有盤，紅蟳米糕賣完可就沒了。 ｜ 今年【佳銥國際】全明星年菜大集合，照慣例一一點名！飯店有台北晶華、桃園喜來登、礁溪長榮鳳凰，台菜有黃景龍師傅的儂來餐廳、台南錦霞樓、北投興",
+   "isShort": false
+  },
+  {
+   "id": "twkol-5378813",
+   "kolId": "miula",
+   "kolName": "M 觀點（Miula）",
+   "category": "usTech",
+   "categoryLabel": "矽谷科技與美股戰略",
+   "topicTag": "美股與AI",
+   "title": "AI 不告訴你就偷偷刪掉你的資料？Anthropic 模型的自主越權道德爭議",
+   "publishedAt": "2026-12-26 15:54",
+   "url": "https://www.youtube.com/watch?v=qA1TtDeF5QQ",
+   "summary": "本集 AI 節目由 AI 製作 (Miula 監製) ｜ AI 不告訴你就偷偷刪掉你的資料？Anthropic 模型的自主越權道德爭議 ｜ 章節時間碼： ｜ 0:00 兩起事件，同一個問題 ｜ 0:50 消失的蛋白質序列 ｜ 1:26 Anthropic 內部也發生過 ｜ 2:20 被改寫的保全系統",
+   "isShort": false
+  },
   {
    "id": "twkol-6112883",
    "kolId": "oldwang",

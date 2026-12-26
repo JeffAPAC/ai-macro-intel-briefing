@@ -1,0 +1,382 @@
+{
+ "date": "2026-12-27",
+ "generatedAt": "2026-12-27T06:05:49+08:00",
+ "writtenBy": "gemini-3.6-flash",
+ "summary": "台股加權報 38,040.02 點，單日下跌 1.62%。三大法人賣超 191 億元，大盤回落失守 3.9 萬關卡。國際方面，美中貿易休戰延長，美股標普與那斯達克收高，美國眾議院則通過 AI 晶片管制法案。產業與個股部分，瑞穗看好 ASIC 出貨潮，機器人邁入商業化，技嘉與華碩伺服器訂單持續看增。",
+ "tiles": [
+  {
+   "name": "標普 500",
+   "price": "7,430.93",
+   "change": "+0.71%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "那斯達克",
+   "price": "25,187.15",
+   "change": "+0.63%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "費城半導體",
+   "price": "9,743.25",
+   "change": "-0.90%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "輝達",
+   "price": "$141.83",
+   "change": "+0.72%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "台積電 ADR",
+   "price": "$348.11",
+   "change": "-0.50%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "台股加權",
+   "price": "38,040.02",
+   "change": "-1.62%",
+   "dir": "down",
+   "level": 2
+  },
+  {
+   "name": "美債 10 年",
+   "price": "5.03%",
+   "change": "+0 bps",
+   "dir": "flat",
+   "level": 0,
+   "note": "高於警戒線"
+  },
+  {
+   "name": "美元指數",
+   "price": "106.06",
+   "change": "-0.29%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "美元兌新台幣",
+   "price": "32.983",
+   "change": "-0.21%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "黃金期貨",
+   "price": "$3,646.70",
+   "change": "+0.78%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "西德州原油",
+   "price": "$80.93",
+   "change": "-0.44%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "比特幣",
+   "price": "$49,204",
+   "change": "-1.31%",
+   "dir": "down",
+   "level": 2
+  }
+ ],
+ "roundups": [],
+ "sections": [
+  {
+   "id": "market",
+   "label": "台股大盤與籌碼",
+   "items": [
+    {
+     "title": "外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wM0NZYVdHbDRITUVFNUZBaVBodEpOTEl6SnV5eXd6RnplUGxlcVRDTUszckZDOVNEaVZhVUpDQW1WcWI4RFhCWk82RTJwcVdfM3NPRE5pTm1Vd9IBX0FVX3lxTE5MNC1ZUmVsSHF5bEVEeFI0T1ZsYUYwd3NFUXowMEtjQ2FaOUZ2WU1ySk96eHVoUm1uYWt2X1BLRHMtb0ZjTkduVGdaUGlNSll5N1psUm1kRVlCUU45TW9j?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-26T13:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "封關倒數 法人估短線破底機會不高 台股拚年漲萬點將寫五紀錄",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkLVRzWUNzT2t4dEIzUl83QTI3QVhaVmszV2c1NWxWOUxuTzlMRzUtMGFmYUJiQTQ1aTNrWnpCZW8zVWdIV1doTzBhaFlhajZJNkR1Z0FrUm5FZ9IBX0FVX3lxTE9XOTNFWmVOR0t3d19hUElCbnllQm9oclQ2Nkd0S1JJOWpNU0NjZDVXdC02RFd4OGdTakJzaG5KSjZFM25QMGdkZ3RqNWpoeXZxZkExTTN4UmsxRWRmUHdV?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T02:08:31+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "《基金》連假前反攻！投信：台股後市區間震盪、緩步攻堅",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1BQnViWndGZEt5WUtmUmFrTWlmV0NVTWN3eVBWS0hNX3JtbjNjTlRCclUyUGlkMG5rNVhRUXNsQW5OX0g5WElJQ2pLQ0xZQThMbEQtSEFpdXJ1bm5ZbWVz?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-26T14:46:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "封關倒數 台幣拚重返32字頭 外資回補股市帶來支撐力道",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KZklzZ1lqWldEVzNXcXNnaGVydlBHOHFsS1UwR0ZMTWtVUnA5SHF6QmNRVnlsbzNQbjZ0LVB3QURWZUpnZnlJNmRQTVp2ZlZJZzhha0M0bjNId9IBX0FVX3lxTE5ySllJaEY4bGpTMW95dl9VN2Q1VzdoN1hSclpQdkw2Y2RiTkNBRUhnZjk5UWVya2wwN0NEVFhYR0dBQUk4Rng1UGJFWmQwemdZNDYzMDRyMDBWSzFJV1NN?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T02:05:31+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "主動式 ETF 加碼清單曝光 16檔有望扮元月行情要角",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KVEpOU281RkRBZXZRTkpCRUNES1dnNUl6NS1QUnlzVXBnVVREdXZGY1UwaTVJZnkxQ0ZQVkVRRjRaRzd4QnFXdjBJNFNnN2dhdEI1X0VqVVVLZw?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T02:13:36+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "global",
+   "label": "國際與政策",
+   "items": [
+    {
+     "title": "美中貿易休戰延長 美股漲多跌少",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0yTU9xS0pObm5xOGVfaWsyenhzTXhQdnpCWnJsSjlrazNlWGVJOGh3RHZzcHFfTTBCUHg2aEY3eC1EUmVmU2M2a1pIUlhIZVhaUU9UTklVMEswdw?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-26T23:31:19+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "【熱門時事】 美國眾院331比0通過AI晶片管制法案",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5JYmlSODVGTHBPNTYyVTF5OEFweEZ1TkNRejUwbWRVdHlKYWk4aEd0TGJRbFp1RGNWT0NqQkRXTWhmX0xCc2w2N25hNA?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-26T22:57:26+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "FOMC 成員異動 2027年鴿聲亮 Fed 升息次數可能少於預期",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQlVVUWFNQVBrZjM5Nm1RdEJtTUs4VmhWeG05VzVINXNRVjdNd2hjRDJUQmY0N3ZWY01YOVp2RjZzcHVFRG16Y1VvM3NTcUFqb19NVVlZdzBQRWRjLWlaNl9DYlgyRnltSG5CTUZNdG5VU0c4ajV6WVBOWkJ0Qnlza9IBX0FVX3lxTE1wcXVTM3NQMUdIWUpNME1BSm91bkpoaG5pcG1jaWhrZ1VoR1NvUmZCTm5nZVBhbUtoTkpyaXBSLTFkRVdBaW9rRnQ4RUJEUDE1dU5TYWhoTGZqOEVzdDNv?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T01:57:44+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "美股年終行情有戲 三大指數周線收高 投資人明年布局盯兩變數",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9uYmRXV3dzSDdlU2lqb2RPbUw0WDlBdlQ1clJqV25OZ3ZnNGtxNjFMNnE2bEJUU2EtbFNMd0tRNzV5dVptZmZld3hqd19rRVIyMHBEZnhhQTYwcVViQXBGOXZtU210NHFVVGVQYVdtbk1ZV2FNRWdCZtIBYkFVX3lxTE1nZ2IxYXdkQ1VvVF9Eanhvb0RjWHVoUm05dkR0TEpCeFdXMmZUQUhkS2o0UWZLOFpZZ0kzVEZtQTczMGs5RnJESVpwY2RPZEc1VFJJaFZkZjZ6bW5tbUlodGtR?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T02:03:56+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "金管會出手令銀行嚴控槓桿",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tX284Tm1WZWw5UkRyV2E5V1IyWWRfdDhOWG9RdGdIR2J3TVFmT2JlNGJwMzZUZmg4WDE1eDVEdWJOYmlYM202LVItZHIwdkxOT2ZxRENVUGRweGZDaTNF?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "「四貸同堂」控管瞄準信貸風險 不能將股票、ETF 市值折算計入月收入",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sUnZ5WndDQzlBTmdJX2JqM3RIOGRUUEJ5T3hYRF9Tcm9leEQ2SXpQS1N1U0I3UTVNdDl0bHlyanJaQ25JTWkzZHdROHNqdnpzX2hoa3ZqbVVxUdIBX0FVX3lxTE5NVkM2OHVtRzdORU9qZks1VlZBMUpLTExqTXFpY1FTdU9rSTd3WWNRZ2g2MUxKcWRQT21FbkNXQl9ydmYwU1RWWElkeTI0NjlMV3M5bmhIN1NjVk9SSEFN?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-27T01:42:45+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "industry",
+   "label": "產業與供應鏈",
+   "items": [
+    {
+     "title": "ASIC明年出貨量超車GPU？瑞穗：博通成贏家台積電、聯發科供應鏈迎新戰局",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBKS1huUmp4b3VuSEZscnRiTUdvRGNmTThCbzNNdllwX1Y0aHp3aGpaRFhEWnZ1a2VtZHBYaU83eVFvWU1xVnMtaEhUZjkweHZIR2ZDNVRPR0JYREItN0pr?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-26T08:34:00+08:00",
+     "outlets": 2,
+     "codes": [
+      "AVGO",
+      "2330",
+      "2454"
+     ]
+    },
+    {
+     "title": "全球機器人邁入商業化時代 和大、上銀、直得等出貨可望放量",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rV19USTBHaUhCUjhlNl90dEZ4c1JsYTZHYmxYell3azRQNlBMblE2RkV4VENtRzhJQjBGdWVuUDhmMVBSaWQwNzZWVWdpd3JqOEtxamZOdzlDQdIBX0FVX3lxTFBpU2ljNHBMRmJJcHNZTlFnNmo3VmRhWFpZNWxLOWxyUzNBVkdOQzlneXVkVEhXRVFiOS1HeXI3aXJWeVRZU2dQakF4LTFIWm9lcVVwNUt6UEJqaVZ4UElR?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-26T09:00:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "2049",
+      "1597"
+     ]
+    },
+    {
+     "title": "AI算力上太空台鏈新商機",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBydHE4Tk5LX3FoOGwybktIREpjZ1pObjFybGNuMGV6TU5iV2Y3N2UzZUkwbExiWTFCTVVQOTZhWTE1WGZMNlkyU1RCX0NMeDZwdEJiR0xmalhBRVp5WGZV?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "歐美通路庫存調整近尾聲自行車產業2027回春在望",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE15TWYtMTJ6ZnZyaWNDRUhDWmp3TjU0RHlNb2haaWZtYkJ1cnJkeFNtVldCOVNuc09iODNvZmtkTUV6ZUdub0JEUTNPUWdsSnBOeVZJRi1yVzBxbFE0ZXFZ?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "太空中心商轉散熱技術成關鍵",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1nWnlCMlhiOXlFUGJUYmw3Y09EdmJOcTd3d25URXlSd3dCcVN3aWFCUkQzZGplOWZQNTN1NUFYczZvOUJVak1uLWNWSUJvY0dUTEs2V0tGc1p5ZDI4S3pn?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "墨西哥借AI資料中心熱潮加碼半導體產業，瞄準先進封裝和本土供應鏈",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rUVV4YW01TXZJVDRCOE01RG5TY0ctMnFGYmtzd3FYUnB3SHh1ZzlOS2VRRkM4bGR6dUVlQ3cyanhrZmw5VzRpaHFVZDd3S3c?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-26T16:05:03+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "抗AI網攻資安公司搶併新創",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TRFQ3djQ0OWZnZFEtRE1QbzA2ajhLYzdFOU12T1NDQkJnZEc1Q1BSUFA0OEQweDAzcDBpb2hnVFlOeUZETXhPM2dSZFhQNUxKSzRYa3FQRlR0OVl5cGtB?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "label": "個股消息",
+   "items": [
+    {
+     "title": "出口管制掀逆風 技嘉喊明年仍高度成長 華碩AI伺服器訂單續增",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1BUkFEcW1DMFJlOVMtYjZYV2NhZE4tbzJJTUpNVHBqck11SmpJdkJqUnZ5dWhWR1QwREFXS1o4bm5FTVVWODdKUWgyZUNlM28?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-26T09:00:04+08:00",
+     "outlets": 1,
+     "codes": [
+      "2376",
+      "2357"
+     ]
+    },
+    {
+     "title": "〈熱門股〉機器人點火+投信作帳 上銀2周飆漲逾3成創5年半新高",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XazJGa25kdUNfUS1VdHZNc0U0NWpPQzVvR1JYTXNVRWk3OUVNU1E2QVhhTzVFV0hoRE55WjFYRVJwbFk0VXFuUWtFZHZ1U2M?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-26T11:36:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "2049"
+     ]
+    },
+    {
+     "title": "《半導體》威剛CES秀AI新布局陳立白看旺明年記憶體市況",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1GQ0RtUEJMOEY5SmNfckpCZEp3R3lQUHhnSC15eGNRNjA5WjVjM1VqcE9sZmZ5SVZMR2pXNXZ0OVNRMTlRd25iTFpnNlI2bTdxOUh5ME5aV3JDaEx1dFdr?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-26T16:39:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "3260"
+     ]
+    },
+    {
+     "title": "智伸科11月營收雙增 法人估明年 EPS 進一步成長至13.7元",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5WNk5venpsZ3BGRUxEdGxjT1cyZEdCeW82UHk2Q19wWUkzRFdLLXBVU1N2VnpXdUhsODJnSUc5WnhSaUFVOHppUVFPVmJUZDZOeWlteTZUandwZ9IBX0FVX3lxTE91TWZpS0hNa2Z2NnM2aGlmVmJNbVNMYUtPQkZJNlFwZGZhelJkQWxoRnhZOXJLVUhRNnhreURTWEUzbWVURE1UTlZaWXNRNG9qMjhwV1QxQ2pmV0RGel8w?oc=5",
+     "source": "經濟日報",
+     "at": "2026-12-26T15:11:44+08:00",
+     "outlets": 1,
+     "codes": [
+      "4551"
+     ]
+    },
+    {
+     "title": "藥華藥 新藥2027發威",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE00Rm5SUlBWOFBqUW81QzM1M1hIek4yUG9HWkY5cDJsNVloemZYLWNWMXVpbXBibDgza3hTTHVtNVlQRjZzUkx6eHBoaWRyVFFQQ09GdThEX29semtHZUk0?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "6446"
+     ]
+    },
+    {
+     "title": "儒鴻新產能逐步增",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5fX2I1LVd4eWlPUENKUDVubklFUVJ2Qk5jNkI0MHlfeUlWNUxKYlBETk5vOFNhUFBMV3owQmtVVnpUcTRJX2J6b3VKNUFPckhBVi1JTWhyN01scTg3bnM4?oc=5",
+     "source": "工商時報",
+     "at": "2026-12-27T03:00:00+08:00",
+     "outlets": 1,
+     "codes": [
+      "1476"
+     ]
+    }
+   ]
+  }
+ ],
+ "stocks": {
+  "1476": {
+   "name": "儒鴻",
+   "change": 0.0
+  },
+  "1597": {
+   "name": "直得",
+   "change": 1.64
+  },
+  "2049": {
+   "name": "上銀",
+   "change": 4.09
+  },
+  "2330": {
+   "name": "台積電",
+   "change": 2.66
+  },
+  "2357": {
+   "name": "華碩",
+   "change": 0.51
+  },
+  "2376": {
+   "name": "技嘉",
+   "change": 1.9
+  },
+  "2454": {
+   "name": "聯發科",
+   "change": 0.14
+  },
+  "3260": {
+   "name": "威剛",
+   "change": 0.0
+  },
+  "4551": {
+   "name": "智伸科",
+   "change": 0.4
+  },
+  "6446": {
+   "name": "藥華藥",
+   "change": -0.35
+  },
+  "AVGO": {
+   "name": "博通",
+   "change": -0.32
+  }
+ },
+ "health": {
+  "feedsOk": 31,
+  "feedsTotal": 32
+ }
+}
