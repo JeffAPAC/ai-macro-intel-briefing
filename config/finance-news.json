@@ -1,0 +1,21 @@
+{
+  "_note": "每日財經新聞的來源。只有 robots.txt 與條款沒有反對 AI 使用的來源會交給 Gemini 寫摘要（aiInput）。經濟日報的 robots.txt 寫明內容不得用於 AI，工商時報、中時、自由時報擋 AI 爬蟲，所以它們只用程式比對標題，附在「也有報導」連結，不交給 AI 讀。2026-12-27 查過。",
+  "lookbackHours": 24,
+  "aiInput": ["鉅亨網", "中央社"],
+  "feeds": [
+    { "name": "鉅亨網", "url": "https://news.cnyes.com/rss/v1/news/category/all" },
+    { "name": "中央社", "url": "https://www.cna.com.tw/atomfeed_cfp.xml", "paths": ["afe", "asc", "ait"], "filtered": ["aopl", "acn", "aipl", "ahel"] }
+  ],
+  "searches": [
+    { "query": "site:cna.com.tw (股 OR 經濟 OR 央行 OR 出口 OR 匯率 OR 新台幣 OR 金融 OR 產業 OR 半導體 OR 聯準會 OR 通膨 OR 油價 OR 金價)" },
+    { "query": "site:news.cnyes.com (台股 OR 外資 OR 新台幣 OR 央行 OR 聯準會 OR 美股 OR 黃金 OR 經濟 OR 法說會 OR 展望)" },
+    { "query": "site:news.cnyes.com (美國 OR 中國 OR 日本 OR 歐洲 OR 關稅 OR 晶片 OR AI OR 降息 OR 殖利率)" }
+  ],
+  "financeWords": "股|債|匯|新台幣|美元|日圓|人民幣|央行|聯準會|Fed|升息|降息|利率|殖利率|通膨|CPI|PCE|GDP|經濟|景氣|出口|進口|貿易|關稅|制裁|管制|晶片|半導體|台積電|輝達|AI|油價|原油|黃金|金價|銀行|金融|投資|企業|產業|供應鏈|營收|獲利|財報|稅|預算|房市|失業|就業|薪資",
+  "blockedPatterns": ["盤中速報|鉅亨速報|行情表|夜盤|今日最夯|焦點股|台股擂台|解盤|直播|抽獎|優惠|Podcast|影音", "^〈台幣〉|^〈美股早盤〉|比特幣|幣圈|加密貨幣"],
+  "alsoFrom": ["經濟日報", "工商時報"],
+  "perSource": 30,
+  "shortlist": 50,
+  "pick": 10,
+  "sections": ["台灣經濟與台股", "國際與總經", "產業與科技", "展望與行事曆"]
+}

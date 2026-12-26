@@ -227,6 +227,15 @@ a.term:hover { text-decoration-color: var(--sun); }
 .term-entry:target h3 { color: var(--sun); }
 .term-short { font-weight: 700; }
 
+/* 每日財經新聞 */
+.fin-item { padding: 16px 0 6px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.fin-item h3 { margin: 0; font-size: 1.12rem; line-height: 1.5; }
+.fin-sum { margin: 8px 0 0; line-height: 1.75; }
+.fin-why { margin: 6px 0 0; line-height: 1.7; color: var(--soft); }
+.fin-why strong { margin-right: 8px; color: var(--sun); font-size: .86rem; }
+.fin-item .meta { display: block; margin-top: 8px; font-size: .86rem; color: var(--faint); line-height: 1.7; }
+.fin-home .fin-line { display: block; margin-top: 2px; font-size: .92rem; line-height: 1.6; color: var(--soft); }
+
 /* 國外 AI 新技術 */
 .ai-item { padding: 18px 0 6px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .ai-item h3 { margin: 6px 0 0; font-size: 1.14rem; line-height: 1.5; }
