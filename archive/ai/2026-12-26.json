@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-26",
+ "generatedAt": "2026-12-26T08:09:31+08:00",
+ "summary": "今天 AI 圈熱門話題涵蓋了熱門待辦 App 串接生成式 AI，以及 OpenAI Codex 突然限制音樂創作功能。工程師社群則在關注 AI 自動審查程式碼並合併 PR 的實務表現與評測挑戰。",
+ "items": [
+  {
+   "title": "待辦事項 App Things 支援串接 ChatGPT 與 Claude",
+   "what": "知名待辦事項 App Things 現已支援連結 ChatGPT 與 Claude。",
+   "why": "讓使用者能直接透過偏好的 AI 助手建立任務、整理專案與管理日程。",
+   "try": "可在應用程式中開啟 AI 整合，透過自然語言讓 AI 幫忙規劃與新增待辦事項。",
+   "audience": "上班族",
+   "tag": "工具",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "title": "Popular to-do app Things now works with ChatGPT and Claude",
+     "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+     "at": "2026-12-24T23:00:00+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ]
+  },
+  {
+   "title": "結合 Claude 與 GitHub Actions 發布外掛的實務流程",
+   "what": "分享使用模板、GitHub Actions 與 Claude Code 建立與發布外掛的完整流程。",
+   "why": "展現如何運用 AI 工具輔助開發並自動化發布程式套件。",
+   "try": "可閱讀作者分享的開發步驟，參考其專案模板與自動化部署設定。",
+   "audience": "工程師",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+     "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+     "at": "2026-12-25T19:31:54+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ]
+  },
+  {
+   "title": "OpenAI Codex 調整政策：禁止生成 MIDI 與原創音樂",
+   "what": "OpenAI Codex 目前已拒絕透過 MIDI、樂譜或程式碼生成原創音樂。",
+   "why": "社群開始關注 AI 工具在程式編寫與創作功能上的限制演變。",
+   "try": "若有樂理或音樂程式開發需求，需調整 Prompt 或改用其他開放程式碼模型。",
+   "audience": "都適合",
+   "tag": "模型",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+     "url": "https://github.com/openai/codex/issues/70477",
+     "at": "2026-12-25T04:02:13+08:00",
+     "heat": "Hacker News 515 分、231 則留言",
+     "discuss": "https://news.ycombinator.com/item?id=51042083"
+    },
+    {
+     "name": "Hacker News",
+     "title": "OpenAI has banned composing music in Codex",
+     "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+     "at": "2026-12-24T20:47:51+08:00",
+     "heat": "Hacker News 353 分、221 則留言",
+     "discuss": "https://news.ycombinator.com/item?id=51036911"
+    }
+   ]
+  },
+  {
+   "title": "Greptile 讓 AI 授權直接合併 PR 的實務經驗談",
+   "what": "探討開發者授權 AI 審查工具自動合併 Pull Request 的實際經驗。",
+   "why": "大家正在評估 AI 程式碼審查工具在實際工作流程中的可靠度與潛在問題。",
+   "try": "可觀看這集的線上影音訪談，了解團隊在放手給 AI 審查時遇到的問題。",
+   "audience": "工程師",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Latent Space",
+     "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+     "url": "https://latent.space/p/greptile/",
+     "at": "2026-12-25T03:22:22+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ]
+  },
+  {
+   "title": "用 Claude 寫出包含動畫與視覺設計的網頁互動場景",
+   "what": "展示運用 Claude 生成包含樂團與海豹的互動動畫網頁場景。",
+   "why": "呈現高階大型語言模型在處理複雜前端繪圖與動態效果的創作能力。",
+   "try": "能在 Claude 介面中嘗試輸入豐富的場景描述，觀察其生成的互動程式碼。",
+   "audience": "都適合",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "title": "Pelican brass band Christmas carols",
+     "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+     "at": "2026-12-25T23:45:33+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ]
+  },
+  {
+   "title": "AI 裝置 Rabbit R1 推出 OS3 代理人系統更新",
+   "what": "Rabbit 為旗下 R1 裝置推出名為 OS3 的全新代理人作業系統更新。",
+   "why": "硬體推出後評價不一，官方試圖透過大幅度的軟體重構來改進使用者體驗。",
+   "try": "擁有 Rabbit R1 的使用者可將裝置更新至 OS3，體驗新的代理人操作介面。",
+   "audience": "上班族",
+   "tag": "工具",
+   "sources": [
+    {
+     "name": "The Verge",
+     "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+     "at": "2026-12-25T02:00:00+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ]
+  },
+  {
+   "title": "評測程式 Agent 應對需求變更的基準測試",
+   "what": "測試 AI 代理人將自然語言轉為 3D 遊戲並應對需求修改的基準測試。",
+   "why": "發現代理人在多輪對話中新增或撤銷需求時，容易漏掉或壞掉既有功能。",
+   "try": "可閱讀論文摘要，了解測試團隊如何設計機制來檢驗 Agent 在多輪對話下的穩定度。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+     "url": "https://huggingface.co/papers/2612.41291",
+     "at": "2026-12-24T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 97 票",
+     "discuss": ""
+    }
+   ]
+  }
+ ],
+ "tip": 0,
+ "writtenBy": "gemini-3.6-flash",
+ "health": {
+  "sourcesOk": 11,
+  "sourcesTotal": 11,
+  "candidates": 52,
+  "shortlist": 27
+ }
+}
