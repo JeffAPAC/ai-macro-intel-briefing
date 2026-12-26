@@ -19,7 +19,25 @@
      "heat": "",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Things 串接 AI 建立任務流程",
+    "nodes": [
+     {
+      "label": "應用程式開啟 AI 整合",
+      "note": "在 Things App 中進行設定"
+     },
+     {
+      "label": "輸入自然語言需求",
+      "note": "透過偏好的 AI 助手傳達"
+     },
+     {
+      "label": "AI 幫忙規劃與新增",
+      "note": "自動建立任務與整理專案"
+     }
+    ]
+   }
   },
   {
    "title": "結合 Claude 與 GitHub Actions 發布外掛的實務流程",
@@ -37,7 +55,25 @@
      "heat": "",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "使用 Claude 與 GitHub 發布外掛",
+    "nodes": [
+     {
+      "label": "使用專案模板",
+      "note": "建立外掛開發的基礎"
+     },
+     {
+      "label": "Claude Code 輔助開發",
+      "note": "運用 AI 工具編寫程式"
+     },
+     {
+      "label": "GitHub Actions 部署",
+      "note": "自動化發布程式套件"
+     }
+    ]
+   }
   },
   {
    "title": "OpenAI Codex 調整政策：禁止生成 MIDI 與原創音樂",
@@ -63,7 +99,27 @@
      "heat": "Hacker News 353 分、221 則留言",
      "discuss": "https://news.ycombinator.com/item?id=51036911"
     }
-   ]
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "OpenAI Codex 政策調整對照",
+    "left": {
+     "label": "以前的做法",
+     "items": [
+      "允許生成 MIDI 檔案",
+      "支援樂譜與程式碼創作",
+      "可用來生成原創音樂"
+     ]
+    },
+    "right": {
+     "label": "新的做法",
+     "items": [
+      "拒絕生成 MIDI 檔案",
+      "禁止創作原創音樂",
+      "需改用其他開放模型"
+     ]
+    }
+   }
   },
   {
    "title": "Greptile 讓 AI 授權直接合併 PR 的實務經驗談",
@@ -81,7 +137,25 @@
      "heat": "",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Greptile AI 授權合併 PR 流程",
+    "nodes": [
+     {
+      "label": "AI 程式碼審查工具",
+      "note": "由 Greptile 進行審查"
+     },
+     {
+      "label": "授權 AI 自動合併",
+      "note": "放手讓工具處理 PR"
+     },
+     {
+      "label": "評估實際工作問題",
+      "note": "檢視可靠度與潛在狀況"
+     }
+    ]
+   }
   },
   {
    "title": "用 Claude 寫出包含動畫與視覺設計的網頁互動場景",
@@ -99,7 +173,25 @@
      "heat": "",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "用 Claude 生成網頁互動場景",
+    "nodes": [
+     {
+      "label": "輸入豐富場景描述",
+      "note": "在 Claude 介面中提問"
+     },
+     {
+      "label": "處理前端繪圖與動態",
+      "note": "模型展現高階創作能力"
+     },
+     {
+      "label": "生成互動網頁程式碼",
+      "note": "包含動畫與視覺設計"
+     }
+    ]
+   }
   },
   {
    "title": "AI 裝置 Rabbit R1 推出 OS3 代理人系統更新",
@@ -117,7 +209,25 @@
      "heat": "",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Rabbit R1 OS3 系統架構",
+    "nodes": [
+     {
+      "label": "使用者操作介面",
+      "note": "體驗全新的 OS3 操作"
+     },
+     {
+      "label": "代理人作業系統",
+      "note": "大幅度的軟體重構更新"
+     },
+     {
+      "label": "Rabbit R1 硬體裝置",
+      "note": "AI 專用硬體設備"
+     }
+    ]
+   }
   },
   {
    "title": "評測程式 Agent 應對需求變更的基準測試",
@@ -135,7 +245,25 @@
      "heat": "Hugging Face 每日論文 97 票",
      "discuss": ""
     }
-   ]
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "程式 Agent 需求變更測試流程",
+    "nodes": [
+     {
+      "label": "自然語言轉 3D 遊戲",
+      "note": "Agent 初始程式碼生成"
+     },
+     {
+      "label": "多輪對話修改需求",
+      "note": "新增或撤銷遊戲功能"
+     },
+     {
+      "label": "基準測試與檢驗",
+      "note": "評估穩定度與漏掉功能"
+     }
+    ]
+   }
   }
  ],
  "tip": 0,
