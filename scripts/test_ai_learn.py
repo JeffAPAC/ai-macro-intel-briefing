@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from morning import ai_learn, ai_learn_page, store
+from morning import ai_diagram, ai_learn, ai_learn_page, store
 
 NOW = datetime.fromisoformat("2026-12-26T06:05:00+08:00")
 CONFIG = store.load_config("ai-learn")
@@ -83,7 +83,8 @@ class ChoosingTests(unittest.TestCase):
     def test_gemini_answers_are_checked_against_the_candidates(self):
         pool = ai_learn.shortlist(gather(), CONFIG)
         answer = {"summary": "今天大家在聊本地代理。", "tip": "1", "items": [
-            {"ids": ["0"], "title": "本地 LLM 代理幫你改試算表", "audience": "上班族", "tag": "工具", "what": "甲", "why": "乙", "try": "丙"},
+            {"ids": ["0"], "title": "本地 LLM 代理幫你改試算表", "audience": "上班族", "tag": "工具", "what": "甲", "why": "乙", "try": "丙",
+             "diagram": {"type": "flow", "title": "流程", "nodes": [{"label": "需求"}, {"label": "Agent"}, {"label": "試算表"}]}},
             {"ids": ["1", "0"], "title": "大家怎麼在工作上用 Claude", "audience": "老闆", "tag": "八卦", "what": "", "why": "", "try": ""},
             {"ids": ["99"], "title": "不存在的編號", "audience": "工程師"},
             {"ids": ["2"], "title": "English only title"},
@@ -93,6 +94,22 @@ class ChoosingTests(unittest.TestCase):
         self.assertEqual([i["title"] for i in written["items"]], ["本地 LLM 代理幫你改試算表", "大家怎麼在工作上用 Claude", "迴圈式 Transformer 想得更久"])
         self.assertEqual(len(written["items"][1]["sources"]), 1)  # an id used once is not reused
         self.assertEqual((written["items"][1]["audience"], written["items"][1]["tag"], written["tip"], written["writtenBy"]), ("都適合", "做法", 1, "m"))
+        self.assertEqual(([n["label"] for n in written["items"][0]["diagram"]["nodes"]], written["items"][1]["diagram"]), (["需求", "Agent", "試算表"], None))
+
+    def test_one_more_call_draws_only_the_missing_diagrams(self):
+        items = [{"title": "甲", "what": "", "why": "", "try": "", "sources": [], "diagram": {"type": "layers", "nodes": [{"label": "a"}, {"label": "b"}]}},
+                 {"title": "乙", "what": "", "why": "", "try": "", "sources": [], "diagram": None}]
+        asked = []
+        answer = {"1": {"type": "compare", "left": {"label": "以前", "items": ["手動"]}, "right": {"label": "現在", "items": ["自動"]}}, "0": {"type": "flow"}}
+
+        def ask(prompt, key, accept):
+            asked.append(prompt)
+            return accept(answer), "m"
+
+        with patch.object(ai_learn.gemini, "ask", ask):
+            self.assertEqual(ai_learn.add_diagrams(items, "key"), 1)
+            self.assertEqual(ai_learn.add_diagrams(items, "key"), 0)  # nothing missing: no call
+        self.assertEqual((len(asked), items[1]["diagram"]["right"]["items"], items[0]["diagram"]["type"]), (1, ["自動"], "layers"))
 
     def test_without_a_key_the_edition_lists_the_most_discussed_in_their_own_words(self):
         with patch.object(ai_learn, "FOLDER", Path(tempfile.mkdtemp())):
@@ -103,11 +120,27 @@ class ChoosingTests(unittest.TestCase):
         self.assertTrue(ai_learn.is_ready(made, NOW, False))
 
 
+class DiagramTests(unittest.TestCase):
+    def test_only_the_three_shapes_with_enough_boxes_are_drawn(self):
+        self.assertIsNone(ai_diagram.clean({"type": "flow", "nodes": [{"label": "a"}]}))
+        self.assertIsNone(ai_diagram.clean({"type": "pie", "nodes": [{"label": "a"}] * 4}))
+        self.assertIsNone(ai_diagram.clean({"type": "compare", "left": {"label": "x", "items": []}, "right": {"label": "y", "items": ["z"]}}))
+        self.assertEqual(len(ai_diagram.clean({"type": "flow", "nodes": [{"label": str(n)} for n in range(8)]})["nodes"]), 6)
+
+    def test_the_drawing_escapes_text_and_keeps_latin_words_whole(self):
+        svg = ai_diagram.figure({"type": "layers", "title": "<t>", "nodes": [{"label": "<script>x</script>"}, {"label": "GitHub Actions 自動發布流程說明"}]})
+        self.assertNotIn("<script>", svg)
+        self.assertIn('role="img"', svg)
+        self.assertTrue(all("GitHub" in line or "Actions" not in line for line in ai_diagram.wrap("GitHub Actions 自動發布流程說明", 15, 120)))
+        self.assertEqual(ai_diagram.figure(None), "")
+
+
 class PageTests(unittest.TestCase):
     def edition(self):
         source = {"name": "Hacker News", "title": "Show HN: <b>agent</b>", "url": "https://example.com/agent", "at": NOW.isoformat(),
                   "heat": "Hacker News 312 分", "discuss": "https://news.ycombinator.com/item?id=1"}
-        items = [{"title": f"第{n}則", "audience": a, "tag": "工具", "what": "甲", "why": "乙", "try": "丙", "sources": [source]}
+        items = [{"title": f"第{n}則", "audience": a, "tag": "工具", "what": "甲", "why": "乙", "try": "丙", "sources": [source],
+                  "diagram": {"type": "flow", "title": "圖說", "nodes": [{"label": "甲"}, {"label": "乙"}, {"label": "丙"}]} if n else None}
                  for n, a in enumerate(("上班族", "工程師", "都適合"))]
         return {"date": "2026-12-26", "generatedAt": NOW.isoformat(), "summary": "今天的重點。", "items": items, "tip": 1, "writtenBy": "m",
                 "health": {}}
@@ -118,6 +151,7 @@ class PageTests(unittest.TestCase):
         self.assertLess(page.index("今天先試這個"), page.index("給上班族"))
         self.assertEqual(page.count("第1則"), 1)  # the tip is not listed twice
         self.assertIn("看網友討論", page)
+        self.assertEqual(page.count('<figure class="ai-figure">'), 2)  # the item without a diagram shows none
 
     def test_the_home_block_shows_only_todays_edition(self):
         home = f"<main>{ai_learn_page.MARK}</main>"

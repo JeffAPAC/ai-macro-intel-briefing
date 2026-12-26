@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from typing import Any
 
-from . import gemini
+from . import ai_diagram, gemini
 from .net import http_get
 from .news import ATOM, clean, is_web_url, published, tokens
 from .store import ARCHIVE_DIR, TST, parse_time
@@ -193,11 +193,13 @@ def ask_gemini(pool: list[dict[str, Any]], config: dict[str, Any], api_key: str)
         "4. 只能根據候選的標題與摘要寫，不得補充沒寫到的功能、數字、價格或日期；去掉「革命性」「顛覆」之類的行銷形容詞。"
         "摘要沒說清楚的地方就寫得保守，不要猜。\n"
         "5. 「怎麼學、怎麼試」要具體，例如到哪裡試用、讀哪一段、在工作上可以怎麼用；不確定是否免費就不要說免費。\n"
+        f"6. {ai_diagram.GUIDE}\n"
         "輸出 JSON：\n"
         '{"summary": "今天英文圈 AI 討論的重點，2 到 3 句、120 字內，像跟朋友說話", '
         '"items": [{"ids": ["候選編號"], "title": "中文標題，講出亮點，28 字內，不要直譯", '
         f'"audience": "{"、".join(AUDIENCES)} 三選一", "tag": "{"、".join(TAGS)} 六選一", '
-        '"what": "這是什麼，60 字內", "why": "為什麼大家在討論，60 字內", "try": "我可以怎麼學、怎麼試，60 字內"}], '
+        '"what": "這是什麼，60 字內", "why": "為什麼大家在討論，60 字內", "try": "我可以怎麼學、怎麼試，60 字內", '
+        f'{ai_diagram.SCHEMA}}}], '
         '"tip": "今天最值得馬上動手試的一則，填它在 items 裡的位置（從 0 開始的數字）"}\n\n'
         + json.dumps(listing, ensure_ascii=False)
     )
@@ -216,7 +218,7 @@ def ask_gemini(pool: list[dict[str, Any]], config: dict[str, Any], api_key: str)
             used.update(ids)
             items.append({**texts, "audience": entry.get("audience") if entry.get("audience") in AUDIENCES else "都適合",
                           "tag": entry.get("tag") if entry.get("tag") in TAGS else "做法",
-                          "sources": [source_of(pool[int(i)]) for i in ids]})
+                          "sources": [source_of(pool[int(i)]) for i in ids], "diagram": ai_diagram.clean(entry.get("diagram"))})
         if len(items) < 3 or not raw["summary"].strip():
             return None
         tip = raw.get("tip")
@@ -225,6 +227,31 @@ def ask_gemini(pool: list[dict[str, Any]], config: dict[str, Any], api_key: str)
 
     written, model = gemini.ask(prompt, api_key, accept)
     return {**written, "writtenBy": model} if written else None
+
+
+def add_diagrams(items: list[dict[str, Any]], api_key: str, pool: list[dict[str, Any]] = ()) -> int:
+    """Ask once for the diagrams the items still lack (Gemini skipped them or drew an unusable one). Returns how many were added."""
+    summaries = {c["url"]: c["summary"] for c in pool}
+    missing = {str(n): i for n, i in enumerate(items) if not i.get("diagram")}
+    if not missing or not api_key:
+        return 0
+    listing = {k: {"標題": i["title"], "這是什麼": i["what"], "為什麼": i["why"], "怎麼試": i["try"],
+                   "原文": [{"標題": s["title"], "摘要": summaries.get(s["url"], "")[:240]} for s in i["sources"]]} for k, i in missing.items()}
+    prompt = (f"下面是台灣讀者看的 AI 新技術介紹。請替每一則畫一張示意圖的描述。{gemini.STYLE}{ai_diagram.GUIDE}\n"
+              f'輸出 JSON 物件：{{"編號": {ai_diagram.SHAPE}}}，每個編號都要有。\n\n'
+              + json.dumps(listing, ensure_ascii=False))
+
+    def accept(raw: Any) -> dict[str, dict[str, Any]] | None:
+        if not isinstance(raw, dict):
+            return None
+        drawn = {k: d for k, v in raw.items() if k in missing and (d := ai_diagram.clean(v))}
+        return drawn or None
+
+    drawn, model = gemini.ask(prompt, api_key, accept)
+    for key, diagram in (drawn or {}).items():
+        missing[key]["diagram"] = diagram
+    print(f"      diagrams added {len(drawn or {})}/{len(missing)} {model}")
+    return len(drawn or {})
 
 
 def by_rules(pool: list[dict[str, Any]], config: dict[str, Any]) -> dict[str, Any]:
@@ -250,6 +277,8 @@ def edition(config: dict[str, Any], found: tuple[list[dict[str, Any]], int, int]
     date = now.date().isoformat()
     pool = shortlist(items, config, seen_urls(date))
     written = (ask_gemini(pool, config, api_key) if api_key and pool else None) or by_rules(pool, config)
+    if written["writtenBy"] != "rules":
+        add_diagrams(written["items"], api_key, pool)
     return {"date": date, "generatedAt": now.isoformat(timespec="seconds"), **written,
             "health": {"sourcesOk": ok, "sourcesTotal": total, "candidates": len(items), "shortlist": len(pool)}}
 

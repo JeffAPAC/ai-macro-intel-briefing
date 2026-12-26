@@ -27,6 +27,10 @@ def main() -> int:
     previous = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
     api_key = "" if args.no_gemini else os.environ.get("GEMINI_API_KEY", "").strip()
     if args.skip_if_ready and ai_learn.is_ready(previous, now, bool(api_key)):
+        if previous.get("writtenBy") != "rules" and ai_learn.add_diagrams(previous["items"], api_key) and not args.dry_run:
+            target.write_text(json.dumps(previous, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"Added diagrams to {target.relative_to(store.ROOT)}")
+            return 0
         print("This morning's edition is already complete.")
         return 0
     config = store.load_config("ai-learn")
