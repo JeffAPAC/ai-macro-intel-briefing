@@ -365,8 +365,8 @@ window.TW_KOLS_DATA = {
    ],
    "stanceDate": "2026-12-22",
    "stanceCheck": {
-    "on": "2026-12-23",
-    "status": "no-video",
+    "on": "2026-12-26",
+    "status": "failed",
     "seenTo": ""
    }
   },
