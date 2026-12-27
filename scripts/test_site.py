@@ -110,6 +110,14 @@ class SiteTests(unittest.TestCase):
             for block in blocks:
                 json.loads(block)
 
+    def test_housing_home_page_has_structured_data(self):
+        page = (self.out / "house" / "index.html").read_text(encoding="utf-8")
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL)
+        self.assertEqual(len(blocks), 1)
+        types = {node["@type"] for node in json.loads(blocks[0])["@graph"]}
+        self.assertLessEqual({"WebPage", "BreadcrumbList", "WebSite", "Organization"}, types)
+        self.assertIn('"url": "https://example.com/house/"', blocks[0])  # the build sets the public address here too
+
     def brief_pages(self):
         """Every page of the brief; the housing site under house/ has its own layout and tests."""
         return [p for p in self.out.rglob("*.html") if p.relative_to(self.out).parts[0] != "house"]
