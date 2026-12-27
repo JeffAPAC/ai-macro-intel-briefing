@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-27 06:00 TST",
+ "updatedAt": "2026-12-28 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-27"
@@ -583,6 +583,45 @@ window.TW_KOLS_DATA = {
   }
  ],
  "recentVideos": [
+  {
+   "id": "twkol-967252",
+   "kolId": "miula",
+   "kolName": "M 觀點（Miula）",
+   "category": "usTech",
+   "categoryLabel": "矽谷科技與美股戰略",
+   "topicTag": "美股與AI",
+   "title": "EP366. 輝達 Nemotron 聯盟、SPCX 大買輝達晶片、2026 投資復盤 | M觀點",
+   "publishedAt": "2026-12-27 22:56",
+   "url": "https://www.youtube.com/watch?v=bl2V3k8T0vM",
+   "summary": "【Acer Fasion 行李箱 x M觀點】 ｜ 12/24 - 1/15 限時優惠 ｜ 讓 Acer Fasion 行李箱陪你快樂出國旅遊吧 ｜ EP366. 輝達 Nemotron 聯盟、SPCX 大買輝達晶片、2026 投資復盤 | M觀點 ｜ 任何合作邀約請洽 miula@outlook.com",
+   "isShort": false
+  },
+  {
+   "id": "twkol-3248014",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "ETF與配置",
+   "title": "想靠個股翻身？選股能力是關鍵！【王老先聲】#主動式etf #市值型etf #指數型投資",
+   "publishedAt": "2026-12-27 19:00",
+   "url": "https://www.youtube.com/shorts/OqjoOx_59Sg",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #主動式etf #市值型etf #主動式基金 #指數型投資 #股票 #大盤 #選股能力 #投資組合 #分析師老王 #shorts #老王不只三分鐘 #浦惠投顧 #王老先聲 #老王愛說笑 #",
+   "isShort": true
+  },
+  {
+   "id": "twkol-4070152",
+   "kolId": "macromicro",
+   "kolName": "MacroMicro 財經M平方",
+   "category": "macro",
+   "categoryLabel": "總經數據與循環",
+   "topicTag": "美股與AI",
+   "title": "2027 是 AI 行情轉折奇點嗎？｜聖誕特輯",
+   "publishedAt": "2026-12-27 09:00",
+   "url": "https://www.youtube.com/watch?v=szRHItWE5N4",
+   "summary": "2026 年台股一度逼近 5 萬點，儘管近期行情大幅修正，台灣 AI 供應鏈卻尚未見到訂單下修，市場已率先下調估值。隨著台廠庫存堆高、融資條件收緊，距離 Rubin 放量出貨仍有一段空窗期，2027 年將是 AI 行情轉折的起點嗎？ ｜ 本集聖誕特輯再度邀請統一投顧總經理廖婉婷 Tina、財經M平方創辦人 Rachel，從產業供需與總經三大循環切入，拆解 A",
+   "isShort": false
+  },
   {
    "id": "twkol-3561590",
    "kolId": "oldwang",
@@ -1321,19 +1360,6 @@ window.TW_KOLS_DATA = {
    "title": "退休後0050到底怎麼提領？動態提領打造一輩子用不完退休現金流｜多資產配置版本｜課程級實戰教學",
    "publishedAt": "2026-09-26 10:21",
    "url": "https://www.youtube.com/watch?v=TdJQ9ynJGOo",
-   "summary": "----------------------------------- ｜ ----------------------------------- ｜ 🔥===== About【加入】會員福利 =====🔥 ｜ =================================================",
-   "isShort": false
-  },
-  {
-   "id": "twkol-7944526",
-   "kolId": "mrwaterdrop",
-   "kolName": "清流君",
-   "category": "etf",
-   "categoryLabel": "指數投資與量化回測",
-   "topicTag": "ETF與配置",
-   "title": "賣0050改買正二？台股正二未來10萬路徑分析",
-   "publishedAt": "2026-08-16 13:05",
-   "url": "https://www.youtube.com/watch?v=9JNg6S3xELk",
    "summary": "----------------------------------- ｜ ----------------------------------- ｜ 🔥===== About【加入】會員福利 =====🔥 ｜ =================================================",
    "isShort": false
   }

@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-28T06:05:12+08:00",
+ "summary": "這三天台股受晶片出口管制等利空衝擊出現劇烈震盪，指數先後大跌逾800點與近1400點，隨後在電子權值股走強帶動下反彈收漲。",
+ "writtenBy": "gemini-3.5-flash-lite",
+ "days": [
+  {
+   "date": "2026-12-22",
+   "close": 38667.49,
+   "change": -853.2,
+   "percent": -2.16,
+   "turnover": 7314,
+   "flows": {
+    "foreign": -158,
+    "trust": -21,
+    "dealer": 0
+   },
+   "facts": "加權指數下跌 853.20 點（-2.16%），收 38,667.49 點，成交 7,314 億元；外資賣超 158 億元、投信賣超 21 億元。",
+   "reason": "美國晶片出口管制引發人工智慧疑慮，衝擊相關類股導致大盤下跌。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "美晶片出口管制添AI疑慮 股匯齊挫新台幣終止連2升",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1XbWk5WVBhRW00ZjdtdmpjNmxIRDA2UWZydm5QNG9sTjRkQ0lwWWM2YmxjYTBWZzIzY1pHNmxHYlhTd284ZExXUGVyQm00b1NtVXRaWWVXTjlpOTRUNVE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "晶片出口管制法案衝擊AI類股美股開低| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBOYndQM0NlNV83cTVCZ3BEMHRiOGlDWGlEbWllaTdhS0RHMXFSd2lQNnNZaW1lT2tibGo2VXJfT3ZmWTluLThOcDRlQ0QwZFh3eENrUHotclFrd3dySHc?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "close": 37271.13,
+   "change": -1396.36,
+   "percent": -3.61,
+   "turnover": 7330,
+   "flows": {
+    "foreign": 104,
+    "trust": -95,
+    "dealer": -59
+   },
+   "facts": "加權指數下跌 1,396.36 點（-3.61%），收 37,271.13 點，成交 7,330 億元；外資買超 104 億元、投信賣超 95 億元、自營商賣超 59 億元。",
+   "reason": "晶片法案利空造成的恐慌持續發酵，高價電子股倒一片使大盤重挫。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "高價電子股倒一片 台股重挫1396點失守38000點",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9qQ3BFclpqZkg1OENWeXBJcTMxWGRhcVJTNkVUNk9hSUR4WU54Q3c5UHNQWkY5LWl2YmVMUl9pQktSY0x3NTc2bE9CVzVCU1Vubzd3eXM2VzZwdmlNckE?oc=5"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "〈台股盤後〉台股重殺逾1400點失守38K大關 晶片法案利空恐慌持續發酵",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1jMy0zcUR4TTEzZDNCSkEyNjI2NWRkdHl3WVV2ZHVxZ1NQSHQ3Z2gwb3VDQTl0TEJmY1ptQlNRMFBLVnMyYmdwWUZjc1lmbE0?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "close": 38040.02,
+   "change": 768.89,
+   "percent": 2.06,
+   "turnover": 5883,
+   "flows": {
+    "foreign": 253,
+    "trust": -50,
+    "dealer": 21
+   },
+   "facts": "加權指數上漲 768.89 點（+2.06%），收 38,040.02 點，成交 5,883 億元；外資買超 253 億元、投信賣超 50 億元、自營商買超 21 億元。",
+   "reason": "電子權值股走強，帶動大盤反彈站回三萬八千點。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "電子權值股走強 台股站回38000點",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SYUJGRUNMRF9zdXd0UUdKS3dvWGpJUnlPU0hsc3J3LTdsNVQwd2JKYWplOXlISU5tQVl4WVV4STYtNnA2WE9FQVIxSlZseTVuQkhsNzZDemQ2Z3BXaUE?oc=5"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "sourcesOk": 5,
+  "sourcesTotal": 5,
+  "headlines": {
+   "2026-12-22": 15,
+   "2026-12-23": 25,
+   "2026-12-24": 25
+  }
+ }
+}

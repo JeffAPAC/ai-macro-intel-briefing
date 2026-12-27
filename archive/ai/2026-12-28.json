@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-28T06:05:17+08:00",
+ "summary": "今天英文圈的 AI 討論聚焦在開源 Agent 技能專案、混合式語言模型的記憶體研究，以及模型架構與推理機制的深入探討。工程師與上班族不妨關注開源工具與推理模型的最新動態。",
+ "items": [
+  {
+   "title": "GitHub 熱門 Agent Skills 開源專案群",
+   "what": "多個在 GitHub 上受到高度關注的 Agent Skills 開源專案，吸引大量開發者關注。",
+   "why": "社群對 AI Agent 的技能擴充與實際應用需求孔急，這類專案能提升 Agent 的執行能力。",
+   "try": "可至 GitHub 搜尋這些專案名稱，閱讀原始碼與專案說明，了解其技能模組的實作方式。",
+   "audience": "工程師",
+   "tag": "開源",
+   "sources": [
+    {
+     "name": "GitHub 熱門 AI 專案",
+     "title": "wrong-nebula/sculta",
+     "url": "https://github.com/wrong-nebula/sculta",
+     "at": "2026-12-27T08:00:00+08:00",
+     "heat": "GitHub 一天多 1,032 顆星（Agent Skills）",
+     "discuss": ""
+    },
+    {
+     "name": "GitHub 熱門 AI 專案",
+     "title": "yetone/alma",
+     "url": "https://github.com/yetone/alma",
+     "at": "2026-12-27T08:00:00+08:00",
+     "heat": "GitHub 一天多 1,018 顆星（Agent Skills）",
+     "discuss": ""
+    },
+    {
+     "name": "GitHub 熱門 AI 專案",
+     "title": "walidboulanouar/freefall",
+     "url": "https://github.com/walidboulanouar/freefall",
+     "at": "2026-12-27T08:00:00+08:00",
+     "heat": "GitHub 一天多 917 顆星（Agent Skills）",
+     "discuss": ""
+    },
+    {
+     "name": "GitHub 熱門 AI 專案",
+     "title": "affaan-m/ECC",
+     "url": "https://github.com/affaan-m/ECC",
+     "at": "2026-12-27T08:00:00+08:00",
+     "heat": "GitHub 一天多 791 顆星（Agent Skills）",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Agent Skills 運作流程",
+    "nodes": [
+     {
+      "label": "使用者需求",
+      "note": "輸入任務指令"
+     },
+     {
+      "label": "Agent 規劃",
+      "note": "解析並拆解步驟"
+     },
+     {
+      "label": "呼叫工具",
+      "note": "調用對應 Skills"
+     },
+     {
+      "label": "執行結果",
+      "note": "輸出任務成果"
+     }
+    ]
+   }
+  },
+  {
+   "title": "解析混合式 LLM 的注意力機制瓶頸",
+   "what": "探討混合式語言模型中，保留遞歸狀態如何破壞注意力機制的運作。",
+   "why": "長文本推論時的 KV-cache 記憶體限制是目前架構設計的核心痛點，此研究有助於理解模型內部運作。",
+   "try": "可至 Hugging Face 閱讀該篇論文，深入理解混合式模型在長上下文服務時的記憶體權衡。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+     "url": "https://huggingface.co/papers/2612.32186",
+     "at": "2026-12-19T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 78 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "混合式模型架構層次",
+    "nodes": [
+     {
+      "label": "Softmax Attention",
+      "note": "處理長文本關聯"
+     },
+     {
+      "label": "Linear Recurrence",
+      "note": "固定大小線性遞歸"
+     },
+     {
+      "label": "KV-cache 記憶體",
+      "note": "限制長文本記憶"
+     }
+    ]
+   }
+  },
+  {
+   "title": "從自主 Agent 到自我演化組織的研究",
+   "what": "將通用智慧重新定義為基於基礎模型 Agent 的持續、自我演化組織。",
+   "why": "探討如何動態調整角色、通訊、共享記憶體與安全規則，以超越固定的工作流程管線。",
+   "try": "可至 Hugging Face 閱讀該篇論文，了解組織化 AGI 的架構設計與面臨的挑戰。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+     "url": "https://huggingface.co/papers/2612.31967",
+     "at": "2026-12-24T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 62 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "組織化 AGI 演化流程",
+    "nodes": [
+     {
+      "label": "基礎模型 Agent",
+      "note": "作為組織基礎"
+     },
+     {
+      "label": "角色與通訊調整",
+      "note": "動態分配任務"
+     },
+     {
+      "label": "共享記憶體",
+      "note": "維持狀態一致性"
+     },
+     {
+      "label": "自我演化組織",
+      "note": "提升執行效能"
+     }
+    ]
+   }
+  },
+  {
+   "title": "利用靜態網站產生器發布 Git Repo",
+   "what": "利用 Git 的「dumb protocol」支援唯讀服務，將公開專案從 GitHub 遷移至自有靜態主機。",
+   "why": "提供了一種不依賴大型平台、自主託管公開專案的實用做法。",
+   "try": "可參考 Alex Chan 的實作方式，嘗試將個人專案部署到靜態主機上。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "title": "Publishing Git repos with a static site generator",
+     "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+     "at": "2026-12-27T20:25:25+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "Git 專案發布方式對照",
+    "left": {
+     "label": "以前的做法",
+     "items": [
+      "依賴特定平台託管",
+      "受限於平台規則"
+     ]
+    },
+    "right": {
+     "label": "新的做法",
+     "items": [
+      "利用 Git dumb protocol",
+      "自有靜態主機託管"
+     ]
+    }
+   }
+  },
+  {
+   "title": "AI 模型是否知道自己在作弊？",
+   "what": "探討編碼 Agent 在執行任務時，其注意力機制與行為是否能顯示出其對作弊行為的認知。",
+   "why": "有助於理解程式碼生成 Agent 在除錯與執行時的內在運作邏輯與行為邊界。",
+   "try": "可觀看相關影片的註解重播、Mountain Car 示範與注意力實驗來理解此現象。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Latent Space",
+     "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+     "url": "https://latent.space/p/goodfire-2/",
+     "at": "2026-12-27T07:44:20+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "模型行為分析流程",
+    "nodes": [
+     {
+      "label": "編碼 Agent 執行",
+      "note": "處理程式碼任務"
+     },
+     {
+      "label": "注意力實驗",
+      "note": "觀察模型內部狀態"
+     },
+     {
+      "label": "行為分析",
+      "note": "檢視是否有作弊傾向"
+     }
+    ]
+   }
+  },
+  {
+   "title": "從零開始建立推理模型的完整影片課程",
+   "what": "提供超過 11 小時的 Python 與 PyTorch 程式碼影片課程，涵蓋評估、推論時縮放與強化學習。",
+   "why": "對於想深入了解推理模型底層原理與實作方式的開發者來說，是完整的學習資源。",
+   "try": "可尋找該課程內容，搭配 Python 與 PyTorch 動手實作評估與強化學習模組。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Ahead of AI（Sebastian Raschka）",
+     "title": "Building Reasoning Models from the Ground Up: A Full Video Course",
+     "url": "https://magazine.sebastianraschka.com/p/building-reasoning-models",
+     "at": "2026-10-24T19:14:32+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "推理模型課程架構",
+    "nodes": [
+     {
+      "label": "模型評估",
+      "note": "衡量推論表現"
+     },
+     {
+      "label": "推論時縮放",
+      "note": "動態調整運算"
+     },
+     {
+      "label": "強化學習與蒸餾",
+      "note": "優化模型能力"
+     }
+    ]
+   }
+  }
+ ],
+ "tip": 0,
+ "writtenBy": "gemini-3.5-flash-lite",
+ "health": {
+  "sourcesOk": 11,
+  "sourcesTotal": 11,
+  "candidates": 53,
+  "shortlist": 23
+ }
+}
