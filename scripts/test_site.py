@@ -171,6 +171,19 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="style.css?v=', (self.out / "house" / "index.html").read_text(encoding="utf-8"))  # hand-numbered, untouched
         self.assertEqual(re.findall(r'\?v=\w+\?', home), [])
 
+    def test_web_fonts_do_not_hold_up_the_first_paint(self):
+        # The page shows in the fallback font at once (display=swap); the web font stylesheet loads alongside.
+        for path in self.brief_pages():
+            page = path.read_text(encoding="utf-8")
+            name = path.relative_to(self.out)
+            links = re.findall(r'<link\b[^>]*fonts\.googleapis\.com/css2[^>]*>', page)
+            self.assertTrue(links, f"{name} loads no web fonts")
+            outside = [link for link in re.sub(r"<noscript>.*?</noscript>", "", page, flags=re.DOTALL).split("\n")
+                       if "fonts.googleapis.com/css2" in link]
+            for link in outside:
+                self.assertIn('media="print" onload="this.media=\'all\'"', link, f"{name} blocks rendering on the font stylesheet")
+            self.assertRegex(page, r'<noscript><link rel="stylesheet" href="https://fonts\.googleapis\.com/css2', f"{name} has no font fallback without JavaScript")
+
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# "))
