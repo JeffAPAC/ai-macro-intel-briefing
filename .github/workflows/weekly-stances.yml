@@ -1,11 +1,14 @@
 name: Weekly YouTuber stances
 
 on:
+  # Weekend mornings in Taiwan, right after each brief, with the free Gemini requests it left over.
+  # Saturday and Sunday are one review: later starts only take the channels the earlier ones could not finish.
+  workflow_run:
+    workflows: [Morning brief]
+    types: [completed]
   schedule:
-    # Weekend mornings in Taiwan, after the day's brief, with the free Gemini requests it left over.
-    # Saturday and Sunday are one review: later starts only take the channels the earlier ones could not finish.
-    - cron: "37 0,2 * * 6" # Saturday 08:37, 10:37 Taiwan
-    - cron: "37 0,2 * * 0" # Sunday 08:37, 10:37 Taiwan
+    # A second chance. GitHub starts scheduled jobs 4 to 8 hours late here, so do not rely on the time.
+    - cron: "37 22 * * 5,6" # Saturday and Sunday 06:37 Taiwan
   workflow_dispatch:
 
 permissions:
@@ -18,7 +21,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.clock.outputs.go }}
+    steps:
+      - id: clock
+        env:
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
+          TZ: Asia/Taipei
+        run: |
+          if [ "$BY_HAND" = true ] || { [ "$(date +%u)" -ge 6 ] && [ "$(date +%-H)" -ge 6 ] && [ "$(date +%-H)" -lt 15 ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not a weekend morning in Taiwan."
+          fi
+
   update-data:
+    needs: clock
+    if: needs.clock.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
