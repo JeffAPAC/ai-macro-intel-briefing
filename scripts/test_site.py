@@ -172,8 +172,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(re.findall(r'\?v=\w+\?', home), [])
 
     def test_web_fonts_do_not_hold_up_the_first_paint(self):
-        # The page shows in the fallback font at once (display=swap); the web font stylesheet loads alongside.
-        for path in self.brief_pages():
+        # Every page (brief and housing) shows in the fallback font at once (display=swap); the web font stylesheet loads alongside.
+        for path in self.out.rglob("*.html"):
             page = path.read_text(encoding="utf-8")
             name = path.relative_to(self.out)
             links = re.findall(r'<link\b[^>]*fonts\.googleapis\.com/css2[^>]*>', page)
