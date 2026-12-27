@@ -78,7 +78,8 @@ def build(now: datetime, previous: dict[str, Any], api_key: str) -> dict[str, An
     }
 
     print("[3/4] Summary")
-    written = gemini.write_summary(board, voices, stories, api_key) if api_key else None
+    ai_voices, ai_stories = news.for_ai(voices, stories, feeds)
+    written = gemini.write_summary(board, ai_voices, ai_stories, api_key) if api_key else None
     if written:
         day.update(headline=written["headline"], headlineUrl="", summary=written["summary"], brief=compose.market_lines(board, now, markets["us10yWarning"]) + written["brief"],
                    watch=written["watch"], writtenBy=written["model"])

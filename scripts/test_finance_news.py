@@ -108,6 +108,18 @@ class Writing(unittest.TestCase):
         self.assertEqual([a["name"] for a in items[0]["also"]], ["經濟日報"])
 
 
+class BriefSummary(unittest.TestCase):
+    def test_the_summary_skips_papers_that_forbid_ai_but_the_page_keeps_them(self):
+        from morning import news
+        feeds = store.load_config("feeds")
+        voices = [{"id": "a", "items": [{"title": "x", "source": "經濟日報"}, {"title": "y", "source": "鉅亨網"}]}]
+        stories = [{"title": "s1", "source": "工商時報"}, {"title": "s2", "source": "UDN"}, {"title": "s3", "source": "中央社"}]
+        ai_voices, ai_stories = news.for_ai(voices, stories, feeds)
+        self.assertEqual([i["source"] for i in ai_voices[0]["items"]], ["鉅亨網"])
+        self.assertEqual([s["title"] for s in ai_stories], ["s3"])
+        self.assertEqual(len(voices[0]["items"]), 2)
+
+
 class Pages(unittest.TestCase):
     def edition(self):
         return {"date": "2026-12-27", "generatedAt": "2026-12-27T06:05:00+08:00", "writtenBy": "m", "summary": "重點<b>",
