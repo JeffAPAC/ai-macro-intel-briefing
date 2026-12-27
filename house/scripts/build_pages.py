@@ -64,9 +64,68 @@ def share_bar(text: str, url: str) -> str:
             f'<a class="btn ghost" href="{e(fb)}" target="_blank" rel="noopener">Facebook</a></div>')
 
 
-def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, scripts: str = "", active: str = "") -> str:
-    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": name, "item": base + p} for i, (name, p) in enumerate(crumbs)]}
+def shell(
+    base: str,
+    path: str,
+    title: str,
+    desc: str,
+    body: str,
+    crumbs: list,
+    scripts: str = "",
+    active: str = "",
+    page_type: str = "WebPage",
+    modified: str = "",
+) -> str:
+    page_url = base + path
+    site_root = base.removesuffix("house/")
+    image_url = f"{base}og.png"
+    image = {"@type": "ImageObject", "url": image_url, "width": 1200, "height": 630}
+    ld_crumbs = ([("醒來就知道", site_root)] if site_root != base else []) + [
+        ("台灣房價真相" if name == "首頁" and p == "" else name, base + p) for name, p in crumbs
+    ]
+    node = {
+        "@type": page_type,
+        "@id": f"{page_url}#page",
+        "url": page_url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "zh-Hant-TW",
+        "isPartOf": {"@id": f"{site_root}#website"},
+        "publisher": {"@id": f"{site_root}#org"},
+    }
+    if modified:
+        node["dateModified"] = modified
+    if page_type == "Article":
+        node["headline"] = title[:110]
+        node["mainEntityOfPage"] = page_url
+        node["author"] = {"@id": f"{site_root}#org"}
+        node["image"] = image
+    else:
+        node["breadcrumb"] = {"@id": f"{page_url}#breadcrumb"}
+        node["primaryImageOfPage"] = image
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            node,
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{page_url}#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": name, "item": item_url}
+                    for i, (name, item_url) in enumerate(ld_crumbs)
+                ],
+            },
+            {"@type": "WebSite", "@id": f"{site_root}#website", "url": site_root, "name": "醒來就知道"},
+            {
+                "@type": "Organization",
+                "@id": f"{site_root}#org",
+                "name": "醒來就知道 WakeBriefing",
+                "url": site_root,
+                "sameAs": ["https://github.com/JeffAPAC/ai-macro-intel-briefing"],
+            },
+        ],
+    }
+    og_type = "article" if page_type == "Article" else "website"
     nav = [("../index.html#overview", "首頁", ""), ("../index.html#budget", "預算找房", ""), ("../index.html#rank", "建案排行", ""),
            ("../area/index.html", "各區房價", "area"), ("../insight/index.html", "買房真相", "insight"),
            ("../index.html#rates", "利率・政策", ""), ("../index.html#news", "新聞", "")]
@@ -80,14 +139,17 @@ def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(base + path)}">
-<meta property="og:type" content="article">
+<link rel="canonical" href="{e(page_url)}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="台灣房價真相">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(base + path)}">
-<meta property="og:image" content="{e(base)}og.png">
+<meta property="og:url" content="{e(page_url)}">
+<meta property="og:image" content="{e(image_url)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,7 +268,7 @@ def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
     body.append(share_bar(f"{name}房價：{'、'.join(parts)}", base + path))
     scripts = f'<script src="../vendor/chart-4.4.4.umd.js" defer></script>\n<script src="../area.js?v={VERSION}" defer></script>\n' if series else ""
     crumbs = [("首頁", ""), ("各區房價", "area/index.html"), (name, path)]
-    return path, shell(base, path, title, desc, "\n".join(body), crumbs, scripts, "area")
+    return path, shell(base, path, title, desc, "\n".join(body), crumbs, scripts, "area", modified=x["latest"])
 
 
 def area_index(x: dict, base: str) -> tuple[str, str]:
@@ -224,7 +286,7 @@ def area_index(x: dict, base: str) -> tuple[str, str]:
     path = "area/index.html"
     return path, shell(base, path, "全台各行政區房價查詢｜預售屋、中古大樓實價登錄行情",
                        f"查詢全台 {len(x['towns'])} 個行政區的預售屋與中古大樓每坪單價、總價與熱銷建案，依內政部實價登錄計算。",
-                       "\n".join(body), [("首頁", ""), ("各區房價", path)], active="area")
+                       "\n".join(body), [("首頁", ""), ("各區房價", path)], active="area", page_type="CollectionPage", modified=x["latest"])
 
 
 # ---------------------------------------------------------------- 買房真相
@@ -320,14 +382,14 @@ def insights(x: dict, rates: dict | None) -> list[dict]:
     return out
 
 
-def insight_page(i: dict, items: list, base: str) -> tuple[str, str]:
+def insight_page(i: dict, items: list, base: str, modified: str = "") -> tuple[str, str]:
     path = f"insight/{i['slug']}.html"
     more = "".join(card(o, "") for o in items if o is not i)
     body = (f'<article class="article"><span class="tag teal">{e(i["tag"])}</span><h1>{e(i["title"])}</h1><p class="lede">{e(i["lead"])}</p>'
             f'{i["html"]}<div class="method-box"><b>怎麼算的</b><p>{e(i["method"])}</p></div>{share_bar(i["title"], base + path)}</article>'
             f'<h2 class="mt">繼續看</h2><div class="ins-grid">{more}</div>')
     return path, shell(base, path, i["title"] + "｜台灣房價真相", i["lead"], body,
-                       [("首頁", ""), ("買房真相", "insight/index.html"), (i["tag"], path)], active="insight")
+                       [("首頁", ""), ("買房真相", "insight/index.html"), (i["tag"], path)], active="insight", page_type="Article", modified=modified)
 
 
 def card(i: dict, prefix: str) -> str:
@@ -339,13 +401,13 @@ def main() -> None:
     base = load_config()["site_url"]
     x = read_json(OUT / "explore.json")
     items = insights(x, read_json(OUT / "rates.json"))
-    pages = [area_index(x, base), *(area_page(t, x, base) for t in x["towns"]), *(insight_page(i, items, base) for i in items)]
+    pages = [area_index(x, base), *(area_page(t, x, base) for t in x["towns"]), *(insight_page(i, items, base, x["latest"]) for i in items)]
     path = "insight/index.html"
     pages.append((path, shell(base, path, "買房真相｜用全台實價登錄破解房價迷思",
                               "四樓真的比較便宜？高樓層貴多少？預售屋漲幅是真的嗎？用全台實價登錄逐題計算。",
                               '<h1>買房真相</h1><p class="lede">大家常說的買房經驗，用全台實價登錄算一次。</p>'
                               f'<div class="ins-grid">{"".join(card(i, "") for i in items)}</div>',
-                              [("首頁", ""), ("買房真相", path)], active="insight")))
+                              [("首頁", ""), ("買房真相", path)], active="insight", page_type="CollectionPage", modified=x["latest"])))
     for d in ("area", "insight"):
         shutil.rmtree(SITE / d, ignore_errors=True)
         (SITE / d).mkdir(parents=True)

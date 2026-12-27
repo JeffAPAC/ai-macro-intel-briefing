@@ -118,6 +118,33 @@ class SiteTests(unittest.TestCase):
         self.assertLessEqual({"WebPage", "BreadcrumbList", "WebSite", "Organization"}, types)
         self.assertIn('"url": "https://example.com/house/"', blocks[0])  # the build sets the public address here too
 
+    def test_every_housing_page_has_structured_data_and_preview_meta(self):
+        housing = sorted((self.out / "house").rglob("*.html"))
+        self.assertGreater(len(housing), 100)
+        for path in housing:
+            rel = str(path.relative_to(self.out))
+            page = path.read_text(encoding="utf-8")
+            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/house/',
+                        '<meta name="robots" content="max-image-preview:large"', '<meta property="og:image"',
+                        '<meta property="og:image:width" content="1200"', '<meta property="og:image:height" content="630"',
+                        '<meta name="twitter:card"'):
+                self.assertIn(tag, page, f"{rel} lacks {tag}")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL)
+            self.assertEqual(len(blocks), 1, rel)
+            graph = json.loads(blocks[0])["@graph"]
+            by_type = {node["@type"]: node for node in graph}
+            expected = ("CollectionPage" if rel in ("house/area/index.html", "house/insight/index.html")
+                        else "Article" if rel.startswith("house/insight/") else "WebPage")
+            self.assertLessEqual({expected, "BreadcrumbList", "WebSite", "Organization"}, set(by_type), rel)
+            if rel != "house/index.html":
+                self.assertTrue(by_type[expected].get("dateModified"), rel)
+            if expected == "Article":
+                self.assertTrue(by_type["Article"].get("headline"), rel)
+                self.assertNotIn("breadcrumb", by_type["Article"], rel)
+                self.assertIn('<meta property="og:type" content="article"', page, rel)
+            else:
+                self.assertIn('<meta property="og:type" content="website"', page, rel)
+
     def brief_pages(self):
         """Every page of the brief; the housing site under house/ has its own layout and tests."""
         return [p for p in self.out.rglob("*.html") if p.relative_to(self.out).parts[0] != "house"]
