@@ -113,7 +113,8 @@ class BriefSummary(unittest.TestCase):
         from morning import news
         feeds = store.load_config("feeds")
         voices = [{"id": "a", "items": [{"title": "x", "source": "經濟日報"}, {"title": "y", "source": "鉅亨網"}]}]
-        stories = [{"title": "s1", "source": "工商時報"}, {"title": "s2", "source": "UDN"}, {"title": "s3", "source": "中央社"}]
+        stories = [{"title": "s1", "source": "工商時報"}, {"title": "s2", "source": "UDN"}, {"title": "s3", "source": "中央社"},
+                   {"title": "s4", "source": "中時新聞網"}, {"title": "s5", "source": "自由財經"}, {"title": "s6", "source": "自由時報"}]
         ai_voices, ai_stories = news.for_ai(voices, stories, feeds)
         self.assertEqual([i["source"] for i in ai_voices[0]["items"]], ["鉅亨網"])
         self.assertEqual([s["title"] for s in ai_stories], ["s3"])

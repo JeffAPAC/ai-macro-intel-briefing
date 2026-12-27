@@ -23,7 +23,7 @@
     { "topic": "creators", "lang": "en", "url": "https://www.dwarkesh.com/feed", "source": "Dwarkesh Podcast" }
   ],
   "preferredSources": ["中央社", "中央通訊社", "經濟日報", "工商時報", "鉅亨網", "聯合新聞網", "udn", "TechNews 科技新報", "DIGITIMES", "數位時代", "中時新聞網", "自由財經", "公視新聞網", "Reuters", "Bloomberg.com", "Bloomberg", "Financial Times", "WSJ", "The Wall Street Journal", "CNBC", "The New York Times", "The Washington Post", "AP News", "Axios", "BBC", "The Verge", "TechCrunch", "The Information"],
-  "noAiSources": ["經濟日報", "聯合新聞網", "UDN", "udn", "工商時報"],
+  "noAiSources": ["經濟日報", "聯合新聞網", "UDN", "udn", "工商時報", "中時新聞網", "中國時報", "自由時報", "自由財經", "自由時報電子報"],
   "blockedSources": ["FourWeekMBA", "TIKR.com", "Celebplanes", "Billionaires.Africa", "The Motley Fool", "24/7 Wall St.", "Howl.link", "Education Times", "BigGo Finance", "BigGo 財經", "Martin Cid Magazine", "NewsBreak: Local News & Alerts", "ClashReport", "Digg", "聚財網", "鉅亨號", "TipRanks", "Simply Wall St"],
   "blockedPhrases": ["stock a buy", "stocks to buy", "millionaire-maker", "stocks that could", "shareholders be worried", "best ai stock", "買進清單", "必買"]
 }

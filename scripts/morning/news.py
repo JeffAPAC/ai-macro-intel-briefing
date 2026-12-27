@@ -246,7 +246,7 @@ def pick_stories(ranked: list[dict[str, Any]], per_topic: int = 7) -> list[dict[
 
 def for_ai(voices: list[dict[str, Any]], stories: list[dict[str, Any]], rules: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """The voices and stories Gemini may read for the summary. 經濟日報 (and the rest of the UDN group) forbids AI use of
-    its content and 工商時報 blocks AI crawlers (noAiSources in config/feeds.json): the page still lists their headlines."""
+    its content; 工商時報, 中時 and 自由時報 block AI crawlers (noAiSources in config/feeds.json): the page still lists their headlines."""
     skip = {s.lower() for s in rules.get("noAiSources", [])}
     voices = [{**v, "items": [i for i in v["items"] if i["source"].lower() not in skip]} for v in voices]
     return voices, [s for s in stories if s["source"].lower() not in skip]
