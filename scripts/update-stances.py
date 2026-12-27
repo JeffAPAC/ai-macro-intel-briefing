@@ -27,7 +27,7 @@ def main() -> int:
         raise SystemExit("GEMINI_API_KEY is not set; the stances stay as they are.")
 
     now, config = store.now_tst(), store.load_config("tw-kols")
-    results = stances.run(config, now, api_key, args.only)
+    results = stances.run(config, now, api_key, args.only, store.load_tw_kols().get("recentVideos"))
     if not results:
         print("No channel was reviewed: all are done, or it is too late in the day.")
         return 0

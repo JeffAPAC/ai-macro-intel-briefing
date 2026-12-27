@@ -224,8 +224,9 @@ def review(profile: dict[str, Any], entries: list[dict[str, Any]] | None, now: d
     return status
 
 
-def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> dict[str, str]:
-    """Review every channel still due, updating `config` in place."""
+def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "",
+        saved: list[dict[str, Any]] | None = None) -> dict[str, str]:
+    """Review every channel still due, updating `config` in place. `saved` holds the videos the last brief listed."""
     day = review_day(config, now)
     if config.get("stanceReview", {}).get("on") != day:
         for profile in config["profiles"]:
@@ -248,6 +249,9 @@ def run(config: dict[str, Any], now: datetime, api_key: str, only: str = "") -> 
                     feeds[profile["id"]] = tw_kols.fetch_channel_entries(profile, now, limit=15)
             except Exception as exc:
                 print(f"  [warn] {profile['id']} feed: {exc}", file=sys.stderr)
+                # YouTube's feeds can be down for every channel at once. The brief read them this morning.
+                if known := [v for v in saved or [] if v["kolId"] == profile["id"]]:
+                    feeds[profile["id"]] = known
             status = review(profile, feeds.get(profile["id"]), now, day, api_key, spent)
             results[profile["id"]] = status
             print(f"      {profile['id']}: {status}, {profile['stanceMap']['group']} · {profile['stanceMap']['why']}", flush=True)
