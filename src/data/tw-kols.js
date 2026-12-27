@@ -204,6 +204,11 @@ window.TW_KOLS_DATA = {
     "on": "2026-12-27",
     "status": "updated",
     "seenTo": "2026-12-26 17:00"
+   },
+   "stanceChange": {
+    "from": "bullish",
+    "to": "cautious",
+    "on": "2026-12-27"
    }
   },
   {

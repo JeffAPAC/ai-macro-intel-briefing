@@ -174,7 +174,7 @@ def apply(profile: dict[str, Any], answer: dict[str, Any], videos: list[dict[str
     old_group, old_date = profile["stanceMap"]["group"], stance_date(profile)
     dates = profile.get("topicDates") or dict.fromkeys(TOPICS, old_date)
     newest = max(e["date"] for e in answer["evidence"])
-    if answer["group"] != old_group and profile.get("stanceCheck"):  # the first review only sets the starting point
+    if answer["group"] != old_group and newest > old_date:  # the same videos read differently are not a new view
         profile["stanceChange"] = {"from": old_group, "to": answer["group"], "on": day}
     profile["stance"] = "bullish" if answer["group"] == "hold" else answer["group"]
     profile["stanceLabel"] = answer["label"]

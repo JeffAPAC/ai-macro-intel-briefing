@@ -355,6 +355,14 @@ class StanceTests(unittest.TestCase):
             self.assertEqual(self.review(profile, *answers, entries=entries), expected)
             self.assertEqual((profile["stanceMap"], profile["stanceDate"]), (self.profile()["stanceMap"], "2026-12-20"))
 
+    def test_the_first_review_marks_a_change_only_from_newer_videos(self):
+        newer, same = self.profile(), {**self.profile(), "stanceDate": "2026-12-26"}
+        for profile in (newer, same):
+            del profile["stanceCheck"]
+            self.assertEqual(self.review(profile, self.raw(), self.raw()), "updated")
+        self.assertIn("stanceChange", newer)
+        self.assertNotIn("stanceChange", same)
+
     def test_a_model_without_requests_left_is_not_asked_again(self):
         body = b'{"error": {"details": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}}'
         errors = [urllib.error.HTTPError("u", 429, "", {}, io.BytesIO(body)) for _ in stances.MODELS]
