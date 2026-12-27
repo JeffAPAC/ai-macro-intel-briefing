@@ -2,7 +2,7 @@ window.TW_KOLS_DATA = {
  "updatedAt": "2026-12-27 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
-  "on": "2026-12-23"
+  "on": "2026-12-27"
  },
  "consensusSummary": {
   "consensusTitle": "台灣財經圈三大共識（12/22 整理）",
@@ -118,7 +118,12 @@ window.TW_KOLS_DATA = {
      ]
     }
    ],
-   "stanceDate": "2026-12-21"
+   "stanceDate": "2026-12-21",
+   "stanceCheck": {
+    "on": "2026-12-27",
+    "status": "no-video",
+    "seenTo": ""
+   }
   },
   {
    "id": "gooaye",
@@ -129,23 +134,39 @@ window.TW_KOLS_DATA = {
    "category": "semis",
    "categoryLabel": "AI 與半導體實戰",
    "signalTier": "每日必追",
-   "stance": "bullish",
-   "stanceLabel": "長多控倉（逢回分批佈局）",
+   "stance": "cautious",
+   "stanceLabel": "降槓桿控部位",
    "stanceMap": {
-    "group": "bullish",
+    "group": "cautious",
     "name": "股癌",
-    "why": "AI 長線趨勢沒變，拉回分批買"
+    "why": "市場不確定性大且籌碼不穩"
    },
    "style": "台灣收聽率最高的股市實戰型頻道，以第一線台美股半導體／AI 伺服器供應鏈消息、部位進出邏輯與反人性心理建設見長。",
    "worthWatching": "最貼近台灣科技業供應鏈與大戶資金真實體感的聲音，擅長在市場劇烈震盪時區分「短期預期修正」與「基本面趨勢反轉」。",
    "watchOut": "節目節奏隨性且常不直接報明牌，聽眾需自行消化其產業脈絡並搭配財報驗證，切忌斷章取義追高殺低。",
    "topicStances": {
-    "aiSemis": "長線算力趨勢不變，關注供應鏈規格切換與庫存",
-    "taiwanStock": "以歷史回檔為鏡，重點在倉位與風險控管",
+    "aiSemis": "長線看好AI發展，但須留意美中科技戰禁令升級衝擊。",
+    "taiwanStock": "盤面弱勢呈鳥盤出飆股，資金過度集中切忌追高。",
     "ratesBonds": "尊重總經波動但不因單一數據全面清倉",
     "housingEtf": "重視資金效率與高勝率科技成長部位"
    },
    "featuredVideos": [
+    {
+     "date": "2026-12-26",
+     "title": "EP726 | 🎄",
+     "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg",
+     "highlights": [
+      "分享跑步復原與羅馬選酒見聞；分析美國最新出口管制法案對半導體設備與成熟製程的衝擊，提醒貿易戰升溫且不確定性放大時，應降低槓桿並控管部位。"
+     ]
+    },
+    {
+     "date": "2026-12-23",
+     "title": "EP725 | 🍰",
+     "url": "https://www.youtube.com/watch?v=7eP65rtRN_8",
+     "highlights": [
+      "評論 Anthropic 爭議與開源封閉之爭；指出當前盤勢偏弱形成鳥盤，資金集中於少數網通與資安飆股，籌碼不穩切勿躁進追價，並分享 Grok 使用體驗。"
+     ]
+    },
     {
      "date": "2026-12-19",
      "title": "EP724 | 🌧（年末震盪與台積電歷史回檔心法）",
@@ -154,17 +175,36 @@ window.TW_KOLS_DATA = {
       "以 2022 年台積電因 2023 年 EPS 預期下修一度腰斬、但隨技術領先地位兌現終究全數漲回並創高的案例，提醒投資人在年末估值劇烈震盪時辨別「短期預期修正」與「結構衰退」。",
       "分享在美台 AI 權值股急殺急彈環境下的實戰倉位調節節奏，強調保留彈性比猜測單日底部更重要。"
      ]
-    },
-    {
-     "date": "2026-12-16",
-     "title": "EP723 | 🦴（AI 供應鏈雜訊整理與部位檢視）",
-     "url": "https://www.youtube.com/watch?v=AsiyspX1-YI",
-     "highlights": [
-      "梳理 12 月中旬美股科技股回檔與供應鏈傳聞，提醒避免在恐慌情緒最高點砍在阿呆谷，應回歸企業長期競爭力與出貨能見度。"
-     ]
     }
    ],
-   "stanceDate": "2026-12-19"
+   "stanceDate": "2026-12-26",
+   "stanceEvidence": [
+    {
+     "title": "EP726 | 🎄",
+     "date": "2026-12-26",
+     "said": "市場波動或不確定性放大時，不要上槓桿且部位不要打太滿，基本上就能解決問題。",
+     "at": "23:05",
+     "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg&t=1385s"
+    },
+    {
+     "title": "EP725 | 🍰",
+     "date": "2026-12-23",
+     "said": "反應很快的東西可能只是市場沒得選才進來，籌碼不穩定，要注意套牢風險。",
+     "at": "16:21",
+     "url": "https://www.youtube.com/watch?v=7eP65rtRN_8&t=981s"
+    }
+   ],
+   "topicDates": {
+    "aiSemis": "2026-12-26",
+    "taiwanStock": "2026-12-26",
+    "ratesBonds": "2026-12-19",
+    "housingEtf": "2026-12-19"
+   },
+   "stanceCheck": {
+    "on": "2026-12-27",
+    "status": "updated",
+    "seenTo": "2026-12-26 17:00"
+   }
   },
   {
    "id": "miula",
@@ -365,8 +405,8 @@ window.TW_KOLS_DATA = {
    ],
    "stanceDate": "2026-12-22",
    "stanceCheck": {
-    "on": "2026-12-26",
-    "status": "failed",
+    "on": "2026-12-27",
+    "status": "no-video",
     "seenTo": ""
    }
   },
@@ -408,7 +448,7 @@ window.TW_KOLS_DATA = {
    ],
    "stanceDate": "2026-12-06",
    "stanceCheck": {
-    "on": "2026-12-23",
+    "on": "2026-12-27",
     "status": "no-video",
     "seenTo": ""
    }
@@ -526,8 +566,8 @@ window.TW_KOLS_DATA = {
     "housingEtf": "2026-12-21"
    },
    "stanceCheck": {
-    "on": "2026-12-23",
-    "status": "updated",
+    "on": "2026-12-27",
+    "status": "no-video",
     "seenTo": "2026-12-21 18:00"
    }
   }

@@ -26,6 +26,15 @@ window.TW_SCORECARD = {
    "said": "注重長期趨勢的發展，短期的波動你是了解，但你不一定要反應，會關注但不一定要動作。",
    "url": "https://www.youtube.com/watch?v=kR0KUSVDhBc&t=566s",
    "market": "^TWII"
+  },
+  {
+   "id": "gooaye",
+   "review": "2026-12-27",
+   "date": "2026-12-26",
+   "group": "cautious",
+   "said": "市場波動或不確定性放大時，不要上槓桿且部位不要打太滿，基本上就能解決問題。",
+   "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg&t=1385s",
+   "market": "^TWII"
   }
  ]
 };
