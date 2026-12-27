@@ -374,6 +374,12 @@ class StanceTests(unittest.TestCase):
             self.assertEqual(stances.run(config, self.NOW, "key"), {"x": "updated"})
         self.assertEqual(config["stanceReview"], {"on": "2026-12-27"})
 
+    def test_a_dead_feed_falls_back_to_the_videos_the_brief_saved(self):
+        saved = [{**v, "kolId": "x"} for v in self.VIDEOS]
+        with patch.object(stances.tw_kols, "fetch_channel_entries", side_effect=OSError("503")), \
+                patch.object(gemini, "request", side_effect=[self.raw("cautious")]):
+            self.assertEqual(stances.run({"profiles": [self.profile()]}, self.NOW, "key", saved=saved), {"x": "updated"})
+
     def test_answers_that_cannot_be_checked_are_refused(self):
         for bad in ({"evidence": []}, {"evidence": [{"video": 2, "at": "1:00", "said": "他說買"}]}, {"evidence": [{"video": 1, "at": "59:00", "said": "他說買"}]},
                     {"group": "moon"}, {"why": "这样说"}):
