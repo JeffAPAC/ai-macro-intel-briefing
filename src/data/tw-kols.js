@@ -72,7 +72,12 @@ window.TW_KOLS_DATA = {
      ]
     }
    ],
-   "stanceDate": "2026-12-22"
+   "stanceDate": "2026-12-22",
+   "stanceCheck": {
+    "on": "2026-12-27",
+    "status": "unsure",
+    "seenTo": "2026-12-24 09:08"
+   }
   },
   {
    "id": "macromicro",
