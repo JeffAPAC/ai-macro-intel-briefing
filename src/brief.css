@@ -213,6 +213,15 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
 .pre-list li > a { font-size: 1.06rem; font-weight: 500; }
 .pre-list .moves { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .pre-list .up { color: var(--up); } .pre-list .down { color: var(--down); }
+.trend-days { list-style: none; margin: 14px 0 0; padding: 0; }
+.trend-days li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.trend-head { margin: 0; font-size: 1.06rem; font-variant-numeric: tabular-nums; }
+.trend-head small { color: var(--faint); font-size: .86rem; }
+.trend .up { color: var(--up); } .trend .down { color: var(--down); }
+.trend-why { margin: 6px 0 0; line-height: 1.75; }
+.trend-days .meta { margin: 4px 0 0; font-size: .86rem; color: var(--faint); line-height: 1.7; }
+.trend-line { margin: 12px 0 0; max-width: 52em; line-height: 1.7; color: var(--soft); }
+.trend-line a { margin-right: 10px; font-weight: 700; color: var(--sun); }
 .pre-days { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 0; list-style: none; }
 .pre-days a { color: var(--sun); font-weight: 700; }
 .pre-home .summary { max-width: 52em; font-size: 1.06rem; }

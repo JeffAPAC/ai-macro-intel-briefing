@@ -1,0 +1,18 @@
+{
+  "_note": "台股趨勢：最近三個交易日加權指數為什麼漲跌。指數、成交金額和三大法人買賣超來自證交所公開資料；原因由 AI 只根據鉅亨網、中央社的標題寫（和每日財經新聞一樣，經濟日報、工商時報、中時、自由時報不交給 AI）。2026-12-27 設定。",
+  "days": 3,
+  "aiInput": ["鉅亨網", "中央社"],
+  "feeds": [
+    { "name": "鉅亨網", "url": "https://news.cnyes.com/rss/v1/news/category/all" },
+    { "name": "中央社", "url": "https://www.cna.com.tw/atomfeed_cfp.xml", "paths": ["afe", "asc"], "filtered": ["aopl", "acn", "aipl", "ait"] }
+  ],
+  "searches": [
+    "site:news.cnyes.com (台股 OR 加權 OR 大盤 OR 外資 OR 台指期)",
+    "site:news.cnyes.com (美股 OR 費半 OR 輝達 OR 台積電 OR 聯準會)",
+    "site:cna.com.tw (台股 OR 加權指數 OR 外資 OR 台積電 OR 美股)"
+  ],
+  "searchDays": 10,
+  "marketWords": "台股|加權|大盤|指數|外資|投信|法人|台指|台積電|聯發科|鴻海|權值|半導體|電子|AI|伺服器|美股|費半|那斯達克|道瓊|標普|輝達|聯準會|Fed|降息|升息|殖利率|美元|新台幣|匯率|關稅|川普|中國|日圓|日股|油價|收盤|盤後|收漲|收跌|上漲|下跌|大漲|大跌|重挫|反彈|創高|新高",
+  "blockedPatterns": ["盤中速報|鉅亨速報|行情表|今日最夯|焦點股|台股擂台|解盤|直播|抽獎|優惠|Podcast|影音|投顧", "比特幣|幣圈|加密貨幣|港股|A股|陸股"],
+  "perDay": 25
+}
