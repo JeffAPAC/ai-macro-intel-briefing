@@ -273,8 +273,9 @@ def index_page(days: list[dict[str, str]]) -> str:
 def llms_txt(days: list[dict[str, str]]) -> str:
     """llms.txt: a plain map of the site for AI assistants, with the latest briefs, so an AI can find and cite the right page."""
     lines = ["# 醒來就知道 WakeBriefing", "",
-             "> 台灣的免費每日財經早報，每天早上 6 點（台灣時間）自動整理：川普、馬斯克、黃仁勳等關鍵人物昨晚說了什麼，"
-             "美股盤後、台積電 ADR、台股、AI 新聞和台灣房價重點。由程式彙整公開新聞與行情，總結可能由 AI 整理，非投資建議。", "",
+             "> 台灣的免費每日財經早報：一覺醒來，隔夜美股、名人發言、台股盤前、AI 新技術與台灣房市一次看完。"
+             "每天早上 6 點（台灣時間）自動整理川普、馬斯克、黃仁勳等關鍵人物昨晚說了什麼，加上美股盤後、台積電 ADR、"
+             "台股盤前、每日財經新聞、國外 AI 新技術和台灣房價重點。由程式彙整公開新聞與行情，總結可能由 AI 整理，非投資建議。", "",
              "## 主要頁面", "",
              f"- [今天的財經早報]({SITE_URL}): 每天早上更新的完整晨報",
              f"- [台股盤前新聞]({SITE_URL}premarket/): 每天開盤前整理國際、台股大盤、產業與個股新聞",
