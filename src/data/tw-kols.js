@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-28 06:00 TST",
+ "updatedAt": "2026-12-29 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-27"
@@ -661,6 +661,58 @@ window.TW_KOLS_DATA = {
  ],
  "recentVideos": [
   {
+   "id": "twkol-5024146",
+   "kolId": "macromicro",
+   "kolName": "MacroMicro 財經M平方",
+   "category": "macro",
+   "categoryLabel": "總經數據與循環",
+   "topicTag": "總經與央行",
+   "title": "AI 三大循環空窗期：解析 2027 景氣循環趨緩下的股債配置！",
+   "publishedAt": "2026-12-28 18:47",
+   "url": "https://www.youtube.com/shorts/GajiDJnCEyU",
+   "summary": "👉🏻掌握關鍵轉折！立即預約超早鳥優惠",
+   "isShort": true
+  },
+  {
+   "id": "twkol-4413298",
+   "kolId": "upright",
+   "kolName": "又上財經學院（闕又上）",
+   "category": "strategy",
+   "categoryLabel": "部位控管與長線信念",
+   "topicTag": "市場綜合",
+   "title": "【又上財經#392 】3萬磅的橋，1萬磅的車 | 【Mr.Picky】高麗菜黃金泡菜 開放預購 | 會員訂閱 | 闕又上 | 2026.12.28",
+   "publishedAt": "2026-12-28 18:00",
+   "url": "https://www.youtube.com/watch?v=ooeX3HkrrLI",
+   "summary": "🔺Tiffany 藍月咖啡暖心組｜濾掛咖啡 2 盒 x 陶瓷保溫瓶🔺 ｜ 🔺【Mr.Picky】高麗菜黃金泡菜 4 罐入(含運)🔺 ｜ ============================= ｜ 🔺 投資營建業的一堂課 ｜ 教你第一次買營建股就上手🔺 ｜ 🔺 阿甘的保險寶典：全方位理財第二堂課🔺",
+   "isShort": false
+  },
+  {
+   "id": "twkol-7748657",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "生技股來了?｜【浦男搜股】EP.450",
+   "publishedAt": "2026-12-28 14:41",
+   "url": "https://www.youtube.com/watch?v=9LESNthTkTE",
+   "summary": "#浦男搜股 #台股 #加權指數 #櫃買指數 #記憶體 #欣興 #景碩 #載板 #ABF #封裝 #封測 #金像電 #台光電 #PCB #CPO #台積電 #鴻海 #聯發科 #銅箔基板 #臻鼎KY #世芯KY #健鼎 #FED #公債殖利率 #伺服器 #金居 #台燿 #順達 #貿聯 #志聖 #萬潤 #聯電 #華邦電 #華碩 #光寶科 #京元電 #穩懋 #矽光子",
+   "isShort": false
+  },
+  {
+   "id": "twkol-3634428",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "面板雙虎變雙貓？【一分鐘短影片】#面板雙虎 #群創 #友達",
+   "publishedAt": "2026-12-28 14:00",
+   "url": "https://www.youtube.com/shorts/BV-eQCD0N-Y",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #面板雙虎 #群創 #友達 #摩根士丹利 #大摩 #傳統面板 #電子產品 #面板報價 #玻璃基板 #先進封裝 #cpo矽光子 #本益比 #股價淨值比 #老王不只三分鐘 #浦惠投顧 #王老先",
+   "isShort": true
+  },
+  {
    "id": "twkol-967252",
    "kolId": "miula",
    "kolName": "M 觀點（Miula）",
@@ -668,9 +720,22 @@ window.TW_KOLS_DATA = {
    "categoryLabel": "矽谷科技與美股戰略",
    "topicTag": "美股與AI",
    "title": "EP366. 輝達 Nemotron 聯盟、SPCX 大買輝達晶片、2026 投資復盤 | M觀點",
-   "publishedAt": "2026-12-27 22:56",
+   "publishedAt": "2026-12-28 13:11",
    "url": "https://www.youtube.com/watch?v=bl2V3k8T0vM",
-   "summary": "【Acer Fasion 行李箱 x M觀點】 ｜ 12/24 - 1/15 限時優惠 ｜ 讓 Acer Fasion 行李箱陪你快樂出國旅遊吧 ｜ EP366. 輝達 Nemotron 聯盟、SPCX 大買輝達晶片、2026 投資復盤 | M觀點 ｜ 任何合作邀約請洽 miula@outlook.com",
+   "summary": "【Acer Fasion 行李箱 x M觀點】 ｜ 12/24 - 1/15 限時優惠 ｜ 讓 Acer Fasion 行李箱陪你快樂出國旅遊吧 ｜ EP366. 輝達 Nemotron 聯盟、SPCX 大買輝達晶片、2026 投資復盤 | M觀點 ｜ (00:00) EP366 預告 ｜ (07:45) 第一個話題：輝達 Nemotron 聯盟",
+   "isShort": false
+  },
+  {
+   "id": "twkol-9562009",
+   "kolId": "yutinghao",
+   "kolName": "游庭皓的財經皓角",
+   "category": "macro",
+   "categoryLabel": "總經與盤前速讀",
+   "topicTag": "台股與半導體",
+   "title": "2026/12/28(一)2026封關周 台股力拚4萬點?金管會出手 2027槓桿牛市迎考驗?【早晨財經速解讀】",
+   "publishedAt": "2026-12-28 09:07",
+   "url": "https://www.youtube.com/watch?v=tCPh30kLqTk",
+   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 市場總覽 ｜ 04:00 各類資產 ｜ 06:00 2026極化 ｜ 10:30 獲利預期 ｜ 12:30 內部輪動 ｜ 16:30 順序不同 ｜ 19:40 AI擔憂",
    "isShort": false
   },
   {
@@ -1373,71 +1438,6 @@ window.TW_KOLS_DATA = {
    "publishedAt": "2026-12-02 19:00",
    "url": "https://www.youtube.com/watch?v=ohLPXZDyEX4",
    "summary": "🤓近期台股震盪加劇，很多投資人都在問：AI紅利到盡頭了嗎？現在還能進場嗎？隨著全球科技巨頭持續投入AI基礎建設，從美國的晶片設計、技術創新，到台灣的先進製程、AI伺服器及關鍵零組件，台美科技雙引擎已成為推動AI產業發展的重要力量。 ｜ 面對全球科技競賽，投資人該如何掌握AI長期成長機會？這一集影片將深入介紹國泰00881與00830，解析台美科技產業優勢，打",
-   "isShort": false
-  },
-  {
-   "id": "twkol-9542952",
-   "kolId": "mrwaterdrop",
-   "kolName": "清流君",
-   "category": "etf",
-   "categoryLabel": "指數投資與量化回測",
-   "topicTag": "美股與AI",
-   "title": "AI 泡沫開始破了？股市大跌，現在該買、該賣，還是再等等？",
-   "publishedAt": "2026-11-20 21:13",
-   "url": "https://www.youtube.com/watch?v=AEBEOr0xRbk",
-   "summary": "----------------------------------- ｜ ----------------------------------- ｜ 🔥===== About【加入】會員福利 =====🔥 ｜ =================================================",
-   "isShort": false
-  },
-  {
-   "id": "twkol-1269175",
-   "kolId": "mrwaterdrop",
-   "kolName": "清流君",
-   "category": "etf",
-   "categoryLabel": "指數投資與量化回測",
-   "topicTag": "ETF與配置",
-   "title": "0050、VT最佳配置比例｜009826 vs VWRA vs VALU vs VT",
-   "publishedAt": "2026-11-12 21:59",
-   "url": "https://www.youtube.com/watch?v=q8EHivzH-_o",
-   "summary": "ELSA Speak Premium終身版 今年以來最殺價格X清流君限時特賣！ ｜ ----------------------------------- ｜ ----------------------------------- ｜ 🔥===== About【加入】會員福利 =====🔥 ｜ ================================",
-   "isShort": false
-  },
-  {
-   "id": "twkol-723764",
-   "kolId": "zrbros",
-   "kolName": "柴鼠兄弟 ZRBros",
-   "category": "etf",
-   "categoryLabel": "國民 ETF 資金流與情緒",
-   "topicTag": "ETF與配置",
-   "title": "破紀錄暴跌時是誰接住你？406A逆勢竄紅原因分析 三大台灣50費用戰0050贏麻了[國民ETF人氣榜2026年11月號]",
-   "publishedAt": "2026-11-06 21:30",
-   "url": "https://www.youtube.com/watch?v=ieMwKn0GcLY",
-   "summary": "本期相關圖表/參考資料 ｜ 0:00 AI科技股暴跌 ｜ 1:59 接住你的力量 ｜ 4:01 三大50費用PK ｜ 7:04 6208終於要分割 ｜ 10:33 11月配息結果 ｜ 14:23 9816攻上第5 ｜ 17:54 406A逆勢爆紅三原因 ｜ 23:42 樂澀話育兒教養難題 ｜ 柴鼠沒有開LINE群、沒有任何助理，也沒有經營任何存股投資公益社團",
-   "isShort": false
-  },
-  {
-   "id": "twkol-9132737",
-   "kolId": "zrbros",
-   "kolName": "柴鼠兄弟 ZRBros",
-   "category": "etf",
-   "categoryLabel": "國民 ETF 資金流與情緒",
-   "topicTag": "ETF與配置",
-   "title": "只有AI才代表成長？其實你錯過了很多隱形冠軍！台灣首次出現日本與歐洲的股票型月配主動式ETF到底有什麼驚豔之處？ | 柴鼠ETF新同學",
-   "publishedAt": "2026-11-03 19:00",
-   "url": "https://www.youtube.com/watch?v=7h4yOebVVII",
-   "summary": "最近好多人在問投資的成長性與安全感怎麼兼顧？其實只要把投資的視角拉大一點，讓「成長」不只來自於AI，這兩個需求就有機會被同時滿足。其實在其他成熟市場，尤其是日本和歐洲，它們不只具有傳統的投資價值屬性，其實還有政策推力和AI衍生需求所帶動的成長產業，只是一直沒被注意到。摩根在11月就特別針對日本和歐洲這二大成熟市場，分別推出日本鑫收益和歐洲鑫收益二檔主動式ET",
-   "isShort": false
-  },
-  {
-   "id": "twkol-4624313",
-   "kolId": "mrwaterdrop",
-   "kolName": "清流君",
-   "category": "etf",
-   "categoryLabel": "指數投資與量化回測",
-   "topicTag": "ETF與配置",
-   "title": "退休後0050到底怎麼提領？動態提領打造一輩子用不完退休現金流｜多資產配置版本｜課程級實戰教學",
-   "publishedAt": "2026-09-26 10:21",
-   "url": "https://www.youtube.com/watch?v=TdJQ9ynJGOo",
-   "summary": "----------------------------------- ｜ ----------------------------------- ｜ 🔥===== About【加入】會員福利 =====🔥 ｜ =================================================",
    "isShort": false
   }
  ],
