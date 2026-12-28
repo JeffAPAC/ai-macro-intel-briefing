@@ -17,7 +17,7 @@ from urllib.parse import quote
 from common import OUT, SITE, load_config, read_json, write_json
 
 ROOMS = {"1": "1 房", "2": "2 房", "3": "3 房", "4": "4 房以上"}
-VERSION = "20261223"
+VERSION = "20261228"
 CITY_ORDER = ["臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣",
               "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"]
 
@@ -129,7 +129,16 @@ def shell(
     nav = [("../index.html#overview", "首頁", ""), ("../index.html#budget", "預算找房", ""), ("../index.html#rank", "建案排行", ""),
            ("../area/index.html", "各區房價", "area"), ("../insight/index.html", "買房真相", "insight"),
            ("../index.html#rates", "利率・政策", ""), ("../index.html#news", "新聞", "")]
-    links = "".join(f'<a href="{h}"{" class=active" if k and k == active else ""}>{t}</a>' for h, t, k in nav)
+    def nav_link(href: str, label: str, key: str) -> str:
+        attrs = []
+        if key and key == active:
+            attrs.append('class="active"')
+        if href == f"../{path}":
+            attrs.append('aria-current="page"')
+        extra = (" " + " ".join(attrs)) if attrs else ""
+        return f'<a href="{href}"{extra}>{label}</a>'
+
+    links = "".join(nav_link(h, t, k) for h, t, k in nav)
     trail = " › ".join(f'<a href="{e(base + p)}">{e(name)}</a>' for name, p in crumbs[:-1])
     ld_json = json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<!doctype html>
@@ -161,12 +170,13 @@ def shell(
 <script src="../share.js?v={VERSION}" defer></script>
 {scripts}</head>
 <body>
+<a class="skip" href="#main">跳到主要內容</a>
 <header class="topbar"><div class="topbar-inner">
 <div class="brand"><a class="home-link" href="../../">← 醒來就知道</a><a class="brand-name" href="../index.html">台灣房價真相</a><span class="sub">用實價登錄，把行情講清楚</span></div>
 <nav class="tabs" aria-label="主選單">{links}</nav>
 </div></header>
-<main class="static">
-<p class="crumbs">{trail}</p>
+<main id="main" class="static" tabindex="-1">
+<nav class="crumbs" aria-label="麵包屑">{trail}</nav>
 {body}
 </main>
 <footer>資料來源：內政部實價登錄開放資料、中央銀行。單價已扣除車位，排除特殊交易與已解約案件。僅供參考，不構成投資建議。<a href="../../about.html">關於我們</a></footer>

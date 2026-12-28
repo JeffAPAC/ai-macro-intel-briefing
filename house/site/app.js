@@ -202,7 +202,10 @@
     }
   }
 
-  window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#main" && current) return;
+    showView(location.hash.slice(1));
+  });
 
   // ---------- views ----------
   function renderAlerts() {
@@ -1092,6 +1095,13 @@
 
   // ---------- boot ----------
   async function boot() {
+    $(".skip")?.addEventListener("click", (e) => {
+      const target = $("#main");
+      if (!target) return;
+      e.preventDefault();
+      target.focus();
+      target.scrollIntoView({ block: "start" });
+    });
     try {
       const meta = await getJSON("data/meta.json", true);
       state.data.meta = meta;

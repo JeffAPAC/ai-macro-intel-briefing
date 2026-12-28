@@ -151,13 +151,24 @@ class SiteTests(unittest.TestCase):
         return [p for p in self.out.rglob("*.html") if p.relative_to(self.out).parts[0] != "house"]
 
     def test_every_page_has_a_language_one_title_heading_and_a_skip_link_that_lands(self):
-        for page in self.brief_pages():
+        for page in self.out.rglob("*.html"):
             text, name = page.read_text(encoding="utf-8"), page.relative_to(self.out)
             self.assertRegex(text, r'<html lang="zh-Hant', name)
             self.assertEqual(len(re.findall(r"<h1[ >]", text)), 1, name)
             target = re.search(r'<a class="skip" href="#([\w-]+)"', text)
             self.assertIsNotNone(target, f"{name} has no skip link")
             self.assertIn(f'id="{target[1]}"', text, f"{name}: the skip link leads nowhere")
+
+    def test_housing_static_pages_mark_breadcrumbs_and_current_nav(self):
+        static_pages = [p for p in (self.out / "house").rglob("*.html") if p.relative_to(self.out).as_posix() != "house/index.html"]
+        self.assertGreater(len(static_pages), 100)
+        for page in static_pages:
+            text, rel = page.read_text(encoding="utf-8"), page.relative_to(self.out).as_posix()
+            self.assertIn('<nav class="crumbs" aria-label="麵包屑">', text, rel)
+            if rel in ("house/area/index.html", "house/insight/index.html"):
+                self.assertIn('aria-current="page"', text, rel)
+            else:
+                self.assertNotIn('aria-current="page"', text, rel)
 
     def test_every_page_is_well_formed(self):
         for page in self.out.rglob("*.html"):
