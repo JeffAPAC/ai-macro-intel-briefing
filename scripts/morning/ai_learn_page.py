@@ -12,7 +12,7 @@ from typing import Any
 from .ai_diagram import figure
 from .ai_learn import load_editions
 from .layout import FONTS, header
-from .pages import STATIC_CARD, day_label, ld_json, share_links, short
+from .pages import STATIC_CARD, breadcrumb_ld, day_label, ld_json, share_links, short
 from .store import SITE_URL, parse_time
 
 MARK = "<!-- ai: scripts/build-site.py puts 國外 AI 新技術 here -->"
@@ -28,7 +28,7 @@ PAGE = """<!doctype html>
   <meta name="description" content="{description}" />
   <link rel="canonical" href="{url}" />
   <meta name="robots" content="max-image-preview:large" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="{og_type}" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="醒來就知道 WakeBriefing" />
   <meta property="og:title" content="{title}" />
@@ -37,7 +37,7 @@ PAGE = """<!doctype html>
   <meta property="og:image" content="{image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary_large_image" />{article_meta}
   <script type="application/ld+json">{ld}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
@@ -107,24 +107,35 @@ def page(edition: dict[str, Any], url: str, days: str, newest: bool) -> str:
     built = parse_time(edition["generatedAt"])
     title = f"{NAME}：每天整理矽谷與開源圈在討論的 AI 工具與做法" if newest else f"{built.month}/{built.day} {NAME}"
     org = {"@type": "Organization", "name": "醒來就知道 WakeBriefing", "url": SITE_URL}
-    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": f"{edition['date']} {NAME}", "description": short(edition["summary"]),
-          "image": [SITE_URL + STATIC_CARD], "datePublished": edition["generatedAt"], "inLanguage": "zh-Hant-TW",
-          "mainEntityOfPage": url, "author": org, "publisher": org}
+    article = {"@type": "NewsArticle", "headline": f"{edition['date']} {NAME}", "description": short(edition["summary"]),
+               "image": [SITE_URL + STATIC_CARD], "datePublished": edition["generatedAt"], "dateModified": edition["generatedAt"],
+               "inLanguage": "zh-Hant-TW", "mainEntityOfPage": url, "author": org, "publisher": org,
+               "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}}
+    crumbs = [("醒來就知道", SITE_URL), (NAME, f"{SITE_URL}ai/")]
+    if not newest:
+        crumbs.append((f"{edition['date']} {NAME}", url))
+    ld = {"@context": "https://schema.org", "@graph": [article, breadcrumb_ld(crumbs)]}
     body = (f'<p class="stamp">{day_label(edition["date"])}，{built:%H:%M} 整理</p><h1>{NAME}</h1>'
             f'<h2 class="sum-label">英文圈昨天在討論</h2><p class="summary">{html.escape(edition["summary"])}</p>'
             + share_links(f"{SITE_URL}ai/{edition['date']}.html", f"{built.month}/{built.day} {NAME}") + groups(edition))
     by = ("挑選與中文說明由 AI 根據標題和摘要整理，可能有誤，請以原文為準。" if edition["writtenBy"] != "rules"
           else "今天的 AI 整理沒有完成，先依熱度列出原文標題。")
-    return PAGE.format(title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD, ld=ld_json(ld),
-                       fonts=FONTS, header=header("../", "ai/" if newest else ""), body=body, days=days, by=by)
+    return PAGE.format(title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD,
+                       og_type="article", article_meta=f'\n  <meta property="article:published_time" content="{edition["generatedAt"]}" />',
+                       ld=ld_json(ld), fonts=FONTS, header=header("../", "ai/" if newest else ""), body=body, days=days, by=by)
 
 
 def waiting(url: str) -> str:
     """Before the first edition: say when it comes, so the menu link never leads to a missing page."""
     body = (f'<h1>{NAME}</h1><p class="summary">每天早上整理矽谷工程師、開源社群和研究者昨天在討論的 AI 新技術、新工具和新做法，'
             "用中文說清楚這是什麼、為什麼大家在討論、你可以怎麼學怎麼試。第一期會在早上 6 點後出刊。</p>")
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": NAME, "url": url, "inLanguage": "zh-Hant-TW"}
-    return PAGE.format(title=f"{NAME}：每天整理矽谷與開源圈在討論的 AI 工具與做法", url=url, image=SITE_URL + STATIC_CARD, ld=ld_json(ld),
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": NAME, "url": url, "inLanguage": "zh-Hant-TW",
+         "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}},
+        breadcrumb_ld([("醒來就知道", SITE_URL), (NAME, url)]),
+    ]}
+    return PAGE.format(title=f"{NAME}：每天整理矽谷與開源圈在討論的 AI 工具與做法", url=url, image=SITE_URL + STATIC_CARD,
+                       og_type="website", article_meta="", ld=ld_json(ld),
                        description="每天早上整理國外 AI 圈在討論的新技術、新工具和新做法，用中文說明怎麼學、怎麼試。",
                        fonts=FONTS, header=header("../", "ai/"), body=body, days="", by="")
 

@@ -100,16 +100,37 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="{day.stem}.html"', archive)
 
     def test_every_page_tells_search_engines_what_it_is(self):
-        for name in ("index.html", "weekly.html", "tw-kols.html", "about.html", "daily/index.html", "tsmc-adr.html", "calendar.html", "glossary.html", "premarket/index.html", "news/index.html", "ai/index.html",
-                     *(f"daily/{p.name}" for p in (self.out / "daily").glob("2*.html"))):
-            page = (self.out / name).read_text(encoding="utf-8")
-            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/', '<meta property="og:image"',
+        pages = sorted(p for p in self.brief_pages() if p.relative_to(self.out).as_posix() != "404.html")
+        self.assertGreater(len(pages), 15)
+        for path in pages:
+            name = path.relative_to(self.out).as_posix()
+            page = path.read_text(encoding="utf-8")
+            for tag in ("<title>", '<meta name="description"', '<link rel="canonical" href="https://example.com/',
+                        '<meta name="robots" content="max-image-preview:large" />', '<meta property="og:image"',
                         '<meta property="og:image:width" content="1200" />', '<meta property="og:site_name"', '<meta name="twitter:card"'):
                 self.assertIn(tag, page, f"{name} lacks {tag}")
             blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL)
             self.assertTrue(blocks, f"{name} has no structured data")
+            nodes = []
             for block in blocks:
-                json.loads(block)
+                data = json.loads(block)
+                nodes.extend(data["@graph"] if "@graph" in data else [data])
+            by_type = {node["@type"]: node for node in nodes}
+            canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page)[1]
+            if name != "index.html":
+                self.assertIn("BreadcrumbList", by_type, f"{name} lacks BreadcrumbList")
+                items = by_type["BreadcrumbList"]["itemListElement"]
+                self.assertEqual([i["position"] for i in items], list(range(1, len(items) + 1)), name)
+                self.assertEqual(items[0]["item"], "https://example.com/", name)
+                self.assertEqual(items[-1]["item"], canonical, name)
+            if name.startswith(("premarket/", "news/", "ai/")) or (name.startswith("daily/") and name != "daily/index.html"):
+                self.assertIn('<meta property="og:type" content="article" />', page, name)
+                self.assertIn('<meta property="article:published_time"', page, name)
+                article = by_type.get("NewsArticle")
+                self.assertIsNotNone(article, f"{name} lacks NewsArticle")
+                self.assertTrue(article.get("datePublished"), name)
+                self.assertTrue(article.get("dateModified"), name)
+                self.assertTrue(article.get("isPartOf"), name)
 
     def test_housing_home_page_has_structured_data(self):
         page = (self.out / "house" / "index.html").read_text(encoding="utf-8")

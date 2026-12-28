@@ -210,13 +210,26 @@ def ld_json(data: dict[str, Any]) -> str:
     return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
+def breadcrumb_ld(crumbs: list[tuple[str, str]]) -> dict[str, Any]:
+    """Schema.org BreadcrumbList so search results can show the page's path from the home page."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": item_url}
+            for i, (name, item_url) in enumerate(crumbs)
+        ],
+    }
+
+
 def article_ld(day: dict[str, str], url: str, image: str, published: str, modified: str) -> str:
     """Tells search engines that a day's page is a dated news article, so results can show its date and picture."""
     org = {"@type": "Organization", "name": "醒來就知道 WakeBriefing", "url": SITE_URL}
-    return ld_json({"@context": "https://schema.org", "@type": "NewsArticle", "headline": day["headline"][:110],
-                    "description": short(day["summary"]), "image": [image], "datePublished": published, "dateModified": modified,
-                    "inLanguage": "zh-Hant-TW", "mainEntityOfPage": url, "author": org, "publisher": org,
-                    "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}})
+    article = {"@type": "NewsArticle", "headline": day["headline"][:110],
+               "description": short(day["summary"]), "image": [image], "datePublished": published, "dateModified": modified,
+               "inLanguage": "zh-Hant-TW", "mainEntityOfPage": url, "author": org, "publisher": org,
+               "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}}
+    crumbs = breadcrumb_ld([("醒來就知道", SITE_URL), ("往期財經早報", f"{SITE_URL}daily/index.html"), (f"{day['date']} 財經早報", url)])
+    return ld_json({"@context": "https://schema.org", "@graph": [article, crumbs]})
 
 
 INDEX = """<!doctype html>
@@ -227,6 +240,7 @@ INDEX = """<!doctype html>
   <title>往期財經早報｜每日美股、台股、AI 新聞整理｜醒來就知道</title>
   <meta name="description" content="醒來就知道每天早上的財經早報都在這裡：每一天的重點新聞、美股盤後與台股行情、關鍵人物發言，依日期查。" />
   <link rel="canonical" href="{url}" />
+  <meta name="robots" content="max-image-preview:large" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="醒來就知道 WakeBriefing" />
@@ -264,9 +278,11 @@ def index_page(days: list[dict[str, str]]) -> str:
     items = "".join(f'<li><a href="{d["date"]}.html"><strong>{html.escape(day_label(d["date"]))}</strong>　{html.escape(d["headline"])}</a>'
                     f'<p>{html.escape(short(d["summary"], 80))}</p></li>' for d in reversed(days))
     url = f"{SITE_URL}daily/index.html"
-    ld = ld_json({"@context": "https://schema.org", "@type": "CollectionPage", "name": "往期財經早報", "url": url, "inLanguage": "zh-Hant-TW",
+    collection = {"@type": "CollectionPage", "name": "往期財經早報", "url": url, "inLanguage": "zh-Hant-TW",
+                  "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
                   "hasPart": [{"@type": "NewsArticle", "headline": d["headline"][:110], "url": f"{SITE_URL}daily/{d['date']}.html",
-                               "datePublished": f"{d['date']}T06:00:00+08:00"} for d in reversed(days[-30:])]})
+                               "datePublished": f"{d['date']}T06:00:00+08:00"} for d in reversed(days[-30:])]}
+    ld = ld_json({"@context": "https://schema.org", "@graph": [collection, breadcrumb_ld([("醒來就知道", SITE_URL), ("往期財經早報", url)])]})
     return INDEX.format(fonts=FONTS, header=header("../", "daily/index.html"), url=url, image=SITE_URL + STATIC_CARD, ld=ld, items=f'<ul class="archive-list">{items}</ul>')
 
 

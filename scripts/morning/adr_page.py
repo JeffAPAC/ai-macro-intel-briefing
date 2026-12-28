@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .layout import FONTS, header
-from .pages import ld_json
+from .pages import breadcrumb_ld, ld_json
 from .store import ARCHIVE_DIR, SITE_URL
 
 LINE = re.compile(r"台積電 ADR (漲|跌) ([\d.]+)%，換算台股約 NT\$([\d,]+)，比台北收盤(高|低) ([\d.]+)%")
@@ -52,10 +52,13 @@ def page(days: list[dict[str, Any]]) -> str:
     rows = "".join(f'<tr><td><a href="daily/{d["date"]}.html">{d["date"]}</a></td><td>{html.escape("US$" + d["usd"]) if d["usd"] else "—"}</td>'
                    f'<td class="{d["dir"]}">{d["change"]}</td><td>NT${d["twd"]}</td><td>{d["premium"]}</td></tr>' for d in reversed(days))
     url = f"{SITE_URL}tsmc-adr.html"
-    ld = ld_json({"@context": "https://schema.org", "@type": "WebPage", "name": "台積電 ADR 今天漲跌、換算台股價格與溢價", "url": url,
-                  "description": answer, "inLanguage": "zh-Hant-TW", "dateModified": f"{date}T06:00:00+08:00",
-                  "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
-                  "about": {"@type": "Corporation", "name": "台積電 TSMC", "tickerSymbol": "TSM"}})
+    ld = ld_json({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": "台積電 ADR 今天漲跌、換算台股價格與溢價", "url": url,
+         "description": answer, "inLanguage": "zh-Hant-TW", "dateModified": f"{date}T06:00:00+08:00",
+         "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
+         "about": {"@type": "Corporation", "name": "台積電 TSMC", "tickerSymbol": "TSM"}},
+        breadcrumb_ld([("醒來就知道", SITE_URL), ("台積電 ADR 今天", url)]),
+    ]})
     return TEMPLATE.format(fonts=FONTS, header=header("", "tsmc-adr.html"), url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer),
                            description=html.escape(answer + " 每天早上 6 點更新，附每日紀錄。"), rows=rows, short=short)
 

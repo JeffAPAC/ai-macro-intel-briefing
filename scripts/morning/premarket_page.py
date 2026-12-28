@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .layout import FONTS, header
-from .pages import STATIC_CARD, day_label, ld_json, share_links, short, tiles
+from .pages import STATIC_CARD, breadcrumb_ld, day_label, ld_json, share_links, short, tiles
 from .premarket import load_editions
 from .store import SITE_URL, parse_time
 from .trend import load as load_trend
@@ -40,6 +40,7 @@ PAGE = """<!doctype html>
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="article:published_time" content="{published}" />
   <script type="application/ld+json">{ld}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="../feed.xml" />
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
@@ -123,14 +124,20 @@ def page(edition: dict[str, Any], url: str, days: str, newest: bool) -> str:
     title = "台股盤前新聞：每天開盤前整理大盤、國際、產業與個股" if newest else f"{built.month}/{built.day} 台股盤前新聞"
     chosen = [t for name in TILES for t in edition["tiles"] if t["name"] == name]
     org = {"@type": "Organization", "name": "醒來就知道 WakeBriefing", "url": SITE_URL}
-    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": f"{date} 台股盤前新聞", "description": short(edition["summary"]),
-          "image": [SITE_URL + STATIC_CARD], "datePublished": edition["generatedAt"], "inLanguage": "zh-Hant-TW",
-          "mainEntityOfPage": url, "author": org, "publisher": org}
+    article = {"@type": "NewsArticle", "headline": f"{date} 台股盤前新聞", "description": short(edition["summary"]),
+               "image": [SITE_URL + STATIC_CARD], "datePublished": edition["generatedAt"], "dateModified": edition["generatedAt"],
+               "inLanguage": "zh-Hant-TW", "mainEntityOfPage": url, "author": org, "publisher": org,
+               "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}}
+    crumbs = [("醒來就知道", SITE_URL), ("台股盤前新聞", f"{SITE_URL}premarket/")]
+    if not newest:
+        crumbs.append((f"{date} 台股盤前新聞", url))
+    ld = {"@context": "https://schema.org", "@graph": [article, breadcrumb_ld(crumbs)]}
     sections = [section(s["label"], s["items"], stocks) for s in edition["sections"]]
     if edition["roundups"]:
         sections.append(section("想看完整回顧", edition["roundups"], stocks))
     return PAGE.format(
-        title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD, ld=ld_json(ld),
+        title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD,
+        published=edition["generatedAt"], ld=ld_json(ld),
         fonts=FONTS, header=header("../", "premarket/" if newest else ""), label=day_label(date), clock=f"{built:%H:%M}", summary=html.escape(edition["summary"]),
         by="新聞由程式依規則挑選。" if edition["writtenBy"] == "rules" else "鉅亨網的新聞由 AI 挑選，經濟日報與工商時報的新聞由程式依規則挑選；總結由 AI 根據鉅亨網標題整理，可能有誤，請以原文為準。",
         share=share_links(f"{SITE_URL}premarket/{date}.html", f"{built.month}/{built.day} 台股盤前新聞"),
