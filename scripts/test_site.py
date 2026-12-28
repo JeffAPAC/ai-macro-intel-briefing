@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urldefrag
 
 from morning.layout import NAV
+from morning.store import read_js
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("build_site", ROOT / "scripts" / "build-site.py")
@@ -248,6 +249,75 @@ class SiteTests(unittest.TestCase):
 
     def test_raw_housing_data_is_not_published(self):
         self.assertFalse((self.out / "house" / "raw").exists() or list(self.out.rglob("*.csv.gz")))
+
+    def test_published_daily_js_drops_unused_fields(self):
+        source = ROOT / "src" / "data" / "daily.js"
+        published = self.out / "src" / "data" / "daily.js"
+        self.assertLess(published.stat().st_size, source.stat().st_size)
+        raw, slim = read_js(source), read_js(published)
+        self.assertNotIn("health", slim)
+        self.assertEqual(len(slim["voices"]), len(raw["voices"]))
+        self.assertEqual(len(slim["stories"]), len(raw["stories"]))
+        self.assertEqual(len(slim["market"]["quotes"]), len(raw["market"]["quotes"]))
+        for quote in slim["market"]["quotes"]:
+            self.assertNotIn("symbol", quote)
+            self.assertNotIn("price", quote)
+            if "status" in quote:
+                self.assertEqual(quote["status"], "cached")
+        for voice in slim["voices"]:
+            self.assertNotIn("id", voice)
+            self.assertNotIn("nameEn", voice)
+            for item in voice["items"]:
+                self.assertNotIn("id", item)
+                self.assertNotIn("lang", item)
+                if "outlets" in item:
+                    self.assertIsInstance(item["outlets"], int)
+                    self.assertGreater(item["outlets"], 1)
+        for story in slim["stories"]:
+            self.assertNotIn("id", story)
+            self.assertNotIn("lang", story)
+            self.assertNotIn("people", story)
+            if "outlets" in story:
+                self.assertIsInstance(story["outlets"], int)
+                self.assertGreater(story["outlets"], 1)
+
+    def test_slim_daily_keeps_cached_status_and_multi_outlet_counts(self):
+        sample = {
+            "date": "2026-12-28", "generatedAt": "2026-12-28T06:00:00+08:00", "headline": "H", "headlineUrl": "",
+            "summary": "S", "watch": "W", "health": {"feedsOk": 1, "feedsTotal": 1},
+            "market": {
+                "coverage": {"fetched": 1, "unchanged": 0, "cached": 1, "unknown": 0, "missing": 0},
+                "quotes": [
+                    {"symbol": "^GSPC", "name": "S&P", "group": "美股", "price": 1.0, "priceDisplay": "1",
+                     "change1d": 0.1, "change1dDisplay": "+0.1%", "change5d": 0.2, "change5dDisplay": "+0.2%",
+                     "closes": [1, 2], "quoteAsOf": "2026-12-28T05:00:00+08:00", "status": "fetched"},
+                    {"symbol": "^TWII", "name": "台股", "group": "台股", "price": 2.0, "priceDisplay": "2",
+                     "change1d": -0.1, "change1dDisplay": "-0.1%", "change5d": 0.0, "change5dDisplay": "0%",
+                     "closes": [2, 1], "quoteAsOf": "2026-12-27T13:30:00+08:00", "status": "cached"},
+                ],
+            },
+            "voices": [
+                {"id": "a", "group": "power", "name": "A", "nameEn": "A", "role": "R", "mentions": 3, "note": "N",
+                 "items": [{"id": "1", "title": "T", "titleZh": "中文", "url": "https://a.test", "source": "X",
+                            "publishedAt": "2026-12-28T01:00:00+08:00", "lang": "en", "kind": "statement", "outlets": ["X", "Y"]}]},
+                {"id": "b", "group": "chips", "name": "B", "nameEn": "B", "role": "R2", "mentions": 0, "items": []},
+            ],
+            "stories": [
+                {"id": "2", "title": "S1", "url": "https://b.test", "source": "Z", "publishedAt": "2026-12-28T02:00:00+08:00",
+                 "lang": "zh", "topic": "ai", "outlets": ["Z"], "people": ["a"]},
+            ],
+        }
+        slim = build_site.slim_daily(sample)
+        self.assertNotIn("headlineUrl", slim)
+        self.assertEqual(slim["watch"], "W")
+        self.assertEqual(slim["market"]["coverage"], {"cached": 1, "missing": 0, "unknown": 0})
+        self.assertNotIn("status", slim["market"]["quotes"][0])
+        self.assertEqual(slim["market"]["quotes"][1]["status"], "cached")
+        self.assertEqual(slim["voices"][0]["note"], "N")
+        self.assertEqual(slim["voices"][0]["items"][0]["outlets"], 2)
+        self.assertEqual(slim["voices"][0]["items"][0]["titleZh"], "中文")
+        self.assertEqual(slim["voices"][1], {"group": "chips", "name": "B", "items": []})
+        self.assertNotIn("outlets", slim["stories"][0])
 
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")

@@ -17,12 +17,13 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 from urllib.parse import quote
 
 import indexnow
 from morning import adr_page, ai_export, ai_learn_page, calendar_page, finance_news_page, glossary_page, pages, premarket_page
 from morning.layout import FONTS, header
-from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history
+from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history, write_js
 
 OUT = ROOT / "_site"
 PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html")
@@ -92,6 +93,46 @@ def fingerprint(out: Path) -> None:
             page.write_text(new, encoding="utf-8")
 
 
+def slim_daily(day: dict[str, Any]) -> dict[str, Any]:
+    """Keep only the fields src/brief.js renders, cutting homepage weight without changing the stored daily.js."""
+    def slim_item(item: dict[str, Any], *, is_story: bool) -> dict[str, Any]:
+        out = {k: item[k] for k in ("title", "url", "source", "publishedAt") if k in item}
+        if item.get("titleZh"):
+            out["titleZh"] = item["titleZh"]
+        key = "topic" if is_story else "kind"
+        if key in item:
+            out[key] = item[key]
+        outlets = item.get("outlets")
+        count = len(outlets) if isinstance(outlets, list) else (outlets or 0)
+        if count > 1:
+            out["outlets"] = count
+        return out
+
+    slim = {k: day[k] for k in ("date", "generatedAt", "night", "headline", "summary", "brief", "tiles", "writtenBy", "groups", "topics", "weekly") if k in day}
+    for optional in ("headlineUrl", "watch"):
+        if day.get(optional):
+            slim[optional] = day[optional]
+    if "market" in day:
+        coverage = day["market"].get("coverage") or {}
+        slim["market"] = {
+            "coverage": {k: coverage.get(k, 0) for k in ("cached", "missing", "unknown")},
+            "quotes": [{**{k: q[k] for k in ("name", "group", "priceDisplay", "change1d", "change1dDisplay", "change5d", "change5dDisplay", "closes", "quoteAsOf") if k in q},
+                        **({"status": "cached"} if q.get("status") == "cached" else {})}
+                       for q in day["market"].get("quotes", [])],
+        }
+    if "voices" in day:
+        slim["voices"] = [
+            {**{k: v[k] for k in ("group", "name", "role", "mentions") if k in v},
+             **({"note": v["note"]} if v.get("note") else {}),
+             "items": [slim_item(i, is_story=False) for i in v["items"]]}
+            if v.get("items") else {"group": v["group"], "name": v["name"], "items": []}
+            for v in day["voices"]
+        ]
+    if "stories" in day:
+        slim["stories"] = [slim_item(s, is_story=True) for s in day["stories"]]
+    return slim
+
+
 def normalise(url: str) -> str:
     """GitHub reports http:// until HTTPS is enforced; published addresses are always https."""
     return url.replace("http://", "https://", 1).rstrip("/") + "/"
@@ -114,6 +155,8 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     drawn = pages.draw_cards(out, history) if cards else set()
     days = pages.write_days(out, history, drawn)
     day, home = load_daily(), out / "index.html"
+    if day:
+        write_js(out / "src" / "data" / "daily.js", "DAILY_BRIEF", slim_daily(day), compact=True)
     editions = premarket_page.write(out)
     adr = adr_page.write(out)
     text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known))

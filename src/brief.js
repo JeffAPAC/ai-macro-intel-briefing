@@ -8,6 +8,7 @@
   }
 
   const KIND = { primary: "本人貼文", statement: "發言", coverage: "相關報導" };
+  const outletCount = (item) => (Array.isArray(item.outlets) ? item.outlets.length : item.outlets || 1);
   const ZONE = { timeZone: "Asia/Taipei" };
   const clock = (iso) => new Date(iso).toLocaleTimeString("zh-TW", { ...ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const dateText = (iso) => new Date(iso).toLocaleDateString("zh-TW", { ...ZONE, month: "numeric", day: "numeric" });
@@ -160,7 +161,8 @@
       el("h3", {}, voice.name), el("span", { class: "role" }, voice.role),
       voice.note ? el("p", { class: "note-line" }, voice.note) : null,
       el("ul", {}, ...voice.items.map((item) => {
-        const more = item.outlets.length > 1 ? `，另有 ${item.outlets.length - 1} 家報導` : "";
+        const count = outletCount(item);
+        const more = count > 1 ? `，另有 ${count - 1} 家報導` : "";
         const kind = item.kind === "coverage" ? KIND.coverage : el("b", {}, KIND[item.kind]);
         return el("li", {}, ...headlineOf(item), el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
       })));
@@ -229,7 +231,7 @@
       if (!stories.length) return "";
       return el("section", {}, el("h3", {}, topic.label), el("ul", {}, ...stories.map((s) => el("li", {},
         link(s.url, s.titleZh || s.title), s.titleZh ? el("span", { class: "orig", lang: "en" }, s.title) : null,
-        el("span", { class: "meta" }, `${when(s.publishedAt)}，${s.source}${s.outlets.length > 1 ? `等 ${s.outlets.length} 家` : ""}`)))));
+        el("span", { class: "meta" }, `${when(s.publishedAt)}，${s.source}${outletCount(s) > 1 ? `等 ${outletCount(s)} 家` : ""}`)))));
     }).filter(Boolean));
   }
 
