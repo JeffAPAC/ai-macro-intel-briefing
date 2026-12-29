@@ -206,7 +206,7 @@ def bars(rows: list, unit: str, digits=1, signed=False) -> str:
 
 
 def table(head: list, rows: list) -> str:
-    th = "".join(f'<th{" class=n" if num else ""}>{e(h)}</th>' for h, num in head)
+    th = "".join(f'<th scope="col"{" class=n" if num else ""}>{e(h)}</th>' for h, num in head)
     body = "".join("<tr>" + "".join(f'<td{" class=n" if head[i][1] else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
     return f'<div class="tbl-wrap"><table class="plain"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 

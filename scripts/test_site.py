@@ -445,6 +445,58 @@ class SiteTests(unittest.TestCase):
             ratio = contrast(white, parse_color(v[pill_bg]))
             self.assertGreaterEqual(ratio, 4.5, f"house: white on {pill_bg} pill is {ratio:.2f}:1")
 
+    def test_site_pages_follow_semantic_accessibility_rules(self):
+        # Across every published page (brief + housing): no skipped headings, every <th> declares scope,
+        # every <button> declares type, toggle/filter buttons declare aria-pressed, and form controls have labels.
+        class Audit(HTMLParser):
+            def __init__(self, text: str):
+                super().__init__()
+                self.headings, self.bad_buttons, self.bad_toggles, self.bad_th = [], [], [], []
+                self.label_depth, self.seg_stack, self.label_fors, self.controls = 0, [], set(), []
+                self.feed(text)
+                self.close()
+
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                classes = set((a.get("class") or "").split())
+                if len(tag) == 2 and tag[0] == "h" and tag[1].isdigit():
+                    self.headings.append(int(tag[1]))
+                if tag == "label":
+                    self.label_depth += 1
+                    if a.get("for"):
+                        self.label_fors.add(a["for"])
+                if tag not in Outline.VOID:
+                    self.seg_stack.append("seg" in classes)
+                if tag == "th" and a.get("scope") not in {"col", "row", "colgroup", "rowgroup"}:
+                    self.bad_th.append(self.getpos()[0])
+                if tag == "button":
+                    if a.get("type") not in {"button", "submit", "reset"}:
+                        self.bad_buttons.append(self.getpos()[0])
+                    if (any(self.seg_stack) or classes & {"chip", "seg-btn"}) and a.get("aria-pressed") not in {"true", "false"}:
+                        self.bad_toggles.append(self.getpos()[0])
+                if tag in {"input", "select", "textarea"} and a.get("type") != "hidden":
+                    self.controls.append((tag, a.get("id", ""), self.label_depth > 0, bool(a.get("aria-label") or a.get("aria-labelledby"))))
+
+            def handle_endtag(self, tag):
+                if tag == "label" and self.label_depth:
+                    self.label_depth -= 1
+                if tag not in Outline.VOID and self.seg_stack:
+                    self.seg_stack.pop()
+
+        checked = 0
+        for path in sorted(self.out.rglob("*.html")):
+            checked += 1
+            rel = path.relative_to(self.out).as_posix()
+            audit = Audit(path.read_text(encoding="utf-8"))
+            skips = [(a, b) for a, b in zip(audit.headings, audit.headings[1:]) if b > a + 1]
+            self.assertEqual(skips, [], f"{rel} skips heading levels: {skips}")
+            self.assertEqual(audit.bad_th, [], f"{rel} has <th> without scope at lines {audit.bad_th}")
+            self.assertEqual(audit.bad_buttons, [], f"{rel} has <button> without type at lines {audit.bad_buttons}")
+            self.assertEqual(audit.bad_toggles, [], f"{rel} has toggle button without aria-pressed at lines {audit.bad_toggles}")
+            unlabeled = [c for c in audit.controls if not (c[2] or c[3] or (c[1] and c[1] in audit.label_fors))]
+            self.assertEqual(unlabeled, [], f"{rel} has unlabeled form controls: {unlabeled}")
+        self.assertGreater(checked, 200)
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 

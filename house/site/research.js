@@ -335,6 +335,7 @@
     }
     if (toggleBtn) {
       toggleBtn.style.display = q ? "none" : "";
+      toggleBtn.setAttribute("aria-expanded", String(srcExpanded));
       toggleBtn.textContent = srcExpanded ? "收合為精選前 12 篇" : `展開全部 ${all.length} 篇來源`;
     }
 
@@ -445,7 +446,11 @@
 
     // Simulator presets & inputs
     $$("#res-sim-presets button").forEach((b) => b.addEventListener("click", () => {
-      $$("#res-sim-presets button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#res-sim-presets button").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
       $("#rs-price").value = b.dataset.p;
       $("#rs-paid").value = b.dataset.paid;
       $("#rs-exp").value = 80;
@@ -460,7 +465,11 @@
     // Policy filter buttons
     $$("#res-pol-filter button").forEach((b) => b.addEventListener("click", () => {
       polFilter = b.dataset.v;
-      $$("#res-pol-filter button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#res-pol-filter button").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
       renderPolicyTable();
     }));
 

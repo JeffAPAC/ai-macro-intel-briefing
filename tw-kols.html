@@ -134,14 +134,14 @@
           <div class="kol-column">
             <div class="kol-col-header kol-col-consensus">
               <span class="kol-badge">TAIWAN KOL CONSENSUS</span>
-              <h4 id="twkol-consensus-title">本週台灣財經圈三大共識</h4>
+              <h3 id="twkol-consensus-title">本週台灣財經圈三大共識</h3>
             </div>
             <div class="kol-card-list" id="twkol-consensus-list"></div>
           </div>
           <div class="kol-column">
             <div class="kol-col-header kol-col-counter">
               <span class="kol-badge">KEY DIVERGENCES &amp; WARNINGS</span>
-              <h4 id="twkol-divergence-title">最值得留意的四大分歧與反直覺警訊</h4>
+              <h3 id="twkol-divergence-title">最值得留意的四大分歧與反直覺警訊</h3>
             </div>
             <div class="kol-card-list" id="twkol-divergence-list"></div>
           </div>
@@ -163,12 +163,12 @@
           <table class="editorial-table">
             <thead>
               <tr>
-                <th style="width: 17%;">頻道與推薦層級</th>
-                <th style="width: 17%;">核心立場</th>
-                <th style="width: 18%;">美股與 AI 算力</th>
-                <th style="width: 17%;">台股與台積電</th>
-                <th style="width: 15%;">利率與債市</th>
-                <th style="width: 16%;">房市／ETF 動向</th>
+                <th scope="col" style="width: 17%;">頻道與推薦層級</th>
+                <th scope="col" style="width: 17%;">核心立場</th>
+                <th scope="col" style="width: 18%;">美股與 AI 算力</th>
+                <th scope="col" style="width: 17%;">台股與台積電</th>
+                <th scope="col" style="width: 15%;">利率與債市</th>
+                <th scope="col" style="width: 16%;">房市／ETF 動向</th>
               </tr>
             </thead>
             <tbody id="twkol-matrix-body"></tbody>
@@ -191,26 +191,26 @@
           <div class="filter-group">
             <span class="filter-label">專長領域：</span>
             <div class="filter-chips" id="twkol-cat-filters">
-              <button type="button" class="chip active" data-cat="all">全部頻道</button>
-              <button type="button" class="chip" data-cat="macro">總經與央行</button>
-              <button type="button" class="chip" data-cat="semis">AI 與半導體</button>
-              <button type="button" class="chip" data-cat="usTech">美股科技</button>
-              <button type="button" class="chip" data-cat="etf">指數與 ETF</button>
-              <button type="button" class="chip" data-cat="strategy">籌碼與策略</button>
+              <button type="button" class="chip active" aria-pressed="true" data-cat="all">全部頻道</button>
+              <button type="button" class="chip" aria-pressed="false" data-cat="macro">總經與央行</button>
+              <button type="button" class="chip" aria-pressed="false" data-cat="semis">AI 與半導體</button>
+              <button type="button" class="chip" aria-pressed="false" data-cat="usTech">美股科技</button>
+              <button type="button" class="chip" aria-pressed="false" data-cat="etf">指數與 ETF</button>
+              <button type="button" class="chip" aria-pressed="false" data-cat="strategy">籌碼與策略</button>
             </div>
           </div>
           <div class="filter-group">
             <span class="filter-label">立場：</span>
             <div class="filter-chips" id="twkol-stance-filters">
-              <button type="button" class="chip active" data-kol-stance="all">全部</button>
-              <button type="button" class="chip" data-kol-stance="bullish">偏多／長線</button>
-              <button type="button" class="chip" data-kol-stance="cautious">謹慎分化</button>
-              <button type="button" class="chip" data-kol-stance="neutral">中性數據</button>
-              <button type="button" class="chip" data-kol-stance="bearish">技術保守</button>
+              <button type="button" class="chip active" aria-pressed="true" data-kol-stance="all">全部</button>
+              <button type="button" class="chip" aria-pressed="false" data-kol-stance="bullish">偏多／長線</button>
+              <button type="button" class="chip" aria-pressed="false" data-kol-stance="cautious">謹慎分化</button>
+              <button type="button" class="chip" aria-pressed="false" data-kol-stance="neutral">中性數據</button>
+              <button type="button" class="chip" aria-pressed="false" data-kol-stance="bearish">技術保守</button>
             </div>
           </div>
           <div class="filter-group">
-            <button type="button" class="chip" id="twkol-starred-only">⭐ 僅顯示收藏</button>
+            <button type="button" class="chip" aria-pressed="false" id="twkol-starred-only">⭐ 僅顯示收藏</button>
             <input type="search" id="twkol-profile-search" class="search-input" placeholder="搜尋網紅、標的（例：後量子、0050）" aria-label="搜尋台灣財經網紅觀點" />
           </div>
         </div>
@@ -294,12 +294,12 @@
           <div class="filter-group">
             <span class="filter-label">主題：</span>
             <div class="filter-chips" id="twkol-feed-topic-filters">
-              <button type="button" class="chip active" data-topic="all">全部主題</button>
-              <button type="button" class="chip" data-topic="美股與AI">美股與AI</button>
-              <button type="button" class="chip" data-topic="台股與半導體">台股與半導體</button>
-              <button type="button" class="chip" data-topic="總經與央行">總經與央行</button>
-              <button type="button" class="chip" data-topic="資安與政策">資安與政策</button>
-              <button type="button" class="chip" data-topic="ETF與配置">ETF與配置</button>
+              <button type="button" class="chip active" aria-pressed="true" data-topic="all">全部主題</button>
+              <button type="button" class="chip" aria-pressed="false" data-topic="美股與AI">美股與AI</button>
+              <button type="button" class="chip" aria-pressed="false" data-topic="台股與半導體">台股與半導體</button>
+              <button type="button" class="chip" aria-pressed="false" data-topic="總經與央行">總經與央行</button>
+              <button type="button" class="chip" aria-pressed="false" data-topic="資安與政策">資安與政策</button>
+              <button type="button" class="chip" aria-pressed="false" data-topic="ETF與配置">ETF與配置</button>
             </div>
           </div>
           <div class="filter-group">

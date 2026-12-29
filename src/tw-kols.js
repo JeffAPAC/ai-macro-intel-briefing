@@ -517,10 +517,17 @@
   }
 
   function bindControls() {
+    const activate = (selector, current) => {
+      document.querySelectorAll(selector).forEach((b) => {
+        const on = b === current;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    };
+
     document.querySelectorAll("#twkol-cat-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#twkol-cat-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#twkol-cat-filters .chip", btn);
         state.category = btn.dataset.cat;
         renderProfiles();
       });
@@ -528,8 +535,7 @@
 
     document.querySelectorAll("#twkol-stance-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#twkol-stance-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#twkol-stance-filters .chip", btn);
         state.stance = btn.dataset.kolStance;
         renderProfiles();
       });
@@ -539,6 +545,7 @@
     starredBtn.addEventListener("click", () => {
       state.starredOnly = !state.starredOnly;
       starredBtn.classList.toggle("active", state.starredOnly);
+      starredBtn.setAttribute("aria-pressed", String(state.starredOnly));
       renderProfiles();
     });
 
@@ -554,8 +561,7 @@
 
     document.querySelectorAll("#twkol-feed-topic-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#twkol-feed-topic-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#twkol-feed-topic-filters .chip", btn);
         state.feedTopic = btn.dataset.topic;
         renderLiveFeed();
       });

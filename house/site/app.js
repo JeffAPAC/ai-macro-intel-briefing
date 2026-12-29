@@ -49,6 +49,12 @@
     charts[id] = new Chart(canvas, cfg);
   }
 
+  const setPressed = (selector, current) => $$(selector).forEach((x) => {
+    const on = typeof current === "function" ? current(x) : x === current;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+
   function renderTable(el, cols, rows, opts = {}) {
     if (!el) return;
     let sortKey = opts.defaultSort || null;
@@ -69,7 +75,8 @@
       }
       const thead = `<thead><tr>${cols.map((c) => {
         const cls = [c.num ? "n" : "", sortKey === c.key ? `sorted${asc ? " asc" : ""}` : ""].filter(Boolean).join(" ");
-        return `<th data-k="${esc(c.key)}" class="${cls}">${esc(c.label)}</th>`;
+        const sort = sortKey === c.key ? (asc ? "ascending" : "descending") : "none";
+        return `<th scope="col" data-k="${esc(c.key)}" class="${cls}" aria-sort="${sort}">${esc(c.label)}</th>`;
       }).join("")}</tr></thead>`;
       const tbody = list.length
         ? `<tbody>${list.map((r) => {
@@ -410,7 +417,7 @@
     drawCompare();
     $$("#pj-cmp-mode button").forEach((b) => b.addEventListener("click", () => {
       state.pjCmpMode = b.dataset.v;
-      $$("#pj-cmp-mode button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#pj-cmp-mode button", b);
       drawCompare();
     }));
 
@@ -580,12 +587,12 @@
     drawMain();
     $$("#ng-zscope button").forEach((b) => b.addEventListener("click", () => {
       state.ngZScope = b.dataset.v;
-      $$("#ng-zscope button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-zscope button", b);
       drawMain();
     }));
     $$("#ng-gran button").forEach((b) => b.addEventListener("click", () => {
       state.ngGran = b.dataset.v;
-      $$("#ng-gran button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-gran button", b);
       drawMain();
     }));
 
@@ -667,7 +674,7 @@
     drawProjects();
     $$("#ng-proj-z button").forEach((b) => b.addEventListener("click", () => {
       state.ngProjZ = b.dataset.v;
-      $$("#ng-proj-z button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-proj-z button", b);
       drawProjects();
     }));
 
@@ -822,7 +829,7 @@
     drawQuad();
     $$("#mk-qmode button").forEach((b) => b.addEventListener("click", () => {
       state.mkQMode = b.dataset.v;
-      $$("#mk-qmode button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#mk-qmode button", b);
       drawQuad();
     }));
 
@@ -847,7 +854,7 @@
     sel.addEventListener("change", () => { state.mkCity = sel.value; drawCity(); });
     $$("#mk-cls button").forEach((b) => b.addEventListener("click", () => {
       state.mkCls = b.dataset.v;
-      $$("#mk-cls button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#mk-cls button", b);
       drawCity();
     }));
     drawCity();
@@ -949,7 +956,7 @@
       drawPermits();
       $$("#rt-pmode button").forEach((b) => b.addEventListener("click", () => {
         state.rtPMode = b.dataset.v;
-        $$("#rt-pmode button").forEach((x) => x.classList.toggle("on", x === b));
+        setPressed("#rt-pmode button", b);
         drawPermits();
       }));
     }
@@ -969,7 +976,10 @@
     state.newsCat = state.newsCat || cats[0];
     const bar = $("#news-cats");
     const draw = () => {
-      bar.innerHTML = cats.map((c) => `<button data-c="${esc(c)}" class="${c === state.newsCat ? "on" : ""}">${esc(c)} (${(news[c] || []).length})</button>`).join("");
+      bar.innerHTML = cats.map((c) => {
+        const on = c === state.newsCat;
+        return `<button type="button" data-c="${esc(c)}" class="${on ? "on" : ""}" aria-pressed="${on}">${esc(c)} (${(news[c] || []).length})</button>`;
+      }).join("");
       $$("button", bar).forEach((b) => b.addEventListener("click", () => { state.newsCat = b.dataset.c; draw(); }));
       renderNewsList($("#news-list"), news[state.newsCat] || [], todayStr);
     };
@@ -982,7 +992,7 @@
       const files = idx[state.repKind] || [];
       const listEl = $("#rep-list");
       listEl.innerHTML = files.length
-        ? files.map((f) => `<button data-id="${esc(f)}">${esc(f)}</button>`).join("")
+        ? files.map((f) => `<button type="button" data-id="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join("")
         : `<div class="skeleton">尚無報告</div>`;
       $$("button", listEl).forEach((b) => b.addEventListener("click", () => loadOne(b.dataset.id)));
       if (files.length) loadOne(files[0]);
@@ -990,7 +1000,7 @@
     };
     const loadOne = async (id) => {
       state.repId = id;
-      $$("#rep-list button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+      setPressed("#rep-list button", (b) => b.dataset.id === id);
       const box = $("#rep-body");
       box.innerHTML = `<div class="skeleton">讀取中…</div>`;
       try {
@@ -1002,7 +1012,7 @@
     };
     $$("#rep-kind button").forEach((b) => b.addEventListener("click", () => {
       state.repKind = b.dataset.v;
-      $$("#rep-kind button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#rep-kind button", b);
       loadList();
     }));
     loadList();

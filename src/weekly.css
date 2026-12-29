@@ -1247,6 +1247,7 @@ html[data-theme="dark"] .seg-btn.active {
   color: var(--ink-muted);
 }
 
+.kol-col-header h3,
 .kol-col-header h4 {
   margin: 4px 0 0;
   font-family: var(--font-serif);

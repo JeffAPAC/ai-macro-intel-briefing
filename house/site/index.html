@@ -26,10 +26,10 @@
   <link rel="stylesheet" href="style.css?v=20261229">
   <script src="vendor/chart-4.4.4.umd.js" defer></script>
   <script src="share.js?v=20261222" defer></script>
-  <script src="research.js?v=20261222" defer></script>
-  <script src="outlook.js?v=20261223" defer></script>
+  <script src="research.js?v=20261229" defer></script>
+  <script src="outlook.js?v=20261229" defer></script>
   <script src="explore.js?v=20261222" defer></script>
-  <script src="app.js?v=20261228" defer></script>
+  <script src="app.js?v=20261229" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -94,7 +94,7 @@
 
     <div class="row between sec-row">
       <h2 class="sec">哪裡在漲，哪裡在跌</h2>
-      <div class="seg" id="hm-mv-kind"><button data-v="u">中古大樓</button><button data-v="p">預售屋</button></div>
+      <div class="seg" id="hm-mv-kind"><button type="button" data-v="u" aria-pressed="true">中古大樓</button><button type="button" data-v="p" aria-pressed="false">預售屋</button></div>
     </div>
     <div class="grid g2">
       <div class="card"><h3>漲最多</h3><div id="hm-up"></div></div>
@@ -145,8 +145,8 @@
         <input type="range" id="bg-range" min="300" max="6000" step="50" aria-label="總價預算">
       </div>
       <div class="row">
-        <div class="seg" id="bg-kind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
-        <div class="seg" id="bg-rooms"><button data-v="1">1 房</button><button data-v="2">2 房</button><button data-v="3">3 房</button><button data-v="4">4 房以上</button></div>
+        <div class="seg" id="bg-kind"><button type="button" data-v="p" aria-pressed="true">預售屋</button><button type="button" data-v="u" aria-pressed="false">中古大樓</button></div>
+        <div class="seg" id="bg-rooms"><button type="button" data-v="1" aria-pressed="false">1 房</button><button type="button" data-v="2" aria-pressed="true">2 房</button><button type="button" data-v="3" aria-pressed="false">3 房</button><button type="button" data-v="4" aria-pressed="false">4 房以上</button></div>
         <select id="bg-city" aria-label="縣市"></select>
       </div>
       <details>
@@ -180,7 +180,7 @@
     <p class="lede">全台近一年成交 5 筆以上的預售大樓與華廈。</p>
     <div class="card">
       <div class="row">
-        <div class="seg wrap" id="rk-sort"><button data-v="hot">近 90 天熱銷</button><button data-v="year">近一年熱銷</button><button data-v="high">單價最高</button><button data-v="cheap">總價最低</button><button data-v="up">同案漲最多</button><button data-v="down">同案跌最多</button></div>
+        <div class="seg wrap" id="rk-sort"><button type="button" data-v="hot" aria-pressed="true">近 90 天熱銷</button><button type="button" data-v="year" aria-pressed="false">近一年熱銷</button><button type="button" data-v="high" aria-pressed="false">單價最高</button><button type="button" data-v="cheap" aria-pressed="false">總價最低</button><button type="button" data-v="up" aria-pressed="false">同案漲最多</button><button type="button" data-v="down" aria-pressed="false">同案跌最多</button></div>
       </div>
       <div class="row mt">
         <select id="rk-city" aria-label="縣市"></select>
@@ -194,7 +194,7 @@
     <div class="card mt">
       <div class="row between">
         <h3>行政區漲跌 <small>點欄位可排序</small></h3>
-        <div class="seg" id="rk-tkind"><button data-v="p">預售屋</button><button data-v="u">中古大樓</button></div>
+        <div class="seg" id="rk-tkind"><button type="button" data-v="p" aria-pressed="true">預售屋</button><button type="button" data-v="u" aria-pressed="false">中古大樓</button></div>
       </div>
       <div class="tbl-wrap"><table id="rk-towns"></table></div>
       <p class="note">預售的中位數變動和同建案變動差很多時，通常是新案把行情拉高或拉低。同建案變動需至少 3 案可比較。</p>
@@ -251,7 +251,7 @@
       <div class="card">
         <div class="row between">
           <h3>行情比較 <small>近 12 月中位數</small></h3>
-          <div class="seg" id="pj-cmp-mode"><button data-v="gross" class="on">權狀單價</button><button data-v="real">室內實坪單價</button></div>
+          <div class="seg" id="pj-cmp-mode"><button type="button" data-v="gross" class="on" aria-pressed="true">權狀單價</button><button type="button" data-v="real" aria-pressed="false">室內實坪單價</button></div>
         </div>
         <div class="chart-box short"><canvas id="pj-compare"></canvas></div>
         <p class="note" id="pj-cmp-note"></p>
@@ -304,12 +304,12 @@
         <h3>價量走勢</h3>
         <div class="row">
           <div class="seg" id="ng-zscope">
-            <button data-v="outer" class="on">南港外圍</button>
-            <button data-v="mid">中段・重陽</button>
-            <button data-v="core">核心蛋黃</button>
-            <button data-v="all">全南港</button>
+            <button type="button" data-v="outer" class="on" aria-pressed="true">南港外圍</button>
+            <button type="button" data-v="mid" aria-pressed="false">中段・重陽</button>
+            <button type="button" data-v="core" aria-pressed="false">核心蛋黃</button>
+            <button type="button" data-v="all" aria-pressed="false">全南港</button>
           </div>
-          <div class="seg" id="ng-gran"><button data-v="q" class="on">季</button><button data-v="m">月</button></div>
+          <div class="seg" id="ng-gran"><button type="button" data-v="q" class="on" aria-pressed="true">季</button><button type="button" data-v="m" aria-pressed="false">月</button></div>
         </div>
       </div>
       <div class="chart-box tall"><canvas id="ng-chart"></canvas></div>
@@ -346,10 +346,10 @@
       <div class="row between">
         <h3>南港預售建案比較 <small>可一鍵只看南港外圍（含跨溪橫科參考）</small></h3>
         <div class="seg" id="ng-proj-z">
-          <button data-v="outer_plus" class="on">南港外圍＋橫科</button>
-          <button data-v="all">全部南港</button>
-          <button data-v="mid">中段・重陽</button>
-          <button data-v="core">核心蛋黃</button>
+          <button type="button" data-v="outer_plus" class="on" aria-pressed="true">南港外圍＋橫科</button>
+          <button type="button" data-v="all" aria-pressed="false">全部南港</button>
+          <button type="button" data-v="mid" aria-pressed="false">中段・重陽</button>
+          <button type="button" data-v="core" aria-pressed="false">核心蛋黃</button>
         </div>
       </div>
       <div class="tbl-wrap mt"><table id="ng-projects"></table></div>
@@ -359,8 +359,8 @@
       <div class="row between">
         <h3>最新預售成交</h3>
         <div class="row">
-          <select id="ng-zfilter"><option value="">全部生活圈（含未分類）</option><option value="outer">只看南港外圍</option><option value="mid">只看中段・重陽</option><option value="core">只看核心蛋黃</option><option value="unknown">只看未分類</option></select>
-          <select id="ng-filter"><option value="">全部建案</option></select>
+          <select id="ng-zfilter" aria-label="依生活圈篩選"><option value="">全部生活圈（含未分類）</option><option value="outer">只看南港外圍</option><option value="mid">只看中段・重陽</option><option value="core">只看核心蛋黃</option><option value="unknown">只看未分類</option></select>
+          <select id="ng-filter" aria-label="依建案篩選"><option value="">全部建案</option></select>
         </div>
       </div>
       <div class="tbl-wrap mt"><table id="ng-recent"></table></div>
@@ -380,7 +380,7 @@
     <div class="card">
       <div class="row between">
         <h3>價量四象限循環圖 <small>仿信義／永慶研展中心：橫軸成交量年增、縱軸單價年增</small></h3>
-        <div class="seg" id="mk-qmode"><button data-v="city" class="on">全台縣市（預售）</button><button data-v="dist">台北 12 區（預售）</button><button data-v="dist_used">台北 12 區（中古）</button></div>
+        <div class="seg" id="mk-qmode"><button type="button" data-v="city" class="on" aria-pressed="true">全台縣市（預售）</button><button type="button" data-v="dist" aria-pressed="false">台北 12 區（預售）</button><button type="button" data-v="dist_used" aria-pressed="false">台北 12 區（中古）</button></div>
       </div>
       <div class="chart-box tall"><canvas id="mk-quad"></canvas></div>
       <p class="note">右上「價量齊揚」為多頭；左上「價漲量縮」常見於高檔盤整或惜售；左下「價跌量縮」為景氣降溫；右下「價跌量增」為修正築底。</p>
@@ -390,8 +390,8 @@
       <div class="row between">
         <h3>縣市價量走勢</h3>
         <div class="row">
-          <select id="mk-city"></select>
-          <div class="seg" id="mk-cls"><button data-v="presale" class="on">預售</button><button data-v="new">新成屋</button><button data-v="used">中古</button></div>
+          <select id="mk-city" aria-label="選擇縣市"></select>
+          <div class="seg" id="mk-cls"><button type="button" data-v="presale" class="on" aria-pressed="true">預售</button><button type="button" data-v="new" aria-pressed="false">新成屋</button><button type="button" data-v="used" aria-pressed="false">中古</button></div>
         </div>
       </div>
       <div class="chart-box tall"><canvas id="mk-chart"></canvas></div>
@@ -427,7 +427,7 @@
     <div class="card mt">
       <div class="row between">
         <h3>建造執照（未來供給）vs 使用執照（交屋潮） <small>內政部統計處 · 總樓地板面積（萬 m²）</small></h3>
-        <div class="seg" id="rt-pmode"><button data-v="all" class="on">全國</button><button data-v="tp">臺北市</button></div>
+        <div class="seg" id="rt-pmode"><button type="button" data-v="all" class="on" aria-pressed="true">全國</button><button type="button" data-v="tp" aria-pressed="false">臺北市</button></div>
       </div>
       <div class="chart-box"><canvas id="rt-permits"></canvas></div>
       <p class="note">建照核發面積領先未來 2–4 年的成屋供給；使照核發高峰代表當期交屋潮與潛在成屋釋出賣壓。</p>
@@ -452,7 +452,7 @@
   <section class="view" id="view-reports">
     <h2 class="title">每日・每週・每月報告</h2>
     <p class="lede">每次自動更新都會產生日報；週報與月報會在期間內持續累積更新。</p>
-    <div class="seg" id="rep-kind"><button data-v="daily" class="on">日報</button><button data-v="weekly">週報</button><button data-v="monthly">月報</button></div>
+    <div class="seg" id="rep-kind"><button type="button" data-v="daily" class="on" aria-pressed="true">日報</button><button type="button" data-v="weekly" aria-pressed="false">週報</button><button type="button" data-v="monthly" aria-pressed="false">月報</button></div>
     <div class="grid mt" style="grid-template-columns: 220px minmax(0,1fr);" id="rep-grid">
       <div class="card"><div class="report-list" id="rep-list"></div></div>
       <div class="card report" id="rep-body"><div class="skeleton">選擇一份報告</div></div>
@@ -483,7 +483,7 @@
 
     <div class="row between sec-row mt">
       <h2 class="sec">每一家說了什麼</h2>
-      <div class="seg" id="ol-year"><button data-v="all" class="on">全部</button><button data-v="2027">2027</button><button data-v="2026">2026</button></div>
+      <div class="seg" id="ol-year"><button type="button" data-v="all" class="on" aria-pressed="true">全部</button><button type="button" data-v="2027" aria-pressed="false">2027</button><button type="button" data-v="2026" aria-pressed="false">2026</button></div>
     </div>
     <div class="grid g2" id="ol-cards"><div class="skeleton">載入中…</div></div>
     <p class="note" id="ol-missing"></p>
@@ -700,10 +700,10 @@
         <div class="row between">
           <h3>互動試算：低首付交屋現金斷層 vs. 直接解約停損算計 <small>重現報告現金流模型，直觀對比為何誘發「戰略性違約」</small></h3>
           <div class="seg" id="res-sim-presets">
-            <button type="button" data-p="1500" data-paid="8" data-ltv="50" class="on">報告案例 A：1,500 萬（貸 5 成）</button>
-            <button type="button" data-p="1500" data-paid="8" data-ltv="70">1,500 萬（貸 7 成）</button>
-            <button type="button" data-p="2000" data-paid="8" data-ltv="50">報告案例 B：2,000 萬（貸 5 成）</button>
-            <button type="button" data-p="1500" data-paid="15" data-ltv="60">2022 舊約（已繳 15%）</button>
+            <button type="button" data-p="1500" data-paid="8" data-ltv="50" class="on" aria-pressed="true">報告案例 A：1,500 萬（貸 5 成）</button>
+            <button type="button" data-p="1500" data-paid="8" data-ltv="70" aria-pressed="false">1,500 萬（貸 7 成）</button>
+            <button type="button" data-p="2000" data-paid="8" data-ltv="50" aria-pressed="false">報告案例 B：2,000 萬（貸 5 成）</button>
+            <button type="button" data-p="1500" data-paid="15" data-ltv="60" aria-pressed="false">2022 舊約（已繳 15%）</button>
           </div>
         </div>
         <div class="calc mt">
@@ -787,9 +787,9 @@
         <div class="row between">
           <h3>2026–2028 交屋潮實質影響評估：三項止血效應 vs. 五大天花板制約</h3>
           <div class="seg" id="res-pol-filter">
-            <button type="button" data-v="all" class="on">全部（8）</button>
-            <button type="button" data-v="relief">實質止血（3）</button>
-            <button type="button" data-v="ceiling">天花板制約（5）</button>
+            <button type="button" data-v="all" class="on" aria-pressed="true">全部（8）</button>
+            <button type="button" data-v="relief" aria-pressed="false">實質止血（3）</button>
+            <button type="button" data-v="ceiling" aria-pressed="false">天花板制約（5）</button>
           </div>
         </div>
         <div class="tbl-wrap tbl-prose mt"><table id="res-policy-tbl"></table></div>
@@ -827,8 +827,8 @@
       <div class="row between">
         <h3>參考文獻與查核來源 <small id="res-src-count">共 88 篇官方文件、房仲研報與媒體報導</small></h3>
         <div class="row">
-          <input type="text" id="res-src-q" placeholder="篩選來源（如：央行、青安、興富發…）" style="width:295px">
-          <button type="button" class="res-toggle-btn" id="res-src-toggle">展開全部 88 篇來源</button>
+          <input type="text" id="res-src-q" placeholder="篩選來源（如：央行、青安、興富發…）" aria-label="篩選引用來源" style="width:295px">
+          <button type="button" class="res-toggle-btn" id="res-src-toggle" aria-expanded="false">展開全部 88 篇來源</button>
         </div>
       </div>
       <div class="res-src-list mt" id="res-src-list"></div>

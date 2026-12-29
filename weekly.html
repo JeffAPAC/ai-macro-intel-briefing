@@ -105,19 +105,19 @@
           <div class="filter-group">
             <span class="filter-label">發言人：</span>
             <div class="filter-chips" id="power-speaker-filters">
-              <button type="button" class="chip active" data-speaker="all">全部</button>
-              <button type="button" class="chip" data-speaker="trump">川普</button>
-              <button type="button" class="chip" data-speaker="musk">馬斯克</button>
+              <button type="button" class="chip active" aria-pressed="true" data-speaker="all">全部</button>
+              <button type="button" class="chip" aria-pressed="false" data-speaker="trump">川普</button>
+              <button type="button" class="chip" aria-pressed="false" data-speaker="musk">馬斯克</button>
             </div>
           </div>
           <div class="filter-group">
             <span class="filter-label">訊號判定：</span>
             <div class="filter-chips" id="power-tag-filters">
-              <button type="button" class="chip active" data-tag="all">全部判定</button>
-              <button type="button" class="chip" data-tag="實質政策風向">實質政策風向</button>
-              <button type="button" class="chip" data-tag="市場預期管理">市場預期管理</button>
-              <button type="button" class="chip" data-tag="實質產品進度揭露">產品進度揭露</button>
-              <button type="button" class="chip" data-tag="純粹政治表態">純粹政治表態</button>
+              <button type="button" class="chip active" aria-pressed="true" data-tag="all">全部判定</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="實質政策風向">實質政策風向</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="市場預期管理">市場預期管理</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="實質產品進度揭露">產品進度揭露</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="純粹政治表態">純粹政治表態</button>
             </div>
           </div>
         </div>
@@ -126,10 +126,10 @@
           <table class="editorial-table" id="power-table">
             <thead>
               <tr>
-                <th style="width: 17%;">發言人與日期</th>
-                <th style="width: 31%;">關鍵發言核心原意</th>
-                <th style="width: 22%;">訊號 vs. 雜訊判定</th>
-                <th style="width: 30%;">對應實質背景與驗證事件</th>
+                <th scope="col" style="width: 17%;">發言人與日期</th>
+                <th scope="col" style="width: 31%;">關鍵發言核心原意</th>
+                <th scope="col" style="width: 22%;">訊號 vs. 雜訊判定</th>
+                <th scope="col" style="width: 30%;">對應實質背景與驗證事件</th>
               </tr>
             </thead>
             <tbody id="power-table-body"></tbody>
@@ -207,9 +207,9 @@
               <p class="subsection-note" id="ai-kols-intro"></p>
             </div>
             <div class="segmented" id="kol-view-toggle" role="group" aria-label="切換觀點分組">
-              <button type="button" class="seg-btn active" data-kol-view="all">雙軸並置</button>
-              <button type="button" class="seg-btn" data-kol-view="consensus">主流共識</button>
-              <button type="button" class="seg-btn" data-kol-view="counter">反直覺分歧</button>
+              <button type="button" class="seg-btn active" aria-pressed="true" data-kol-view="all">雙軸並置</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-kol-view="consensus">主流共識</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-kol-view="counter">反直覺分歧</button>
             </div>
           </div>
           <div class="kol-split-grid" id="kol-split-grid">
@@ -338,10 +338,10 @@
               <p class="subsection-note" id="second-order-intro"></p>
             </div>
             <div class="filter-chips" id="stance-filters">
-              <button type="button" class="chip active" data-stance="all">全部族群</button>
-              <button type="button" class="chip" data-stance="beneficiary">最大受惠者</button>
-              <button type="button" class="chip" data-stance="eroded">護城河受侵蝕</button>
-              <button type="button" class="chip" data-stance="warning">反直覺警訊</button>
+              <button type="button" class="chip active" aria-pressed="true" data-stance="all">全部族群</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="beneficiary">最大受惠者</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="eroded">護城河受侵蝕</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="warning">反直覺警訊</button>
             </div>
           </div>
 
@@ -349,9 +349,9 @@
             <table class="editorial-table">
               <thead>
                 <tr>
-                  <th style="width: 18%;">結構定位</th>
-                  <th style="width: 28%;">核心族群與代表標的</th>
-                  <th style="width: 54%;">3–6 個月二階傳導機制與關鍵風險註記</th>
+                  <th scope="col" style="width: 18%;">結構定位</th>
+                  <th scope="col" style="width: 28%;">核心族群與代表標的</th>
+                  <th scope="col" style="width: 54%;">3–6 個月二階傳導機制與關鍵風險註記</th>
                 </tr>
               </thead>
               <tbody id="second-order-body"></tbody>
@@ -388,11 +388,11 @@
           <div class="sources-tools">
             <input type="search" id="source-search" class="search-input" placeholder="搜尋來源關鍵字（例：BIS、Anthropic、台積電）…" aria-label="搜尋原始來源" />
             <div class="filter-chips" id="source-section-filters">
-              <button type="button" class="chip active" data-sec="all">全部</button>
-              <button type="button" class="chip" data-sec="powerCore">權力核心</button>
-              <button type="button" class="chip" data-sec="aiFrontier">AI 前沿</button>
-              <button type="button" class="chip" data-sec="macroTech">總經與半導體</button>
-              <button type="button" class="chip" data-sec="crossAxis">跨維度</button>
+              <button type="button" class="chip active" aria-pressed="true" data-sec="all">全部</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="powerCore">權力核心</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="aiFrontier">AI 前沿</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="macroTech">總經與半導體</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="crossAxis">跨維度</button>
             </div>
           </div>
         </div>
