@@ -51,7 +51,7 @@ html[data-theme="dark"] {
 
   --navy: #7aa7e0;
   --navy-soft: rgba(122, 167, 224, 0.14);
-  --crimson: #ef6b60;
+  --crimson: #f4807a; /* 4.5:1 or better on its tinted pill (WCAG AA) */
   --crimson-soft: rgba(239, 107, 96, 0.15);
   --emerald: #3ec697;
   --emerald-soft: rgba(62, 198, 151, 0.14);

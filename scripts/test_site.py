@@ -1,5 +1,6 @@
 """The brief and the housing site must work together at any address, at a domain root or under a subpath."""
 
+import colorsys
 import importlib.util
 import json
 import re
@@ -367,6 +368,82 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(slim["voices"][0]["items"][0]["titleZh"], "中文")
         self.assertEqual(slim["voices"][1], {"group": "chips", "name": "B", "items": []})
         self.assertNotIn("outlets", slim["stories"][0])
+
+    def test_site_stylesheets_meet_wcag_aa_contrast(self):
+        # Every semantic foreground/background pair across the brief, weekly/KOL and housing stylesheets must pass WCAG 2.1 AA (4.5:1).
+        def parse_color(text: str, under: tuple[float, float, float] | None = None) -> tuple[float, float, float]:
+            text = re.sub(r"/\*.*?\*/", "", text).strip()
+            if text.startswith("#"):
+                raw = text[1:]
+                if len(raw) == 3:
+                    raw = "".join(ch * 2 for ch in raw)
+                return tuple(int(raw[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            if m := re.fullmatch(r"hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%(?:\s*/\s*([\d.]+))?\s*\)", text):
+                rgb = colorsys.hls_to_rgb(float(m[1]) / 360, float(m[3]) / 100, float(m[2]) / 100)
+                if m[4] is not None and under is not None:
+                    a = float(m[4])
+                    return tuple(a * f + (1 - a) * b for f, b in zip(rgb, under))
+                return rgb
+            if m := re.fullmatch(r"rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)", text):
+                rgb = tuple(float(m[i]) / 255 for i in (1, 2, 3))
+                if m[4] is not None and under is not None:
+                    a = float(m[4])
+                    return tuple(a * f + (1 - a) * b for f, b in zip(rgb, under))
+                return rgb
+            raise AssertionError(f"Unsupported color syntax: {text}")
+
+        def contrast(c1: tuple[float, float, float], c2: tuple[float, float, float]) -> float:
+            def lum(rgb: tuple[float, float, float]) -> float:
+                lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+                return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+            l1, l2 = lum(c1), lum(c2)
+            return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+        def css_vars(css: str, selector: str) -> dict[str, str]:
+            block = re.search(rf"{selector}\s*\{{([^}}]+)\}}", css)
+            self.assertIsNotNone(block, f"Missing {selector}")
+            return {m[1]: m[2].strip() for m in re.finditer(r"(--[\w-]+)\s*:\s*([^;]+);", block[1])}
+
+        white = (1.0, 1.0, 1.0)
+
+        # 1. Brief stylesheet (light & dark)
+        brief = (self.out / "src" / "brief.css").read_text(encoding="utf-8")
+        for label, sel in (("brief light", r":root"), ("brief dark", r'\[data-theme="dark"\]')):
+            v = css_vars(brief, sel)
+            for fg in ("--ink", "--soft", "--faint", "--sun", "--red", "--green"):
+                for bg in ("--paper", "--card"):
+                    ratio = contrast(parse_color(v[fg]), parse_color(v[bg]))
+                    self.assertGreaterEqual(ratio, 4.5, f"{label}: {fg} on {bg} is {ratio:.2f}:1")
+
+        # 2. Weekly & TW KOLs stylesheet (light & dark)
+        weekly = (self.out / "src" / "weekly.css").read_text(encoding="utf-8")
+        for label, sel in (("weekly light", r":root"), ("weekly dark", r'html\[data-theme="dark"\]')):
+            v = css_vars(weekly, sel)
+            surf = parse_color(v["--surface"])
+            for fg in ("--ink", "--ink-secondary", "--ink-muted", "--navy", "--crimson", "--emerald", "--amber"):
+                for bg in ("--bg", "--surface", "--bg-tinted"):
+                    ratio = contrast(parse_color(v[fg]), parse_color(v[bg]))
+                    self.assertGreaterEqual(ratio, 4.5, f"{label}: {fg} on {bg} is {ratio:.2f}:1")
+            for fg, soft in (("--navy", "--navy-soft"), ("--crimson", "--crimson-soft"), ("--emerald", "--emerald-soft"), ("--amber", "--amber-soft")):
+                ratio = contrast(parse_color(v[fg]), parse_color(v[soft], under=surf))
+                self.assertGreaterEqual(ratio, 4.5, f"{label}: {fg} on {soft} is {ratio:.2f}:1")
+
+        # 3. Housing stylesheet (all 204 pages under /house/)
+        house = (self.out / "house" / "style.css").read_text(encoding="utf-8")
+        v = css_vars(house, r":root")
+        bg, bg2 = parse_color(v["--bg"]), parse_color(v["--bg-2"])
+        card = parse_color(v["--card"], under=bg)
+        for fg in ("--ink", "--ink-2", "--ink-3", "--teal", "--terra", "--good", "--warn", "--bad", "--info"):
+            for bname, bcolor in (("--bg", bg), ("--card", card), ("--bg-2", bg2)):
+                ratio = contrast(parse_color(v[fg]), bcolor)
+                self.assertGreaterEqual(ratio, 4.5, f"house: {fg} on {bname} is {ratio:.2f}:1")
+        for fg, bvar in (("--teal", "--teal-2"), ("--terra", "--terra-2"), ("--good", "--good-bg"), ("--warn", "--warn-bg"), ("--bad", "--bad-bg"), ("--info", "--info-bg")):
+            ratio = contrast(parse_color(v[fg]), parse_color(v[bvar]))
+            self.assertGreaterEqual(ratio, 4.5, f"house: {fg} on {bvar} is {ratio:.2f}:1")
+        for pill_bg in ("--teal", "--good", "--warn", "--bad", "--info"):
+            ratio = contrast(white, parse_color(v[pill_bg]))
+            self.assertGreaterEqual(ratio, 4.5, f"house: white on {pill_bg} pill is {ratio:.2f}:1")
 
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")

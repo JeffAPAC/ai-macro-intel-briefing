@@ -4,16 +4,16 @@
   --card: hsl(0 0% 100% / .86);
   --ink: hsl(200 25% 14%);
   --ink-2: hsl(200 12% 34%);
-  --ink-3: hsl(200 8% 52%);
+  --ink-3: hsl(200 8% 42%); /* 4.5:1 or better on every light background (WCAG AA) */
   --line: hsl(35 18% 85%);
   --teal: hsl(184 58% 28%);
   --teal-2: hsl(184 40% 92%);
-  --terra: hsl(14 66% 50%);
+  --terra: hsl(14 66% 43%);
   --terra-2: hsl(14 80% 95%);
   --gold: hsl(40 75% 46%);
-  --good: hsl(152 50% 34%);
+  --good: hsl(152 50% 32%);
   --good-bg: hsl(150 45% 94%);
-  --warn: hsl(34 85% 42%);
+  --warn: hsl(34 85% 33%);
   --warn-bg: hsl(40 90% 93%);
   --bad: hsl(356 62% 46%);
   --bad-bg: hsl(356 80% 95%);
