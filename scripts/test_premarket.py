@@ -114,6 +114,23 @@ class PremarketTests(unittest.TestCase):
         self.assertNotIn("<script>alert", page)
         self.assertIn("▼2.50%", page)
 
+    def test_roundup_only_stock_codes_are_saved_and_missing_codes_do_not_crash_render(self):
+        stocks = {**STOCKS, "stocks": [*STOCKS["stocks"], {"code": "00929", "name": "復華台灣科技優息", "price": 20.0, "change": 1.25, "board": "上市"}]}
+        roundup = item("〈台股盤前要聞〉00929換血聚焦半導體", "鉅亨網", "2026-12-24T05:10:00+08:00")
+        made = premarket.edition(CONFIG, [], {}, stocks, store.load_config("stocks"), {}, NOW, "", ([item("國安基金銀彈衝1兆"), roundup], 1, 1))
+        self.assertIn("00929", made["stocks"])
+        page = premarket_page.page(made, "https://example.com/", "", True)
+        self.assertIn("▲1.25%", page)
+        # An archived edition written before this fix may omit a roundup stock from "stocks".
+        del made["stocks"]["00929"]
+        rendered = premarket_page.page(made, "https://example.com/", "", True)
+        self.assertIn("00929換血聚焦半導體", rendered)
+
+    def test_unfetched_us_stock_alias_is_ignored_without_error(self):
+        made = premarket.edition(CONFIG, [], {}, STOCKS, store.load_config("stocks"), {}, NOW, "", ([item("輝達推出新款 AI 晶片")], 1, 1))
+        self.assertEqual(made["sections"][0]["items"][0]["codes"], [])
+        self.assertNotIn("NVDA", made["stocks"])
+
     def test_home_shows_only_an_edition_of_the_same_day(self):
         made, home = self.edition("鴻海擴產"), f"<main>{premarket_page.MARK}</main>"
         self.assertIn("鴻海擴產", premarket_page.fill_home(home, [made], "2026-12-24"))

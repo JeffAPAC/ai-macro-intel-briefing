@@ -84,9 +84,12 @@ def when(stamp: str | None) -> str:
 def story(item: dict[str, Any], stocks: dict[str, Any], moves: bool = True) -> str:
     chips = []
     for code in item["codes"] if moves else []:
-        change = stocks[code]["change"]
+        stock = stocks.get(code)
+        if not stock or stock.get("change") is None:
+            continue
+        change = stock["change"]
         side, sign = ("up", "▲") if change > 0 else ("down", "▼") if change < 0 else ("", "")
-        chips.append(f'<span>{html.escape(stocks[code]["name"])} <span class="{side}">{sign}{abs(change):.2f}%</span></span>')
+        chips.append(f'<span>{html.escape(stock["name"])} <span class="{side}">{sign}{abs(change):.2f}%</span></span>')
     more = f"等 {item['outlets']} 家" if item["outlets"] > 1 else ""
     return (f'<li><a href="{html.escape(item["url"])}" target="_blank" rel="noopener noreferrer">{html.escape(item["title"])}</a>'
             + (f'<span class="moves">{"".join(chips)}</span>' if chips else "")

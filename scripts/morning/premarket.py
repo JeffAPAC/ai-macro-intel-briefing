@@ -138,7 +138,7 @@ class Namer:
     def find(self, title: str) -> list[str]:
         first = self.short.get(title[:2])
         found = self.matcher.find(title)
-        return found if not first or any(title.startswith(plain_name(self.stocks[c]["name"])) for c in found) else [first, *found]
+        return found if not first or any(c in self.stocks and title.startswith(plain_name(self.stocks[c]["name"])) for c in found) else [first, *found]
 
 
 def section_of(title: str, codes: list[str], config: dict[str, Any]) -> str:
@@ -276,15 +276,16 @@ def edition(config: dict[str, Any], picks: list[dict[str, str]], day: dict[str, 
 
     def entry(event: dict[str, Any]) -> dict[str, Any]:
         return {"title": event["title"], "url": event["url"], "source": event["source"], "at": event["publishedAt"],
-                "outlets": len(event["outlets"]), "codes": [c for c in event["codes"] if namer.stocks[c]["change"] is not None][:4]}
+                "outlets": len(event["outlets"]), "codes": [c for c in event["codes"] if c in namer.stocks and namer.stocks[c]["change"] is not None][:4]}
 
     sections = [{"id": s["id"], "label": s["label"], "items": [entry(e) for e in chosen if e["section"] == s["id"]]} for s in config["sections"]]
     morning = (now.replace(hour=0, minute=0).isoformat(), now.replace(hour=9, minute=0).isoformat())
     # A pick the searches missed has no time, but the owner chose it for today.
     roundups = [e for e in events if e["roundup"] and (e.get("picked") or morning[0] <= e["publishedAt"] < morning[1])]
-    named = {c for s in sections for i in s["items"] for c in i["codes"]}
+    roundup_entries = [entry(e) for e in roundups[:3]]
+    named = {c for i in roundup_entries for c in i["codes"]} | {c for s in sections for i in s["items"] for c in i["codes"]}
     return {"date": now.date().isoformat(), "generatedAt": now.isoformat(), "writtenBy": author, "summary": summary, "tiles": tiles,
-            "roundups": [entry(e) for e in roundups[:3]],
+            "roundups": roundup_entries,
             "sections": [s for s in sections if s["items"]],
             "stocks": {c: {"name": plain_name(namer.stocks[c]["name"]), "change": namer.stocks[c]["change"]} for c in sorted(named)},
             "health": {"feedsOk": ok, "feedsTotal": total}}
