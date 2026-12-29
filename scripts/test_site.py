@@ -244,6 +244,23 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('media="print" onload="this.media=\'all\'"', link, f"{name} blocks rendering on the font stylesheet")
             self.assertRegex(page, r'<noscript><link rel="stylesheet" href="https://fonts\.googleapis\.com/css2', f"{name} has no font fallback without JavaScript")
 
+    def test_external_scripts_defer_and_images_declare_dimensions(self):
+        # External scripts download in parallel without blocking HTML parsing; images declare width and height to prevent layout shift.
+        seen_scripts, seen_images = 0, 0
+        for path in self.out.rglob("*.html"):
+            page, name = path.read_text(encoding="utf-8"), path.relative_to(self.out)
+            head = page.split("</head>", 1)[0]
+            for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", page):
+                seen_scripts += 1
+                self.assertRegex(tag, r"\b(?:defer|async)\b", f"{name} loads a parser-blocking script: {tag}")
+                self.assertIn(tag, head, f"{name} discovers script late outside <head>: {tag}")
+            for tag in re.findall(r"<img\b[^>]*>", page):
+                seen_images += 1
+                self.assertRegex(tag, r'\bwidth="\d+"', f"{name} image lacks width: {tag}")
+                self.assertRegex(tag, r'\bheight="\d+"', f"{name} image lacks height: {tag}")
+        self.assertGreater(seen_scripts, 50)
+        self.assertGreaterEqual(seen_images, 3)
+
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# "))

@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" /></noscript>
   <link rel="stylesheet" href="src/weekly.css" />
+  <script src="src/data/editions.js" defer></script>
+  <script src="src/weekly.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -77,7 +79,7 @@
             <div class="hero-exec-summary" id="executive-summary"></div>
           </div>
           <figure class="hero-figure">
-            <img id="hero-cover-img" src="assets/hero-intel-cover.jpg" alt="全球 AI 算力金融化、央行升息與低軌星鏈地緣碰撞主視覺插畫" loading="eager" />
+            <img id="hero-cover-img" src="assets/hero-intel-cover.jpg" alt="全球 AI 算力金融化、央行升息與低軌星鏈地緣碰撞主視覺插畫" width="1344" height="756" loading="eager" fetchpriority="high" />
             <figcaption id="hero-cover-caption"></figcaption>
           </figure>
         </div>
@@ -155,7 +157,7 @@
         <!-- Illustrated Feature Spread -->
         <div class="feature-spread">
           <figure class="feature-figure">
-            <img id="ai-illustration-img" src="assets/pillar-ai-oversight.jpg" alt="AI 代理蜂群與人類架構師監督瓶頸插畫" loading="lazy" />
+            <img id="ai-illustration-img" src="assets/pillar-ai-oversight.jpg" alt="AI 代理蜂群與人類架構師監督瓶頸插畫" width="1344" height="756" loading="lazy" decoding="async" />
             <figcaption id="ai-illustration-caption"></figcaption>
           </figure>
           <div class="breakthrough-stack" id="ai-breakthroughs"></div>
@@ -297,7 +299,7 @@
         <!-- Illustrated Feature Spread #2 -->
         <div class="feature-spread feature-spread-reverse">
           <figure class="feature-figure">
-            <img id="cross-illustration-img" src="assets/pillar-compute-geo.jpg" alt="亞太半導體轉運樞紐與算力供應鏈地緣版圖插畫" loading="lazy" />
+            <img id="cross-illustration-img" src="assets/pillar-compute-geo.jpg" alt="亞太半導體轉運樞紐與算力供應鏈地緣版圖插畫" width="1344" height="756" loading="lazy" decoding="async" />
             <figcaption id="cross-illustration-caption"></figcaption>
           </figure>
           <div class="breakthrough-stack" id="cross-correlations"></div>
@@ -413,8 +415,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="src/data/editions.js"></script>
-  <script src="src/weekly.js"></script>
 </body>
 </html>

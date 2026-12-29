@@ -46,6 +46,7 @@ PAGE = """<!doctype html>
   </script>
   {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
+  <script src="../src/share.js" defer></script>
 </head>
 <body>
   {header}
@@ -54,7 +55,6 @@ PAGE = """<!doctype html>
     {days}
   </main>
   <footer class="wrap"><p>新聞由程式從鉅亨網、中央社等公開新聞彙整，摘要是我們自己寫的，新聞內容與標題版權屬原媒體，請點回原文看完整報導。非投資建議。{by}</p></footer>
-  <script src="../src/share.js"></script>
 </body>
 </html>
 """

@@ -46,6 +46,7 @@ PAGE = """<!doctype html>
   </script>
   {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
+  <script src="../src/share.js" defer></script>
 </head>
 <body>
   {header}
@@ -54,7 +55,6 @@ PAGE = """<!doctype html>
     {days}
   </main>
   <footer class="wrap"><p>內容由程式從 Hacker News、Hugging Face、GitHub 與國外 AI 部落格、新聞網站彙整，標題與原文版權屬原作者，請點回原文確認。{by}</p></footer>
-  <script src="../src/share.js"></script>
 </body>
 </html>
 """

@@ -159,6 +159,7 @@ PAGE = """<!doctype html>
   </script>
   {fonts}
   <link rel="stylesheet" href="../src/brief.css" />
+  <script src="../src/share.js" defer></script>
 </head>
 <body>
   {header}
@@ -173,7 +174,6 @@ PAGE = """<!doctype html>
     <nav class="days" aria-label="前後日期">{days}</nav>
   </main>
   <footer class="wrap"><p>新聞與行情由程式自動彙整，標題版權屬原媒體，總結可能由 AI 整理而有誤，請點回原文確認。非投資建議。</p></footer>
-  <script src="../src/share.js"></script>
 </body>
 </html>
 """
