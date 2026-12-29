@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T06:05:03+08:00",
+ "summary": "台股這三天呈現大漲後回檔整理、隨後再度強攻的走勢。在大盤與科技權值股輪番發力下，指數順利突破並站穩38,000點關卡。",
+ "writtenBy": "gemini-3.8-flash",
+ "days": [
+  {
+   "date": "2026-12-24",
+   "close": 38040.02,
+   "change": 768.89,
+   "percent": 2.06,
+   "turnover": 5883,
+   "flows": {
+    "foreign": 253,
+    "trust": -50,
+    "dealer": 21
+   },
+   "facts": "加權指數上漲 768.89 點（+2.06%），收 38,040.02 點，成交 5,883 億元；外資買超 253 億元、投信賣超 50 億元、自營商買超 21 億元。",
+   "reason": "受美中貿易休戰消息激勵，加上台積電等電子權值股大漲推升，大盤勁揚逾700點並重返38,000點整數關卡。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "台積電上漲55元台股收漲768點站穩38000點大關| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9FbkM0NnlYT3RkOUo2bUVkdl9YNnJWdkhuSU1HUVlMR2VzNEVvZXFFYjhzS3hUOWpza01vR3Fla1FEUnk0Sm5UdnpSWTRKazN1Zm1JUmxhS1duWGxKdUE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "電子權值股走強 台股站回38000點",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SYUJGRUNMRF9zdXd0UUdKS3dvWGpJUnlPU0hsc3J3LTdsNVQwd2JKYWplOXlISU5tQVl4WVV4STYtNnA2WE9FQVIxSlZseTVuQkhsNzZDemQ2Z3BXaUE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "美中貿易休兵激勵股匯雙漲 新台幣連2升收33.043元",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1CZzQ0N3R3U0VIc2ltM1dnV0cxeTh4M3FDZ3NfNEp2TG9iTEZpSjE1Zkp6OXJnaGRRY0hLdUVxaFZMMUhlZnVxeGZUdHNIdDJ6T1dVRHZVa2hScWlXTlE?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "close": 37870.34,
+   "change": -169.68,
+   "percent": -0.45,
+   "turnover": 5467,
+   "flows": {
+    "foreign": 17,
+    "trust": 23,
+    "dealer": -6
+   },
+   "facts": "加權指數下跌 169.68 點（-0.45%），收 37,870.34 點，成交 5,467 億元；外資買超 17 億元、投信買超 23 億元、自營商賣超 6 億元。",
+   "reason": "金融股走勢疲軟拖累大盤失守38,000點，早盤科技股亦一度下殺，雖然後續電子股回升收斂千點跌幅，終場仍收跌。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "台股早盤跌780點科技股領跌| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE15VHV1WXlrenl0ZlVESWY2Rm9Fa1lTMG9XaENFSGNSOElhczVqNGh1elBfX2FJSHNleGVNZG50OHBzNVI3QndiS1lsN3hZejg3Wi1kRUJybUEyQkhkaEE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "電子股低檔回升台股震盪逾千點指數一度翻紅| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1RQU5idENRUTREa0xIM0FSX05NZkpVV0dLNEh2NlZmd1ExREYzd1NXSTd3M3FzT3ktaE5QY0lacDRHUGdTWnBQaG1vT21wUjF4SVJING5GNnJMdkI5blE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "金融走弱台股跌破38000點關卡創今年次低量| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBPLTduOWV6OUVISVhhX3BxZURrSjlYSGQwS1c1UnlWTWxVa0ZVZlhkV3BrN0x5d2IxcDZUYjhxR3JIVWlOWFdzVmFFWExHckhXak9yZ0VrdG4xelNLcVE?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "close": 38774.44,
+   "change": 904.1,
+   "percent": 2.39,
+   "turnover": 5452,
+   "flows": {
+    "foreign": 224,
+    "trust": 83,
+    "dealer": 73
+   },
+   "facts": "加權指數上漲 904.10 點（+2.39%），收 38,774.44 點，成交 5,452 億元；外資買超 224 億元、投信買超 83 億元、自營商買超 73 億元。",
+   "reason": "科技類股全面回神反彈，台積電率領權值股開高走高，且PCB與CPO等多檔族群強攻漲停，推動指數大漲超過900點。",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "〈台股開盤〉台積電率被動元件、PCB及權值股走高 大盤站回38K",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9SUTBVVDJjRXlkMHVHMy1JVzh3Ty15eC1JaW85bF9EYU9jQ2VreVlGdGdqOWJYbHdpMWxwUkRiLVE3SVVsN0dVbXE4bmwxbkU?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股收漲904點科技股回神反彈| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBqZ1lZazVieURUdDB2ME1rSHZhbmVTYjN6cFpvSXhFV0VmaVZzQzc1TjJhYU9pVEs2Q0djVUpaeDVEWVh6SkJzcVN5aS1ZX2p0RGw0WmxPX2Rqc2pqd3c?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股反彈904點收38774點 PCB與CPO多檔漲停| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92YVRGVFI1bGtYWlFHbVY1Sm9LMjdEcWEzWk55ZmRnUG0wUzZ2U29fOFd0U0lNb3FBd0ZESm10bVZiMExJQlVUQ0hZZEM3WUM0bTRzcVlDUzMzSmRvSnc?oc=5"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "sourcesOk": 5,
+  "sourcesTotal": 5,
+  "headlines": {
+   "2026-12-24": 22,
+   "2026-12-28": 25,
+   "2026-12-29": 25
+  }
+ }
+}

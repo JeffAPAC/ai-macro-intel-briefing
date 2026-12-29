@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-29 06:00 TST",
+ "updatedAt": "2026-12-30 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-27"
@@ -660,6 +660,84 @@ window.TW_KOLS_DATA = {
   }
  ],
  "recentVideos": [
+  {
+   "id": "twkol-2101452",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "台股與半導體",
+   "title": "2027還會漲？國巨怎麼辦？台積電可以買？矽晶圓反彈來了？2026/12/29【老王不只三分鐘】",
+   "publishedAt": "2026-12-29 19:00",
+   "url": "https://www.youtube.com/watch?v=518Cr4fpekY",
+   "summary": "2027還會漲？國巨怎麼辦？台積電可以買？矽晶圓反彈來了？2026/12/29【老王不只三分鐘】 ｜ 01:24 要2027了！明年的經濟怎麼看？ ｜ 10:42 董哥！台股最近一天大跌一天大漲，好難玩！ ｜ 17:50 10秒快問快答！歡迎影片下方留言個股名稱！ ｜ 18:59 0050也是守缺口又漲上來了！",
+   "isShort": false
+  },
+  {
+   "id": "twkol-7161889",
+   "kolId": "macromicro",
+   "kolName": "MacroMicro 財經M平方",
+   "category": "macro",
+   "categoryLabel": "總經數據與循環",
+   "topicTag": "市場綜合",
+   "title": "1 分鐘掌握 2027 高度關注三關鍵與底部訊號！",
+   "publishedAt": "2026-12-29 18:00",
+   "url": "https://www.youtube.com/shorts/bikp_7HAA-c",
+   "summary": "【✨1/7 直播即將登場】創辦人 Rachel 帶你看懂：2027 全球債務、AI 三大循環、資產配置",
+   "isShort": true
+  },
+  {
+   "id": "twkol-3365893",
+   "kolId": "stockhermit",
+   "kolName": "股市隱者",
+   "category": "semis",
+   "categoryLabel": "法人選股與前瞻題材",
+   "topicTag": "市場綜合",
+   "title": "EP477｜如果一切重來，我會怎麼賺第一個1000萬？",
+   "publishedAt": "2026-12-29 18:00",
+   "url": "https://www.youtube.com/watch?v=nIBq17CpX7U",
+   "summary": "當你急著靠投資一夜致富，你是在經營人生，還是把未來外包給極端波動？ ｜ 🔺擺脫急躁致富心態：未成年心智貿然開槓桿，比十八禁更危險。 ｜ 🔺第一步先刪光APP：專注主業並結合AI，累積能力與翻倍本金。 ｜ 🔺每月一萬五長線複利：定期定額 8%報酬率，二十二年穩賺千萬。 ｜ 隱者同款策略工具｜贏勢股致富法，提早佈局產業領頭羊",
+   "isShort": false
+  },
+  {
+   "id": "twkol-8499781",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "利空出盡?｜【浦男搜股】EP.451",
+   "publishedAt": "2026-12-29 14:49",
+   "url": "https://www.youtube.com/watch?v=SozSxwSSDlo",
+   "summary": "#浦男搜股 #台股 #加權指數 #櫃買指數 #記憶體 #欣興 #景碩 #載板 #ABF #封裝 #封測 #金像電 #台光電 #PCB #CPO #台積電 #鴻海 #聯發科 #銅箔基板 #臻鼎KY #世芯KY #健鼎 #FED #公債殖利率 #伺服器 #金居 #台燿 #順達 #貿聯 #志聖 #萬潤 #聯電 #華邦電 #華碩 #光寶科 #京元電 #穩懋 #矽光子",
+   "isShort": false
+  },
+  {
+   "id": "twkol-2716298",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "2027經濟學人十大預測！【一分鐘短影片】#國際政治 #全球預測 #2027趨勢",
+   "publishedAt": "2026-12-29 14:00",
+   "url": "https://www.youtube.com/shorts/vCTVyomIjYE",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #經濟學人#國際政治 #theworldahead2027 #2027趨勢 #假圖闢謠 #後川普時代 #能源危機 #ai #瘦瘦針 #全球預測 #抗老商機 #極端氣候 #老王不只三分鐘 #",
+   "isShort": true
+  },
+  {
+   "id": "twkol-4186884",
+   "kolId": "yutinghao",
+   "kolName": "游庭皓的財經皓角",
+   "category": "macro",
+   "categoryLabel": "總經與盤前速讀",
+   "topicTag": "市場綜合",
+   "title": "2026/12/29(二)標普死亡交叉 川普對外開戰 對內失權?晶片走私風暴 台廠誰能全身而退?【早晨財經速解讀】",
+   "publishedAt": "2026-12-29 09:10",
+   "url": "https://www.youtube.com/watch?v=TubnJpz7jOA",
+   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 市場總覽 ｜ 04:00 古巴行動 ｜ 08:00 晶片管制 ｜ 11:40 外交爭議 ｜ 15:00 權力退潮 ｜ 18:50 晶片走私案 ｜ 21:30 美台股追蹤",
+   "isShort": false
+  },
   {
    "id": "twkol-5024146",
    "kolId": "macromicro",
@@ -1360,84 +1438,6 @@ window.TW_KOLS_DATA = {
    "publishedAt": "2026-12-15 18:00",
    "url": "https://www.youtube.com/watch?v=JgZvoAfHTAU",
    "summary": "6年10倍｜贏勢股資產配置實戰班 ｜ 時間｜12/16 19:00 ｜ 當外資撤出數兆資金，你看到的是崩盤的警訊，還是資產配置的輪動？ ｜ 🔺外資賣股非全盤抽離：係區域與產業輪動，自科技轉向內需防禦。 ｜ 🔺暴跌恐慌時三大原則：第一不急於交易，趁反彈汰弱留強與減碼。 ｜ 🔺盯緊兩大核心指標：觀察企業獲利是否下修與本益比是否過貴。",
-   "isShort": false
-  },
-  {
-   "id": "twkol-1719095",
-   "kolId": "upright",
-   "kolName": "又上財經學院（闕又上）",
-   "category": "strategy",
-   "categoryLabel": "部位控管與長線信念",
-   "topicTag": "ETF與配置",
-   "title": "【又上財經#390 】投資盯價位，還有控部位 | 101投資小白基礎週末班-台北場 (無回訓) | 會員訂閱 | 闕又上 | 2026.12.14",
-   "publishedAt": "2026-12-14 18:00",
-   "url": "https://www.youtube.com/watch?v=QcTQ2cbxCUI",
-   "summary": "🔺101投資小白基礎週末班-台北場 (無回訓)🔺 ｜ 課程時間資訊：101投資小白台北場 ｜ 地點：國立台灣大學 博雅教室 ｜ 上課時間：115/12/19~115/12/20 早上09:00 至 下午18:00 ｜ 115/12/19 上課教室：博雅教室 103 ｜ 115/12/20 上課教室：博雅教室 101",
-   "isShort": false
-  },
-  {
-   "id": "twkol-3304706",
-   "kolId": "miula",
-   "kolName": "M 觀點（Miula）",
-   "category": "usTech",
-   "categoryLabel": "矽谷科技與美股戰略",
-   "topicTag": "美股與AI",
-   "title": "EP362. NeoCloud 危機啟動、OpenAI 的大反擊、多 Agent 的正確用法 | M觀點",
-   "publishedAt": "2026-12-14 13:22",
-   "url": "https://www.youtube.com/watch?v=pulYd05mBgU",
-   "summary": "無論你是旅遊還是出差，到國外上網不用再那麼麻煩了！ ｜ 由 NordVPN 所推出的 Saily eSIM 服務，真的方便好用 ｜ 下載 Saily eSIM 的 APP，在裡面購買並且啟用，eSIM 就可以開始作用 ｜ 超過 200 個地區可使用，還可以幫你追蹤網路使用量 ｜ 立刻點及專屬連結下載 Saily APP，並在結帳時使用優惠代碼 [miula]",
-   "isShort": false
-  },
-  {
-   "id": "twkol-5237522",
-   "kolId": "gooaye",
-   "kolName": "Gooaye 股癌（謝孟恭）",
-   "category": "semis",
-   "categoryLabel": "AI 與半導體實戰",
-   "topicTag": "市場綜合",
-   "title": "EP722 | 🦦",
-   "publishedAt": "2026-12-12 15:51",
-   "url": "https://www.youtube.com/watch?v=n0L3iqDL2jg",
-   "summary": "本集節目由【NordVPN】贊助 ｜ 投資要做好風險控管，網路安全也一樣！🔒 ｜ 即可查看 NordVPN 專屬優惠方案，首次購買符合條件還有 30 天退款保證！ ｜ 活動詳情與優惠內容請以官方網站公告為準。 ｜ #NordVPN",
-   "isShort": false
-  },
-  {
-   "id": "twkol-2399350",
-   "kolId": "gooaye",
-   "kolName": "Gooaye 股癌（謝孟恭）",
-   "category": "semis",
-   "categoryLabel": "AI 與半導體實戰",
-   "topicTag": "市場綜合",
-   "title": "EP721 | 🌵",
-   "publishedAt": "2026-12-09 16:15",
-   "url": "https://www.youtube.com/watch?v=qOGoAbKnPHY",
-   "summary": "爸，我看看就好 ｜ 📈 股市有漲有跌，但睡眠品質不能跟著跌，要一直維持在高檔。 ｜ ✈️ 出國最累的其實不是飛行時間長，而是你在機上到底睡得好不好。戴對頸枕，落地就有精神。 ｜ 👑 Travel Blue 豪華頸枕套組 ｜ 🥇全球機場銷售第一、連續三年榮獲最佳旅行配件獎： ｜ ｜支撐好、睡起來穩，落地精神真的差超多",
-   "isShort": false
-  },
-  {
-   "id": "twkol-7418963",
-   "kolId": "zrbros",
-   "kolName": "柴鼠兄弟 ZRBros",
-   "category": "etf",
-   "categoryLabel": "國民 ETF 資金流與情緒",
-   "topicTag": "ETF與配置",
-   "title": "恐慌之月0050卻破400萬人 二大訊號看極端情境😲 千億ETF在AI利空扮演什麼角色？[國民ETF人氣榜2026年12月號]",
-   "publishedAt": "2026-12-06 12:00",
-   "url": "https://www.youtube.com/watch?v=BCY1YAd-Bvc",
-   "summary": "本期相關圖表/參考資料 ｜ #感謝神山 #阿努那奇 #蜥蜴人 ｜ 0:00 神山幫了大忙 ｜ 3:51 從Beta的角度看 ｜ 6:33 含積量增加了 ｜ 9:20 再度出現降息潮 ｜ 14:03 0050再次發威 ｜ 18:04 極端情況2訊號 ｜ 20:10 878三進二出 ｜ 24:10 樂澀話1990年",
-   "isShort": false
-  },
-  {
-   "id": "twkol-213084",
-   "kolId": "zrbros",
-   "kolName": "柴鼠兄弟 ZRBros",
-   "category": "etf",
-   "categoryLabel": "國民 ETF 資金流與情緒",
-   "topicTag": "ETF與配置",
-   "title": "國泰00881+00830台美科技雙核心最佳組合！台灣科技龍頭+美國半導體霸主 掌握全球AI驅動力 | 柴鼠ETF好同學",
-   "publishedAt": "2026-12-02 19:00",
-   "url": "https://www.youtube.com/watch?v=ohLPXZDyEX4",
-   "summary": "🤓近期台股震盪加劇，很多投資人都在問：AI紅利到盡頭了嗎？現在還能進場嗎？隨著全球科技巨頭持續投入AI基礎建設，從美國的晶片設計、技術創新，到台灣的先進製程、AI伺服器及關鍵零組件，台美科技雙引擎已成為推動AI產業發展的重要力量。 ｜ 面對全球科技競賽，投資人該如何掌握AI長期成長機會？這一集影片將深入介紹國泰00881與00830，解析台美科技產業優勢，打",
    "isShort": false
   }
  ],
