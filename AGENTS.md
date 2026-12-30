@@ -7,6 +7,7 @@
 
 ## Read this first
 - For today's content, read `src/data/ai_digest.md`. Do not open `src/data/daily.js` or `src/data/editions.js` unless you are changing their format or the weekly text.
+- A longer hand-off for AIs that take over updating the site, 「醒來就知道_接手說明」, is a private Google Doc in the owner's Drive (folder 架構與AI新技術資料庫/02_架構筆記與其他專案). Ask the owner for it if you have not been given it. This file and CLAUDE.md win where the two differ.
 
 ## Map
 | Path | Role |
