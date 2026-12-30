@@ -118,11 +118,18 @@ def page(edition: dict[str, Any], url: str, days: str, newest: bool) -> str:
     body = (f'<p class="stamp">{day_label(edition["date"])}，{built:%H:%M} 整理</p><h1>{NAME}</h1>'
             f'<h2 class="sum-label">英文圈昨天在討論</h2><p class="summary">{html.escape(edition["summary"])}</p>'
             + share_links(f"{SITE_URL}ai/{edition['date']}.html", f"{built.month}/{built.day} {NAME}") + groups(edition))
+    if newest:
+        body = body.replace("</h1>", '</h1><p><a href="#agent-verification">常駐圖解｜AI 如何自己測試、修錯，再合併程式？</a></p>', 1)
+        body += guide()
     by = ("挑選與中文說明由 AI 根據標題和摘要整理，可能有誤，請以原文為準。" if edition["writtenBy"] != "rules"
           else "今天的 AI 整理沒有完成，先依熱度列出原文標題。")
     return PAGE.format(title=title, description=html.escape(short(edition["summary"])), url=url, image=SITE_URL + STATIC_CARD,
                        og_type="article", article_meta=f'\n  <meta property="article:published_time" content="{edition["generatedAt"]}" />',
                        ld=ld_json(ld), fonts=FONTS, header=header("../", "ai/" if newest else ""), body=body, days=days, by=by)
+
+
+def guide() -> str:
+    return Path(__file__).with_name("agent_guide.html").read_text(encoding="utf-8")
 
 
 def waiting(url: str) -> str:
@@ -137,7 +144,7 @@ def waiting(url: str) -> str:
     return PAGE.format(title=f"{NAME}：每天整理矽谷與開源圈在討論的 AI 工具與做法", url=url, image=SITE_URL + STATIC_CARD,
                        og_type="website", article_meta="", ld=ld_json(ld),
                        description="每天早上整理國外 AI 圈在討論的新技術、新工具和新做法，用中文說明怎麼學、怎麼試。",
-                       fonts=FONTS, header=header("../", "ai/"), body=body, days="", by="")
+                       fonts=FONTS, header=header("../", "ai/"), body=body + guide(), days="", by="")
 
 
 def write(out: Path) -> list[dict[str, Any]]:
