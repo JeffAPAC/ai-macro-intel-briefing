@@ -487,7 +487,7 @@
     bindUI();
     updateSimulator();
     try {
-      const res = await fetch(`data/research_cancel_2026.json?v=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch("data/research_cancel_2026.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       data = await res.json();
       renderHeroAndSummary();
@@ -508,7 +508,7 @@
   function onShow() {
     if (!loaded) {
       init().then(() => {
-        if (data && !chartsBuilt) buildCharts();
+        if (data && !chartsBuilt && $("#view-research")?.classList.contains("active")) buildCharts();
       });
       return;
     }
@@ -522,5 +522,4 @@
   }
 
   window.ResearchView = { init, onShow };
-  document.addEventListener("DOMContentLoaded", init);
 })();

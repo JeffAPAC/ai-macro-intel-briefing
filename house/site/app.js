@@ -157,21 +157,27 @@
     policies: "data/policies.json", repIndex: "data/reports/index.json",
   };
   const OPTIONAL = new Set(["insights", "rates", "loans", "permits", "thermometer", "alerts"]);
+  const SCRIPTS = {
+    chart: "vendor/chart-4.4.4.umd.js",
+    research: "research.js?v=20261230",
+    outlook: "outlook.js?v=20261229",
+  };
   const VIEWS = {
     overview: { needs: ["explore", "insights", "thermometer", "news", "project"], render: renderOverview },
     budget: { needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
     rank: { needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
-    project: { needs: ["project", "nangang", "rates", "alerts"], render: () => { renderAlerts(); renderProject(); } },
-    nangang: { needs: ["nangang", "project", "explore"], render: renderNangang },
-    market: { needs: ["national", "districts"], render: renderMarket },
-    rates: { needs: ["rates", "loans", "permits", "policies"], render: renderRates },
+    project: { needs: ["project", "nangang", "rates", "alerts"], scripts: ["chart"], render: () => { renderAlerts(); renderProject(); } },
+    nangang: { needs: ["nangang", "project", "explore"], scripts: ["chart"], render: renderNangang },
+    market: { needs: ["national", "districts"], scripts: ["chart"], render: renderMarket },
+    rates: { needs: ["rates", "loans", "permits", "policies"], scripts: ["chart"], render: renderRates },
     news: { needs: ["news"], render: renderNews },
     reports: { needs: ["repIndex"], render: renderReports },
-    research: { needs: [], render: () => window.ResearchView?.onShow(), always: true },
-    outlook: { needs: [], render: () => window.OutlookView?.onShow(), always: true },
+    research: { needs: [], scripts: ["chart", "research"], render: () => window.ResearchView?.onShow(), always: true },
+    outlook: { needs: [], scripts: ["outlook"], render: () => window.OutlookView?.onShow(), always: true },
     method: { needs: [], render: () => {} },
   };
   const pending = {};
+  const loadedScripts = {};
   const rendered = new Set();
   const load = (key) => (pending[key] ??= getJSON(SOURCES[key])
     .catch((e) => { if (OPTIONAL.has(key)) return null; delete pending[key]; throw e; })
@@ -179,6 +185,19 @@
       state.data[key] = d;
       if (key === "explore") ExploreView.init({ esc, num, int, fmtPct, renderTable }, d);
     }));
+  const loadScript = (key) => (loadedScripts[key] ??= new Promise((resolve, reject) => {
+    if ((key === "chart" && typeof Chart !== "undefined")
+        || (key === "research" && window.ResearchView)
+        || (key === "outlook" && window.OutlookView)) {
+      resolve();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = SCRIPTS[key];
+    s.onload = () => resolve();
+    s.onerror = () => { delete loadedScripts[key]; reject(new Error(`${SCRIPTS[key]} 載入失敗`)); };
+    document.head.appendChild(s);
+  }));
 
   let current = null;
   async function showView(hash) {
@@ -195,8 +214,12 @@
     if (changed) window.scrollTo({ top: 0, behavior: "instant" });
     const view = VIEWS[v];
     try {
-      await Promise.all(view.needs.map(load));
+      await Promise.all([
+        ...view.needs.map(load),
+        ...(view.scripts || []).map(loadScript),
+      ]);
       if (current !== v) return;
+      $(`#view-${v} .load-error`)?.remove();
       if (view.always || !rendered.has(v)) {
         view.render(new URLSearchParams(query));
         rendered.add(v);

@@ -262,6 +262,23 @@ class SiteTests(unittest.TestCase):
         self.assertGreater(seen_scripts, 50)
         self.assertGreaterEqual(seen_images, 3)
 
+    def test_housing_home_lazy_loads_chart_and_secondary_view_scripts(self):
+        # The landing view of /house/ does not draw charts or show the research/outlook tabs,
+        # so Chart.js (~201 KB) and those secondary scripts load only when a user opens a tab that needs them.
+        house_home = (self.out / "house" / "index.html").read_text(encoding="utf-8")
+        for script in ("vendor/chart-4.4.4.umd.js", "research.js", "outlook.js"):
+            self.assertNotIn(script, house_home, f"house/index.html should lazy-load {script}")
+        app_js = (self.out / "house" / "app.js").read_text(encoding="utf-8")
+        block = re.search(r"const SCRIPTS = \{(.*?)\};", app_js, re.DOTALL)
+        self.assertIsNotNone(block, "house/app.js lacks SCRIPTS lazy-load map")
+        lazy = dict(re.findall(r'(\w+)\s*:\s*"([^"]+)"', block[1]))
+        self.assertEqual(set(lazy), {"chart", "research", "outlook"})
+        for key, target in lazy.items():
+            path = (self.out / "house" / target.split("?")[0]).resolve()
+            self.assertTrue(path.is_file(), f"house/app.js SCRIPTS.{key} points to missing file {target}")
+        research_js = (self.out / "house" / "research.js").read_text(encoding="utf-8")
+        self.assertNotIn('addEventListener("DOMContentLoaded"', research_js, "house/research.js should not fetch on landing load")
+
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# "))
