@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 from collections import defaultdict
 from urllib.parse import quote
@@ -407,6 +408,51 @@ def card(i: dict, prefix: str) -> str:
             f'<strong>{e(i["title"])}</strong><span class="ins-stat">{e(i["stat"])}<small>{e(i["stat_label"])}</small></span></a>')
 
 
+def overview_data(
+    x: dict,
+    items: list,
+    thermometer: dict | None = None,
+    project: dict | None = None,
+    news: dict | None = None,
+) -> dict:
+    """精簡首頁載入資料，免在首頁下載完整 explore.json、news.json 與 project.json。"""
+    towns_by_id = {t["id"]: full_name(t) for t in x.get("towns", [])}
+    movers = {}
+    for kind in ("u", "p"):
+        eligible = [t for t in x.get("towns", []) if (t.get(kind) or {}).get("y") is not None and t[kind].get("n", 0) >= 100]
+        up = sorted((t for t in eligible if t[kind]["y"] > 0), key=lambda t: t[kind]["y"], reverse=True)[:7]
+        down = sorted((t for t in eligible if t[kind]["y"] < 0), key=lambda t: t[kind]["y"])[:7]
+        movers[kind] = {
+            "up": [{"id": t["id"], "l": full_name(t), "v": t[kind]["y"]} for t in up],
+            "down": [{"id": t["id"], "l": full_name(t), "v": t[kind]["y"]} for t in down],
+        }
+    hot = [
+        {"s": p["s"], "t": p["t"], "town": towns_by_id.get(p["t"], ""), "r": p["r"], "m": p["m"]}
+        for p in sorted(x.get("projects", []), key=lambda p: p["r"], reverse=True)[:8]
+    ]
+    seen: set[str] = set()
+    top_news: list[dict] = []
+    if isinstance(news, dict):
+        for item in [*(news.get("全台房市") or [])[:14], *(news.get("政策利率") or [])[:10]]:
+            key = re.sub(r"\s+", "", item.get("title") or "")
+            if key and key not in seen:
+                seen.add(key)
+                top_news.append({k: item[k] for k in ("title", "link", "source", "published", "first_seen") if k in item})
+        top_news.sort(key=lambda i: i.get("published") or "", reverse=True)
+    pj = {"ref_price": project.get("ref_price"), "sold": project.get("sold")} if isinstance(project, dict) else None
+    return {
+        "window": x.get("window", []),
+        "latest": x.get("latest", ""),
+        "mix": ((x.get("lab") or {}).get("mix") or {}).get("national", {}),
+        "insights": [{k: i[k] for k in ("slug", "tag", "title", "stat", "stat_label")} for i in items],
+        "movers": movers,
+        "hot": hot,
+        "thermometer": thermometer,
+        "project": pj,
+        "news": top_news[:8],
+    }
+
+
 def main() -> None:
     base = load_config()["site_url"]
     x = read_json(OUT / "explore.json")
@@ -424,6 +470,16 @@ def main() -> None:
     for p, text in pages:
         (SITE / p).write_text(text, encoding="utf-8")
     write_json(SITE / "insight" / "list.json", [{k: i[k] for k in ("slug", "tag", "title", "stat", "stat_label")} for i in items])
+    write_json(
+        SITE / "insight" / "overview.json",
+        overview_data(
+            x,
+            items,
+            read_json(OUT / "thermometer.json"),
+            read_json(OUT / "project.json"),
+            read_json(OUT / "news.json"),
+        ),
+    )
     urls = "".join(f"<url><loc>{e(base + p)}</loc><lastmod>{x['latest']}</lastmod></url>" for p in ["", *(p for p, _ in pages)])
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")

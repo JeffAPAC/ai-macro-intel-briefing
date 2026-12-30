@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from build_pages import bars, payment
+from build_pages import bars, overview_data, payment
 from explore import Collector, _mix, _project_yoy, build
 
 
@@ -49,6 +49,41 @@ class ExploreTests(unittest.TestCase):
 
     def test_labels_are_escaped(self):
         self.assertNotIn("<b>", bars([("<b>", 1.0, False, None)], ""))
+
+    def test_overview_data_picks_top_movers_hot_projects_and_deduped_news(self):
+        x = {
+            "window": ["2025-11", "2026-10"],
+            "latest": "2026-11-10",
+            "lab": {"mix": {"national": {"raw": 5.0, "fixed": 2.0, "same": 1.0, "n_same": 100}}},
+            "towns": [
+                {"id": "100", "c": "臺北市", "d": "中正區", "u": {"y": 12.0, "n": 120}, "p": {"y": -5.0, "n": 150}},
+                {"id": "220", "c": "新北市", "d": "板橋區", "u": {"y": -4.0, "n": 200}, "p": {"y": 8.0, "n": 180}},
+                {"id": "300", "c": "新竹市", "d": "新竹市", "u": {"y": 99.0, "n": 50}, "p": {"y": -99.0, "n": 50}},
+            ],
+            "projects": [
+                {"s": "A案", "t": "100", "r": 10, "m": 120.0},
+                {"s": "B案", "t": "300", "r": 50, "m": 75.5},
+            ],
+        }
+        items = [{"slug": "price-truth", "tag": "漲幅真相", "title": "T", "stat": "+1%", "stat_label": "L", "html": "<p>x</p>"}]
+        news = {
+            "全台房市": [{"title": "房市 新聞", "link": "https://a.test", "source": "S1", "published": "2026-12-30T08:00+08:00", "extra": 1}],
+            "政策利率": [
+                {"title": "房市新聞", "link": "https://dup.test", "source": "S2", "published": "2026-12-30T07:00+08:00"},
+                {"title": "央行利率", "link": "https://b.test", "source": "S3", "published": "2026-12-30T09:00+08:00"},
+            ],
+        }
+        ov = overview_data(x, items, {"national": {"score": 50}}, {"ref_price": 97.2, "sold": 23, "records": [1, 2, 3]}, news)
+        self.assertEqual(ov["movers"]["u"]["up"], [{"id": "100", "l": "臺北市中正區", "v": 12.0}])
+        self.assertEqual(ov["movers"]["u"]["down"], [{"id": "220", "l": "新北市板橋區", "v": -4.0}])
+        self.assertEqual(ov["movers"]["p"]["up"], [{"id": "220", "l": "新北市板橋區", "v": 8.0}])
+        self.assertEqual(ov["movers"]["p"]["down"], [{"id": "100", "l": "臺北市中正區", "v": -5.0}])
+        self.assertEqual([p["s"] for p in ov["hot"]], ["B案", "A案"])
+        self.assertEqual(ov["hot"][0]["town"], "新竹市")
+        self.assertEqual(ov["project"], {"ref_price": 97.2, "sold": 23})
+        self.assertEqual([n["title"] for n in ov["news"]], ["央行利率", "房市 新聞"])
+        self.assertNotIn("extra", ov["news"][1])
+        self.assertNotIn("html", ov["insights"][0])
 
 
 if __name__ == "__main__":

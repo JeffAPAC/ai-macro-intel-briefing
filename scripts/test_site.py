@@ -279,6 +279,23 @@ class SiteTests(unittest.TestCase):
         research_js = (self.out / "house" / "research.js").read_text(encoding="utf-8")
         self.assertNotIn('addEventListener("DOMContentLoaded"', research_js, "house/research.js should not fetch on landing load")
 
+    def test_housing_home_uses_compact_overview_json_on_landing(self):
+        # The landing view of /house/ fetches a compact insight/overview.json (~8 KB) instead of the full
+        # explore.json, news.json and project.json (~410 KB combined), loading explore.json only on search or other tabs.
+        overview_path = self.out / "house" / "insight" / "overview.json"
+        self.assertTrue(overview_path.is_file(), "house/insight/overview.json was not generated")
+        overview = json.loads(overview_path.read_text(encoding="utf-8"))
+        self.assertLessEqual({"window", "latest", "mix", "insights", "movers", "hot", "thermometer", "project", "news"}, set(overview))
+        self.assertLess(overview_path.stat().st_size, 25_000)
+        self.assertGreater(len(overview["insights"]), 0)
+        self.assertLessEqual(len(overview["hot"]), 8)
+        self.assertLessEqual(len(overview["news"]), 8)
+        app_js = (self.out / "house" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('overview: "insight/overview.json"', app_js)
+        self.assertIn('overview: { needs: ["overview"], render: renderOverview }', app_js)
+        explore_js = (self.out / "house" / "explore.js").read_text(encoding="utf-8")
+        self.assertIn("ensureExplore", explore_js)
+
     def test_ai_assistants_get_a_map_of_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# "))

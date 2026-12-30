@@ -152,19 +152,20 @@
 
   // ---------- routing ----------
   const SOURCES = {
-    explore: "data/explore.json", insights: "insight/list.json", project: "data/project.json", nangang: "data/nangang.json",
+    overview: "insight/overview.json",
+    explore: "data/explore.json", project: "data/project.json", nangang: "data/nangang.json",
     national: "data/national.json", districts: "data/districts.json", rates: "data/rates.json", loans: "data/loans.json",
-    permits: "data/permits.json", thermometer: "data/thermometer.json", alerts: "data/alerts.json", news: "data/news.json",
+    permits: "data/permits.json", alerts: "data/alerts.json", news: "data/news.json",
     policies: "data/policies.json", repIndex: "data/reports/index.json",
   };
-  const OPTIONAL = new Set(["insights", "rates", "loans", "permits", "thermometer", "alerts"]);
+  const OPTIONAL = new Set(["rates", "loans", "permits", "alerts"]);
   const SCRIPTS = {
     chart: "vendor/chart-4.4.4.umd.js",
     research: "research.js?v=20261230b",
     outlook: "outlook.js?v=20261229",
   };
   const VIEWS = {
-    overview: { needs: ["explore", "insights", "thermometer", "news", "project"], render: renderOverview },
+    overview: { needs: ["overview"], render: renderOverview },
     budget: { needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
     rank: { needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
     project: { needs: ["project", "nangang", "rates", "alerts"], scripts: ["chart"], render: () => { renderAlerts(); renderProject(); } },
@@ -177,6 +178,7 @@
     outlook: { needs: [], scripts: ["outlook"], render: () => window.OutlookView?.onShow(), always: true },
     method: { needs: [], render: () => {} },
   };
+  const kit = { esc, num, int, fmtPct, renderTable };
   const pending = {};
   const loadedScripts = {};
   const rendered = new Set();
@@ -184,7 +186,7 @@
     .catch((e) => { if (OPTIONAL.has(key)) return null; delete pending[key]; throw e; })
     .then((d) => {
       state.data[key] = d;
-      if (key === "explore") ExploreView.init({ esc, num, int, fmtPct, renderTable }, d);
+      if (key === "explore") ExploreView.init(kit, d);
     }));
   const loadScript = (key) => (loadedScripts[key] ??= new Promise((resolve, reject) => {
     if ((key === "chart" && typeof Chart !== "undefined")
@@ -247,19 +249,17 @@
   }
 
   function renderOverview() {
-    const { meta, project: pj, news, thermometer, insights } = state.data;
-    ExploreView.renderHome(insights);
-    if (thermometer) {
-      renderThermoCard($("#thermo-nat"), "全台房市溫度計", thermometer.national);
-      renderThermoCard($("#thermo-ng"), "南港房市溫度計", thermometer.nangang);
+    const { meta, overview: ov } = state.data;
+    if (!ov) return;
+    ExploreView.renderHome(ov, kit, () => load("explore"));
+    if (ov.thermometer) {
+      renderThermoCard($("#thermo-nat"), "全台房市溫度計", ov.thermometer.national);
+      renderThermoCard($("#thermo-ng"), "南港房市溫度計", ov.thermometer.nangang);
     }
-    $("#hm-project").textContent = `參考價 ${num(pj.ref_price, 1)} 萬/坪，已揭露 ${int(pj.sold)} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。`;
-    const seen = new Set();
-    const combined = [...(news["全台房市"] || []).slice(0, 14), ...(news["政策利率"] || []).slice(0, 10)].filter((i) => {
-      const k = (i.title || "").replace(/\s+/g, "");
-      return k && !seen.has(k) && seen.add(k);
-    }).sort((a, b) => (b.published || "").localeCompare(a.published || "")).slice(0, 8);
-    renderNewsList($("#ov-news"), combined, (meta.updated || "").slice(0, 10));
+    if (ov.project && ov.project.ref_price != null) {
+      $("#hm-project").textContent = `參考價 ${num(ov.project.ref_price, 1)} 萬/坪，已揭露 ${int(ov.project.sold)} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。`;
+    }
+    renderNewsList($("#ov-news"), ov.news || [], (meta.updated || "").slice(0, 10));
   }
 
   function renderProjectMatrix(pj) {
