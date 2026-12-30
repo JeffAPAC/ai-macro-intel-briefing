@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-31",
+ "generatedAt": "2026-12-31T06:09:22+08:00",
+ "summary": "聯準會最新會議紀錄釋出鷹派訊號，加上市場對AI資安疑慮升溫，美股三大指數連日收黑。不過台股基金今年整體表現依然稱霸全球，產業方面則有SpaceX違規訓練AI與甲骨文大舉籌資等最新焦點。",
+ "items": [
+  {
+   "title": "Fed會議紀錄釋出鷹派訊號 美股三大指數應聲收黑",
+   "summary": "聯準會最新會議紀錄顯示官員一致支持升息一碼，並暗示未來利率可能需要升得更高。鷹派訊息引發市場擔憂，道瓊指數重挫近五百點並失守五萬點關卡。",
+   "why": "升息預期增溫影響全球資金流向，投資人宜留意台美股市波動風險。",
+   "section": "國際與總經",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "升息1碼還不夠？Fed會議紀要曝兩官員曾考慮升2碼 四大重點一次看",
+     "url": "https://news.cnyes.com/news/id/6709690",
+     "at": "2026-12-31T03:25:33+08:00"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+     "url": "https://news.cnyes.com/news/id/6709348",
+     "at": "2026-12-31T05:56:46+08:00"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "聯準會會議紀要：所有與會者都支持升息25個基點",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53UUtHbnJNQkU3b2l5bTRxcGlGRWN6UTRpaFdTRlNDQ2ExUkdBTU9wUGNqc25OdkRkMVJ4dXk1US1SeVdDdlRwT3pkcFZfRzg?oc=5",
+     "at": "2026-12-31T04:13:51+08:00"
+    },
+    {
+     "name": "中央社",
+     "title": "AI疑慮升溫 美股收黑",
+     "url": "https://www.cna.com.tw/news/afe/202612310017.aspx",
+     "at": "2026-12-31T05:53:58+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "美國原油庫存大幅增加 國際油價單日重挫約3%",
+   "summary": "最新數據顯示美國商業原油庫存大增五百萬桶，遠高於市場預期。市場對未來原油供過於求的疑慮加深，導致布蘭特與西德州原油價格雙雙走低。",
+   "why": "油價回落有助減輕企業營運與民生通膨的壓力。",
+   "section": "國際與總經",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "〈能源盤後〉美國庫存意外大增500萬桶！油價重挫約3% 布油失守88美元",
+     "url": "https://news.cnyes.com/news/id/6709702",
+     "at": "2026-12-31T05:34:33+08:00"
+    },
+    {
+     "name": "中央社",
+     "title": "美原油庫存大增 國際油價續跌",
+     "url": "https://www.cna.com.tw/news/afe/202612310012.aspx",
+     "at": "2026-12-31T05:05:47+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "美通過新AI晶片管制法案 北京稱將波及台灣供應鏈",
+   "summary": "美國通過針對中國輸出先進晶片的新限制法案，北京當局隨即警告相關管制將重創台灣半導體產業鏈。中國方面也持續研擬多項反制選項以進行回應。",
+   "why": "科技戰升級恐牽動台積電與台灣半導體供應鏈後續表現。",
+   "section": "台灣經濟與台股",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "美對中晶片禁令將殃及台灣？北京警告半導體供應鏈難逃衝擊",
+     "url": "https://news.cnyes.com/news/id/6709437",
+     "at": "2026-12-30T19:38:37+08:00"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "稀土還不是最大王牌？中國醞釀反擊美晶片禁令 有人提議從台積電下手",
+     "url": "https://news.cnyes.com/news/id/6709502",
+     "at": "2026-12-30T21:00:06+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "台股基金12月雖回檔 全年平均報酬逾兩成冠全球",
+   "summary": "台灣股票型基金雖然在十二月大幅修正逾一成，但累計全年平均報酬率突破兩成，高居全球主要市場之冠。市場正密切關注明年一月的CES展與財報週。",
+   "why": "可作為上班族年終檢視投資組合與配置台股資產的參考。",
+   "section": "展望與行事曆",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "迎戰2027年CES展與財報周！台股基金12月急殺14.26% 全年仍漲逾2成冠全球",
+     "url": "https://news.cnyes.com/news/id/6709201",
+     "at": "2026-12-30T20:10:25+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "SpaceX遭爆私用對手模型 Anthropic開鍘終止專案",
+   "summary": "",
+   "why": "顯示AI大廠競爭加劇，內部監管與智慧財產權爭議升溫。",
+   "section": "產業與科技",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "馬斯克踢鐵板！SpaceX遭爆偷偷用Claude訓練Grok 特斯拉也遭停權",
+     "url": "https://news.cnyes.com/news/id/6709668",
+     "at": "2026-12-31T00:22:54+08:00"
+    },
+    {
+     "name": "中央社",
+     "title": "紐時：SpaceX暗中用Anthropic AI訓練Grok",
+     "url": "https://www.cna.com.tw/news/aopl/202612310005.aspx",
+     "at": "2026-12-31T01:32:29+08:00"
+    }
+   ],
+   "also": [
+    {
+     "name": "經濟日報",
+     "title": "紐時：SpaceX暗中用Anthropic AI訓練Grok",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKZFl6SGhFbktiV1pXcUJ0eUVNdjh5RTNFdEpDQkNSZjlFNmg3OVEwM1ZaN0IwUllsb3ljdW1kVEVnUnlNU004UEVLRV9JYkJoY3B3eVk5aS1SUdIBX0FVX3lxTE5zcG8tNWFZd1BrU1lZbTEzTHludTFmMlpSRUlHT2J2ajZKeWVZTDRkbDFpVnBVVTEyTUdQR2NHTFFDdHBLVEc1X0laaXdWYTdqRjF0VGVrcGdmRDRVQmtj?oc=5"
+    }
+   ]
+  },
+  {
+   "title": "甲骨文傳擬舉債157億美元 採購晶片出租給OpenAI",
+   "summary": "",
+   "why": "反映巨頭對AI算力需求仍強，持續帶動相關伺服器鏈。",
+   "section": "產業與科技",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "甲骨文又要借錢！傳擬舉債157億美元買OpenAI晶片 再租給OpenAI",
+     "url": "https://news.cnyes.com/news/id/6709623",
+     "at": "2026-12-31T05:40:45+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "SK海力士砸70億美元 向ASML採購先進曝光機設備",
+   "summary": "南韓記憶體巨頭SK海力士宣布未來兩年將向ASML採購高達七十億美元的設備。公司正全力提升高頻寬記憶體與新一代晶片產能，以應對同業競爭壓力。",
+   "why": "記憶體大廠擴大資本支出，顯示高階記憶體需求依舊強勁。",
+   "section": "產業與科技",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "SK海力士擴大AI晶片布局 砸70億美元採購ASML設備",
+     "url": "https://news.cnyes.com/news/id/6709364",
+     "at": "2026-12-30T20:20:07+08:00"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "中國記憶體大軍來了！長鑫存儲市占近一成 3張圖看懂美光、SK海力士的處境",
+     "url": "https://news.cnyes.com/news/id/6709033",
+     "at": "2026-12-30T20:00:03+08:00"
+    },
+    {
+     "name": "中央社",
+     "title": "AI前景疑慮升高獲利蒙陰影 三星股價創26年來最大單季跌幅",
+     "url": "https://www.cna.com.tw/news/afe/202612303007.aspx",
+     "at": "2026-12-30T21:44:38+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "微軟AI主管發布預警 2027年恐面臨嚴重AI失控災難",
+   "summary": "微軟AI部門執行長公開預測，明年多數白領電腦工作可由AI完成，但同時警告可能發生嚴重的AI失控事件，屆時各國政府恐被迫干預並要求暫緩發展。",
+   "why": "提醒上班族關注AI技術普及帶來的職涯轉型與安全風險。",
+   "section": "展望與行事曆",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "「我知道這很黑暗」！微軟AI執行長發長文 2027年15大預言說了什麼？",
+     "url": "https://news.cnyes.com/news/id/6709517",
+     "at": "2026-12-31T00:01:15+08:00"
+    },
+    {
+     "name": "中央社",
+     "title": "微軟人工智慧主管預測：2027年恐發生嚴重AI失控事件",
+     "url": "https://www.cna.com.tw/news/ait/202612310013.aspx",
+     "at": "2026-12-31T05:32:49+08:00"
+    }
+   ],
+   "also": []
+  },
+  {
+   "title": "特斯拉第四季交車量增 全年交車有望重返成長",
+   "summary": "特斯拉第四季全球交車量估達47.9萬輛，受惠於歐洲市場買氣回溫，全年交車量預計來到180萬輛，可望實現三年來首次的年度交車成長表現。",
+   "why": "提供電動車供應鏈與台股車用概念股的基本面展望參考。",
+   "section": "產業與科技",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "特斯拉交車連跌兩年要翻身？歐洲買家回來了 中國與美國還在拖後腿",
+     "url": "https://news.cnyes.com/news/id/6709770",
+     "at": "2026-12-31T06:00:03+08:00"
+    }
+   ],
+   "also": []
+  }
+ ],
+ "writtenBy": "gemini-3.6-flash",
+ "health": {
+  "sourcesOk": 5,
+  "sourcesTotal": 5,
+  "candidates": 359,
+  "shortlist": 50
+ }
+}
