@@ -221,7 +221,7 @@
     chartsBuilt = true;
   }
 
-  function renderCitiesTable() {
+  function renderCitiesTable(focusKey = null) {
     const tbl = $("#res-cities-tbl");
     if (!tbl || !data) return;
     const rows = [...(data.six_cities_table || [])];
@@ -231,13 +231,14 @@
       return citySort.asc ? cmp : -cmp;
     });
     const thCls = (k, isNum) => [isNum ? "n" : "", citySort.key === k ? `sorted${citySort.asc ? " asc" : ""}` : ""].filter(Boolean).join(" ");
+    const thSort = (k) => (citySort.key === k ? (citySort.asc ? "ascending" : "descending") : "none");
     tbl.innerHTML = `
       <thead><tr>
-        <th data-k="city" class="${thCls("city", false)}">縣市</th>
-        <th data-k="count" class="${thCls("count", true)}">2026 前 10 月解約（占全台%）</th>
-        <th data-k="inventory" class="${thCls("inventory", true)}">2025Q4 待售新成屋餘屋量</th>
-        <th>核心重災行政區與指標重劃區</th>
-        <th>結構性主因與市場特徵</th>
+        <th scope="col" class="${thCls("city", false)}" aria-sort="${thSort("city")}"><button type="button" class="th-sort" data-k="city">縣市</button></th>
+        <th scope="col" class="${thCls("count", true)}" aria-sort="${thSort("count")}"><button type="button" class="th-sort" data-k="count">2026 前 10 月解約（占全台%）</button></th>
+        <th scope="col" class="${thCls("inventory", true)}" aria-sort="${thSort("inventory")}"><button type="button" class="th-sort" data-k="inventory">2025Q4 待售新成屋餘屋量</button></th>
+        <th scope="col">核心重災行政區與指標重劃區</th>
+        <th scope="col">結構性主因與市場特徵</th>
       </tr></thead>
       <tbody>
         ${rows.map((r) => `
@@ -249,12 +250,13 @@
             <td class="col-wide">${esc(r.features)}</td>
           </tr>`).join("")}
       </tbody>`;
-    $$("th[data-k]", tbl).forEach((th) => th.addEventListener("click", () => {
-      const k = th.dataset.k;
+    $$("button.th-sort", tbl).forEach((btn) => btn.addEventListener("click", () => {
+      const k = btn.dataset.k;
       if (citySort.key === k) citySort.asc = !citySort.asc;
       else { citySort.key = k; citySort.asc = false; }
-      renderCitiesTable();
+      renderCitiesTable(k);
     }));
+    if (focusKey) $$("button.th-sort", tbl).find((btn) => btn.dataset.k === focusKey)?.focus();
   }
 
   function renderCausesTable() {
@@ -262,11 +264,11 @@
     if (!tbl || !data) return;
     tbl.innerHTML = `
       <thead><tr>
-        <th>成因維度</th>
-        <th>評估權重</th>
-        <th>核心作用機制</th>
-        <th>實證數據與關鍵佐證</th>
-        <th>受創最重客群</th>
+        <th scope="col">成因維度</th>
+        <th scope="col">評估權重</th>
+        <th scope="col">核心作用機制</th>
+        <th scope="col">實證數據與關鍵佐證</th>
+        <th scope="col">受創最重客群</th>
       </tr></thead>
       <tbody>
         ${(data.causes_table || []).map((r) => `
@@ -286,9 +288,9 @@
     const rows = (data.dec_policy_table || []).filter((r) => polFilter === "all" || r.kind === polFilter);
     tbl.innerHTML = `
       <thead><tr>
-        <th>評估面向</th>
-        <th>關鍵機制與數據佐證</th>
-        <th>對 2026–2028 交屋潮與房價之實質影響</th>
+        <th scope="col">評估面向</th>
+        <th scope="col">關鍵機制與數據佐證</th>
+        <th scope="col">對 2026–2028 交屋潮與房價之實質影響</th>
       </tr></thead>
       <tbody>
         ${rows.map((r) => `

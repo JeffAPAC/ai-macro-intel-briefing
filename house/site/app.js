@@ -59,7 +59,7 @@
     if (!el) return;
     let sortKey = opts.defaultSort || null;
     let asc = !!opts.asc;
-    const draw = () => {
+    const draw = (focusKey = null) => {
       const list = [...rows];
       if (sortKey) {
         list.sort((a, b) => {
@@ -76,7 +76,7 @@
       const thead = `<thead><tr>${cols.map((c) => {
         const cls = [c.num ? "n" : "", sortKey === c.key ? `sorted${asc ? " asc" : ""}` : ""].filter(Boolean).join(" ");
         const sort = sortKey === c.key ? (asc ? "ascending" : "descending") : "none";
-        return `<th scope="col" data-k="${esc(c.key)}" class="${cls}" aria-sort="${sort}">${esc(c.label)}</th>`;
+        return `<th scope="col" class="${cls}" aria-sort="${sort}"><button type="button" class="th-sort" data-k="${esc(c.key)}">${esc(c.label)}</button></th>`;
       }).join("")}</tr></thead>`;
       const tbody = list.length
         ? `<tbody>${list.map((r) => {
@@ -88,12 +88,13 @@
           }).join("")}</tbody>`
         : `<tbody><tr><td colspan="${cols.length}" class="skeleton">目前無資料</td></tr></tbody>`;
       el.innerHTML = thead + tbody;
-      $$("th", el).forEach((th) => th.addEventListener("click", () => {
-        const k = th.dataset.k;
+      $$("button.th-sort", el).forEach((btn) => btn.addEventListener("click", () => {
+        const k = btn.dataset.k;
         if (sortKey === k) asc = !asc;
         else { sortKey = k; asc = false; }
-        draw();
+        draw(k);
       }));
+      if (focusKey) $$("button.th-sort", el).find((btn) => btn.dataset.k === focusKey)?.focus();
     };
     draw();
   }
@@ -159,7 +160,7 @@
   const OPTIONAL = new Set(["insights", "rates", "loans", "permits", "thermometer", "alerts"]);
   const SCRIPTS = {
     chart: "vendor/chart-4.4.4.umd.js",
-    research: "research.js?v=20261230",
+    research: "research.js?v=20261230b",
     outlook: "outlook.js?v=20261229",
   };
   const VIEWS = {
@@ -274,7 +275,7 @@
     const bgFor = (u) => u >= p75 ? "hsl(14 75% 91%)" : u <= p25 ? "hsl(184 45% 93%)" : "hsl(36 72% 92%)";
 
     $("#pj-matrix-sub").textContent = `已揭露 ${Object.keys(mx.cells).length} 格（共 ${mx.wings.length} 棟 × ${mx.floors.length} 樓層）`;
-    const head = `<tr><th></th>${mx.wings.map((w) => `<th>${esc(w)} 棟</th>`).join("")}</tr>`;
+    const head = `<tr><th scope="col">樓層</th>${mx.wings.map((w) => `<th scope="col">${esc(w)} 棟</th>`).join("")}</tr>`;
     const body = mx.floors.map((fl) => {
       const tds = mx.wings.map((w) => {
         const c = mx.cells[`${w}-${fl}`];
@@ -287,7 +288,7 @@
           ${tags.length ? `<div class="ct">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         </div></td>`;
       }).join("");
-      return `<tr><td class="fl-lbl">${fl}F</td>${tds}</tr>`;
+      return `<tr><th scope="row" class="fl-lbl">${fl}F</th>${tds}</tr>`;
     }).join("");
     box.innerHTML = `<table class="matrix"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   }
@@ -1057,13 +1058,13 @@
       ].filter(([, x]) => x && x.median != null);
       if (rows.length) {
         marketHtml = `<h3>市場統計 <small>完整月份基準：${esc(m.ref_month)}</small></h3>
-          <div class="tbl-wrap"><table><thead><tr><th>區隔</th><th class="n">中位單價(萬/坪)</th><th class="n">月變動</th><th class="n">年變動</th><th class="n">筆數</th></tr></thead>
+          <div class="tbl-wrap"><table><thead><tr><th scope="col">區隔</th><th scope="col" class="n">中位單價(萬/坪)</th><th scope="col" class="n">月變動</th><th scope="col" class="n">年變動</th><th scope="col" class="n">筆數</th></tr></thead>
           <tbody>${rows.map(([lbl, x]) => `<tr><td>${lbl}</td><td class="n"><b>${num(x.median, 1)}</b></td><td class="n">${fmtPct(x.mom)}</td><td class="n">${fmtPct(x.yoy)}</td><td class="n">${int(x.count)}</td></tr>`).join("")}</tbody></table></div>`;
       }
     }
 
     const txTbl = (title, list) => !list.length ? "" : `<h3>${title} <small>${list.length} 筆</small></h3>
-      <div class="tbl-wrap"><table><thead><tr><th>交易日</th><th>建案</th><th>棟/戶</th><th class="n">坪數</th><th class="n">單價</th><th class="n">總價(萬)</th><th>狀態</th></tr></thead>
+      <div class="tbl-wrap"><table><thead><tr><th scope="col">交易日</th><th scope="col">建案</th><th scope="col">棟/戶</th><th scope="col" class="n">坪數</th><th scope="col" class="n">單價</th><th scope="col" class="n">總價(萬)</th><th scope="col">狀態</th></tr></thead>
       <tbody>${list.slice(0, 40).map((x) => `<tr><td>${esc(x.date)}</td><td>${esc(x.project)}</td><td>${esc(x.unitno)}</td><td class="n">${num(x.area, 1)}</td><td class="n"><b>${num(x.unit, 1)}</b></td><td class="n">${int(x.price)}</td><td>${x.cancel ? `<span class="tag bad">${esc(x.cancel)}</span>` : "有效"}</td></tr>`).join("")}</tbody></table></div>`;
 
     const newsBlocks = Object.entries(r.news || {}).filter(([, arr]) => arr && arr.length).map(([cat, arr]) => `

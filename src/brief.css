@@ -202,6 +202,7 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .board td { padding-left: 6px; }
 }
 @media print { .night, .top nav, .tabs { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* 台股盤前 */
 .pre { max-width: 960px; padding: 28px 0 0; }

@@ -98,6 +98,12 @@ a:hover {
   text-decoration: underline;
 }
 
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* Keyboard users jump past the masthead; the link shows only when it has focus. */
 .skip {
   position: absolute;
@@ -225,6 +231,17 @@ a.btn-ghost {
   border-color: var(--border-strong);
   background: var(--bg-tinted);
   text-decoration: none;
+}
+
+.btn-nav-active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+html[data-theme="dark"] .btn-nav-active {
+  color: #0e131b;
+  font-weight: 700;
 }
 
 .section-nav {

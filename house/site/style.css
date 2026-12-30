@@ -153,9 +153,14 @@ ul.heads li::before { content: ""; position: absolute; left: 2px; top: .72em; wi
 .tbl-wrap { overflow: auto; max-height: 560px; border-radius: 10px; border: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; font-size: .86rem; }
 th, td { padding: 9px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid hsl(35 18% 90%); }
-th { position: sticky; top: 0; background: hsl(38 30% 95%); font-weight: 600; color: var(--ink-2); cursor: pointer; user-select: none; z-index: 1; }
-th:hover { color: var(--ink); }
-th.sorted::after { content: " ▾"; } th.sorted.asc::after { content: " ▴"; }
+th { position: sticky; top: 0; background: hsl(38 30% 95%); font-weight: 600; color: var(--ink-2); user-select: none; z-index: 1; }
+th .th-sort {
+  display: inline-flex; align-items: center; gap: 4px; width: 100%; border: 0; padding: 0; margin: 0;
+  background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; border-radius: 4px;
+}
+th.n .th-sort { justify-content: flex-end; }
+th .th-sort:hover { color: var(--ink); }
+th.sorted .th-sort::after { content: "▾"; } th.sorted.asc .th-sort::after { content: "▴"; }
 td.n, th.n { text-align: right; font-family: var(--num); }
 tr:hover td { background: hsl(184 40% 96%); }
 tr.mine td { background: var(--terra-2); font-weight: 600; }

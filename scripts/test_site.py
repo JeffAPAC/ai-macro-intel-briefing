@@ -514,6 +514,29 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(unlabeled, [], f"{rel} has unlabeled form controls: {unlabeled}")
         self.assertGreater(checked, 200)
 
+    def test_keyboard_focus_reduced_motion_and_dynamic_tables_are_accessible(self):
+        # Every primary stylesheet declares focus-visible indicators and reduced-motion rules;
+        # every JS-rendered table header declares scope; sortable table headers expose keyboard buttons and aria-sort.
+        for css_rel in ("src/brief.css", "src/weekly.css", "house/style.css"):
+            css = (self.out / css_rel).read_text(encoding="utf-8")
+            self.assertIn(":focus-visible", css, f"{css_rel} lacks :focus-visible style")
+            self.assertIn("prefers-reduced-motion: reduce", css, f"{css_rel} lacks prefers-reduced-motion rule")
+
+        for js_rel in ("house/app.js", "house/research.js", "house/outlook.js", "src/weekly.js", "src/tw-kols.js"):
+            js = (self.out / js_rel).read_text(encoding="utf-8")
+            missing_scope = re.findall(r"<th\b(?![^>]*\bscope=)[^>]*>", js)
+            self.assertEqual(missing_scope, [], f"{js_rel} renders <th> without scope: {missing_scope}")
+
+        for js_rel in ("house/app.js", "house/research.js"):
+            js = (self.out / js_rel).read_text(encoding="utf-8")
+            self.assertIn('button type="button" class="th-sort"', js, f"{js_rel} sortable headers must use a semantic button")
+            self.assertIn("aria-sort=", js, f"{js_rel} sortable headers must expose aria-sort")
+            self.assertIn("?.focus()", js, f"{js_rel} sortable headers should preserve keyboard focus after sorting")
+
+        weekly = (self.out / "weekly.html").read_text(encoding="utf-8")
+        self.assertIn("prefers-color-scheme: dark", weekly.split("</head>", 1)[0])
+        self.assertIn('aria-current="page"', weekly)
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 

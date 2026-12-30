@@ -4,17 +4,6 @@
   scroll-margin-top: 120px;
 }
 
-.btn-nav-active {
-  background: var(--navy);
-  color: #fff;
-  border-color: var(--navy);
-}
-
-html[data-theme="dark"] .btn-nav-active {
-  color: #0e131b;
-  font-weight: 700;
-}
-
 .kol-kpi-strip {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
