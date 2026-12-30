@@ -203,6 +203,12 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
             new = text
             for old in {DEFAULT_SITE_URL, SITE_URL}:
                 new = new.replace(old, url).replace(quote(old, safe=""), quote(url, safe=""))  # share links carry it encoded
+            if path.suffix == ".html" and url == "https://wakebriefing.com/" and "data-cf-beacon" not in new:
+                beacon = (
+                    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+                    """data-cf-beacon='{"token": "68fcf49a55044123a6104e4050b3058a"}'></script>"""
+                )
+                new = new.replace("</body>", beacon + "\n</body>", 1)
             if new != text:
                 path.write_text(new, encoding="utf-8")
     fingerprint(out)
