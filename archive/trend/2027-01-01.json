@@ -1,0 +1,110 @@
+{
+ "date": "2027-01-01",
+ "generatedAt": "2027-01-01T06:07:21+08:00",
+ "summary": "台股前兩日受人工智慧需求帶動，由電子、資安等族群領軍連袂走揚；封關日則因美股收黑及聯準會偏鷹訊息干擾，指數終場回檔收黑。",
+ "writtenBy": "gemini-3.8-flash",
+ "days": [
+  {
+   "date": "2026-12-29",
+   "close": 38774.44,
+   "change": 904.1,
+   "percent": 2.39,
+   "turnover": 5452,
+   "flows": {
+    "foreign": 224,
+    "trust": 83,
+    "dealer": 73
+   },
+   "facts": "加權指數上漲 904.10 點（+2.39%），收 38,774.44 點，成交 5,452 億元；外資買超 224 億元、投信買超 83 億元、自營商買超 73 億元。",
+   "reason": "受人工智慧需求帶動，電子產業與科技股回溫，加上PCB及CPO族群走勢強勁，激勵大盤大漲收復月線。",
+   "sources": [
+    {
+     "name": "中央社",
+     "title": "台股收漲904點 科技股回神反彈 | 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBqZ1lZazVieURUdDB2ME1rSHZhbmVTYjN6cFpvSXhFV0VmaVZzQzc1TjJhYU9pVEs2Q0djVUpaeDVEWVh6SkJzcVN5aS1ZX2p0RGw0WmxPX2Rqc2pqd3c?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股反彈904點收38774點 PCB與CPO多檔漲停 | 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92YVRGVFI1bGtYWlFHbVY1Sm9LMjdEcWEzWk55ZmRnUG0wUzZ2U29fOFd0U0lNb3FBd0ZESm10bVZiMExJQlVUQ0hZZEM3WUM0bTRzcVlDUzMzSmRvSnc?oc=5"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "台股因電子產業和AI需求大漲904點，未來投資機會看好",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE13X3lqWHh3MlVVR2VObGFIOGUwS2FfakJwczRER3dDNnFQdFhNS3IyZmpSSmRuUmRMdkxJaWxramw0YVdKdFJZd0tCODZIVVc0bUNR?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "close": 39075.91,
+   "change": 301.47,
+   "percent": 0.78,
+   "turnover": 4750,
+   "flows": {
+    "foreign": -164,
+    "trust": 20,
+    "dealer": 64
+   },
+   "facts": "加權指數上漲 301.47 點（+0.78%），收 39,075.91 點，成交 4,750 億元；外資賣超 164 億元、投信買超 20 億元、自營商買超 64 億元。",
+   "reason": "市場雖面臨地緣政治干擾，但在台積電撐盤與資安類股多檔亮燈漲停的帶動下，指數逆勢上揚突破三萬九大關。",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "〈台股開盤〉地緣政治+AI資安危機攪局 台股開盤下跌逾400點失守月線",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9WZFQ1MDNMNjFFZkMyQzZvTzNVeUE4bUVTTEJ0bFFrVlhKRS1rU0VjUmUtblZxdGEtUlZvUUJfV3laZlpDN0dxZ01lVktkR0E?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股漲301點收39075點資安類股強勢漲停| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE50Z0lHb3R3SXBUb1BHa2NQT3UyNW1sVXJIUXVCMFQ1Mm5iMFdjUlhURXFwRWJHOU1KTmdPM2RtSWc3dV9vY0t0M0o0aVQ2Y2pzOXVNR19pRWI3YTh4LUE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股收復39000點台積電撐盤、資安股多檔漲停| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBOSkVsanRmbm5CQ1RVaWVWSmhvN1BudmJfWWs3WmdUVXMzZWo5cVFudXZPbVZhczY1bVNpRHlLNm9IT1BpZHUxS1RJbFA4RlJuUmF5TmJFbnZkaGFPTWc?oc=5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "close": 38835.27,
+   "change": -240.64,
+   "percent": -0.62,
+   "turnover": 5501,
+   "flows": {
+    "foreign": -215,
+    "trust": -4,
+    "dealer": 19
+   },
+   "facts": "加權指數下跌 240.64 點（-0.62%），收 38,835.27 點，成交 5,501 億元；外資賣超 215 億元、投信賣超 4 億元、自營商買超 19 億元。",
+   "reason": "聯準會會議紀錄釋出鷹派訊號衝擊美股，台積電等走疲加上三大法人同步調節賣超，拖累封關日指數走跌。",
+   "sources": [
+    {
+     "name": "鉅亨網",
+     "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2%",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBiQlFXMlJfZFZCaVlBNFFqNHNnQ1F5N3lPM3FtS2VfQjRXRnRrTlNMTnJPSkhKZnJkT1pBLU5IYVNDZlVwQWpnT1laXzZuTUE?oc=5"
+    },
+    {
+     "name": "中央社",
+     "title": "台股2026封關日早盤下跌逾500點台積電走疲| 證券",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1fZHhZQUM2QVgzWTMyamxkZXB6dElqTVlsWlVBeVhlMFlFTW5qTWJtQ1Fia2FROE5jOE42Mm5aemZyV0ZnZkZjOG1MX1NKNG1uNjJyOGNTeWx1MmFrc0E?oc=5"
+    },
+    {
+     "name": "鉅亨網",
+     "title": "台股2026封關收黑 外資續砍214億、投信翻空 三大法人賣超214.15億元",
+     "url": "https://news.cnyes.com/news/id/6710227"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "sourcesOk": 5,
+  "sourcesTotal": 5,
+  "headlines": {
+   "2026-12-29": 25,
+   "2026-12-30": 25,
+   "2026-12-31": 25
+  }
+ }
+}

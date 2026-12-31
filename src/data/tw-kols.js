@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2026-12-31 06:00 TST",
+ "updatedAt": "2027-01-01 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-27"
@@ -660,6 +660,84 @@ window.TW_KOLS_DATA = {
   }
  ],
  "recentVideos": [
+  {
+   "id": "twkol-9806546",
+   "kolId": "miula",
+   "kolName": "M 觀點（Miula）",
+   "category": "usTech",
+   "categoryLabel": "矽谷科技與美股戰略",
+   "topicTag": "市場綜合",
+   "title": "EP367. 谷歌模型被駭了、ANT 繼續逆風、SemiAnalysis 2027 大預測 | M觀點",
+   "publishedAt": "2027-01-01 01:11",
+   "url": "https://www.youtube.com/watch?v=aMkeJW5xPN4",
+   "summary": "【水根肉乾 - 跟團獨家 送禮不愁】 ｜ ▲2026.12.31 - 2027.01.27 ｜ 團購獨享特惠價，讓水根陪你度過美好新春！ ｜ 真空包裝鎖住美好滋味，闔家共享歡樂時光 ｜ 跨時代的美味珍饌，讓您送禮送進心坎裡！ ｜ 水根行與您一同團圓慶過年！ ｜ EP367. 谷歌模型被駭了、ANT 繼續逆風、SemiAnalysis 2027 大預測 | M",
+   "isShort": false
+  },
+  {
+   "id": "twkol-3283389",
+   "kolId": "stockhermit",
+   "kolName": "股市隱者",
+   "category": "semis",
+   "categoryLabel": "法人選股與前瞻題材",
+   "topicTag": "市場綜合",
+   "title": "EP478｜明明看好，為什麼我還要賣股票？",
+   "publishedAt": "2026-12-31 18:00",
+   "url": "https://www.youtube.com/watch?v=Ik8kqKpT3Nk",
+   "summary": "當你說「我是長期投資」，你是真的相信公司價值，還是只是不想面對虧損？ ｜ 🔺好投資是乘法：好股票 × 好價位，只要其中一個是零，結果就是零。 ｜ 🔺每天重置你的成本：用現價問自己，今天還會想買進嗎？ ｜ 🔺套牢不等於長期投資：波段單凹成長線，那叫「長期的逃避」。 ｜ 隱者同款策略工具｜贏勢股致富法，提早佈局產業領頭羊",
+   "isShort": false
+  },
+  {
+   "id": "twkol-9735507",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "市場綜合",
+   "title": "明年再玩｜【浦男搜股】EP.453",
+   "publishedAt": "2026-12-31 14:43",
+   "url": "https://www.youtube.com/watch?v=PdwphazxL-4",
+   "summary": "#浦男搜股 #台股 #加權指數 #櫃買指數 #記憶體 #欣興 #景碩 #載板 #ABF #封裝 #封測 #金像電 #台光電 #PCB #CPO #台積電 #鴻海 #聯發科 #銅箔基板 #臻鼎KY #世芯KY #健鼎 #FED #公債殖利率 #伺服器 #金居 #台燿 #順達 #貿聯 #志聖 #萬潤 #聯電 #華邦電 #華碩 #光寶科 #京元電 #穩懋 #矽光子",
+   "isShort": false
+  },
+  {
+   "id": "twkol-9968522",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "ETF與配置",
+   "title": "買0056賺高配息？？【一分鐘短影片】#元大高股息 #高股息etf #賺了股息賠了價差",
+   "publishedAt": "2026-12-31 14:00",
+   "url": "https://www.youtube.com/shorts/5iSLJduomow",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #0056 #元大高股息 #高股息etf #季配息 #除息 #資本利得 #年化殖利率 #股息 #賺了股息賠了價差 #老王不只三分鐘 #浦惠投顧 #王老先聲 #老王愛說笑 #分析師老王 #一",
+   "isShort": true
+  },
+  {
+   "id": "twkol-8088938",
+   "kolId": "yutinghao",
+   "kolName": "游庭皓的財經皓角",
+   "category": "macro",
+   "categoryLabel": "總經與盤前速讀",
+   "topicTag": "美股與AI",
+   "title": "2026/12/31(四)還是正報酬!美股四年牛市 2027AI 盛宴誰買單?台美同步陷入錢荒電荒?【早晨財經速解讀】",
+   "publishedAt": "2026-12-31 09:08",
+   "url": "https://www.youtube.com/watch?v=vvB-e16OOd4",
+   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 新年快樂 ｜ 03:35 市場總覽 ｜ 06:00 資產績效 ｜ 08:00 Fed會議紀要 ｜ 10:00 美國缺錢 ｜ 15:00 美國缺電 ｜ 16:50 美國缺水",
+   "isShort": false
+  },
+  {
+   "id": "twkol-4823559",
+   "kolId": "jcinsight",
+   "kolName": "財女珍妮（JC 趨勢財經）",
+   "category": "usTech",
+   "categoryLabel": "每日美股與半導體追蹤",
+   "topicTag": "總經與央行",
+   "title": "2026/12/31(四) 2027年續升息，還能買股嗎？",
+   "publishedAt": "2026-12-31 09:06",
+   "url": "https://www.youtube.com/watch?v=KDxNrMcJjJs",
+   "summary": "📊 Seeking Alpha｜2027 十大個股線上論壇 ｜ 新用戶可以享有 7 天免費試用，首年再折 30 美元。 ｜ 🔹 Seeking Alpha Premium ｜ 原價 $299 → 優惠價 $269／年 + 7 天免費試用（立省 $30） ｜ 🔹 Premium＋Alpha Picks 組合方案",
+   "isShort": false
+  },
   {
    "id": "twkol-7190588",
    "kolId": "miula",
@@ -1360,84 +1438,6 @@ window.TW_KOLS_DATA = {
    "publishedAt": "2026-12-21 09:08",
    "url": "https://www.youtube.com/watch?v=WckxJjzKXDI",
    "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 市場總覽 ｜ 04:00 市場情緒 ｜ 08:00 2027目標價 ｜ 13:00 投行看法 ｜ 18:00 各自解讀 ｜ 20:00 潛在賣壓 ｜ 24:40 晶片出口管制",
-   "isShort": false
-  },
-  {
-   "id": "twkol-7751251",
-   "kolId": "jcinsight",
-   "kolName": "財女珍妮（JC 趨勢財經）",
-   "category": "usTech",
-   "categoryLabel": "每日美股與半導體追蹤",
-   "topicTag": "美股與AI",
-   "title": "2026/12/21(一) 科技股大反彈，Anthorpic(ANT)創新高，現在還能追嗎？",
-   "publishedAt": "2026-12-21 09:03",
-   "url": "https://www.youtube.com/watch?v=CZP9LjnCTKE",
-   "summary": "📍《財務自由工程計畫》線上體驗課 ｜ 當 AI 股大跌，如何判斷產業出了問題、股價需要修正多少，以及手上的部位該怎麼調整？ ｜ 🟢 手上有輝達，該續抱還是先賣？ ｜ 🟢 想趁大跌進場，又怕買在半山腰？ ｜ 🟢 沒買輝達，手上的 AI 股會不會被拖累？ ｜ 🟢 AI 行情，是不是到這裡結束了？ ｜ ＼手上的美股該怎麼辦？／",
-   "isShort": false
-  },
-  {
-   "id": "twkol-3780247",
-   "kolId": "macromicro",
-   "kolName": "MacroMicro 財經M平方",
-   "category": "macro",
-   "categoryLabel": "總經數據與循環",
-   "topicTag": "總經與央行",
-   "title": "大漲價結束？製造業轉折？｜After Meeting EP. 226",
-   "publishedAt": "2026-12-20 09:00",
-   "url": "https://www.youtube.com/watch?v=Zpm8_Rzn7yM",
-   "summary": "今年台股主動補庫存週期下一度逼近 5 萬點；然而，隨著 11 月晶片管制與資料中心監管升溫，儘管美國製造業 PMI 仍處擴張區間、CSP 廠尚未下修資本支出，銅價近月卻回檔逾一成，費城聯儲未來資本支出指數單月驟降 16 點，機構也率先調降預估。這些訊號是否意味著主動補庫存週期提前鬆動？ ｜ 本集邀請研究副總監 Vivianna，從 Oracle 財報與 hy",
-   "isShort": false
-  },
-  {
-   "id": "twkol-1573897",
-   "kolId": "gooaye",
-   "kolName": "Gooaye 股癌（謝孟恭）",
-   "category": "semis",
-   "categoryLabel": "AI 與半導體實戰",
-   "topicTag": "市場綜合",
-   "title": "EP724 | 🌧",
-   "publishedAt": "2026-12-19 15:30",
-   "url": "https://www.youtube.com/watch?v=okDII8G-uvo",
-   "summary": "最美的不是下雨天 ｜ 咚咚隆咚搶，睡到懶羊羊！ ｜ 明年1/17 前下單，保證年前配送到家！ ｜ 眠豆腐、芝麻豆腐、眠豆沙、瘦豆沙，都是專人開車送到府，免運費、免樓層費、免安裝費。你不用搬、不用裝，只要負責之後躺好就好。 ｜ 明年1 月 17 號前下單，保證年前配送！祝大家睡得好，操作順利。",
-   "isShort": false
-  },
-  {
-   "id": "twkol-5378945",
-   "kolId": "macromicro",
-   "kolName": "MacroMicro 財經M平方",
-   "category": "macro",
-   "categoryLabel": "總經數據與循環",
-   "topicTag": "資安與政策",
-   "title": "反制 AI 主導的零日攻擊！資安領域將成為下一個投資點？",
-   "publishedAt": "2026-12-18 18:00",
-   "url": "https://www.youtube.com/shorts/00atNBW8UTE",
-   "summary": "MacroMicro 財經M平方 最新上架影片，點擊前往 YouTube 收看完整解讀。",
-   "isShort": true
-  },
-  {
-   "id": "twkol-6900154",
-   "kolId": "upright",
-   "kolName": "又上財經學院（闕又上）",
-   "category": "strategy",
-   "categoryLabel": "部位控管與長線信念",
-   "topicTag": "市場綜合",
-   "title": "【又上生活漫談# 322】看似違反常理的邏輯 | 黃金泡菜熱賣中 | 會員訂閱 | 闕又上 2026.12.18",
-   "publishedAt": "2026-12-18 18:00",
-   "url": "https://www.youtube.com/watch?v=kR0KUSVDhBc",
-   "summary": "🔺Tiffany 藍月咖啡暖心組｜濾掛咖啡 2 盒 x 陶瓷保溫瓶🔺 ｜ 🔺【Mr.Picky】高麗菜黃金泡菜 4 罐入(含運)🔺 ｜ ============================= ｜ 🔺 投資營建業的一堂課 ｜ 教你第一次買營建股就上手🔺 ｜ 🔺 阿甘的保險寶典：全方位理財第二堂課🔺",
-   "isShort": false
-  },
-  {
-   "id": "twkol-7877803",
-   "kolId": "yutinghao",
-   "kolName": "游庭皓的財經皓角",
-   "category": "macro",
-   "categoryLabel": "總經與盤前速讀",
-   "topicTag": "總經與央行",
-   "title": "2026/12/18(五)輝達狂飆12% 年底還有戲?央行全面鬆綁!房市能起死回生？【早晨財經速解讀】",
-   "publishedAt": "2026-12-18 09:09",
-   "url": "https://www.youtube.com/watch?v=xtm25IvPd9E",
-   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 書名：你的完美投資組合 ｜ 作者： 庫倫‧羅奇 ｜ 原文作者： Cullen Roche ｜ 譯者： 呂佩憶;林麗冠 ｜ 出版社：商周出版 ｜ 出版日期：2026/11/28",
    "isShort": false
   }
  ],
