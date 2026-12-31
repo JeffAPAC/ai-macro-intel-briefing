@@ -27,7 +27,7 @@ from morning.layout import FONTS, header
 from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history, write_js
 
 OUT = ROOT / "_site"
-PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html")
+PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html", "recap-2026.html")
 FOLDERS = ("assets", "src", "archive")
 TEXT = {".html", ".xml", ".txt", ".md"}
 STOCK_SHARDS = 64

@@ -269,3 +269,9 @@ a.term:hover { text-decoration-color: var(--sun); }
 .dg-note { fill: var(--soft); font: 400 12px "Noto Sans TC", sans-serif; }
 .dg-line { stroke: var(--faint); stroke-width: 2; }
 .dg-head { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Year-end recap link on the home page. */
+.recap-promo a { display: block; margin-top: 4px; padding: 12px 16px; border-radius: 10px; color: #fff; line-height: 1.5;
+  background: linear-gradient(120deg, var(--night-1), var(--night-2) 60%, var(--night-4)); }
+.recap-promo strong { display: block; color: #ffd2b8; }
+.recap-promo a:hover { text-decoration: none; filter: brightness(1.1); }

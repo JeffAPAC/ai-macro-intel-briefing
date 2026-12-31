@@ -317,6 +317,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="calendar.html"', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("<!-- calendar:", (self.out / "index.html").read_text(encoding="utf-8"))
 
+    def test_year_end_recap_is_published_and_linked_from_home(self):
+        page = (self.out / "recap-2026.html").read_text(encoding="utf-8")
+        self.assertIn("38,835.27", page)
+        self.assertIn("https://example.com/assets/recap-2026.png", page)
+        self.assertIn("https://example.com/recap-2026.html", (self.out / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('href="recap-2026.html"', (self.out / "index.html").read_text(encoding="utf-8"))
+        self.assertTrue((self.out / "assets" / "recap-2026.png").is_file())
+
     def test_glossary_page_is_published_and_the_brief_links_to_it(self):
         page = (self.out / "glossary.html").read_text(encoding="utf-8")
         self.assertIn("DefinedTermSet", page)
