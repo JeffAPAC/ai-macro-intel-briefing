@@ -164,19 +164,20 @@
     research: "research.js?v=20261230b",
     outlook: "outlook.js?v=20261229",
   };
+  const BASE_TITLE = document.title;
   const VIEWS = {
     overview: { needs: ["overview"], render: renderOverview },
-    budget: { needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
-    rank: { needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
-    project: { needs: ["project", "nangang", "rates", "alerts"], scripts: ["chart"], render: () => { renderAlerts(); renderProject(); } },
-    nangang: { needs: ["nangang", "project", "explore"], scripts: ["chart"], render: renderNangang },
-    market: { needs: ["national", "districts"], scripts: ["chart"], render: renderMarket },
-    rates: { needs: ["rates", "loans", "permits", "policies"], scripts: ["chart"], render: renderRates },
-    news: { needs: ["news"], render: renderNews },
-    reports: { needs: ["repIndex"], render: renderReports },
-    research: { needs: [], scripts: ["chart", "research"], render: () => window.ResearchView?.onShow(), always: true },
-    outlook: { needs: [], scripts: ["outlook"], render: () => window.OutlookView?.onShow(), always: true },
-    method: { needs: [], render: () => {} },
+    budget: { title: "預算找房", needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
+    rank: { title: "建案排行", needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
+    project: { title: "中研硯", needs: ["project", "nangang", "rates", "alerts"], scripts: ["chart"], render: () => { renderAlerts(); renderProject(); } },
+    nangang: { title: "南港", needs: ["nangang", "project", "explore"], scripts: ["chart"], render: renderNangang },
+    market: { title: "縣市走勢", needs: ["national", "districts"], scripts: ["chart"], render: renderMarket },
+    rates: { title: "利率・政策", needs: ["rates", "loans", "permits", "policies"], scripts: ["chart"], render: renderRates },
+    news: { title: "新聞", needs: ["news"], render: renderNews },
+    reports: { title: "日週月報", needs: ["repIndex"], render: renderReports },
+    research: { title: "解約潮專題", needs: [], scripts: ["chart", "research"], render: () => window.ResearchView?.onShow(), always: true },
+    outlook: { title: "房仲怎麼看", needs: [], scripts: ["outlook"], render: () => window.OutlookView?.onShow(), always: true },
+    method: { title: "分析方法", needs: [], render: () => {} },
   };
   const kit = { esc, num, int, fmtPct, renderTable };
   const pending = {};
@@ -208,6 +209,8 @@
     const v = VIEWS[name] ? name : "overview";
     const changed = v !== current;
     current = v;
+    const view = VIEWS[v];
+    document.title = view.title ? `${view.title}｜台灣房價真相` : BASE_TITLE;
     $$("section.view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
     $$("#tabs a").forEach((a) => {
       const on = a.dataset.view === v;
@@ -215,7 +218,6 @@
       if (on) { a.setAttribute("aria-current", "page"); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute("aria-current");
     });
     if (changed) window.scrollTo({ top: 0, behavior: "instant" });
-    const view = VIEWS[v];
     try {
       await Promise.all([
         ...view.needs.map(load),

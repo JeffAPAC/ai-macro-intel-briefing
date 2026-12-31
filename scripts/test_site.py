@@ -647,6 +647,27 @@ class SiteTests(unittest.TestCase):
         self.assertIn("prefers-color-scheme: dark", weekly.split("</head>", 1)[0])
         self.assertIn('aria-current="page"', weekly)
 
+    def test_housing_search_combobox_and_spa_titles_are_accessible(self):
+        house_home = (self.out / "house" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(
+            house_home,
+            r'<input[^>]*id="hm-q"[^>]*role="combobox"[^>]*aria-expanded="false"[^>]*aria-controls="hm-results"[^>]*aria-autocomplete="list"',
+        )
+        self.assertRegex(house_home, r'<div[^>]*id="hm-results"[^>]*role="listbox"[^>]*aria-label=')
+        self.assertRegex(house_home, r'<p[^>]*id="hm-search-status"[^>]*aria-live="polite"')
+
+        explore_js = (self.out / "house" / "explore.js").read_text(encoding="utf-8")
+        for token in ("isComposing", "compositionend", "ArrowDown", "ArrowUp", "Escape", "aria-expanded", "aria-activedescendant", "aria-selected", 'role="option"'):
+            self.assertIn(token, explore_js, f"house/explore.js missing combobox/IME support: {token}")
+
+        house_css = (self.out / "house" / "style.css").read_text(encoding="utf-8")
+        self.assertIn(".sr-only", house_css)
+        self.assertIn('.results a[aria-selected="true"]', house_css)
+
+        app_js = (self.out / "house" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("document.title =", app_js)
+        self.assertIn("BASE_TITLE", app_js)
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 

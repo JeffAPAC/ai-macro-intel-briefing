@@ -23,10 +23,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"></noscript>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="style.css?v=20261231">
   <script src="share.js?v=20261222" defer></script>
-  <script src="explore.js?v=20261230" defer></script>
-  <script src="app.js?v=20261230c" defer></script>
+  <script src="explore.js?v=20261231" defer></script>
+  <script src="app.js?v=20261231" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -75,9 +75,10 @@
     <div class="search-card">
       <label for="hm-q">查你家附近的行情</label>
       <div class="search">
-        <input type="text" id="hm-q" placeholder="輸入行政區或建案，例如：板橋" autocomplete="off">
-        <div class="results" id="hm-results" hidden></div>
+        <input type="text" id="hm-q" role="combobox" aria-expanded="false" aria-controls="hm-results" aria-autocomplete="list" placeholder="輸入行政區或建案，例如：板橋" autocomplete="off">
+        <div class="results" id="hm-results" role="listbox" aria-label="符合的行政區或建案" hidden></div>
       </div>
+      <p class="sr-only" id="hm-search-status" aria-live="polite"></p>
       <p class="note" id="hm-latest"></p>
     </div>
 

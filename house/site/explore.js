@@ -84,35 +84,103 @@ window.ExploreView = (() => {
   function setupSearch(input, box, ensureExplore) {
     if (input.dataset.ready) return;
     input.dataset.ready = "1";
+    const status = $("#hm-search-status");
+    const setStatus = (text) => { if (status) status.textContent = text; };
+    const options = () => $$('a[role="option"]', box);
+    let active = -1;
+
+    const close = () => {
+      box.hidden = true;
+      active = -1;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    };
+    const highlight = (index) => {
+      const opts = options();
+      if (!opts.length) {
+        active = -1;
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+      active = ((index % opts.length) + opts.length) % opts.length;
+      opts.forEach((a, i) => a.setAttribute("aria-selected", String(i === active)));
+      const cur = opts[active];
+      input.setAttribute("aria-activedescendant", cur.id);
+      cur.scrollIntoView?.({ block: "nearest" });
+    };
     const draw = async () => {
       const q = norm(input.value);
-      if (!q) { box.hidden = true; return; }
+      if (!q) { close(); setStatus(""); return; }
       if (!X && ensureExplore) {
         box.innerHTML = `<p>載入搜尋資料中…</p>`;
         box.hidden = false;
-        try { await ensureExplore(); } catch { box.innerHTML = `<p>搜尋資料載入失敗，請稍後再試。</p>`; return; }
+        input.setAttribute("aria-expanded", "true");
+        input.removeAttribute("aria-activedescendant");
+        setStatus("載入搜尋資料中…");
+        try { await ensureExplore(); } catch {
+          box.innerHTML = `<p>搜尋資料載入失敗，請稍後再試。</p>`;
+          setStatus("搜尋資料載入失敗，請稍後再試。");
+          return;
+        }
         if (norm(input.value) !== q) return;
       }
       if (!X) return;
       const ts = X.towns.filter((t) => norm(townName(t)).includes(q)).slice(0, 6);
       const ps = X.projects.filter((p) => norm(p.s).includes(q)).slice(0, 6);
-      box.innerHTML = [
+      const items = [
         ...ts.map((t) => {
           const k = t.p ? "p" : "u";
-          return `<a href="${areaUrl(t.id)}"><b>${K.esc(townName(t))}</b><span>${KIND[k]} ${K.num(t[k].m, 1)} 萬/坪</span></a>`;
+          return { href: areaUrl(t.id), label: townName(t), meta: `${KIND[k]} ${K.num(t[k].m, 1)} 萬/坪` };
         }),
-        ...ps.map((p) => `<a href="#rank?q=${encodeURIComponent(p.s)}"><b>${K.esc(p.s)}</b><span>${K.esc(townName(towns.get(p.t)))}，${K.num(p.m, 1)} 萬/坪</span></a>`),
-      ].join("") || `<p>找不到「${K.esc(input.value)}」。近一年成交太少的行政區與建案沒有列入。</p>`;
-      box.hidden = false;
+        ...ps.map((p) => {
+          const town = towns.get(p.t);
+          return { href: `#rank?q=${encodeURIComponent(p.s)}`, label: p.s, meta: `${town ? `${townName(town)}，` : ""}${K.num(p.m, 1)} 萬/坪` };
+        }),
+      ];
+      if (items.length) {
+        box.innerHTML = items.map((item, i) =>
+          `<a id="hm-opt-${i}" role="option" aria-selected="false" href="${item.href}"><b>${K.esc(item.label)}</b><span>${K.esc(item.meta)}</span></a>`
+        ).join("");
+        box.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        highlight(0);
+        setStatus(`找到 ${items.length} 筆符合的行政區或建案，可用上下方向鍵選擇。`);
+      } else {
+        box.innerHTML = `<p>找不到「${K.esc(input.value)}」。近一年成交太少的行政區與建案沒有列入。</p>`;
+        box.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        active = -1;
+        input.removeAttribute("aria-activedescendant");
+        setStatus(`找不到「${input.value}」。`);
+      }
     };
     input.addEventListener("focus", () => { if (!X && ensureExplore) ensureExplore().catch(() => {}); });
-    input.addEventListener("input", draw);
+    input.addEventListener("input", (ev) => { if (!ev.isComposing) draw(); });
+    input.addEventListener("compositionend", draw);
     input.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter") { const a = $("a", box); if (a && !box.hidden) a.click(); }
-      if (ev.key === "Escape") box.hidden = true;
+      if (ev.isComposing || ev.keyCode === 229) return;
+      if (ev.key === "Escape") { if (!box.hidden) { ev.preventDefault(); close(); } return; }
+      if (box.hidden) {
+        if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && norm(input.value)) { ev.preventDefault(); draw(); }
+        return;
+      }
+      const opts = options();
+      if (!opts.length) return;
+      if (ev.key === "ArrowDown") { ev.preventDefault(); highlight(active < 0 ? 0 : active + 1); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); highlight(active < 0 ? opts.length - 1 : active - 1); }
+      else if (ev.key === "Home") { ev.preventDefault(); highlight(0); }
+      else if (ev.key === "End") { ev.preventDefault(); highlight(opts.length - 1); }
+      else if (ev.key === "Enter") { ev.preventDefault(); (opts[active] || opts[0]).click(); }
     });
-    box.addEventListener("click", (ev) => { if (ev.target.closest("a")) box.hidden = true; });
-    document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) box.hidden = true; });
+    box.addEventListener("mousemove", (ev) => {
+      const a = ev.target.closest('a[role="option"]');
+      if (!a) return;
+      const idx = options().indexOf(a);
+      if (idx >= 0 && idx !== active) highlight(idx);
+    });
+    box.addEventListener("click", (ev) => { if (ev.target.closest("a")) close(); });
+    input.closest(".search")?.addEventListener("focusout", (ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) close(); });
+    document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) close(); });
   }
 
   // ---------- 預算找房 ----------
