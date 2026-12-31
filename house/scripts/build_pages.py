@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import shutil
 from collections import defaultdict
@@ -18,7 +19,7 @@ from urllib.parse import quote
 from common import OUT, SITE, load_config, read_json, write_json
 
 ROOMS = {"1": "1 房", "2": "2 房", "3": "3 房", "4": "4 房以上"}
-VERSION = "20261230"
+VERSION = "20261231b"
 CITY_ORDER = ["臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣",
               "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"]
 
@@ -212,6 +213,106 @@ def table(head: list, rows: list) -> str:
     return f'<div class="tbl-wrap"><table class="plain"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def _fmt_tick(v: float) -> str:
+    return f"{v:.0f}" if abs(v - round(v)) < 1e-6 else f"{v:.1f}"
+
+
+def trend_svg(name: str, labels: list[str], series: list[dict]) -> str:
+    """以純 inline SVG 繪製行政區每季單價走勢，取代 205 KB 的 Chart.js，首繪即顯示且支援無障礙。"""
+    vals = [v for s in series for v in s["data"] if v is not None]
+    if not labels or not vals:
+        return ""
+    width, height = 680, 260
+    left, right, top, bottom = 48.0, 18.0, 16.0, 34.0
+    plot_w, plot_h = width - left - right, height - top - bottom
+
+    lo, hi = min(vals), max(vals)
+    if hi == lo:
+        pad = max(1.0, abs(lo) * 0.1)
+        lo, hi = max(0.0, lo - pad), hi + pad
+    raw_step = (hi - lo) / 4
+    mag = 10 ** math.floor(math.log10(raw_step))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw_step)
+    y_min = max(0.0, math.floor(lo / step) * step)
+    y_max = math.ceil(hi / step) * step
+    if y_max <= y_min:
+        y_max = y_min + step
+
+    y_ticks = []
+    k = 0
+    while y_min + k * step <= y_max + step * 1e-6:
+        y_ticks.append(round(y_min + k * step, 4))
+        k += 1
+
+    n = len(labels)
+    if n <= 7:
+        x_ticks = list(range(n))
+    else:
+        step_x = max(1, math.ceil((n - 1) / 6))
+        x_ticks = list(range(0, n, step_x))
+        if x_ticks[-1] != n - 1:
+            if (n - 1) - x_ticks[-1] < step_x / 2:
+                x_ticks[-1] = n - 1
+            else:
+                x_ticks.append(n - 1)
+
+    def x_at(idx: int) -> float:
+        return left + (plot_w / 2 if n == 1 else idx / (n - 1) * plot_w)
+
+    def y_at(v: float) -> float:
+        return top + (1.0 - (v - y_min) / (y_max - y_min)) * plot_h
+
+    parts: list[str] = []
+    for tick in y_ticks:
+        yp = y_at(tick)
+        parts.append(f'<line class="trend-grid" x1="{left:.0f}" y1="{yp:.1f}" x2="{width - right:.0f}" y2="{yp:.1f}" />')
+        parts.append(f'<text class="trend-y" x="{left - 8:.0f}" y="{yp + 4:.1f}" text-anchor="end">{e(_fmt_tick(tick))}</text>')
+    for idx in x_ticks:
+        xp = x_at(idx)
+        anchor = "start" if idx == 0 else "end" if idx == n - 1 else "middle"
+        parts.append(f'<text class="trend-x" x="{xp:.1f}" y="{height - 10:.0f}" text-anchor="{anchor}">{e(labels[idx])}</text>')
+
+    parts.append(f'<line class="trend-guide" x1="{left:.0f}" y1="{top:.0f}" x2="{left:.0f}" y2="{height - bottom:.0f}" />')
+
+    cls_for = {"預售屋": "s-pre", "中古大樓": "s-used"}
+    summaries: list[str] = []
+    for s_idx, s in enumerate(series):
+        cls = cls_for.get(s["label"], "s-pre" if s_idx == 0 else "s-used")
+        pts = [(i, v) for i, v in enumerate(s["data"]) if v is not None]
+        if not pts:
+            continue
+        d_path = " ".join(f'{"M" if j == 0 else "L"}{x_at(i):.1f} {y_at(v):.1f}' for j, (i, v) in enumerate(pts))
+        if len(pts) >= 2:
+            parts.append(f'<path class="trend-line {cls}" d="{d_path}" />')
+        for i, v in pts:
+            parts.append(f'<circle class="trend-dot {cls}" cx="{x_at(i):.1f}" cy="{y_at(v):.1f}" r="3.2" data-i="{i}" />')
+        s_vals = [v for _, v in pts]
+        last_i, last_v = pts[-1]
+        summaries.append(f'{s["label"]} {n1(min(s_vals))}–{n1(max(s_vals))} 萬/坪（最新 {labels[last_i]} 為 {n1(last_v)} 萬/坪）')
+
+    aria = f'{name}每季單價走勢（{labels[0]} 至 {labels[-1]}）：{"；".join(summaries)}'
+    last_idx = max((i for s in series for i, v in enumerate(s["data"]) if v is not None), default=n - 1)
+    latest_bits = [f'{s["label"]} {n1(s["data"][last_idx])} 萬/坪' for s in series if s["data"][last_idx] is not None]
+    default_readout = f'{labels[last_idx]}：{" · ".join(latest_bits)}'
+    legend = (
+        '<ul class="trend-legend" aria-hidden="true">'
+        + "".join(f'<li><i class="{cls_for.get(s["label"], "s-pre" if idx == 0 else "s-used")}"></i>{e(s["label"])}</li>' for idx, s in enumerate(series))
+        + "</ul>"
+        if len(series) > 1
+        else ""
+    )
+    svg = (
+        f'<svg id="trend-svg" class="trend-svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        f'role="img" tabindex="0" aria-label="{e(aria)}" data-plot="{left:.0f},{width - right:.0f}" '
+        f'xmlns="http://www.w3.org/2000/svg"><title>{e(aria)}</title>{"".join(parts)}</svg>'
+    )
+    return (
+        f'<div class="trend-chart" id="trend">'
+        f'<p class="trend-readout" id="trend-readout" aria-live="polite" data-default="{e(default_readout)}">{e(default_readout)}</p>'
+        f'{svg}{legend}</div>'
+    )
+
+
 # ---------------------------------------------------------------- 行政區頁
 def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
     name, year = full_name(t), x["window"][1][:4]
@@ -248,10 +349,10 @@ def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
     if series:
         payload = json.dumps({"labels": x["quarters"], "series": series}, ensure_ascii=False).replace("<", "\\u003c")
         rows = [[q, *(n1(s["data"][i]) for s in series)] for i, q in enumerate(x["quarters"])]
-        body.append(f'<section class="card mt"><h2>單價走勢 <small>每季中位數，萬/坪</small></h2><div class="chart-box"><canvas id="trend"></canvas></div>'
+        body.append(f'<section class="card mt"><h2>單價走勢 <small>每季中位數，萬/坪</small></h2>{trend_svg(name, x["quarters"], series)}'
                     f'<script type="application/json" id="trend-data">{payload}</script>'
                     f'<details class="data-table"><summary>看數字表</summary>{table([("季", 0), *((s["label"], 1) for s in series)], rows[::-1])}</details>'
-                    f'<p class="note">單季不足 5 筆不顯示，最近一季尚未申報完整。</p></section>')
+                    f'<p class="note">單季不足 5 筆不顯示，最近一季尚未申報完整。滑鼠移過或聚焦圖表後按左右方向鍵可檢視各季數字。</p></section>')
 
     rows = []
     for lbl, k in (("預售屋", p), ("中古大樓", u)):
@@ -277,7 +378,7 @@ def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
                     + bars([(q["d"], q[kind]["m"], q["id"] == t["id"], f"{q['id']}.html") for q in peers], " 萬") + "</section>")
     path = f"area/{t['id']}.html"
     body.append(share_bar(f"{name}房價：{'、'.join(parts)}", base + path))
-    scripts = f'<script src="../vendor/chart-4.4.4.umd.js" defer></script>\n<script src="../area.js?v={VERSION}" defer></script>\n' if series else ""
+    scripts = f'<script src="../area.js?v={VERSION}" defer></script>\n' if series else ""
     crumbs = [("首頁", ""), ("各區房價", "area/index.html"), (name, path)]
     return path, shell(base, path, title, desc, "\n".join(body), crumbs, scripts, "area", modified=x["latest"])
 

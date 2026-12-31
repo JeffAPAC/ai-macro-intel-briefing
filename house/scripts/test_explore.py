@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from build_pages import bars, overview_data, payment
+from build_pages import bars, overview_data, payment, trend_svg
 from explore import Collector, _mix, _project_yoy, build
 
 
@@ -84,6 +84,31 @@ class ExploreTests(unittest.TestCase):
         self.assertEqual([n["title"] for n in ov["news"]], ["央行利率", "房市 新聞"])
         self.assertNotIn("extra", ov["news"][1])
         self.assertNotIn("html", ov["insights"][0])
+
+    def test_trend_svg_renders_inline_chart_with_gaps_and_accessibility(self):
+        labels = ["2025Q1", "2025Q2", "2025Q3", "2025Q4", "2026Q1"]
+        series = [
+            {"label": "預售屋", "data": [50.0, None, 55.0, 58.0, 60.0]},
+            {"label": "中古大樓", "data": [40.0, 41.0, 42.0, 43.0, None]},
+        ]
+        markup = trend_svg("新北市板橋區", labels, series)
+        self.assertIn('<svg id="trend-svg"', markup)
+        self.assertIn('role="img"', markup)
+        self.assertIn('tabindex="0"', markup)
+        self.assertIn("新北市板橋區每季單價走勢", markup)
+        self.assertIn("2026Q1：預售屋 60.0 萬/坪", markup)
+        self.assertIn('class="trend-line s-pre"', markup)
+        self.assertIn('class="trend-line s-used"', markup)
+        self.assertIn('class="trend-legend"', markup)
+        self.assertEqual(markup.count('class="trend-dot '), 8)
+
+    def test_trend_svg_handles_single_flat_series_and_escaping(self):
+        labels = ["2026Q1", "2026Q2", "2026Q3", "2026Q4"]
+        markup = trend_svg("<測試區>", labels, [{"label": "中古大樓", "data": [30.0, 30.0, 30.0, 30.0]}])
+        self.assertIn("&lt;測試區&gt;", markup)
+        self.assertNotIn("<測試區>", markup)
+        self.assertNotIn('class="trend-legend"', markup)
+        self.assertEqual(trend_svg("空區", labels, [{"label": "中古大樓", "data": [None, None]}]), "")
 
 
 if __name__ == "__main__":

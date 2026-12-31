@@ -668,6 +668,22 @@ class SiteTests(unittest.TestCase):
         self.assertIn("document.title =", app_js)
         self.assertIn("BASE_TITLE", app_js)
 
+    def test_housing_area_pages_render_inline_svg_without_chartjs(self):
+        # Every district page draws its quarterly price trend as build-time inline SVG instead of loading Chart.js (~205 KB).
+        area_pages = sorted(p for p in (self.out / "house" / "area").glob("*.html") if p.name != "index.html")
+        self.assertGreater(len(area_pages), 150)
+        with_chart = 0
+        for path in area_pages:
+            page = path.read_text(encoding="utf-8")
+            self.assertNotIn("chart-4.4.4.umd.js", page, f"{path.name} should not load Chart.js")
+            if 'id="trend-data"' in page:
+                with_chart += 1
+                self.assertIn('<svg id="trend-svg"', page, f"{path.name} lacks inline SVG trend chart")
+                self.assertIn('role="img"', page, f"{path.name} SVG lacks role=img")
+                self.assertNotIn('<canvas id="trend"', page, f"{path.name} still uses canvas")
+                self.assertIn("area.js?v=", page, f"{path.name} lacks area.js progressive enhancement")
+        self.assertGreater(with_chart, 150)
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 
