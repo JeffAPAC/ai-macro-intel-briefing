@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -29,6 +30,8 @@ OUT = ROOT / "_site"
 PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html")
 FOLDERS = ("assets", "src", "archive")
 TEXT = {".html", ".xml", ".txt", ".md"}
+STOCK_SHARDS = 64
+MAX_STOCK_NOTICES = 5
 
 
 # GitHub Pages answers every missing address with this page, at whatever depth the address was,
@@ -133,6 +136,90 @@ def slim_daily(day: dict[str, Any]) -> dict[str, Any]:
     return slim
 
 
+def stock_shard(code: str, count: int = STOCK_SHARDS) -> int:
+    """Deterministic shard index for a stock code; matches shardOf() in src/mine.js."""
+    h = 0
+    for ch in code:
+        h = (h * 31 + ord(ch)) & 0xFFFFFFFF
+    return h % count
+
+
+def shard_stocks(out: Path, count: int = STOCK_SHARDS) -> None:
+    """Split src/data/stocks.json (~960 KB) into a compact search index plus sharded news/notices loaded on demand."""
+    source = out / "src" / "data" / "stocks.json"
+    if not source.is_file():
+        return
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    boards: list[str] = []
+    board_index: dict[str, int] = {}
+    for stock in raw.get("stocks", []):
+        board = stock["board"]
+        if board not in board_index:
+            board_index[board] = len(boards)
+            boards.append(board)
+
+    notices_by_code: dict[str, list[dict[str, Any]]] = {}
+    for notice in raw.get("notices", []):
+        bucket = notices_by_code.setdefault(notice["code"], [])
+        if len(bucket) >= MAX_STOCK_NOTICES:
+            continue
+        item = {"title": notice["title"], "at": notice["at"]}
+        if notice.get("text"):
+            item["text"] = notice["text"]
+        bucket.append(item)
+
+    all_news = raw.get("news", [])
+    news_by_code: dict[str, list[dict[str, Any]]] = {}
+    for code, indices in raw.get("newsByCode", {}).items():
+        items = []
+        for idx in indices:
+            if 0 <= idx < len(all_news):
+                story = all_news[idx]
+                item = {"title": story["title"], "url": story["url"], "source": story["source"], "at": story["at"]}
+                if (story.get("outlets") or 1) > 1:
+                    item["outlets"] = story["outlets"]
+                if story.get("who"):
+                    item["who"] = story["who"]
+                items.append(item)
+        if items:
+            news_by_code[code] = items
+
+    listed = {s["code"] for s in raw.get("stocks", [])}
+    has_detail = (set(notices_by_code) | set(news_by_code)) & listed
+    compact_stocks = [
+        [s["code"], s["name"], s["price"], s["change"], board_index[s["board"]], 1]
+        if s["code"] in has_detail
+        else [s["code"], s["name"], s["price"], s["change"], board_index[s["board"]]]
+        for s in raw.get("stocks", [])
+    ]
+    index = {
+        "updated": raw.get("updated", ""),
+        "priceDates": raw.get("priceDates", {}),
+        "noticesThrough": raw.get("noticesThrough", ""),
+        "newsCodes": raw.get("newsCodes", []),
+        "newsUnread": raw.get("newsUnread", []),
+        "boards": boards,
+        "shards": count,
+        "stocks": compact_stocks,
+    }
+    data_dir = out / "src" / "data"
+    (data_dir / "stocks-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    shards: list[dict[str, dict[str, Any]]] = [{} for _ in range(count)]
+    for code in sorted(has_detail):
+        entry: dict[str, Any] = {}
+        if code in news_by_code:
+            entry["news"] = news_by_code[code]
+        if code in notices_by_code:
+            entry["notices"] = notices_by_code[code]
+        shards[stock_shard(code, count)][code] = entry
+    shard_dir = data_dir / "stocks"
+    shard_dir.mkdir(exist_ok=True)
+    for idx, payload in enumerate(shards):
+        if payload:
+            (shard_dir / f"{idx:02d}.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def normalise(url: str) -> str:
     """GitHub reports http:// until HTTPS is enforced; published addresses are always https."""
     return url.replace("http://", "https://", 1).rstrip("/") + "/"
@@ -147,6 +234,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
         shutil.copy2(ROOT / name, out / name)
     for name in FOLDERS:
         shutil.copytree(ROOT / name, out / name)
+    shard_stocks(out)
     shutil.copytree(ROOT / "house" / "site", out / "house")
     (out / "house" / "robots.txt").unlink(missing_ok=True)  # only the one at the root counts
 

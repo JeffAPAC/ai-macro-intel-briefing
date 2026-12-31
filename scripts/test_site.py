@@ -403,6 +403,99 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(slim["voices"][1], {"group": "chips", "name": "B", "items": []})
         self.assertNotIn("outlets", slim["stories"][0])
 
+    def test_stocks_data_is_indexed_and_sharded_for_on_demand_loading(self):
+        source = ROOT / "src" / "data" / "stocks.json"
+        index_path = self.out / "src" / "data" / "stocks-index.json"
+        self.assertTrue(index_path.is_file(), "stocks-index.json was not generated")
+        self.assertLess(index_path.stat().st_size, source.stat().st_size // 5)
+
+        raw = json.loads(source.read_text(encoding="utf-8"))
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        boards = index["boards"]
+        shards_count = index["shards"]
+        self.assertEqual(shards_count, build_site.STOCK_SHARDS)
+        self.assertEqual(len(index["stocks"]), len(raw["stocks"]))
+
+        expected_news = {code: [raw["news"][i] for i in idxs if 0 <= i < len(raw["news"])]
+                         for code, idxs in raw["newsByCode"].items() if idxs}
+        expected_notices: dict[str, list[dict]] = {}
+        for notice in raw["notices"]:
+            expected_notices.setdefault(notice["code"], []).append(notice)
+
+        shard_cache: dict[int, dict] = {}
+        flagged = 0
+        for row, orig in zip(index["stocks"], raw["stocks"]):
+            code, name, price, change, board_idx = row[:5]
+            self.assertEqual((code, name, price, change, boards[board_idx]),
+                             (orig["code"], orig["name"], orig["price"], orig["change"], orig["board"]))
+            has_detail = len(row) == 6 and row[5] == 1
+            wants_detail = bool(expected_news.get(code) or expected_notices.get(code))
+            self.assertEqual(has_detail, wants_detail, code)
+            if has_detail:
+                flagged += 1
+                sid = build_site.stock_shard(code, shards_count)
+                if sid not in shard_cache:
+                    shard_file = self.out / "src" / "data" / "stocks" / f"{sid:02d}.json"
+                    self.assertTrue(shard_file.is_file(), f"Missing shard {shard_file.name} for {code}")
+                    shard_cache[sid] = json.loads(shard_file.read_text(encoding="utf-8"))
+                entry = shard_cache[sid][code]
+                self.assertEqual(len(entry.get("news", [])), len(expected_news.get(code, [])), code)
+                self.assertEqual(len(entry.get("notices", [])), min(build_site.MAX_STOCK_NOTICES, len(expected_notices.get(code, []))), code)
+        self.assertGreater(flagged, 0)
+
+        mine_js = (self.out / "src" / "mine.js").read_text(encoding="utf-8")
+        self.assertIn("src/data/stocks-index.json", mine_js)
+        self.assertIn("src/data/stocks/${", mine_js)
+
+    def test_shard_stocks_handles_edge_cases(self):
+        sample = {
+            "updated": "2026-12-31T06:00:00+08:00",
+            "priceDates": {"上市": "2026-12-30", "美股": "2026-12-30"},
+            "noticesThrough": "2026-12-30",
+            "newsCodes": ["2330", "NVDA"],
+            "newsUnread": [],
+            "stocks": [
+                {"code": "2330", "name": "台積電", "price": 1000.0, "change": 1.5, "board": "上市"},
+                {"code": "NVDA", "name": "輝達", "price": 140.0, "change": -2.0, "board": "美股"},
+                {"code": "0050", "name": "元大台灣50", "price": 200.0, "change": 0.5, "board": "上市"},
+            ],
+            "news": [
+                {"title": "N1", "url": "https://a.test", "source": "S1", "at": "2026-12-31T01:00:00+08:00", "outlets": 1, "who": ""},
+                {"title": "N2", "url": "https://b.test", "source": "S2", "at": "2026-12-31T02:00:00+08:00", "outlets": 3, "who": "黃仁勳"},
+            ],
+            "newsByCode": {"2330": [0], "NVDA": [1]},
+            "notices": [
+                *[{"code": "2330", "title": f"M{i}", "at": "2026-12-30T18:00:00+08:00", "text": "" if i == 0 else f"body {i}"} for i in range(7)],
+                {"code": "9999", "title": "Delisted", "at": "2026-12-30T18:00:00+08:00", "text": "x"},
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "src" / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "stocks.json").write_text(json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+            build_site.shard_stocks(root, count=8)
+            idx = json.loads((data_dir / "stocks-index.json").read_text(encoding="utf-8"))
+            self.assertEqual(idx["boards"], ["上市", "美股"])
+            self.assertEqual(idx["stocks"][0], ["2330", "台積電", 1000.0, 1.5, 0, 1])
+            self.assertEqual(idx["stocks"][1], ["NVDA", "輝達", 140.0, -2.0, 1, 1])
+            self.assertEqual(idx["stocks"][2], ["0050", "元大台灣50", 200.0, 0.5, 0])
+
+            s_2330 = json.loads((data_dir / "stocks" / f"{build_site.stock_shard('2330', 8):02d}.json").read_text(encoding="utf-8"))["2330"]
+            self.assertNotIn("outlets", s_2330["news"][0])
+            self.assertNotIn("who", s_2330["news"][0])
+            self.assertEqual(len(s_2330["notices"]), 5)
+            self.assertNotIn("text", s_2330["notices"][0])
+            self.assertEqual(s_2330["notices"][1]["text"], "body 1")
+
+            s_nvda = json.loads((data_dir / "stocks" / f"{build_site.stock_shard('NVDA', 8):02d}.json").read_text(encoding="utf-8"))["NVDA"]
+            self.assertEqual(s_nvda["news"][0]["outlets"], 3)
+            self.assertEqual(s_nvda["news"][0]["who"], "黃仁勳")
+            self.assertNotIn("notices", s_nvda)
+
+            all_codes = {c for p in (data_dir / "stocks").glob("*.json") for c in json.loads(p.read_text(encoding="utf-8"))}
+            self.assertEqual(all_codes, {"2330", "NVDA"})
+
     def test_site_stylesheets_meet_wcag_aa_contrast(self):
         # Every semantic foreground/background pair across the brief, weekly/KOL and housing stylesheets must pass WCAG 2.1 AA (4.5:1).
         def parse_color(text: str, under: tuple[float, float, float] | None = None) -> tuple[float, float, float]:
