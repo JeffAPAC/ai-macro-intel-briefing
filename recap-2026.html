@@ -73,6 +73,7 @@
     .timeline li::before { content: ""; position: absolute; left: -8px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--sun); }
     .timeline b { display: block; color: var(--sun); }
     .note { margin-top: 10px; font-size: .85rem; color: var(--faint); }
+    .err { margin-top: 8px; font-size: .9rem; font-weight: 700; color: var(--sun); }
     .recap h2 { margin-bottom: 4px; }
   </style>
 </head>
@@ -123,10 +124,11 @@
         <form id="quiz">
           <label for="ret">輸入你 2026 年的投資報酬率（%）</label>
           <div class="row">
-            <input id="ret" name="ret" type="text" inputmode="decimal" placeholder="例如 25 或 -8" autocomplete="off" />
+            <input id="ret" name="ret" type="text" inputmode="decimal" placeholder="例如 25 或 -8" autocomplete="off" aria-describedby="ret-error" />
             <button class="btn" type="submit">看結果</button>
           </div>
-          <div class="chips" aria-label="快速試試">
+          <p class="err" id="ret-error" role="alert" hidden></p>
+          <div class="chips" role="group" aria-label="快速試試">
             <button type="button" data-try="-10">-10%</button>
             <button type="button" data-try="15">15%</button>
             <button type="button" data-try="36">36%</button>
@@ -139,7 +141,7 @@
           <div class="bars" id="bars"></div>
           <div class="share-row">
             <button class="btn" type="button" id="share">分享我的成績</button>
-            <a class="btn ghost" id="line" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center">傳到 LINE</a>
+            <a class="btn ghost" id="line" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center">傳到 LINE</a>
           </div>
         </div>
         <p class="note">只在你的手機或電腦上計算，不會送出或儲存你輸入的數字。</p>
@@ -191,6 +193,7 @@
       const firstOpen = Date.UTC(2027, 0, 4, 1, 0, 0); // 2027-01-04 09:00 +08:00
       const label = document.getElementById("count-label");
       const box = document.getElementById("count");
+      let timer = 0;
       function tick() {
         const now = Date.now();
         let target = newYear;
@@ -199,20 +202,26 @@
           label.textContent = now >= firstOpen ? "2027 新年快樂！台股已經開紅盤" : "2027 新年快樂！距離 1/4（一）台股開紅盤";
         }
         const left = Math.max(0, target - now);
-        if (left === 0) { box.hidden = true; return; }
+        if (left === 0) { box.hidden = true; clearInterval(timer); return; }
         const h = Math.floor(left / 3600000), m = Math.floor(left / 60000) % 60, s = Math.floor(left / 1000) % 60;
         document.getElementById("c-h").textContent = pad(h);
         document.getElementById("c-m").textContent = pad(m);
         document.getElementById("c-s").textContent = pad(s);
       }
       tick();
-      setInterval(tick, 1000);
+      if (!box.hidden) timer = setInterval(tick, 1000);
 
       const MARKET = 34.1, TSMC = 38.71;
       const url = "https://wakebriefing.com/recap-2026.html";
       const form = document.getElementById("quiz");
       const input = document.getElementById("ret");
+      const err = document.getElementById("ret-error");
       let shareText = "";
+      function clearError() {
+        err.hidden = true;
+        err.textContent = "";
+        input.removeAttribute("aria-invalid");
+      }
 
       function verdictFor(r) {
         if (r >= 100) return ["翻倍戰神", `資產直接翻倍，是大盤漲幅的 ${(r / MARKET).toFixed(1)} 倍。`];
@@ -244,11 +253,22 @@
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const r = Number(input.value.replace(/[%％\s,]/g, "").replace("＋", "+").replace("－", "-"));
-        if (!Number.isFinite(r) || r < -100 || r > 10000) { input.focus(); input.select(); return; }
+        const raw = input.value.replace(/[%％\s,]/g, "").replace("＋", "+").replace("－", "-");
+        const r = raw ? Number(raw) : NaN;
+        if (!Number.isFinite(r) || r < -100 || r > 10000) {
+          err.textContent = "請輸入 -100 到 10000 之間的數字（例如 25 或 -8）。";
+          err.hidden = false;
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          input.select();
+          return;
+        }
+        clearError();
         show(Math.round(r * 10) / 10);
       });
+      input.addEventListener("input", () => { if (!err.hidden) clearError(); });
       document.querySelectorAll("[data-try]").forEach((b) => b.addEventListener("click", () => {
+        clearError();
         input.value = b.dataset.try;
         show(Number(b.dataset.try));
       }));

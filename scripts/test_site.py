@@ -742,6 +742,35 @@ class SiteTests(unittest.TestCase):
                 self.assertIn("area.js?v=", page, f"{path.name} lacks area.js progressive enhancement")
         self.assertGreater(with_chart, 150)
 
+    def test_dynamic_controls_preserve_focus_and_expose_accessible_names(self):
+        # Dynamic interactive controls must keep keyboard focus across re-renders, label inputs/buttons, and announce status updates.
+        kols_js = (self.out / "src" / "tw-kols.js").read_text(encoding="utf-8")
+        self.assertRegex(kols_js, r'class="btn-star[^"]*"[^>]*aria-pressed="\$\{starred\}"[^>]*aria-label=')
+        self.assertRegex(kols_js, r'class="kol-note-textarea"[^>]*aria-label=')
+        self.assertRegex(kols_js, r'class="btn-delete-log"[^>]*aria-label=')
+        self.assertIn('setAttribute("aria-current", "location")', kols_js)
+        self.assertIn("target?.focus({ preventScroll: true })", kols_js)
+        kols_html = (self.out / "tw-kols.html").read_text(encoding="utf-8")
+        self.assertRegex(kols_html, r'id="twkol-feed-status"[^>]*aria-live="polite"')
+
+        weekly_js = (self.out / "src" / "weekly.js").read_text(encoding="utf-8")
+        self.assertIn('setAttribute("aria-current", "location")', weekly_js)
+        self.assertIn("?.focus({ preventScroll: true })", weekly_js)
+        weekly_html = (self.out / "weekly.html").read_text(encoding="utf-8")
+        self.assertRegex(weekly_html, r'id="watchlist-progress"[^>]*aria-live="polite"')
+
+        brief_js = (self.out / "src" / "brief.js").read_text(encoding="utf-8")
+        self.assertIn("next.tabIndex = -1;", brief_js)
+        self.assertIn("next.focus();", brief_js)
+
+        recap = (self.out / "recap-2026.html").read_text(encoding="utf-8")
+        self.assertIn('class="chips" role="group" aria-label="快速試試"', recap)
+        self.assertIn('id="ret-error" role="alert"', recap)
+        self.assertIn('aria-describedby="ret-error"', recap)
+        self.assertIn('setAttribute("aria-invalid", "true")', recap)
+        self.assertIn("clearInterval(timer)", recap)
+        self.assertIn('rel="noopener noreferrer"', recap)
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 

@@ -268,7 +268,15 @@
   renderNight();
   renderTabs();
   renderVoices();
-  $("more").addEventListener("click", () => renderVoices("all", true));
+  $("more").addEventListener("click", () => {
+    const firstNew = $("voices").children.length;
+    renderVoices("all", true);
+    const next = $("voices").children[firstNew];
+    if (next) {
+      next.tabIndex = -1;
+      next.focus();
+    }
+  });
   renderBoard();
   renderNews();
   renderWeekly();

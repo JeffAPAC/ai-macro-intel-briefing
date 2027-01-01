@@ -105,7 +105,12 @@
       for (const sec of sections) {
         if (sec.getBoundingClientRect().top <= 145) activeId = sec.id;
       }
-      links.forEach((a) => a.classList.toggle("active", a.dataset.section === activeId));
+      links.forEach((a) => {
+        const current = a.dataset.section === activeId;
+        a.classList.toggle("active", current);
+        if (current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -350,7 +355,7 @@
                 </div>
               </div>
               <div class="tw-kol-actions">
-                <button type="button" class="btn-star ${starred ? "active" : ""}" data-star-kol="${escapeHtml(p.id)}">
+                <button type="button" class="btn-star ${starred ? "active" : ""}" data-star-kol="${escapeHtml(p.id)}" aria-pressed="${starred}" aria-label="${starred ? "取消收藏" : "收藏"} ${escapeHtml(p.name)}">
                   ${starred ? "★ 已收藏" : "☆ 收藏"}
                 </button>
                 <a class="btn-ghost" href="${escapeHtml(safeUrl(p.channelUrl))}" target="_blank" rel="noopener noreferrer">頻道 ↗</a>
@@ -395,19 +400,22 @@
 
             <details class="kol-note-details" ${noteVal ? "open" : ""}>
               <summary>📝 我的專屬收看筆記${noteVal ? "（已儲存）" : ""}</summary>
-              <textarea class="kol-note-textarea" rows="2" data-kol-note="${escapeHtml(p.id)}" placeholder="記下你對 ${escapeHtml(p.name)} 觀點的驗證或想法（自動存檔於本機）…">${escapeHtml(noteVal)}</textarea>
+              <textarea class="kol-note-textarea" rows="2" data-kol-note="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.name)} 的專屬收看筆記" placeholder="記下你對 ${escapeHtml(p.name)} 觀點的驗證或想法（自動存檔於本機）…">${escapeHtml(noteVal)}</textarea>
             </details>
           </article>`;
       })
       .join("");
 
-    grid.querySelectorAll("[data-star-kol]").forEach((btn) => {
+    grid.querySelectorAll("[data-star-kol]").forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.starKol;
         state.starredKols[id] = !state.starredKols[id];
         saveJson("twkol_starred_v1", state.starredKols);
         renderKpis();
         renderProfiles();
+        const buttons = Array.from(grid.querySelectorAll("[data-star-kol]"));
+        const target = buttons.find((b) => b.dataset.starKol === id) || buttons[Math.min(idx, buttons.length - 1)] || document.getElementById("twkol-starred-only");
+        target?.focus({ preventScroll: true });
       });
     });
 
@@ -434,7 +442,7 @@
             <span class="tag-pill">${escapeHtml(item.kolName)}</span>
             <span class="tag-pill tag-amber">${escapeHtml(item.stance)}</span>
             <span class="kol-video-date">${escapeHtml(item.date)}</span>
-            <button type="button" class="btn-delete-log" data-del-log="${escapeHtml(item.id)}">刪除</button>
+            <button type="button" class="btn-delete-log" data-del-log="${escapeHtml(item.id)}" aria-label="刪除 ${escapeHtml(item.kolName)} 的筆記：${escapeHtml(item.title)}">刪除</button>
           </div>
           <h4 class="wire-title">
             ${
@@ -448,12 +456,15 @@
       )
       .join("");
 
-    list.querySelectorAll("[data-del-log]").forEach((btn) => {
+    list.querySelectorAll("[data-del-log]").forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         state.personalLogs = state.personalLogs.filter((x) => x.id !== btn.dataset.delLog);
         saveJson("twkol_personal_logs_v1", state.personalLogs);
         renderKpis();
         renderPersonalLogs();
+        const buttons = Array.from(list.querySelectorAll("[data-del-log]"));
+        const target = buttons[Math.min(idx, buttons.length - 1)] || document.getElementById("log-kol-name");
+        target?.focus({ preventScroll: true });
       });
     });
   }

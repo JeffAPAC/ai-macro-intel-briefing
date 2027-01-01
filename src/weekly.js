@@ -84,7 +84,12 @@
           activeId = sec.id;
         }
       }
-      navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === activeId));
+      navLinks.forEach((a) => {
+        const current = a.dataset.section === activeId;
+        a.classList.toggle("active", current);
+        if (current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -530,6 +535,7 @@
         state.watchlistChecked[id] = e.target.checked;
         saveWatchlistState();
         renderWatchlist();
+        Array.from(grid.querySelectorAll("input[data-watch-id]")).find((input) => input.dataset.watchId === id)?.focus({ preventScroll: true });
       });
     });
   }
