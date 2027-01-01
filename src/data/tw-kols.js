@@ -1,5 +1,5 @@
 window.TW_KOLS_DATA = {
- "updatedAt": "2027-01-01 06:00 TST",
+ "updatedAt": "2027-01-02 06:00 TST",
  "periodNote": "影片清單每日更新，立場每週末依新影片更新",
  "stanceReview": {
   "on": "2026-12-27"
@@ -660,6 +660,19 @@ window.TW_KOLS_DATA = {
   }
  ],
  "recentVideos": [
+  {
+   "id": "twkol-3308352",
+   "kolId": "oldwang",
+   "kolName": "老王愛說笑",
+   "category": "strategy",
+   "categoryLabel": "台股技術面與籌碼",
+   "topicTag": "ETF與配置",
+   "title": "盤整時用槓鈴策略，ETF怎麼配置？【王老先聲】#fundoffunds #主動式etf #被動式etf",
+   "publishedAt": "2027-01-01 14:00",
+   "url": "https://www.youtube.com/shorts/OTMthXTaDcs",
+   "summary": "您也可以在以下頻道透過Podcast收聽： ｜ 您也有血淚史想分享？歡迎E-mail到以下信箱： ｜ 王老先聲有快遞：oldwang@inclusion.com.tw ｜ #fundoffunds #主動式etf #被動式etf #基金 #債券 #股票 #現金 #黃金 #00981a #槓桿 #極度保守 #極度投機 #市況 #槓鈴策略 #分析師老王 #sho",
+   "isShort": true
+  },
   {
    "id": "twkol-9806546",
    "kolId": "miula",
@@ -1425,19 +1438,6 @@ window.TW_KOLS_DATA = {
    "publishedAt": "2026-12-21 14:29",
    "url": "https://www.youtube.com/watch?v=SrT6tEXyY3k",
    "summary": "#浦男搜股 #台股 #加權指數 #櫃買指數 #記憶體 #欣興 #景碩 #載板 #ABF #封裝 #封測 #金像電 #台光電 #PCB #CPO #台積電 #鴻海 #聯發科 #銅箔基板 #臻鼎KY #世芯KY #健鼎 #FED #公債殖利率 #伺服器 #金居 #台燿 #順達 #貿聯 #志聖 #萬潤 #聯電 #華邦電 #華碩 #光寶科 #京元電 #穩懋 #矽光子",
-   "isShort": false
-  },
-  {
-   "id": "twkol-4006531",
-   "kolId": "yutinghao",
-   "kolName": "游庭皓的財經皓角",
-   "category": "macro",
-   "categoryLabel": "總經與盤前速讀",
-   "topicTag": "資安與政策",
-   "title": "2026/12/21(一)晶片禁令再升級 外資放假 台股集氣 台股封關拚四萬?【早晨財經速解讀】",
-   "publishedAt": "2026-12-21 09:08",
-   "url": "https://www.youtube.com/watch?v=WckxJjzKXDI",
-   "summary": "開盤前30分鐘，08:30 - 09:00 讓我們一起解讀財經時事 。 ｜ 如有疑問，歡迎來信 jackieyutw@gmail.com ｜ 00:00 市場總覽 ｜ 04:00 市場情緒 ｜ 08:00 2027目標價 ｜ 13:00 投行看法 ｜ 18:00 各自解讀 ｜ 20:00 潛在賣壓 ｜ 24:40 晶片出口管制",
    "isShort": false
   }
  ],
