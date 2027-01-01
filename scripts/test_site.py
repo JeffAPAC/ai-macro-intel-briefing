@@ -688,7 +688,7 @@ class SiteTests(unittest.TestCase):
         for css_rel in ("src/brief.css", "src/weekly.css", "house/style.css"):
             css = (self.out / css_rel).read_text(encoding="utf-8")
             self.assertIn(":focus-visible", css, f"{css_rel} lacks :focus-visible style")
-            self.assertIn("prefers-reduced-motion: reduce", css, f"{css_rel} lacks prefers-reduced-motion rule")
+            self.assertRegex(css, r"prefers-reduced-motion\s*:\s*reduce", f"{css_rel} lacks prefers-reduced-motion rule")
 
         for js_rel in ("house/app.js", "house/research.js", "house/outlook.js", "src/weekly.js", "src/tw-kols.js"):
             js = (self.out / js_rel).read_text(encoding="utf-8")
@@ -770,6 +770,55 @@ class SiteTests(unittest.TestCase):
         self.assertIn('setAttribute("aria-invalid", "true")', recap)
         self.assertIn("clearInterval(timer)", recap)
         self.assertIn('rel="noopener noreferrer"', recap)
+
+    def test_published_css_and_data_assets_are_minified_and_lossless(self):
+        # Published CSS is minified without corrupting embedded data URIs or calc(), and published JS/JSON data is compact.
+        for css_rel, src_path in (
+            ("src/brief.css", ROOT / "src" / "brief.css"),
+            ("src/weekly.css", ROOT / "src" / "weekly.css"),
+            ("src/tw-kols.css", ROOT / "src" / "tw-kols.css"),
+            ("house/style.css", ROOT / "house" / "site" / "style.css"),
+        ):
+            published = (self.out / css_rel).read_text(encoding="utf-8")
+            source = src_path.read_text(encoding="utf-8")
+            self.assertLess(len(published.encode("utf-8")), len(source.encode("utf-8")), css_rel)
+            self.assertEqual(published.count("{"), published.count("}"), css_rel)
+            if "data:image/svg+xml" in source:
+                uri = re.search(r'url\("data:image/svg\+xml[^"]+"\)', source)[0]
+                self.assertIn(uri, published, f"{css_rel} altered embedded data URI")
+            for expr in re.findall(r"calc\([^)]+\)", source):
+                self.assertIn(expr, published, f"{css_rel} altered {expr}")
+
+        for filename, _ in build_site.COMPACT_JS_DATA:
+            source = ROOT / "src" / "data" / filename
+            published = self.out / "src" / "data" / filename
+            self.assertLess(published.stat().st_size, source.stat().st_size, filename)
+            self.assertEqual(read_js(published), read_js(source), filename)
+
+        glossary_text = (self.out / "glossary.json").read_text(encoding="utf-8")
+        self.assertNotIn("\n", glossary_text)
+        self.assertTrue(json.loads(glossary_text))
+
+        for name in ("broker_outlook.json", "research_cancel_2026.json"):
+            source = ROOT / "house" / "site" / "data" / name
+            published = self.out / "house" / "data" / name
+            self.assertLess(published.stat().st_size, source.stat().st_size, name)
+            self.assertEqual(json.loads(published.read_text(encoding="utf-8")), json.loads(source.read_text(encoding="utf-8")), name)
+
+    def test_minify_css_preserves_strings_urls_calc_and_descendant_pseudos(self):
+        cases = (
+            ('a { content: "/* keep */  a : b"; }', 'a{content:"/* keep */  a : b";}'),
+            ('div :hover { width: calc(100% - 8px); }', 'div :hover{width:calc(100% - 8px);}'),
+            ('@media (max-width: 860px) and (min-width: 400px) { a, b { color: red; } }',
+             '@media (max-width:860px) and (min-width:400px){a,b{color:red;}}'),
+            ('body { background: url("data:image/svg+xml,%3Csvg width=\'10\' ; %3E") no-repeat; }',
+             'body{background:url("data:image/svg+xml,%3Csvg width=\'10\' ; %3E") no-repeat;}'),
+            ('a { background: url( https://example.com/a.png ) center; }',
+             'a{background:url(https://example.com/a.png) center;}'),
+            ('a/*comment*/b { border: 1px/*c*/solid red; }', 'a b{border:1px solid red;}'),
+        )
+        for raw, expected in cases:
+            self.assertEqual(build_site.minify_css(raw), expected)
 
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")

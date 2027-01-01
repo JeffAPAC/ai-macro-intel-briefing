@@ -24,7 +24,7 @@ from urllib.parse import quote
 import indexnow
 from morning import adr_page, ai_export, ai_learn_page, calendar_page, finance_news_page, glossary_page, pages, premarket_page
 from morning.layout import FONTS, header
-from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history, write_js
+from morning.store import DEFAULT_SITE_URL, ROOT, SITE_URL, TST, load_daily, load_history, read_js, write_js
 
 OUT = ROOT / "_site"
 PAGES = ("index.html", "weekly.html", "tw-kols.html", "about.html", "recap-2026.html")
@@ -32,6 +32,11 @@ FOLDERS = ("assets", "src", "archive")
 TEXT = {".html", ".xml", ".txt", ".md"}
 STOCK_SHARDS = 64
 MAX_STOCK_NOTICES = 5
+COMPACT_JS_DATA = (
+    ("editions.js", "INTEL_EDITIONS"),
+    ("tw-kols.js", "TW_KOLS_DATA"),
+    ("tw-scorecard.js", "TW_SCORECARD"),
+)
 
 
 # GitHub Pages answers every missing address with this page, at whatever depth the address was,
@@ -220,6 +225,104 @@ def shard_stocks(out: Path, count: int = STOCK_SHARDS) -> None:
             (shard_dir / f"{idx:02d}.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def minify_css(css: str) -> str:
+    """Lossless CSS minifier: drops comments and redundant whitespace while keeping strings, url(), calc() and selectors intact."""
+    tokens: list[tuple[str, str]] = []
+    i, n = 0, len(css)
+    while i < n:
+        ch = css[i]
+        if ch in ('"', "'"):
+            j = i + 1
+            while j < n:
+                if css[j] == "\\" and j + 1 < n:
+                    j += 2
+                elif css[j] == ch:
+                    j += 1
+                    break
+                else:
+                    j += 1
+            tokens.append(("str", css[i:j]))
+            i = j
+        elif ch == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            i = n if end < 0 else end + 2
+            tokens.append(("ws", " "))
+        elif css[i:i + 4].lower() == "url(" and (i == 0 or not (css[i - 1].isalnum() or css[i - 1] in "-_")):
+            j = i + 4
+            while j < n and css[j].isspace():
+                j += 1
+            if j < n and css[j] in ('"', "'"):
+                tokens.append(("code", "url("))
+                i = j
+            else:
+                end = css.find(")", j)
+                if end < 0:
+                    tokens.append(("str", css[i:]))
+                    i = n
+                else:
+                    tokens.append(("str", f"url({css[j:end].strip()})"))
+                    i = end + 1
+        elif ch.isspace():
+            j = i + 1
+            while j < n and css[j].isspace():
+                j += 1
+            tokens.append(("ws", " "))
+            i = j
+        else:
+            j = i + 1
+            while j < n and not css[j].isspace() and css[j] not in ('"', "'") and not (css[j] == "/" and j + 1 < n and css[j + 1] == "*"):
+                if css[j:j + 4].lower() == "url(" and not (css[j - 1].isalnum() or css[j - 1] in "-_"):
+                    break
+                j += 1
+            tokens.append(("code", css[i:j]))
+            i = j
+
+    collapsed: list[tuple[str, str]] = []
+    for kind, val in tokens:
+        if kind == "ws" and collapsed and collapsed[-1][0] == "ws":
+            continue
+        collapsed.append((kind, val))
+
+    # Strip spaces next to safe punctuation only. Never strip before ':' (descendant pseudo-selectors like 'div :hover')
+    # or around '+'/'-' (required inside calc()). Semicolons are kept so custom-property declarations stay uniform.
+    parts: list[str] = []
+    for idx, (kind, val) in enumerate(collapsed):
+        if kind != "ws":
+            parts.append(val)
+            continue
+        prev = collapsed[idx - 1] if idx > 0 else None
+        nxt = collapsed[idx + 1] if idx + 1 < len(collapsed) else None
+        if prev is None or nxt is None:
+            continue
+        if prev[0] == "code" and prev[1][-1] in "{};,:(":
+            continue
+        if nxt[0] == "code" and nxt[1][0] in "{};,)":
+            continue
+        parts.append(" ")
+    return "".join(parts)
+
+
+def compact_assets(out: Path) -> None:
+    """Minify published CSS and compact published JS/JSON data payloads without altering source files."""
+    for path in out.rglob("*.css"):
+        raw = path.read_text(encoding="utf-8")
+        minified = minify_css(raw)
+        if len(minified) < len(raw):
+            path.write_text(minified, encoding="utf-8")
+    data_dir = out / "src" / "data"
+    for filename, var_name in COMPACT_JS_DATA:
+        path = data_dir / filename
+        if path.is_file():
+            write_js(path, var_name, read_js(path), compact=True)
+    house_data = out / "house" / "data"
+    if house_data.is_dir():
+        for path in house_data.rglob("*.json"):
+            raw = path.read_text(encoding="utf-8")
+            compact = json.dumps(json.loads(raw), ensure_ascii=False, separators=(",", ":"))
+            if len(compact) < len(raw):
+                path.write_text(compact, encoding="utf-8")
+
+
 def normalise(url: str) -> str:
     """GitHub reports http:// until HTTPS is enforced; published addresses are always https."""
     return url.replace("http://", "https://", 1).rstrip("/") + "/"
@@ -299,6 +402,7 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
                 new = new.replace("</body>", beacon + "\n</body>", 1)
             if new != text:
                 path.write_text(new, encoding="utf-8")
+    compact_assets(out)
     fingerprint(out)
 
 

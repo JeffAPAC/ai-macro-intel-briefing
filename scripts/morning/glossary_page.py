@@ -28,7 +28,7 @@ def write(out: Path, path: Path = CONFIG) -> list[dict[str, Any]]:
     (out / "glossary.html").write_text(page(data), encoding="utf-8")
     # What the brief needs to link a word: where it goes and the one-line meaning shown on hover.
     links = [{"id": t["id"], "term": t["term"], "aliases": t["aliases"], "short": t["short"]} for t in data["terms"]]
-    (out / "glossary.json").write_text(json.dumps(links, ensure_ascii=False), encoding="utf-8")
+    (out / "glossary.json").write_text(json.dumps(links, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return data["terms"]
 
 
