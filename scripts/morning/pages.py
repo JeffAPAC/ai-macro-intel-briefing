@@ -17,7 +17,7 @@ from typing import Any
 from urllib.parse import quote
 
 from .layout import FONTS, header
-from .store import ARCHIVE_DIR, SITE_URL
+from .store import ARCHIVE_DIR, SITE_URL, parse_time
 
 LONG = 160  # longer items, usually a whole Truth Social post, start folded
 CARD_DAYS = 3  # preview images are drawn for the newest days; older pages use the general one
@@ -114,16 +114,20 @@ def day_label(date: str) -> str:
 
 
 def tiles(moves: list[dict[str, Any]]) -> str:
-    return "".join(f'<li class="{t["dir"]} l{t["level"]}"><span>{html.escape(t["name"])}</span><b>{html.escape(t["change"])}</b>'
-                   f'<small>{html.escape(t["price"])}</small></li>' for t in moves)
+    return "".join(f'<li class="{html.escape(str(t["dir"]))} l{int(t["level"])}"><span>{html.escape(t["name"])}</span><b>{html.escape(t["change"])}</b>'
+                   f'<small>{html.escape(t.get("note") or t["price"])}</small></li>' for t in moves)
+
+
+def share_buttons(url: str, headline: str) -> str:
+    text = quote(f"{headline}｜醒來就知道", safe="")
+    target = quote(url, safe="")
+    return (f'<a href="https://social-plugins.line.me/lineit/share?url={target}" target="_blank" rel="noopener noreferrer">LINE 分享</a>'
+            f'<a href="https://www.threads.com/intent/post?text={text}&amp;url={target}" target="_blank" rel="noopener noreferrer">Threads 分享</a>'
+            f'<button type="button" data-copy="{html.escape(url)}">複製連結</button>')
 
 
 def share_links(url: str, headline: str) -> str:
-    text = quote(f"{headline}｜醒來就知道", safe="")
-    target = quote(url, safe="")
-    return (f'<p class="share"><a href="https://social-plugins.line.me/lineit/share?url={target}" target="_blank" rel="noopener">LINE 分享</a>'
-            f'<a href="https://www.threads.com/intent/post?text={text}&amp;url={target}" target="_blank" rel="noopener">Threads 分享</a>'
-            f'<button type="button" data-copy="{html.escape(url)}">複製連結</button></p>')
+    return f'<p class="share">{share_buttons(url, headline)}</p>'
 
 
 PAGE = """<!doctype html>
@@ -373,18 +377,48 @@ def draw_cards(out: Path, history: list[dict[str, Any]]) -> set[str]:
     return drawn
 
 
+def _safe_link(url: str | None, text: str) -> str:
+    if isinstance(url, str) and re.match(r"^https?://", url, re.IGNORECASE):
+        return f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(text)}</a>'
+    return html.escape(text)
+
+
 def fill_home(page: str, day: dict[str, Any], image: str) -> str:
-    """Put today's words into the home page itself, for search engines and link previews. brief.js then takes over.
+    """Pre-render the entire above-the-fold lead block into index.html for instant first paint, zero CLS, search engines and link previews.
 
     The search description stays the one written in index.html: it says what the site is, which earns more clicks
     from a results page than one day's news, and each day's news has its own page with its own description."""
     headline, summary = html.escape(day["headline"]), html.escape(day["summary"])
+    generated_at = day.get("generatedAt") or ""
+    built = parse_time(generated_at)
+    stamp = f"{built.year}年{built.month}月{built.day}日 星期{WEEKDAYS[built.weekday()]}，{built:%H:%M} 更新" if built else day_label(day["date"])
+    by_html = (">總結與翻譯由 AI 根據新聞標題整理，可能有誤，請以原文為準。</p>"
+               if day.get("writtenBy", "rules") != "rules" else " hidden></p>")
+    moves = day.get("tiles") or []
+    tiles_html = f">{tiles(moves)}</ul>" if moves else " hidden></ul>"
+    has_us = bool((day.get("night") or {}).get("us"))
+    covered = ({"資金", "美股"} if has_us else {"資金"}) if moves else set()
+    lines = [line for line in (day.get("brief") or []) if line.get("label") not in covered]
+    if day.get("watch"):
+        lines.append({"label": "今天留意", "text": day["watch"]})
+    brief_html = "".join(
+        f'<div><dt>{html.escape(line["label"])}</dt><dd>{_safe_link(line.get("url"), line["text"])}</dd></div>'
+        for line in lines
+    )
+    ssr_attr = f' data-ssr="{html.escape(generated_at)}">' if generated_at else ">"
+    day_url = f"{SITE_URL}daily/{day['date']}.html"
     for pattern, value in (
         (r'(<meta property="og:title" content=")[^"]*', f"{headline}｜醒來就知道"),
         (r'(<meta property="og:description" content=")[^"]*', html.escape(short(day["summary"]))),
         (r'(<meta property="og:image" content=")[^"]*', image),
-        (r'(<h1 id="headline">)[^<]*', headline),
+        (r'(<section class="lead wrap" aria-labelledby="headline")>', ssr_attr),
+        (r'(<p class="stamp" id="stamp">)[^<]*', html.escape(stamp)),
+        (r'(<h1 id="headline">)[^<]*', _safe_link(day.get("headlineUrl"), day["headline"])),
         (r'(<p class="summary" id="summary">)[^<]*', summary),
+        (r'(<p class="by" id="by") hidden></p>', by_html),
+        (r'(<p class="share" id="share">)[^<]*', share_buttons(day_url, day["headline"])),
+        (r'(<ul class="tiles" id="tiles" aria-label="昨晚行情")></ul>', tiles_html),
+        (r'(<dl class="brief" id="brief" aria-label="數字與重點">)[^<]*', brief_html),
     ):
         page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
         if not count:

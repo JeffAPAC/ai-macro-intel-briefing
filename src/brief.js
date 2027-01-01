@@ -46,6 +46,13 @@
 
   function renderLead() {
     const built = new Date(day.generatedAt);
+    const hours = Math.floor((Date.now() - built) / 36e5);
+    if (hours >= 26) {
+      $("stale").hidden = false;
+      $("stale").textContent = `這份晨報是 ${Math.floor(hours / 24)} 天前產生的，今天的還沒更新。`;
+    }
+    const lead = document.querySelector(".lead");
+    if (lead?.dataset.ssr && lead.dataset.ssr === day.generatedAt) return;
     const full = built.toLocaleDateString("zh-TW", { ...ZONE, year: "numeric", month: "long", day: "numeric", weekday: "long" });
     $("stamp").textContent = `${full}，${clock(day.generatedAt)} 更新`;
     $("headline").replaceChildren(day.headlineUrl ? link(day.headlineUrl, day.headline) : day.headline);
@@ -53,11 +60,6 @@
     if (day.writtenBy !== "rules") {
       $("by").hidden = false;
       $("by").textContent = "總結與翻譯由 AI 根據新聞標題整理，可能有誤，請以原文為準。";
-    }
-    const hours = Math.floor((Date.now() - built) / 36e5);
-    if (hours >= 26) {
-      $("stale").hidden = false;
-      $("stale").textContent = `這份晨報是 ${Math.floor(hours / 24)} 天前產生的，今天的還沒更新。`;
     }
     renderShare();
     const tiles = day.tiles || [];

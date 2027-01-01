@@ -87,8 +87,58 @@ class SiteTests(unittest.TestCase):
         for day in days:
             self.assertIn(f"https://example.com/daily/{day}.html", sitemap)
         home = (self.out / "index.html").read_text(encoding="utf-8")
+        day = read_js(self.out / "src" / "data" / "daily.js")
         self.assertNotIn("讀取今天的晨報", home)
         self.assertNotIn('id="summary"></p>', home)
+        self.assertIn(f'data-ssr="{day["generatedAt"]}"', home)
+        self.assertNotIn('id="stamp"></p>', home)
+        self.assertIn(f'data-copy="https://example.com/daily/{day["date"]}.html"', home)
+        self.assertNotIn('id="tiles" aria-label="昨晚行情"></ul>', home)
+        self.assertNotIn('id="brief" aria-label="數字與重點"></dl>', home)
+        if day.get("tiles"):
+            self.assertIn(f'<span>{day["tiles"][0]["name"]}</span>', home)
+        if day.get("watch"):
+            self.assertIn("<dt>今天留意</dt>", home)
+        brief_js = (self.out / "src" / "brief.js").read_text(encoding="utf-8")
+        self.assertIn("lead?.dataset.ssr", brief_js)
+
+    def test_fill_home_pre_renders_lead_and_guards_untrusted_links(self):
+        template = (ROOT / "index.html").read_text(encoding="utf-8")
+        sample = {
+            "date": "2027-01-01",
+            "generatedAt": "2027-01-01T06:05:00+08:00",
+            "headline": "測試標題",
+            "headlineUrl": "javascript:alert(1)",
+            "summary": "測試摘要",
+            "writtenBy": "rules",
+            "tiles": [{"name": "美債 10 年", "price": "5.20%", "change": "+14 bps", "dir": "up", "level": 2, "note": "高於警戒線"}],
+            "night": {"us": {"open": "2026-12-31T22:30:00+08:00", "close": "2027-01-01T05:00:00+08:00"}},
+            "brief": [
+                {"label": "美股", "text": "應被隱藏"},
+                {"label": "資金", "text": "應被隱藏"},
+                {"label": "台股先看", "text": "台積電 ADR 漲 1%", "url": "https://example.com/story"},
+                {"label": "壞連結", "text": "只留文字", "url": "javascript:void(0)"},
+            ],
+            "watch": "觀察銅價",
+        }
+        rendered = build_site.pages.fill_home(template, sample, "https://wakebriefing.com/assets/social-card.png")
+        self.assertIn('data-ssr="2027-01-01T06:05:00+08:00"', rendered)
+        self.assertIn('<p class="stamp" id="stamp">2027年1月1日 星期五，06:05 更新</p>', rendered)
+        self.assertIn('<h1 id="headline">測試標題</h1>', rendered)
+        self.assertNotIn("javascript:", rendered)
+        self.assertIn('<p class="by" id="by" hidden></p>', rendered)
+        self.assertIn("<small>高於警戒線</small>", rendered)
+        self.assertNotIn("應被隱藏", rendered)
+        self.assertIn('<dd><a href="https://example.com/story" target="_blank" rel="noopener noreferrer">台積電 ADR 漲 1%</a></dd>', rendered)
+        self.assertIn("<dt>壞連結</dt><dd>只留文字</dd>", rendered)
+        self.assertIn("<dt>今天留意</dt><dd>觀察銅價</dd>", rendered)
+
+        no_tiles = {**sample, "tiles": [], "writtenBy": "gemini", "headlineUrl": "https://example.com/lead"}
+        rendered_no_tiles = build_site.pages.fill_home(template, no_tiles, "https://wakebriefing.com/assets/social-card.png")
+        self.assertIn('<ul class="tiles" id="tiles" aria-label="昨晚行情" hidden></ul>', rendered_no_tiles)
+        self.assertIn("<dt>美股</dt><dd>應被隱藏</dd>", rendered_no_tiles)
+        self.assertIn('<p class="by" id="by">總結與翻譯由 AI 根據新聞標題整理', rendered_no_tiles)
+        self.assertIn('<h1 id="headline"><a href="https://example.com/lead" target="_blank" rel="noopener noreferrer">測試標題</a></h1>', rendered_no_tiles)
 
     def test_search_engines_can_reach_every_page(self):
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
