@@ -348,6 +348,14 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     day, home = load_daily(), out / "index.html"
     if day:
         write_js(out / "src" / "data" / "daily.js", "DAILY_BRIEF", slim_daily(day), compact=True)
+    editions_data = read_js(out / "src" / "data" / "editions.js") if (out / "src" / "data" / "editions.js").is_file() else {}
+    if editions_data:
+        weekly_path = out / "weekly.html"
+        weekly_path.write_text(pages.fill_weekly(weekly_path.read_text(encoding="utf-8"), editions_data), encoding="utf-8")
+    kols_data = read_js(out / "src" / "data" / "tw-kols.js") if (out / "src" / "data" / "tw-kols.js").is_file() else {}
+    if kols_data:
+        kols_path = out / "tw-kols.html"
+        kols_path.write_text(pages.fill_tw_kols(kols_path.read_text(encoding="utf-8"), kols_data), encoding="utf-8")
     editions = premarket_page.write(out)
     adr = adr_page.write(out)
     text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known))
@@ -364,9 +372,23 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
 
     # One sitemap with every page, the housing pages included, so Search Console needs a single address.
     # A page gets a date only when it really changes that day; Google ignores lastmod that is always "today".
+    def date_part(value: str | None) -> str:
+        match = re.match(r"(\d{4}-\d{2}-\d{2})", str(value or "").strip())
+        return match[1] if match else ""
+
     today = datetime.now(TST).date().isoformat()
-    urls = f"<url><loc>{url}</loc><lastmod>{today}</lastmod></url><url><loc>{url}daily/index.html</loc><lastmod>{today}</lastmod></url>"
-    urls += "".join(f"<url><loc>{url}{p}</loc></url>" for p in PAGES if p != "index.html")
+    home_mod = date_part(day.get("date") if day else "") or today
+    daily_mod = days[-1] if days else home_mod
+    weekly_editions = editions_data.get("editions") or []
+    weekly_mod = max((date_part(e.get("publishedDate")) for e in weekly_editions), default="")
+    kols_mod = date_part(kols_data.get("updatedAt"))
+    recap_match = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})"', (out / "recap-2026.html").read_text(encoding="utf-8"))
+    page_mods = {"weekly.html": weekly_mod, "tw-kols.html": kols_mod, "recap-2026.html": recap_match[1] if recap_match else ""}
+    urls = f"<url><loc>{url}</loc><lastmod>{home_mod}</lastmod></url><url><loc>{url}daily/index.html</loc><lastmod>{daily_mod}</lastmod></url>"
+    urls += "".join(
+        f"<url><loc>{url}{p}</loc>{f'<lastmod>{page_mods[p]}</lastmod>' if page_mods.get(p) else ''}</url>"
+        for p in PAGES if p != "index.html"
+    )
     urls += "".join(f"<url><loc>{url}daily/{d}.html</loc><lastmod>{d}</lastmod></url>" for d in reversed(days))
     if editions:
         urls += f"<url><loc>{url}premarket/</loc><lastmod>{editions[-1]['date']}</lastmod></url>"

@@ -383,6 +383,40 @@ def _safe_link(url: str | None, text: str) -> str:
     return html.escape(text)
 
 
+_LD_SCRIPT = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.DOTALL)
+
+
+def _update_ld(page: str, updater: Any) -> str:
+    """Parse the first JSON-LD script block, let updater modify it in place, and serialize it back safely."""
+    match = _LD_SCRIPT.search(page)
+    if not match:
+        return page
+    data = json.loads(match[2])
+    updater(data)
+    return page[:match.start(2)] + ld_json(data) + page[match.end(2):]
+
+
+def _kpi_cards(items: list[dict[str, Any]]) -> str:
+    return "".join(
+        f'<div class="kpi-card tone-{html.escape(str(item.get("tone") or "navy"))}">'
+        f'<div class="kpi-label">{html.escape(str(item.get("label") or ""))}</div>'
+        f'<div class="kpi-value">{html.escape(str(item.get("value") or ""))}</div>'
+        f'<div class="kpi-delta">{html.escape(str(item.get("delta") or ""))}</div>'
+        "</div>"
+        for item in items
+    )
+
+
+def _iso_timestamp(value: str | None) -> str:
+    """Convert dates like '2027-01-02 06:00 TST' or '2026-12-20' into ISO 8601 for JSON-LD dateModified."""
+    text = str(value or "").strip()
+    if m := re.match(r"^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?(?:\s*TST)?$", text):
+        return f"{m[1]}T{m[2]}:{m[3] or '00'}+08:00"
+    if re.match(r"^\d{4}-\d{2}-\d{2}(?:T|$)", text):
+        return text
+    return ""
+
+
 def fill_home(page: str, day: dict[str, Any], image: str) -> str:
     """Pre-render the entire above-the-fold lead block into index.html for instant first paint, zero CLS, search engines and link previews.
 
@@ -407,6 +441,7 @@ def fill_home(page: str, day: dict[str, Any], image: str) -> str:
     )
     ssr_attr = f' data-ssr="{html.escape(generated_at)}">' if generated_at else ">"
     day_url = f"{SITE_URL}daily/{day['date']}.html"
+    modified = generated_at or f"{day['date']}T06:00:00+08:00"
     for pattern, value in (
         (r'(<meta property="og:title" content=")[^"]*', f"{headline}｜醒來就知道"),
         (r'(<meta property="og:description" content=")[^"]*', html.escape(short(day["summary"]))),
@@ -423,4 +458,108 @@ def fill_home(page: str, day: dict[str, Any], image: str) -> str:
         page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
         if not count:
             raise ValueError(f"index.html no longer has {pattern}")
+
+    def add_webpage(data: dict[str, Any]) -> None:
+        graph = data.get("@graph")
+        if not isinstance(graph, list):
+            return
+        graph[:] = [node for node in graph if node.get("@type") != "WebPage"]
+        graph.insert(0, {
+            "@type": "WebPage",
+            "@id": f"{SITE_URL}#page",
+            "url": SITE_URL,
+            "name": f"{day['headline'][:110]}｜醒來就知道",
+            "description": short(day["summary"]),
+            "inLanguage": "zh-Hant-TW",
+            "dateModified": modified,
+            "isPartOf": {"@id": f"{SITE_URL}#website"},
+            "publisher": {"@id": f"{SITE_URL}#org"},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
+            "mainEntity": {"@type": "NewsArticle", "headline": day["headline"][:110], "url": day_url,
+                           "datePublished": f"{day['date']}T06:00:00+08:00", "dateModified": modified},
+        })
+
+    return _update_ld(page, add_webpage)
+
+
+def fill_weekly(page: str, data: dict[str, Any]) -> str:
+    """Pre-render the latest weekly edition hero and enrich JSON-LD so crawlers and first paint never see loading text."""
+    editions = data.get("editions") or []
+    if not editions:
+        return page
+    latest_id = (data.get("meta") or {}).get("latestEditionId")
+    ed = next((item for item in editions if item.get("id") == latest_id), editions[0])
+    exec_html = "".join(f"<p>{html.escape(str(p))}</p>" for p in (ed.get("executiveSummary") or []))
+    kpi_html = _kpi_cards(ed.get("kpiStrip") or [])
+    cover = str(ed.get("coverImage") or "assets/hero-intel-cover.jpg")
+    replacements = [
+        (r'(<span id="nav-source-count">)[^<]*', str(len(ed.get("sources") or []))),
+        (r'(<span class="meta-tag" id="edition-badge">)[^<]*', html.escape(str(ed.get("editionBadge") or ed.get("id") or ""))),
+        (r'(<span class="meta-text" id="edition-period">)[^<]*', html.escape(f"情報窗口：{ed.get('periodLabel') or ''}")),
+        (r'(<h1 id="edition-title" class="hero-title">)[^<]*', html.escape(str(ed.get("title") or ""))),
+        (r'(<p id="edition-subtitle" class="hero-subtitle">)[^<]*', html.escape(str(ed.get("subtitle") or ""))),
+        (r'(<div class="hero-exec-summary" id="executive-summary">)[^<]*', exec_html),
+        (r'(<figcaption id="hero-cover-caption">)[^<]*', html.escape(str(ed.get("coverCaption") or ""))),
+        (r'(<div class="kpi-strip" id="hero-kpi-strip" aria-label="本期關鍵量化指標">)[^<]*', kpi_html),
+    ]
+    if re.match(r"^(?:https?://|[a-zA-Z0-9._/-]+)$", cover):
+        replacements.append((r'(<img id="hero-cover-img" src=")[^"]*', html.escape(cover)))
+    for pattern, value in replacements:
+        page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
+        if not count:
+            raise ValueError(f"weekly.html no longer has {pattern}")
+
+    def enrich_ld(ld: dict[str, Any]) -> None:
+        for node in ld.get("@graph") or []:
+            if node.get("@type") == "CollectionPage":
+                if modified := _iso_timestamp(ed.get("publishedDate")):
+                    node["dateModified"] = modified
+                node["hasPart"] = [
+                    {
+                        "@type": "Article",
+                        "headline": str(item.get("title") or "")[:110],
+                        "description": short(str(item.get("subtitle") or ""), 140),
+                        "url": f"{SITE_URL}weekly.html",
+                        **({"datePublished": d} if (d := _iso_timestamp(item.get("publishedDate"))) else {}),
+                    }
+                    for item in editions
+                ]
+                break
+
+    return _update_ld(page, enrich_ld)
+
+
+def fill_tw_kols(page: str, data: dict[str, Any]) -> str:
+    """Pre-render live freshness counters, KPI strip and JSON-LD dateModified into tw-kols.html."""
+    profiles = data.get("profiles") or []
+    videos = data.get("recentVideos") or []
+    if not profiles:
+        return page
+    must_watch = sum(1 for p in profiles if p.get("signalTier") == "每日必追")
+    kpis = [
+        {"label": "精選追蹤台灣頻道", "value": str(len(profiles)), "delta": "官方 YouTube RSS 驗證", "tone": "navy"},
+        {"label": "自動收錄最新影片", "value": str(len(videos)), "delta": "每日隨晨報滾動更新", "tone": "emerald"},
+        {"label": "每日必追一線頻道", "value": str(must_watch), "delta": "游庭皓 / M平方 / 股癌 / 財女珍妮", "tone": "crimson"},
+        {"label": "我收藏的必看頻道", "value": "0", "delta": "點擊卡片 ☆ 收藏保存本機", "tone": "amber"},
+        {"label": "我的收看分析筆記", "value": "0", "delta": "支援一鍵匯出 JSON 備份", "tone": "navy"},
+    ]
+    for pattern, value in (
+        (r'(<span id="nav-kol-video-count">)[^<]*', str(len(videos))),
+        (r'(<span class="meta-text" id="twkol-period-note">)[^<]*', html.escape(str(data.get("periodNote") or ""))),
+        (r'(<span class="meta-text" id="twkol-updated-at">)[^<]*', html.escape(f"RSS 最後同步：{data.get('updatedAt') or ''}")),
+        (r'(<div class="kpi-strip kol-kpi-strip" id="twkol-kpi-strip">)[^<]*', _kpi_cards(kpis)),
+    ):
+        page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
+        if not count:
+            raise ValueError(f"tw-kols.html no longer has {pattern}")
+
+    modified = _iso_timestamp(data.get("updatedAt"))
+    if modified:
+        def enrich_ld(ld: dict[str, Any]) -> None:
+            for node in ld.get("@graph") or []:
+                if node.get("@type") == "CollectionPage":
+                    node["dateModified"] = modified
+                    break
+
+        page = _update_ld(page, enrich_ld)
     return page

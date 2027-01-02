@@ -820,6 +820,58 @@ class SiteTests(unittest.TestCase):
         for raw, expected in cases:
             self.assertEqual(build_site.minify_css(raw), expected)
 
+    def test_weekly_and_tw_kols_pre_render_hero_and_structured_data(self):
+        # weekly.html and tw-kols.html must ship real above-the-fold content and fresh JSON-LD without waiting for JS.
+        weekly_html = (self.out / "weekly.html").read_text(encoding="utf-8")
+        editions_data = read_js(ROOT / "src" / "data" / "editions.js")
+        latest = editions_data["editions"][0]
+        self.assertNotIn("載入情報簡報中", weekly_html)
+        self.assertIn(f'<h1 id="edition-title" class="hero-title">{latest["title"]}</h1>', weekly_html)
+        self.assertIn(latest["subtitle"], weekly_html)
+        self.assertIn(latest["executiveSummary"][0][:40], weekly_html)
+        self.assertIn(latest["kpiStrip"][0]["value"], weekly_html)
+        self.assertIn(f'<span id="nav-source-count">{len(latest["sources"])}</span>', weekly_html)
+        weekly_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', weekly_html, re.DOTALL)[1])
+        weekly_page = next(n for n in weekly_ld["@graph"] if n["@type"] == "CollectionPage")
+        self.assertEqual(weekly_page["dateModified"], latest["publishedDate"])
+        self.assertEqual(len(weekly_page["hasPart"]), len(editions_data["editions"]))
+        self.assertEqual(weekly_page["hasPart"][0]["headline"], latest["title"][:110])
+
+        kols_html = (self.out / "tw-kols.html").read_text(encoding="utf-8")
+        kols_data = read_js(ROOT / "src" / "data" / "tw-kols.js")
+        self.assertNotIn("RSS 自動同步中", kols_html)
+        self.assertIn(f'RSS 最後同步：{kols_data["updatedAt"]}', kols_html)
+        self.assertIn(f'<span id="nav-kol-video-count">{len(kols_data["recentVideos"])}</span>', kols_html)
+        self.assertIn("精選追蹤台灣頻道", kols_html)
+        kols_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', kols_html, re.DOTALL)[1])
+        kols_page = next(n for n in kols_ld["@graph"] if n["@type"] == "CollectionPage")
+        self.assertRegex(kols_page["dateModified"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$")
+
+    def test_home_json_ld_sitemap_lastmod_and_readme_anchors(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        day = read_js(self.out / "src" / "data" / "daily.js")
+        self.assertIn('<meta name="google-site-verification" content="Dyy1lJoRTGr2OQK6jmTvxI5xP7xNg9d0wRB2ynpnetk" />', home)
+        home_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.DOTALL)[1])
+        home_page = next(n for n in home_ld["@graph"] if n["@type"] == "WebPage")
+        self.assertEqual(home_page["dateModified"], day["generatedAt"])
+        self.assertEqual(home_page["url"], "https://example.com/")
+        self.assertEqual(home_page["mainEntity"]["url"], f'https://example.com/daily/{day["date"]}.html')
+
+        sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
+        editions_data = read_js(ROOT / "src" / "data" / "editions.js")
+        kols_data = read_js(ROOT / "src" / "data" / "tw-kols.js")
+        kols_date = re.match(r"(\d{4}-\d{2}-\d{2})", kols_data["updatedAt"])[1]
+        self.assertIn(f'<url><loc>https://example.com/</loc><lastmod>{day["date"]}</lastmod></url>', sitemap)
+        self.assertIn(f'<url><loc>https://example.com/weekly.html</loc><lastmod>{editions_data["editions"][0]["publishedDate"]}</lastmod></url>', sitemap)
+        self.assertIn(f'<url><loc>https://example.com/tw-kols.html</loc><lastmod>{kols_date}</lastmod></url>', sitemap)
+        self.assertIn('<url><loc>https://example.com/recap-2026.html</loc><lastmod>2026-12-31</lastmod></url>', sitemap)
+
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        headings = {re.sub(r"\s+", "-", h.strip()) for h in re.findall(r"^#{1,6}\s+(.+)$", readme, re.MULTILINE)}
+        for page in self.out.rglob("*.html"):
+            for anchor in re.findall(r'href="https://github\.com/JeffAPAC/ai-macro-intel-briefing#([^"]+)"', page.read_text(encoding="utf-8")):
+                self.assertIn(unquote(anchor), headings, f"{page.relative_to(self.out)} links to missing README anchor #{anchor}")
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 
