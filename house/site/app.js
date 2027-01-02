@@ -25,6 +25,7 @@
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
   const num = (v, d = 1) => (v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d }));
   const int = (v) => (v == null || Number.isNaN(v) ? "—" : Math.round(v).toLocaleString("zh-TW"));
   const fmtPct = (v, showPlus = true) => {
@@ -49,11 +50,17 @@
     charts[id] = new Chart(canvas, cfg);
   }
 
+  const setPressed = (selector, current) => $$(selector).forEach((x) => {
+    const on = typeof current === "function" ? current(x) : x === current;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+
   function renderTable(el, cols, rows, opts = {}) {
     if (!el) return;
     let sortKey = opts.defaultSort || null;
     let asc = !!opts.asc;
-    const draw = () => {
+    const draw = (focusKey = null) => {
       const list = [...rows];
       if (sortKey) {
         list.sort((a, b) => {
@@ -69,7 +76,8 @@
       }
       const thead = `<thead><tr>${cols.map((c) => {
         const cls = [c.num ? "n" : "", sortKey === c.key ? `sorted${asc ? " asc" : ""}` : ""].filter(Boolean).join(" ");
-        return `<th data-k="${esc(c.key)}" class="${cls}">${esc(c.label)}</th>`;
+        const sort = sortKey === c.key ? (asc ? "ascending" : "descending") : "none";
+        return `<th scope="col" class="${cls}" aria-sort="${sort}"><button type="button" class="th-sort" data-k="${esc(c.key)}">${esc(c.label)}</button></th>`;
       }).join("")}</tr></thead>`;
       const tbody = list.length
         ? `<tbody>${list.map((r) => {
@@ -81,12 +89,13 @@
           }).join("")}</tbody>`
         : `<tbody><tr><td colspan="${cols.length}" class="skeleton">目前無資料</td></tr></tbody>`;
       el.innerHTML = thead + tbody;
-      $$("th", el).forEach((th) => th.addEventListener("click", () => {
-        const k = th.dataset.k;
+      $$("button.th-sort", el).forEach((btn) => btn.addEventListener("click", () => {
+        const k = btn.dataset.k;
         if (sortKey === k) asc = !asc;
         else { sortKey = k; asc = false; }
-        draw();
+        draw(k);
       }));
+      if (focusKey) $$("button.th-sort", el).find((btn) => btn.dataset.k === focusKey)?.focus();
     };
     draw();
   }
@@ -108,8 +117,10 @@
     }
     el.innerHTML = items.map((i) => {
       const isNew = todayStr && i.first_seen && i.first_seen.slice(0, 10) === todayStr;
+      const href = safeUrl(i.link);
+      const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>` : esc(i.title);
       return `<div class="news-item">
-        <div>${isNew ? `<span class="new">NEW</span>` : ""}<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+        <div>${isNew ? `<span class="new">NEW</span>` : ""}${title}</div>
         <div class="src">${esc(i.source || "")}<br>${esc(fmtPub(i.published))}</div>
       </div>`;
     }).join("");
@@ -144,34 +155,56 @@
 
   // ---------- routing ----------
   const SOURCES = {
-    explore: "data/explore.json", insights: "insight/list.json", project: "data/project.json", nangang: "data/nangang.json",
+    overview: "insight/overview.json",
+    explore: "data/explore.json", project: "data/project.json", nangang: "data/nangang.json",
     national: "data/national.json", districts: "data/districts.json", rates: "data/rates.json", loans: "data/loans.json",
-    permits: "data/permits.json", thermometer: "data/thermometer.json", alerts: "data/alerts.json", news: "data/news.json",
+    permits: "data/permits.json", alerts: "data/alerts.json", news: "data/news.json",
     policies: "data/policies.json", repIndex: "data/reports/index.json",
   };
-  const OPTIONAL = new Set(["insights", "rates", "loans", "permits", "thermometer", "alerts"]);
-  const VIEWS = {
-    overview: { needs: ["explore", "insights", "thermometer", "news", "project"], render: renderOverview },
-    budget: { needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
-    rank: { needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
-    project: { needs: ["project", "nangang", "rates", "alerts"], render: () => { renderAlerts(); renderProject(); } },
-    nangang: { needs: ["nangang", "project", "explore"], render: renderNangang },
-    market: { needs: ["national", "districts"], render: renderMarket },
-    rates: { needs: ["rates", "loans", "permits", "policies"], render: renderRates },
-    news: { needs: ["news"], render: renderNews },
-    reports: { needs: ["repIndex"], render: renderReports },
-    research: { needs: [], render: () => window.ResearchView?.onShow(), always: true },
-    outlook: { needs: [], render: () => window.OutlookView?.onShow(), always: true },
-    method: { needs: [], render: () => {} },
+  const OPTIONAL = new Set(["rates", "loans", "permits", "alerts"]);
+  const SCRIPTS = {
+    chart: "vendor/chart-4.4.4.umd.js",
+    research: "research.js?v=20261230b",
+    outlook: "outlook.js?v=20261229",
   };
+  const BASE_TITLE = document.title;
+  const VIEWS = {
+    overview: { needs: ["overview"], render: renderOverview },
+    budget: { title: "預算找房", needs: ["explore", "rates"], render: (q) => ExploreView.renderBudget(q, state.data.rates), always: true },
+    rank: { title: "建案排行", needs: ["explore"], render: (q) => ExploreView.renderRank(q), always: true },
+    project: { title: "中研硯", needs: ["project", "nangang", "rates", "alerts"], scripts: ["chart"], render: () => { renderAlerts(); renderProject(); } },
+    nangang: { title: "南港", needs: ["nangang", "project", "explore"], scripts: ["chart"], render: renderNangang },
+    market: { title: "縣市走勢", needs: ["national", "districts"], scripts: ["chart"], render: renderMarket },
+    rates: { title: "利率・政策", needs: ["rates", "loans", "permits", "policies"], scripts: ["chart"], render: renderRates },
+    news: { title: "新聞", needs: ["news"], render: renderNews },
+    reports: { title: "日週月報", needs: ["repIndex"], render: renderReports },
+    research: { title: "解約潮專題", needs: [], scripts: ["chart", "research"], render: () => window.ResearchView?.onShow(), always: true },
+    outlook: { title: "房仲怎麼看", needs: [], scripts: ["outlook"], render: () => window.OutlookView?.onShow(), always: true },
+    method: { title: "分析方法", needs: [], render: () => {} },
+  };
+  const kit = { esc, num, int, fmtPct, renderTable };
   const pending = {};
+  const loadedScripts = {};
   const rendered = new Set();
   const load = (key) => (pending[key] ??= getJSON(SOURCES[key])
     .catch((e) => { if (OPTIONAL.has(key)) return null; delete pending[key]; throw e; })
     .then((d) => {
       state.data[key] = d;
-      if (key === "explore") ExploreView.init({ esc, num, int, fmtPct, renderTable }, d);
+      if (key === "explore") ExploreView.init(kit, d);
     }));
+  const loadScript = (key) => (loadedScripts[key] ??= new Promise((resolve, reject) => {
+    if ((key === "chart" && typeof Chart !== "undefined")
+        || (key === "research" && window.ResearchView)
+        || (key === "outlook" && window.OutlookView)) {
+      resolve();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = SCRIPTS[key];
+    s.onload = () => resolve();
+    s.onerror = () => { delete loadedScripts[key]; reject(new Error(`${SCRIPTS[key]} 載入失敗`)); };
+    document.head.appendChild(s);
+  }));
 
   let current = null;
   async function showView(hash) {
@@ -179,6 +212,8 @@
     const v = VIEWS[name] ? name : "overview";
     const changed = v !== current;
     current = v;
+    const view = VIEWS[v];
+    document.title = view.title ? `${view.title}｜台灣房價真相` : BASE_TITLE;
     $$("section.view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}`));
     $$("#tabs a").forEach((a) => {
       const on = a.dataset.view === v;
@@ -186,10 +221,13 @@
       if (on) { a.setAttribute("aria-current", "page"); a.parentElement.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute("aria-current");
     });
     if (changed) window.scrollTo({ top: 0, behavior: "instant" });
-    const view = VIEWS[v];
     try {
-      await Promise.all(view.needs.map(load));
+      await Promise.all([
+        ...view.needs.map(load),
+        ...(view.scripts || []).map(loadScript),
+      ]);
       if (current !== v) return;
+      $(`#view-${v} .load-error`)?.remove();
       if (view.always || !rendered.has(v)) {
         view.render(new URLSearchParams(query));
         rendered.add(v);
@@ -202,7 +240,10 @@
     }
   }
 
-  window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#main" && current) return;
+    showView(location.hash.slice(1));
+  });
 
   // ---------- views ----------
   function renderAlerts() {
@@ -213,19 +254,20 @@
   }
 
   function renderOverview() {
-    const { meta, project: pj, news, thermometer, insights } = state.data;
-    ExploreView.renderHome(insights);
-    if (thermometer) {
-      renderThermoCard($("#thermo-nat"), "全台房市溫度計", thermometer.national);
-      renderThermoCard($("#thermo-ng"), "南港房市溫度計", thermometer.nangang);
+    const { meta, overview: ov } = state.data;
+    if (!ov) return;
+    const ssrKey = `${meta.updated || ""}|${ov.latest || ""}`;
+    const ssr = $("#view-overview")?.dataset.ssr === ssrKey;
+    ExploreView.renderHome(ov, kit, () => load("explore"), ssr);
+    if (ssr) return;
+    if (ov.thermometer) {
+      renderThermoCard($("#thermo-nat"), "全台房市溫度計", ov.thermometer.national);
+      renderThermoCard($("#thermo-ng"), "南港房市溫度計", ov.thermometer.nangang);
     }
-    $("#hm-project").textContent = `參考價 ${num(pj.ref_price, 1)} 萬/坪，已揭露 ${int(pj.sold)} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。`;
-    const seen = new Set();
-    const combined = [...(news["全台房市"] || []).slice(0, 14), ...(news["政策利率"] || []).slice(0, 10)].filter((i) => {
-      const k = (i.title || "").replace(/\s+/g, "");
-      return k && !seen.has(k) && seen.add(k);
-    }).sort((a, b) => (b.published || "").localeCompare(a.published || "")).slice(0, 8);
-    renderNewsList($("#ov-news"), combined, (meta.updated || "").slice(0, 10));
+    if (ov.project && ov.project.ref_price != null) {
+      $("#hm-project").textContent = `參考價 ${num(ov.project.ref_price, 1)} 萬/坪，已揭露 ${int(ov.project.sold)} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。`;
+    }
+    renderNewsList($("#ov-news"), ov.news || [], (meta.updated || "").slice(0, 10));
   }
 
   function renderProjectMatrix(pj) {
@@ -241,7 +283,7 @@
     const bgFor = (u) => u >= p75 ? "hsl(14 75% 91%)" : u <= p25 ? "hsl(184 45% 93%)" : "hsl(36 72% 92%)";
 
     $("#pj-matrix-sub").textContent = `已揭露 ${Object.keys(mx.cells).length} 格（共 ${mx.wings.length} 棟 × ${mx.floors.length} 樓層）`;
-    const head = `<tr><th></th>${mx.wings.map((w) => `<th>${esc(w)} 棟</th>`).join("")}</tr>`;
+    const head = `<tr><th scope="col">樓層</th>${mx.wings.map((w) => `<th scope="col">${esc(w)} 棟</th>`).join("")}</tr>`;
     const body = mx.floors.map((fl) => {
       const tds = mx.wings.map((w) => {
         const c = mx.cells[`${w}-${fl}`];
@@ -254,7 +296,7 @@
           ${tags.length ? `<div class="ct">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         </div></td>`;
       }).join("");
-      return `<tr><td class="fl-lbl">${fl}F</td>${tds}</tr>`;
+      return `<tr><th scope="row" class="fl-lbl">${fl}F</th>${tds}</tr>`;
     }).join("");
     box.innerHTML = `<table class="matrix"><thead>${head}</thead><tbody>${body}</tbody></table>`;
   }
@@ -407,7 +449,7 @@
     drawCompare();
     $$("#pj-cmp-mode button").forEach((b) => b.addEventListener("click", () => {
       state.pjCmpMode = b.dataset.v;
-      $$("#pj-cmp-mode button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#pj-cmp-mode button", b);
       drawCompare();
     }));
 
@@ -577,12 +619,12 @@
     drawMain();
     $$("#ng-zscope button").forEach((b) => b.addEventListener("click", () => {
       state.ngZScope = b.dataset.v;
-      $$("#ng-zscope button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-zscope button", b);
       drawMain();
     }));
     $$("#ng-gran button").forEach((b) => b.addEventListener("click", () => {
       state.ngGran = b.dataset.v;
-      $$("#ng-gran button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-gran button", b);
       drawMain();
     }));
 
@@ -664,7 +706,7 @@
     drawProjects();
     $$("#ng-proj-z button").forEach((b) => b.addEventListener("click", () => {
       state.ngProjZ = b.dataset.v;
-      $$("#ng-proj-z button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#ng-proj-z button", b);
       drawProjects();
     }));
 
@@ -819,7 +861,7 @@
     drawQuad();
     $$("#mk-qmode button").forEach((b) => b.addEventListener("click", () => {
       state.mkQMode = b.dataset.v;
-      $$("#mk-qmode button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#mk-qmode button", b);
       drawQuad();
     }));
 
@@ -844,7 +886,7 @@
     sel.addEventListener("change", () => { state.mkCity = sel.value; drawCity(); });
     $$("#mk-cls button").forEach((b) => b.addEventListener("click", () => {
       state.mkCls = b.dataset.v;
-      $$("#mk-cls button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#mk-cls button", b);
       drawCity();
     }));
     drawCity();
@@ -946,7 +988,7 @@
       drawPermits();
       $$("#rt-pmode button").forEach((b) => b.addEventListener("click", () => {
         state.rtPMode = b.dataset.v;
-        $$("#rt-pmode button").forEach((x) => x.classList.toggle("on", x === b));
+        setPressed("#rt-pmode button", b);
         drawPermits();
       }));
     }
@@ -966,7 +1008,10 @@
     state.newsCat = state.newsCat || cats[0];
     const bar = $("#news-cats");
     const draw = () => {
-      bar.innerHTML = cats.map((c) => `<button data-c="${esc(c)}" class="${c === state.newsCat ? "on" : ""}">${esc(c)} (${(news[c] || []).length})</button>`).join("");
+      bar.innerHTML = cats.map((c) => {
+        const on = c === state.newsCat;
+        return `<button type="button" data-c="${esc(c)}" class="${on ? "on" : ""}" aria-pressed="${on}">${esc(c)} (${(news[c] || []).length})</button>`;
+      }).join("");
       $$("button", bar).forEach((b) => b.addEventListener("click", () => { state.newsCat = b.dataset.c; draw(); }));
       renderNewsList($("#news-list"), news[state.newsCat] || [], todayStr);
     };
@@ -979,7 +1024,7 @@
       const files = idx[state.repKind] || [];
       const listEl = $("#rep-list");
       listEl.innerHTML = files.length
-        ? files.map((f) => `<button data-id="${esc(f)}">${esc(f)}</button>`).join("")
+        ? files.map((f) => `<button type="button" data-id="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join("")
         : `<div class="skeleton">尚無報告</div>`;
       $$("button", listEl).forEach((b) => b.addEventListener("click", () => loadOne(b.dataset.id)));
       if (files.length) loadOne(files[0]);
@@ -987,7 +1032,7 @@
     };
     const loadOne = async (id) => {
       state.repId = id;
-      $$("#rep-list button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+      setPressed("#rep-list button", (b) => b.dataset.id === id);
       const box = $("#rep-body");
       box.innerHTML = `<div class="skeleton">讀取中…</div>`;
       try {
@@ -999,7 +1044,7 @@
     };
     $$("#rep-kind button").forEach((b) => b.addEventListener("click", () => {
       state.repKind = b.dataset.v;
-      $$("#rep-kind button").forEach((x) => x.classList.toggle("on", x === b));
+      setPressed("#rep-kind button", b);
       loadList();
     }));
     loadList();
@@ -1021,13 +1066,13 @@
       ].filter(([, x]) => x && x.median != null);
       if (rows.length) {
         marketHtml = `<h3>市場統計 <small>完整月份基準：${esc(m.ref_month)}</small></h3>
-          <div class="tbl-wrap"><table><thead><tr><th>區隔</th><th class="n">中位單價(萬/坪)</th><th class="n">月變動</th><th class="n">年變動</th><th class="n">筆數</th></tr></thead>
+          <div class="tbl-wrap"><table><thead><tr><th scope="col">區隔</th><th scope="col" class="n">中位單價(萬/坪)</th><th scope="col" class="n">月變動</th><th scope="col" class="n">年變動</th><th scope="col" class="n">筆數</th></tr></thead>
           <tbody>${rows.map(([lbl, x]) => `<tr><td>${lbl}</td><td class="n"><b>${num(x.median, 1)}</b></td><td class="n">${fmtPct(x.mom)}</td><td class="n">${fmtPct(x.yoy)}</td><td class="n">${int(x.count)}</td></tr>`).join("")}</tbody></table></div>`;
       }
     }
 
     const txTbl = (title, list) => !list.length ? "" : `<h3>${title} <small>${list.length} 筆</small></h3>
-      <div class="tbl-wrap"><table><thead><tr><th>交易日</th><th>建案</th><th>棟/戶</th><th class="n">坪數</th><th class="n">單價</th><th class="n">總價(萬)</th><th>狀態</th></tr></thead>
+      <div class="tbl-wrap"><table><thead><tr><th scope="col">交易日</th><th scope="col">建案</th><th scope="col">棟/戶</th><th scope="col" class="n">坪數</th><th scope="col" class="n">單價</th><th scope="col" class="n">總價(萬)</th><th scope="col">狀態</th></tr></thead>
       <tbody>${list.slice(0, 40).map((x) => `<tr><td>${esc(x.date)}</td><td>${esc(x.project)}</td><td>${esc(x.unitno)}</td><td class="n">${num(x.area, 1)}</td><td class="n"><b>${num(x.unit, 1)}</b></td><td class="n">${int(x.price)}</td><td>${x.cancel ? `<span class="tag bad">${esc(x.cancel)}</span>` : "有效"}</td></tr>`).join("")}</tbody></table></div>`;
 
     const newsBlocks = Object.entries(r.news || {}).filter(([, arr]) => arr && arr.length).map(([cat, arr]) => `
@@ -1092,6 +1137,13 @@
 
   // ---------- boot ----------
   async function boot() {
+    $(".skip")?.addEventListener("click", (e) => {
+      const target = $("#main");
+      if (!target) return;
+      e.preventDefault();
+      target.focus();
+      target.scrollIntoView({ block: "start" });
+    });
     try {
       const meta = await getJSON("data/meta.json", true);
       state.data.meta = meta;

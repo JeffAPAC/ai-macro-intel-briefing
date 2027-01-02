@@ -202,6 +202,7 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
   .board td { padding-left: 6px; }
 }
 @media print { .night, .top nav, .tabs { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 /* 台股盤前 */
 .pre { max-width: 960px; padding: 28px 0 0; }
@@ -213,6 +214,15 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
 .pre-list li > a { font-size: 1.06rem; font-weight: 500; }
 .pre-list .moves { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .pre-list .up { color: var(--up); } .pre-list .down { color: var(--down); }
+.trend-days { list-style: none; margin: 14px 0 0; padding: 0; }
+.trend-days li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.trend-head { margin: 0; font-size: 1.06rem; font-variant-numeric: tabular-nums; }
+.trend-head small { color: var(--faint); font-size: .86rem; }
+.trend .up { color: var(--up); } .trend .down { color: var(--down); }
+.trend-why { margin: 6px 0 0; line-height: 1.75; }
+.trend-days .meta { margin: 4px 0 0; font-size: .86rem; color: var(--faint); line-height: 1.7; }
+.trend-line { margin: 12px 0 0; max-width: 52em; line-height: 1.7; color: var(--soft); }
+.trend-line a { margin-right: 10px; font-weight: 700; color: var(--sun); }
 .pre-days { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; padding: 0; list-style: none; }
 .pre-days a { color: var(--sun); font-weight: 700; }
 .pre-home .summary { max-width: 52em; font-size: 1.06rem; }
@@ -259,3 +269,9 @@ a.term:hover { text-decoration-color: var(--sun); }
 .dg-note { fill: var(--soft); font: 400 12px "Noto Sans TC", sans-serif; }
 .dg-line { stroke: var(--faint); stroke-width: 2; }
 .dg-head { fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Year-end recap link on the home page. */
+.recap-promo a { display: block; margin-top: 4px; padding: 12px 16px; border-radius: 10px; color: #fff; line-height: 1.5;
+  background: linear-gradient(120deg, var(--night-1), var(--night-2) 60%, var(--night-4)); }
+.recap-promo strong { display: block; color: #ffd2b8; }
+.recap-promo a:hover { text-decoration: none; filter: brightness(1.1); }

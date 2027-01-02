@@ -87,7 +87,7 @@ def rss(history: list[dict[str, Any]]) -> str:
                      f"<description>{escape(body)}</description></item>")
     built = f"<lastBuildDate>{format_datetime(datetime.fromisoformat(entries[0]['generatedAt']))}</lastBuildDate>" if entries else ""
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>醒來就知道</title>'
-            f"<link>{SITE_URL}</link><description>一覺醒來，昨晚的 AI、名人發言與全球市場一次看完。</description>"
+            f"<link>{SITE_URL}</link><description>一覺醒來，隔夜美股、名人發言、台股盤前、AI 新技術與台灣房市一次看完。</description>"
             f'<language>zh-TW</language><atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>{built}\n'
             + "\n".join(items) + "\n</channel></rss>\n")
 

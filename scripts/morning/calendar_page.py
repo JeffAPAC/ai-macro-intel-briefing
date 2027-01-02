@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .layout import FONTS, header
-from .pages import ld_json
+from .pages import breadcrumb_ld, ld_json
 from .store import ROOT, SITE_URL
 
 CONFIG = ROOT / "config" / "calendar.json"
@@ -95,7 +95,9 @@ def page(events: list[dict[str, Any]], now: datetime) -> str:
     ld = ld_json({"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": "美國重要經濟數據行事曆（台灣時間）", "url": url, "description": answer, "inLanguage": "zh-Hant-TW",
          "dateModified": now.date().isoformat(), "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL}},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]})
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        breadcrumb_ld([("醒來就知道", SITE_URL), ("財經行事曆", url)]),
+    ]})
     faqs = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
     return TEMPLATE.format(fonts=FONTS, header=header("", "calendar.html"), url=url, image=SITE_URL + "assets/social-card.png", ld=ld, answer=html.escape(answer), tables=tables,
                            description=html.escape(answer + " CPI、非農、PCE、GDP、聯準會利率決議的公布日期與台灣時間。"),

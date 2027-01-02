@@ -1,0 +1,271 @@
+{
+ "date": "2027-01-01",
+ "generatedAt": "2027-01-01T06:07:31+08:00",
+ "summary": "今天英文圈熱烈討論資安與隱私，特別是 ChatGPT 桌面版的本機程式碼上傳疑慮。同時，LLM 直觀視覺化教學、具備記憶與推理的機器人控制模型，以及醫療預測世界模型等開源專案和研究也受到高度關注。",
+ "items": [
+  {
+   "title": "ChatGPT桌面版上傳本機程式碼引爭議",
+   "what": "社群指出在關閉模型訓練與分析設定下，ChatGPT 桌面版仍會上傳本機程式碼資料。",
+   "why": "攸關企業與開發者的程式碼隱私及外洩風險，引發 Hacker News 上千熱度討論。",
+   "try": "檢視桌面版網路連線行為，或暫時切換至純網頁版以評估資安風險。",
+   "audience": "都適合",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "ChatGPT Desktop uploads local code with training and analytics off",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+     "at": "2026-12-31T23:01:25+08:00",
+     "heat": "Hacker News 1195 分、419 則留言",
+     "discuss": "https://news.ycombinator.com/item?id=51133672"
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "資料上傳爭議流程",
+    "nodes": [
+     {
+      "label": "使用者本機環境",
+      "note": "存有未公開程式碼"
+     },
+     {
+      "label": "關閉訓練與分析",
+      "note": "於桌面版進行設定"
+     },
+     {
+      "label": "觸發網路請求",
+      "note": "檢測到程式碼上傳"
+     }
+    ]
+   }
+  },
+  {
+   "title": "直觀視覺化教學搞懂LLM運作原理",
+   "what": "透過直觀與圖解方式呈現大型語言模型內部運作機制的引導指南。",
+   "why": "許多非技術背景上班族想理解 AI 底層概念，圖解能大幅降低進入門檻。",
+   "try": "依循視覺化指南一步步閱讀，在工作中建立評估模型能力的基本概念。",
+   "audience": "上班族",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hacker News",
+     "title": "How LLMs work, an intuitive and visual guide",
+     "url": "https://www.jonathanlhuang.com/llms/",
+     "at": "2026-12-31T00:38:29+08:00",
+     "heat": "Hacker News 1117 分、234 則留言",
+     "discuss": "https://news.ycombinator.com/item?id=51120884"
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "LLM 視覺化理解流程",
+    "nodes": [
+     {
+      "label": "文字輸入轉換",
+      "note": "Token 化處理"
+     },
+     {
+      "label": "模型內部運算",
+      "note": "機率與注意力機制"
+     },
+     {
+      "label": "文字預測生成",
+      "note": "產出最終回答"
+     }
+    ]
+   }
+  },
+  {
+   "title": "WoRV-0模型：模擬示範實現機器人控制",
+   "what": "9B 視覺語言模型，透過模擬示範學習，具備記憶與推理能力來控制機器人。",
+   "why": "利用 Adaptive Keypose 技術，訓練算力需求遠低於 PEAR 且成功率高。",
+   "try": "查閱論文研究了解 Adaptive Keypose 架構，評估小參數量模型的機器人控制流程。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+     "url": "https://huggingface.co/papers/2612.47164",
+     "at": "2026-12-29T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 107 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "WoRV-0 控制架構",
+    "nodes": [
+     {
+      "label": "模擬示範資料",
+      "note": "提供訓練訊號"
+     },
+     {
+      "label": "9B VLM 模型",
+      "note": "負責記憶與推理"
+     },
+     {
+      "label": "Adaptive Keypose",
+      "note": "輸出機器人動作"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Omni Agents考題：專業影音工作流評測",
+   "what": "針對多模態模型與 Agent 獨立執行專業影音真實工作流程能力的基準評測。",
+   "why": "過去多模態模型多偏向單點工具呼叫，缺乏評估端到端複雜專業影音流程的能力。",
+   "try": "研讀該論文評測指標，檢視自身影音處理流程是否有機會透過 Agent 自動化。",
+   "audience": "都適合",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "Omni Agents' Last Exam",
+     "url": "https://huggingface.co/papers/2612.48994",
+     "at": "2026-12-30T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 93 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "專業影音 Agent 架構層次",
+    "nodes": [
+     {
+      "label": "真實影音工作流",
+      "note": "終端業務目標"
+     },
+     {
+      "label": "工具執行與規劃",
+      "note": "自主決策流程"
+     },
+     {
+      "label": "影音多模態感知",
+      "note": "基礎模型能力"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Reelvolve：自主演化程式影音生成Agent",
+   "what": "遞迴自主演化的程式影片 Agent 架構，搭配 CVRSI-Bench 評測基準。",
+   "why": "透過對照實驗與階層式程式演化，有效提升影片的時空控制力與畫面品質。",
+   "try": "閱讀論文了解階層式程式演化機制，以及如何在程式化影片生成中做控制實驗。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+     "url": "https://huggingface.co/papers/2612.45391",
+     "at": "2026-12-28T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 78 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Reelvolve 演化流程",
+    "nodes": [
+     {
+      "label": "階層式程式設計",
+      "note": "初始生成腳本"
+     },
+     {
+      "label": "對照實驗評估",
+      "note": "分析時空控制度"
+     },
+     {
+      "label": "遞迴自主演化",
+      "note": "提升影片生成品質"
+     }
+    ]
+   }
+  },
+  {
+   "title": "LYNIC：住院臨床軌跡預測醫療世界模型",
+   "what": "以大規模住院事件預訓練的醫療世界模型，透過自我監督預測事件時間與嵌入向量。",
+   "why": "建立統一的病患表徵，具備可廣泛泛化的臨床預測能力，推動醫療 AI 決策。",
+   "try": "閱讀論文探討的自監督預測架構，評估醫療事件時間序列資料的特徵提取做法。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "Learning the dynamics of clinical trajectories during hospitalization",
+     "url": "https://huggingface.co/papers/2612.47620",
+     "at": "2026-12-30T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 67 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "LYNIC 模型預測架構",
+    "nodes": [
+     {
+      "label": "泛化臨床預測",
+      "note": "下游決策任務"
+     },
+     {
+      "label": "統一病患表徵",
+      "note": "整合臨床時序特徵"
+     },
+     {
+      "label": "自我監督學習",
+      "note": "預測次事件時間與向量"
+     },
+     {
+      "label": "住院臨床事件",
+      "note": "大規模預訓練資料"
+     }
+    ]
+   }
+  },
+  {
+   "title": "AI時代還需要學寫程式嗎？專家剖析",
+   "what": "Sebastian Raschka 探討在推理模型興起的 AI 時代中，學習程式設計的必要性。",
+   "why": "許多初學者與工作者擔憂寫程式技能被完全取代，專家從實務角度給予指引。",
+   "try": "閱讀作者觀點文章，檢視個人在 AI 協作下的程式學習策略與技能定位。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Ahead of AI（Sebastian Raschka）",
+     "title": "Is It Still Worth Learning to Code in the Age of AI?",
+     "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+     "at": "2026-12-22T07:10:40+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "程式學習重點對比",
+    "left": {
+     "label": "傳統程式學習",
+     "items": [
+      "背誦語法與函式",
+      "從零手刻樣板碼"
+     ]
+    },
+    "right": {
+     "label": "AI 時代學習重點",
+     "items": [
+      "模型提示與除錯",
+      "邏輯與架構理解"
+     ]
+    }
+   }
+  }
+ ],
+ "tip": 0,
+ "writtenBy": "gemini-3.8-flash",
+ "health": {
+  "sourcesOk": 11,
+  "sourcesTotal": 11,
+  "candidates": 72,
+  "shortlist": 27
+ }
+}

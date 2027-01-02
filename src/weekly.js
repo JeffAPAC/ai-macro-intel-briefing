@@ -84,7 +84,12 @@
           activeId = sec.id;
         }
       }
-      navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === activeId));
+      navLinks.forEach((a) => {
+        const current = a.dataset.section === activeId;
+        a.classList.toggle("active", current);
+        if (current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -530,6 +535,7 @@
         state.watchlistChecked[id] = e.target.checked;
         saveWatchlistState();
         renderWatchlist();
+        Array.from(grid.querySelectorAll("input[data-watch-id]")).find((input) => input.dataset.watchId === id)?.focus({ preventScroll: true });
       });
     });
   }
@@ -581,11 +587,18 @@
 
   /* ---------------- Event Listeners ---------------- */
   function bindInteractiveControls() {
+    const activate = (selector, current) => {
+      document.querySelectorAll(selector).forEach((b) => {
+        const on = b === current;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    };
+
     // Power speaker & tag filters
     document.querySelectorAll("#power-speaker-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#power-speaker-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#power-speaker-filters .chip", btn);
         state.powerSpeaker = btn.dataset.speaker;
         renderPowerTable();
       });
@@ -593,8 +606,7 @@
 
     document.querySelectorAll("#power-tag-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#power-tag-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#power-tag-filters .chip", btn);
         state.powerTag = btn.dataset.tag;
         renderPowerTable();
       });
@@ -603,8 +615,7 @@
     // KOL view toggle
     document.querySelectorAll("#kol-view-toggle .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#kol-view-toggle .seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#kol-view-toggle .seg-btn", btn);
         state.kolView = btn.dataset.kolView;
         applyKolView();
       });
@@ -613,8 +624,7 @@
     // Second-order stance filters
     document.querySelectorAll("#stance-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#stance-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#stance-filters .chip", btn);
         state.stanceFilter = btn.dataset.stance;
         renderSecondOrderTable();
       });
@@ -623,8 +633,7 @@
     // Source filters & search
     document.querySelectorAll("#source-section-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#source-section-filters .chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        activate("#source-section-filters .chip", btn);
         state.sourceSection = btn.dataset.sec;
         renderSources();
       });

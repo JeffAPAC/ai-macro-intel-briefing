@@ -16,6 +16,9 @@
   let data = null;
   let loading = null;
   let byCode = new Map();
+  let details = new Map();
+  let loadedShards = new Set();
+  const shardCalls = new Map();
   let matches = [];
   let active = 0;
 
@@ -29,16 +32,69 @@
     try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch { return false; }
   }
 
-  // The file covers every listed stock, so it is only fetched once the reader uses this section.
+  const shardOf = (code) => {
+    let h = 0;
+    for (let i = 0; i < code.length; i += 1) h = (h * 31 + code.charCodeAt(i)) >>> 0;
+    return h % data.shards;
+  };
+  const missingShards = (codes) => (data?.shards
+    ? [...new Set(codes.filter((c) => byCode.get(c)?.hasDetail).map(shardOf).filter((id) => !loadedShards.has(id)))]
+    : []);
+
+  function hydrateFull(json) {
+    data = { ...json, shards: 0 };
+    byCode = new Map(json.stocks.map((s) => [s.code, s]));
+    details = new Map();
+    for (const [code, idxs] of Object.entries(json.newsByCode || {})) {
+      details.set(code, { news: idxs.map((i) => json.news[i]).filter(Boolean), notices: [] });
+    }
+    for (const n of json.notices || []) {
+      const entry = details.get(n.code) || { news: [], notices: [] };
+      entry.notices.push(n);
+      details.set(n.code, entry);
+    }
+  }
+
+  // Load the compact search/price index first (~88 KB); fetch sharded news & notices only for saved stocks that have updates.
   function load() {
-    loading ||= fetch("src/data/stocks.json", { cache: "no-cache" }).then((response) => {
+    loading ||= fetch("src/data/stocks-index.json", { cache: "no-cache" }).then(async (response) => {
+      if (response.status === 404) {
+        const full = await fetch("src/data/stocks.json", { cache: "no-cache" });
+        if (!full.ok) throw new Error(full.status);
+        hydrateFull(await full.json());
+        return;
+      }
       if (!response.ok) throw new Error(response.status);
-      return response.json();
-    }).then((json) => {
-      data = json;
-      byCode = new Map(data.stocks.map((s) => [s.code, s]));
+      const idx = await response.json();
+      const boards = idx.boards || [];
+      const stocks = idx.stocks.map(([code, name, price, change, board, hasDetail]) => (
+        { code, name, price, change, board: boards[board] || "", hasDetail: Boolean(hasDetail) }
+      ));
+      data = { ...idx, stocks };
+      byCode = new Map(stocks.map((s) => [s.code, s]));
+      details = new Map();
+      loadedShards = new Set();
     }).catch((error) => { loading = null; throw error; });
     return loading;
+  }
+
+  function loadShards(ids) {
+    const ver = data.updated ? `?v=${encodeURIComponent(data.updated)}` : "";
+    return Promise.all(ids.map((id) => {
+      if (loadedShards.has(id)) return Promise.resolve();
+      let call = shardCalls.get(id);
+      if (!call) {
+        call = fetch(`src/data/stocks/${String(id).padStart(2, "0")}.json${ver}`).then((response) => {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        }).then((shard) => {
+          for (const [code, entry] of Object.entries(shard)) details.set(code, entry);
+          loadedShards.add(id);
+        }).catch((error) => { shardCalls.delete(id); throw error; });
+        shardCalls.set(id, call);
+      }
+      return call;
+    }));
   }
 
   const plain = (text) => text.toUpperCase().replaceAll("臺", "台").replace(/\s+/g, "");
@@ -101,14 +157,17 @@
   }
 
   function newsOf(code) {
-    return (data.newsByCode[code] || []).map((i) => data.news[i]).filter(Boolean);
+    return details.get(code)?.news || [];
+  }
+  function noticesOf(code) {
+    return details.get(code)?.notices || [];
   }
   function card(code) {
     const stock = byCode.get(code);
     const drop = el("button", { type: "button", onclick: () => remove(code), "aria-label": `移除 ${stock?.name || code}` }, "移除");
     if (!stock) return el("article", { class: "stock" }, el("div", { class: "stock-head" }, el("h3", {}, code), drop), el("p", { class: "none" }, "這次的資料裡沒有這檔，可能已下市或改代號。"));
     const news = newsOf(code);
-    const notices = data.notices.filter((n) => n.code === code).slice(0, 5);
+    const notices = noticesOf(code).slice(0, 5);
     const change = stock.change;
     const direction = change > 0 ? "up" : change < 0 ? "down" : "";
     const head = el("div", { class: "stock-head" }, el("h3", {}, stock.name, el("small", {}, code)),
@@ -142,7 +201,7 @@
     }
     if (!data) return;
     // Stocks with something to read come first; otherwise the reader's own order.
-    const count = (code) => newsOf(code).length + data.notices.filter((n) => n.code === code).length;
+    const count = (code) => newsOf(code).length + noticesOf(code).length;
     const withNews = mine.filter((code) => count(code));
     $("mine-list").replaceChildren(...withNews.map(card), ...mine.filter((code) => !count(code)).map(card));
     const old = Date.now() - Date.parse(data.updated) >= 26 * 36e5;
@@ -162,15 +221,19 @@
   }
 
   async function show() {
-    paint();
-    if (!mine.length || data) return;
-    $("mine-status").textContent = "讀取你的股票消息…";
+    if (!mine.length) { paint(); return; }
+    if (data && !missingShards(mine).length) { paint(); return; }
+    const status = $("mine-status");
+    const keep = status.textContent;
+    if (!keep) status.textContent = "讀取你的股票消息…";
     try {
-      await load();
-      $("mine-status").textContent = "";
+      if (!data) await load();
+      const need = missingShards(mine);
+      if (need.length) await loadShards(need);
+      if (status.textContent === "讀取你的股票消息…") status.textContent = "";
       paint();
     } catch {
-      $("mine-status").textContent = "自選股的消息沒有載入，請重新整理。";
+      status.textContent = "自選股的消息沒有載入，請重新整理。";
     }
   }
 

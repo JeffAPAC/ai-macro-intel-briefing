@@ -17,14 +17,22 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://wakebriefing.com/weekly.html#page", "url": "https://wakebriefing.com/weekly.html", "name": "每週財經深度分析：川普、AI、Fed 與半導體", "description": "每週一期的財經深度分析：川普與白宮政策訊號、AI 前沿、Fed 與央行、台積電與半導體，附下週觀察指標和可逐筆查證的原始來源。", "inLanguage": "zh-Hant-TW", "isPartOf": {"@id": "https://wakebriefing.com/#website"}, "publisher": {"@id": "https://wakebriefing.com/#org"}}, {"@type": "WebSite", "@id": "https://wakebriefing.com/#website", "url": "https://wakebriefing.com/", "name": "醒來就知道"}, {"@type": "Organization", "@id": "https://wakebriefing.com/#org", "name": "醒來就知道 WakeBriefing", "url": "https://wakebriefing.com/", "sameAs": ["https://github.com/JeffAPAC/ai-macro-intel-briefing"]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://wakebriefing.com/weekly.html#page", "url": "https://wakebriefing.com/weekly.html", "name": "每週財經深度分析：川普、AI、Fed 與半導體", "description": "每週一期的財經深度分析：川普與白宮政策訊號、AI 前沿、Fed 與央行、台積電與半導體，附下週觀察指標和可逐筆查證的原始來源。", "inLanguage": "zh-Hant-TW", "isPartOf": {"@id": "https://wakebriefing.com/#website"}, "publisher": {"@id": "https://wakebriefing.com/#org"}, "breadcrumb": {"@id": "https://wakebriefing.com/weekly.html#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://wakebriefing.com/weekly.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "醒來就知道", "item": "https://wakebriefing.com/"}, {"@type": "ListItem", "position": 2, "name": "每週深度", "item": "https://wakebriefing.com/weekly.html"}]}, {"@type": "WebSite", "@id": "https://wakebriefing.com/#website", "url": "https://wakebriefing.com/", "name": "醒來就知道"}, {"@type": "Organization", "@id": "https://wakebriefing.com/#org", "name": "醒來就知道 WakeBriefing", "url": "https://wakebriefing.com/", "sameAs": ["https://github.com/JeffAPAC/ai-macro-intel-briefing"]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="醒來就知道" href="feed.xml" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%2314203c'/><path d='M16 44 L26 28 L36 35 L48 18' stroke='%23eab952' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='48' cy='18' r='4' fill='%23ef6b60'/></svg>" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" /></noscript>
   <link rel="stylesheet" href="src/weekly.css" />
+  <script src="src/data/editions.js" defer></script>
+  <script src="src/weekly.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -43,6 +51,7 @@
           <select id="edition-select" class="edition-select" aria-label="選擇情報簡報期別"></select>
         </label>
         <a class="btn-ghost" href="premarket/">台股盤前</a>
+        <a class="btn-ghost btn-nav-active" href="weekly.html" aria-current="page">每週深度</a>
         <a class="btn-ghost" href="tw-kols.html">台灣財經 YT</a>
         <a class="btn-ghost" href="index.html">回今日晨報</a>
         <a class="btn-ghost" href="about.html">關於我們</a>
@@ -77,7 +86,7 @@
             <div class="hero-exec-summary" id="executive-summary"></div>
           </div>
           <figure class="hero-figure">
-            <img id="hero-cover-img" src="assets/hero-intel-cover.jpg" alt="全球 AI 算力金融化、央行升息與低軌星鏈地緣碰撞主視覺插畫" loading="eager" />
+            <img id="hero-cover-img" src="assets/hero-intel-cover.jpg" alt="全球 AI 算力金融化、央行升息與低軌星鏈地緣碰撞主視覺插畫" width="1344" height="756" loading="eager" fetchpriority="high" />
             <figcaption id="hero-cover-caption"></figcaption>
           </figure>
         </div>
@@ -103,19 +112,19 @@
           <div class="filter-group">
             <span class="filter-label">發言人：</span>
             <div class="filter-chips" id="power-speaker-filters">
-              <button type="button" class="chip active" data-speaker="all">全部</button>
-              <button type="button" class="chip" data-speaker="trump">川普</button>
-              <button type="button" class="chip" data-speaker="musk">馬斯克</button>
+              <button type="button" class="chip active" aria-pressed="true" data-speaker="all">全部</button>
+              <button type="button" class="chip" aria-pressed="false" data-speaker="trump">川普</button>
+              <button type="button" class="chip" aria-pressed="false" data-speaker="musk">馬斯克</button>
             </div>
           </div>
           <div class="filter-group">
             <span class="filter-label">訊號判定：</span>
             <div class="filter-chips" id="power-tag-filters">
-              <button type="button" class="chip active" data-tag="all">全部判定</button>
-              <button type="button" class="chip" data-tag="實質政策風向">實質政策風向</button>
-              <button type="button" class="chip" data-tag="市場預期管理">市場預期管理</button>
-              <button type="button" class="chip" data-tag="實質產品進度揭露">產品進度揭露</button>
-              <button type="button" class="chip" data-tag="純粹政治表態">純粹政治表態</button>
+              <button type="button" class="chip active" aria-pressed="true" data-tag="all">全部判定</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="實質政策風向">實質政策風向</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="市場預期管理">市場預期管理</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="實質產品進度揭露">產品進度揭露</button>
+              <button type="button" class="chip" aria-pressed="false" data-tag="純粹政治表態">純粹政治表態</button>
             </div>
           </div>
         </div>
@@ -124,10 +133,10 @@
           <table class="editorial-table" id="power-table">
             <thead>
               <tr>
-                <th style="width: 17%;">發言人與日期</th>
-                <th style="width: 31%;">關鍵發言核心原意</th>
-                <th style="width: 22%;">訊號 vs. 雜訊判定</th>
-                <th style="width: 30%;">對應實質背景與驗證事件</th>
+                <th scope="col" style="width: 17%;">發言人與日期</th>
+                <th scope="col" style="width: 31%;">關鍵發言核心原意</th>
+                <th scope="col" style="width: 22%;">訊號 vs. 雜訊判定</th>
+                <th scope="col" style="width: 30%;">對應實質背景與驗證事件</th>
               </tr>
             </thead>
             <tbody id="power-table-body"></tbody>
@@ -155,7 +164,7 @@
         <!-- Illustrated Feature Spread -->
         <div class="feature-spread">
           <figure class="feature-figure">
-            <img id="ai-illustration-img" src="assets/pillar-ai-oversight.jpg" alt="AI 代理蜂群與人類架構師監督瓶頸插畫" loading="lazy" />
+            <img id="ai-illustration-img" src="assets/pillar-ai-oversight.jpg" alt="AI 代理蜂群與人類架構師監督瓶頸插畫" width="1344" height="756" loading="lazy" decoding="async" />
             <figcaption id="ai-illustration-caption"></figcaption>
           </figure>
           <div class="breakthrough-stack" id="ai-breakthroughs"></div>
@@ -205,9 +214,9 @@
               <p class="subsection-note" id="ai-kols-intro"></p>
             </div>
             <div class="segmented" id="kol-view-toggle" role="group" aria-label="切換觀點分組">
-              <button type="button" class="seg-btn active" data-kol-view="all">雙軸並置</button>
-              <button type="button" class="seg-btn" data-kol-view="consensus">主流共識</button>
-              <button type="button" class="seg-btn" data-kol-view="counter">反直覺分歧</button>
+              <button type="button" class="seg-btn active" aria-pressed="true" data-kol-view="all">雙軸並置</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-kol-view="consensus">主流共識</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-kol-view="counter">反直覺分歧</button>
             </div>
           </div>
           <div class="kol-split-grid" id="kol-split-grid">
@@ -297,7 +306,7 @@
         <!-- Illustrated Feature Spread #2 -->
         <div class="feature-spread feature-spread-reverse">
           <figure class="feature-figure">
-            <img id="cross-illustration-img" src="assets/pillar-compute-geo.jpg" alt="亞太半導體轉運樞紐與算力供應鏈地緣版圖插畫" loading="lazy" />
+            <img id="cross-illustration-img" src="assets/pillar-compute-geo.jpg" alt="亞太半導體轉運樞紐與算力供應鏈地緣版圖插畫" width="1344" height="756" loading="lazy" decoding="async" />
             <figcaption id="cross-illustration-caption"></figcaption>
           </figure>
           <div class="breakthrough-stack" id="cross-correlations"></div>
@@ -336,10 +345,10 @@
               <p class="subsection-note" id="second-order-intro"></p>
             </div>
             <div class="filter-chips" id="stance-filters">
-              <button type="button" class="chip active" data-stance="all">全部族群</button>
-              <button type="button" class="chip" data-stance="beneficiary">最大受惠者</button>
-              <button type="button" class="chip" data-stance="eroded">護城河受侵蝕</button>
-              <button type="button" class="chip" data-stance="warning">反直覺警訊</button>
+              <button type="button" class="chip active" aria-pressed="true" data-stance="all">全部族群</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="beneficiary">最大受惠者</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="eroded">護城河受侵蝕</button>
+              <button type="button" class="chip" aria-pressed="false" data-stance="warning">反直覺警訊</button>
             </div>
           </div>
 
@@ -347,9 +356,9 @@
             <table class="editorial-table">
               <thead>
                 <tr>
-                  <th style="width: 18%;">結構定位</th>
-                  <th style="width: 28%;">核心族群與代表標的</th>
-                  <th style="width: 54%;">3–6 個月二階傳導機制與關鍵風險註記</th>
+                  <th scope="col" style="width: 18%;">結構定位</th>
+                  <th scope="col" style="width: 28%;">核心族群與代表標的</th>
+                  <th scope="col" style="width: 54%;">3–6 個月二階傳導機制與關鍵風險註記</th>
                 </tr>
               </thead>
               <tbody id="second-order-body"></tbody>
@@ -367,7 +376,7 @@
               <h3 class="subsection-title">未來一週觀察指標（<span id="watchlist-period"></span>）</h3>
               <p class="subsection-note" id="watchlist-intro"></p>
             </div>
-            <span class="checklist-progress" id="watchlist-progress">已追蹤 0 / 3</span>
+            <span class="checklist-progress" id="watchlist-progress" aria-live="polite">已追蹤 0 / 3</span>
           </div>
           <div class="watchlist-grid" id="watchlist-grid"></div>
         </div>
@@ -386,11 +395,11 @@
           <div class="sources-tools">
             <input type="search" id="source-search" class="search-input" placeholder="搜尋來源關鍵字（例：BIS、Anthropic、台積電）…" aria-label="搜尋原始來源" />
             <div class="filter-chips" id="source-section-filters">
-              <button type="button" class="chip active" data-sec="all">全部</button>
-              <button type="button" class="chip" data-sec="powerCore">權力核心</button>
-              <button type="button" class="chip" data-sec="aiFrontier">AI 前沿</button>
-              <button type="button" class="chip" data-sec="macroTech">總經與半導體</button>
-              <button type="button" class="chip" data-sec="crossAxis">跨維度</button>
+              <button type="button" class="chip active" aria-pressed="true" data-sec="all">全部</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="powerCore">權力核心</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="aiFrontier">AI 前沿</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="macroTech">總經與半導體</button>
+              <button type="button" class="chip" aria-pressed="false" data-sec="crossAxis">跨維度</button>
             </div>
           </div>
         </div>
@@ -413,8 +422,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="src/data/editions.js"></script>
-  <script src="src/weekly.js"></script>
 </body>
 </html>

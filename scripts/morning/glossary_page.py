@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .layout import FONTS, header
-from .pages import ld_json
+from .pages import breadcrumb_ld, ld_json
 from .store import ROOT, SITE_URL
 
 CONFIG = ROOT / "config" / "glossary.json"
@@ -28,7 +28,7 @@ def write(out: Path, path: Path = CONFIG) -> list[dict[str, Any]]:
     (out / "glossary.html").write_text(page(data), encoding="utf-8")
     # What the brief needs to link a word: where it goes and the one-line meaning shown on hover.
     links = [{"id": t["id"], "term": t["term"], "aliases": t["aliases"], "short": t["short"]} for t in data["terms"]]
-    (out / "glossary.json").write_text(json.dumps(links, ensure_ascii=False), encoding="utf-8")
+    (out / "glossary.json").write_text(json.dumps(links, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return data["terms"]
 
 
@@ -47,11 +47,12 @@ def page(data: dict[str, Any]) -> str:
     groups = "".join(f'<h2>{html.escape(g)}</h2>{"".join(entry(t) for t in terms if t["group"] == g)}' for g in data["groups"])
     description = (f"看懂財經早報的 {len(terms)} 個關鍵名詞：費半、台積電 ADR 溢價、美債殖利率、基點、FOMC、點陣圖、CPI、非農、"
                    "三大法人、台指期夜盤，一句話講清楚，再說明早上怎麼看。")
-    ld = ld_json({"@context": "https://schema.org", "@type": "DefinedTermSet", "@id": f"{url}#set", "name": "財經小辭典", "url": url,
-                  "inLanguage": "zh-Hant-TW", "description": description,
-                  "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
-                  "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": f"{url}#{t['id']}",
-                                      "inDefinedTermSet": f"{url}#set"} for t in terms]})
+    term_set = {"@type": "DefinedTermSet", "@id": f"{url}#set", "name": "財經小辭典", "url": url,
+                "inLanguage": "zh-Hant-TW", "description": description,
+                "isPartOf": {"@type": "WebSite", "name": "醒來就知道", "url": SITE_URL},
+                "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["term"], "description": t["short"], "url": f"{url}#{t['id']}",
+                                    "inDefinedTermSet": f"{url}#set"} for t in terms]}
+    ld = ld_json({"@context": "https://schema.org", "@graph": [term_set, breadcrumb_ld([("醒來就知道", SITE_URL), ("財經小辭典", url)])]})
     return TEMPLATE.format(fonts=FONTS, header=header(""), url=url, image=SITE_URL + "assets/social-card.png", ld=ld,
                            description=html.escape(description), count=len(terms), jump=jump, groups=groups)
 

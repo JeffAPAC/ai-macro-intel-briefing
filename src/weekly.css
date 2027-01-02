@@ -51,7 +51,7 @@ html[data-theme="dark"] {
 
   --navy: #7aa7e0;
   --navy-soft: rgba(122, 167, 224, 0.14);
-  --crimson: #ef6b60;
+  --crimson: #f4807a; /* 4.5:1 or better on its tinted pill (WCAG AA) */
   --crimson-soft: rgba(239, 107, 96, 0.15);
   --emerald: #3ec697;
   --emerald-soft: rgba(62, 198, 151, 0.14);
@@ -96,6 +96,12 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /* Keyboard users jump past the masthead; the link shows only when it has focus. */
@@ -227,6 +233,17 @@ a.btn-ghost {
   text-decoration: none;
 }
 
+.btn-nav-active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+html[data-theme="dark"] .btn-nav-active {
+  color: #0e131b;
+  font-weight: 700;
+}
+
 .section-nav {
   overflow-x: auto;
   scrollbar-width: none;
@@ -347,6 +364,7 @@ a.btn-ghost {
 .hero-figure img,
 .feature-figure img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-sm);
@@ -1246,6 +1264,7 @@ html[data-theme="dark"] .seg-btn.active {
   color: var(--ink-muted);
 }
 
+.kol-col-header h3,
 .kol-col-header h4 {
   margin: 4px 0 0;
   font-family: var(--font-serif);

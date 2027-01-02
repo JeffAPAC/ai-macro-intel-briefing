@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-29",
+ "generatedAt": "2026-12-29T06:09:24+08:00",
+ "summary": "今天開源與研究社群聚焦在串流多模態 3D 重建、Agent 架構進化與視覺生成最佳化；科技媒體與意見領袖則反思 Agent 工程實務、個人信箱管理痛點與模型評測新思路，相當值得參考。",
+ "items": [
+  {
+   "title": "Armin Ronacher 復盤 Agent 工程現況與演進方向",
+   "what": "Armin Ronacher 撰文復盤目前 Agent 工程的實際落地進展，探討現行限制與未來技術發展方向。",
+   "why": "開發者高度關注 Agent 技術落差，擔心完全置身事外者與實際落地者之間的認知斷層越來越大。",
+   "try": "閱讀 Simon Willison 轉載的原文探討，檢視團隊內部在 Agent 工具鏈與架構工程上的規劃。",
+   "audience": "工程師",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "title": "Endings and Beginnings",
+     "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+     "at": "2026-12-27T19:54:04+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Agentic 工程推進流程",
+    "nodes": [
+     {
+      "label": "評估現行架構",
+      "note": "檢視現有 Agent 限制"
+     },
+     {
+      "label": "架構與工具設計",
+      "note": "規劃工程骨幹與工具鏈"
+     },
+     {
+      "label": "持續落地迭代",
+      "note": "邁向下一代自主工程"
+     }
+    ]
+   }
+  },
+  {
+   "title": "如何評估將雜亂 Email 信箱完全託管給 AI 處理",
+   "what": "科技專欄探討將收件匣交給 AI 自動管理的想法，解決重複刪信、手動退訂無效的每日雜務痛點。",
+   "why": "每天處理大量電子郵件耗費上班族過多精力，讀者關注將信箱日常完全交給 AI 代理的可行性。",
+   "try": "盤點自己信箱中最耗時的篩選或回信流程，評估目前各類郵件 AI 助手在整理分類上的實用度。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "The Verge",
+     "title": "I’m ready to hand my inbox over to AI",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+     "at": "2026-12-28T21:00:00+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "信箱管理方式對比",
+    "left": {
+     "label": "傳統手動整理",
+     "items": [
+      "每天手動刪信",
+      "手動退訂仍復發",
+      "反覆消耗工作時間"
+     ]
+    },
+    "right": {
+     "label": "AI 代理管理",
+     "items": [
+      "全天候自動分類",
+      "代理處理退訂要求",
+      "減少人工信箱雜務"
+     ]
+    }
+   }
+  },
+  {
+   "title": "RSI-Galaxy：以專屬 Harness 提升長流程 Agent 穩定度",
+   "what": "RSI-Galaxy 研究將 prompt、規劃、工具、記憶與情境工程整合進 Harness 架構，強化複雜工具呼叫。",
+   "why": "長任務環境中 Agent 極易出錯，社群關注如何透過系統化外圍骨架讓模型內部化調度邏輯。",
+   "try": "研讀論文中 Harness 對 prompt、工具與情境管理的配置細節，做為搭建內部 Agent 的架構參考。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+     "url": "https://huggingface.co/papers/2612.41368",
+     "at": "2026-12-24T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 34 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "RSI-Galaxy 架構分層",
+    "nodes": [
+     {
+      "label": "複雜任務目標",
+      "note": "長任務工具呼叫需求"
+     },
+     {
+      "label": "Agent Harness",
+      "note": "統管提示、規劃與記憶"
+     },
+     {
+      "label": "底層 LLM 模型",
+      "note": "執行推理與工具呼叫"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Uspace：以單一原生模型整合串流空間推理與 3D 重建",
+   "what": "原生多模態大模型 Uspace，可由隱藏狀態逐影格解碼深度與相機姿態，同時即時回答空間問題與決定發言時機。",
+   "why": "傳統 3D 視覺與空間語言問答往往分開處理，Uspace 示範單一端到端模型如何同時勝任兩項任務。",
+   "try": "到 Hugging Face 論文頁面檢視其串流解碼架構與 benchmark 成果，評估多模態 3D 研發方向。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+     "url": "https://huggingface.co/papers/2612.41456",
+     "at": "2026-12-24T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 84 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Uspace 串流處理流程",
+    "nodes": [
+     {
+      "label": "串流影格輸入",
+      "note": "連續影像輸入模型"
+     },
+     {
+      "label": "隱藏狀態解碼",
+      "note": "解析每格深度與相機姿態"
+     },
+     {
+      "label": "空間問答與反饋",
+      "note": "判斷回應時機並輸出答案"
+     }
+    ]
+   }
+  },
+  {
+   "title": "PixRenderer：無須 VAE 的串流生成式參考算圖技術",
+   "what": "PixRenderer 捨棄傳統 VAE，運用結構條件引導與特徵直接解碼至像素，在維持畫質下加速且更省記憶體。",
+   "why": "高畫質擬真生成渲染普遍耗費大量 VRAM 與時間，不用 VAE 的直接解碼架構引起研究圈高度好奇。",
+   "try": "查閱 Hugging Face 論文中的特徵到像素直接解碼設計，評估低顯存算圖管線的優化方式。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+     "url": "https://huggingface.co/papers/2612.41443",
+     "at": "2026-12-24T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 36 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "生成算圖技術比較",
+    "left": {
+     "label": "傳統 VAE 架構",
+     "items": [
+      "依賴 VAE 解碼",
+      "記憶體佔用較高",
+      "串流速度受限"
+     ]
+    },
+    "right": {
+     "label": "PixRenderer 架構",
+     "items": [
+      "特徵直接解碼至像素",
+      "記憶體需求更低",
+      "支援串流擬真算圖"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Sebastian Raschka 文本分類模型演進圖解指南",
+   "what": "Sebastian Raschka 發布圖解教學，系統整理從詞袋模型、RNN、CNN 到 Transformer 的準確率與效率實測。",
+   "why": "許多初學者直接跳進 LLM，這份指南提供紮實脈絡與校準實驗，協助各界精準挑選適合的模型規格。",
+   "try": "閱讀 Ahead of AI 專欄圖解，跟著作者的實作實驗比較不同模型在文字分類上的成效與推論資源消耗。",
+   "audience": "都適合",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Ahead of AI（Sebastian Raschka）",
+     "title": "Language Models for Text Classification: From Bag-of-Words to Jev",
+     "url": "https://magazine.sebastianraschka.com/p/classifier-history-and-jev",
+     "at": "2026-09-29T18:50:25+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "文本分類架構演進脈絡",
+    "nodes": [
+     {
+      "label": "詞袋模型",
+      "note": "早期經典統計方法"
+     },
+     {
+      "label": "RNN 與 CNN",
+      "note": "序列與特徵擷取架構"
+     },
+     {
+      "label": "Transformer",
+      "note": "當前主流注意力機制"
+     },
+     {
+      "label": "模型校準與評估",
+      "note": "平衡準確度與運算效率"
+     }
+    ]
+   }
+  },
+  {
+   "title": "藉由猜詞遊戲機制評估前沿 AI 模型真實能力",
+   "what": "報導探討利用類似猜詞遊戲的評測機制，作為客觀衡量與控制尖端 AI 模型能力表現的新方法。",
+   "why": "現有基準常面臨資料洩漏與過擬合問題，如何設計精準且動態的評測規則是企業採用時的核心課題。",
+   "try": "在公司內部評估各家模型時，參考動態互動情境設計驗證題庫，避免依賴單一固定問卷評分。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "title": "Can a word-guessing game keep AI under control?",
+     "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+     "at": "2026-12-29T05:27:00+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "動態能力評估流程",
+    "nodes": [
+     {
+      "label": "設計動態規則",
+      "note": "採用猜詞互動架構"
+     },
+     {
+      "label": "輸入前沿模型",
+      "note": "觀察多輪推論反應"
+     },
+     {
+      "label": "量化表現能力",
+      "note": "客觀衡量實際掌握程度"
+     }
+    ]
+   }
+  }
+ ],
+ "tip": 1,
+ "writtenBy": "gemini-3.8-flash",
+ "health": {
+  "sourcesOk": 11,
+  "sourcesTotal": 11,
+  "candidates": 66,
+  "shortlist": 24
+ }
+}

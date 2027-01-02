@@ -1,0 +1,455 @@
+{
+ "date": "2027-01-01",
+ "generatedAt": "2027-01-01T06:05:56+08:00",
+ "writtenBy": "gemini-3.8-flash",
+ "summary": "台股加權單日上漲0.16%。籌碼方面，三大法人賣超214.15億元，外資續砍214億元並大舉調節金融股，對台積電由買轉賣3617張。國際政策方面，川普簽署公告上調美國精煉銅進口關稅，並簽署中國汽車禁令至少禁至2042年；美國晶片管制則瞄準設備維修。美股方面，美光慘吞八連跌，創逾11年最長連跌紀錄。",
+ "tiles": [
+  {
+   "name": "標普 500",
+   "price": "7,265.61",
+   "change": "-0.90%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "那斯達克",
+   "price": "24,493.17",
+   "change": "-0.96%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "費城半導體",
+   "price": "9,339.92",
+   "change": "-1.60%",
+   "dir": "down",
+   "level": 2
+  },
+  {
+   "name": "輝達",
+   "price": "$134.85",
+   "change": "-1.33%",
+   "dir": "down",
+   "level": 2
+  },
+  {
+   "name": "台積電 ADR",
+   "price": "$339.09",
+   "change": "-0.67%",
+   "dir": "down",
+   "level": 1
+  },
+  {
+   "name": "台股加權",
+   "price": "38,835.27",
+   "change": "+0.16%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "美債 10 年",
+   "price": "5.20%",
+   "change": "+14 bps",
+   "dir": "up",
+   "level": 2,
+   "note": "高於警戒線"
+  },
+  {
+   "name": "美元指數",
+   "price": "107.46",
+   "change": "+0.43%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "美元兌新台幣",
+   "price": "33.123",
+   "change": "+0.35%",
+   "dir": "up",
+   "level": 1
+  },
+  {
+   "name": "黃金期貨",
+   "price": "$3,584.80",
+   "change": "+1.45%",
+   "dir": "up",
+   "level": 2
+  },
+  {
+   "name": "西德州原油",
+   "price": "$80.63",
+   "change": "+5.59%",
+   "dir": "up",
+   "level": 3
+  },
+  {
+   "name": "比特幣",
+   "price": "$49,349",
+   "change": "-1.18%",
+   "dir": "down",
+   "level": 2
+  }
+ ],
+ "roundups": [],
+ "sections": [
+  {
+   "id": "market",
+   "label": "台股大盤與籌碼",
+   "items": [
+    {
+     "title": "台股2026封關收黑 外資續砍214億、投信翻空 三大法人賣超214.15億元",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4tX21DUnhYVDlFNGEtWkZPeVFTNFdSdW03dGM4ZlBabld6NERHdkNjbjF3N0pxYjl3TWRldWFrX0hKeVpVc1ZPSEZwWDU0TkE?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T14:59:50+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "台股封關日外資大舉調節金融股 由買轉賣台積電3617張",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5NZmNSSkhjNmJ0ekZnMWJQYVBMUS1lX3lIZ2NtVWNfbmJiZzY3bmNfb1JaM3hGampkbGM2SjI3c0dlTHhkVlFOU3d1WmduRms?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T20:49:10+08:00",
+     "outlets": 2,
+     "codes": [
+      "2330"
+     ]
+    },
+    {
+     "title": "證交所2027年推12項改革！開放企業揭露3年財測、永續門檻降至20億元",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBsREtqVkpocTNBbm04bXMxaEJLWnk4YmMtTUdfSXBUblZmeXBFSHQ1UnhMeVpVZVlqNTRKM2tzd0tKY3RvenZTQjB1UFBLV0k?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T19:07:30+08:00",
+     "outlets": 3,
+     "codes": []
+    },
+    {
+     "title": "法人看台股 外資本月有望回流",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1kVnpfczhfaVA5dWp6RElpU0VqaEhodnlzSFRPVU0wanVNc1JLRjBpMHpGQ05Ia0g0NXZmeFpEajh4X2Z0TWxzVmhSRUxGTEhIUEFMNlM1ZFo0d9IBX0FVX3lxTE1GWEhfc0lucHVrUnVHdGVLTktRSTNRaHRTYkowN1o1QlRTV1FXNi1fbHZ6eTBhSmFpVGcteTIyd282QlVPZ1RLMGtQZXg2NWxTQXBzV01BLWJORDNveVJj?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T03:42:17+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "去年外資提款台股3.51兆 2027年回補機率高",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9INm9HMndsbjc5b2dLbUdZOUdnVEhSaDN3eGRtcXNyUVREUm5za0thTFZSOW94U3d5bHJqdDYzbGFMTTlFUVQ3S0k2eFIxZUtTXzk5TjFyWVFEaXlSenNZ?oc=5",
+     "source": "工商時報",
+     "at": "2027-01-01T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "台股2026飆漲近萬點 2027挑戰連五紅",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GczdwS0M2ZnFjYmtzeFQxbkcxTmstRXZRLWNyOFlqV2hWRjdJb053aV9XNEQ3RmNxQ3pHbGpvTUV3MW9Sa21BLXV2RS1hNWNOZElsQ2RTMkwyZ9IBX0FVX3lxTE8wV2VkZVBydE9lell1RDRMVjJtaEctOXgyWWs1MjRhRU1CeHFrTUVBU3p3MWZGOTMwNmhwc3NPOS1Sb0tySThSNGxiUDhKVkFRcG9kRlQ5eVpJZldwbDZV?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T01:53:50+08:00",
+     "outlets": 2,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "global",
+   "label": "國際與政策",
+   "items": [
+    {
+     "title": "川普簽署公告，上調美國精煉銅進口關稅",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IdlRmTDRNTzBXNEFhTUZSbDNmWWlsV1l2dEhhQXI3OFk0RVR3OTNkdnBHU3AwQWVZUHBiTHg0UnEzV1dyQlRGZmF0QnI0dC1TNW9Z?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T12:30:37+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "川普簽署中國汽車禁令！至少禁至2042年 商務部可無限期延長",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90UDRpSmhIQlZDSXVUamgzODktc3NmVzJHc0dQVlNKUVlUOWM0Z1NHUFZPZkg0YmloSkVyeE1EaUxjeFk0b0JCTHZQOEVuMms?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T14:20:03+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "美國晶片管制瞄準設備維修！《路透》揭中國晶片廠仍仰賴外商 零件得拆二手機",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBjekVLaldma0JseEM4YWxEb3VYZVI3WWJ6Qld5RVhIZW4zaFMyYVk0amNxaE43VVlOSmllU2xobXpEQVUtWmtxa25qZV9KSTg?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T16:01:44+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "大摩預計美聯儲明年1月、3月和4月連續升息，50基點大幅升息門檻仍高",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MOVdxX0pFTW1EQnE4OTVwbDhPdTdxcjZaWFBXcXphbjVpdGIxbDVxeTlFbVFxLTBjLWFPQmVtdWRTTXlQd2YwYlp4eHpQb2c?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T16:05:05+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "美課精煉銅15%關稅上路 市場預期全球其他地區供應將更加吃緊",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE15MFhJYVI1bUFBNUdvcUF3bU53U196T0ZkN29ZQUxFNWYtX25OZ1Zfd0RSb2tkM0VwTUpaMzduWG9VOVk3SGRZNkJxWEkzX2lJUzJsYTZaQXZWZ9IBX0FVX3lxTE41TEdWQXg0RlJwYWVHdmo5aURyc2xSa0llSnpKb0xvaTNHUUFDRXJ4bFIyRkZwYWQ1bFlUTGV6bTF0bWVRT3Q1MTI5NEdIQUk3NE1JRmtjTlpaOUJZRWJB?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T03:05:49+08:00",
+     "outlets": 3,
+     "codes": []
+    },
+    {
+     "title": "鎖定2029年產能...輝達傳投資三星電機 加大AI基板量能",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zTnVMXzIyaU1Oc015am5wMXFOdWFPbUMwN1RQSEROMGx5NkVPMWp1eUtQY21yQlM4d0lZX0RIanBiQi1BeFVfZXA1OXZnNVdiOHlfX3lNbzNkd9IBX0FVX3lxTE1NNVkzY1ZKY3AxVnZ2RjRSR2R3NUg5Z2tYWUFDWGhoMlgzR1ZybENKb1EyaFRHcHZKMFVhMjc1Yk5oaXdsdHlZdFRoWXZIcTJUSWFBUnRoY1NOU09MNUdZ?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T02:42:22+08:00",
+     "outlets": 3,
+     "codes": [
+      "NVDA"
+     ]
+    },
+    {
+     "title": "川普簽豪豬法案加速對台軍售",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IbEk2WE04SGNDb0MzbVp6dVQ3SVZkS0t4cEp2TmI4enRoZW1UTXZCaHR6dElFcWRZNWVId2NGOFk1Wkl2cjU1S2owbkpncG5fUGM0Rk4xTVBGOF9uSjM0?oc=5",
+     "source": "工商時報",
+     "at": "2027-01-01T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "微軟示警AI恐失控 網攻擴大",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOT1k1eUlkZFgzUG44V0lzcVhkbzhoUUFXRV9zWkN5cUxzUXA5ajVUQXdJRF9jaDRyWXJzWDhtR0R1UDdEcjQyYVZBcHBtckt1cjZUbklNREpPX2JpUWk2aGpJOVJpR3hZQ2w4bGV0Vm91RlRnYlhLT0xvUm9PRHctTNIBX0FVX3lxTE95OHpUc2ZBMHVxdVhwTWFlTkxCZC1CdzJBbHh5dThjczBMajFiMXRFSGVrQk9rTlVkY0E3MnpLRDV3aWN1TkN0MWFOTld5cm9BdmFCNHNkWEpJWG9EaHNZ?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T03:39:10+08:00",
+     "outlets": 1,
+     "codes": [
+      "MSFT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industry",
+   "label": "產業與供應鏈",
+   "items": [
+    {
+     "title": "美晶片法生效擋AI伺服器出口？龔明鑫親曝對台廠影響有限「關鍵」原因",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBHejlIQzlpR1c4YUNoT0doYlZjREpsUjdQZnhld25wdlNXSkYteEVacG95ekdJdWRYblhEb1hEdDR0c0JTQ01hYjFyaXRWU1hZdDZv?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T16:56:33+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "台晶片訂單暴增逾100%藏隱憂！美投行示警「重複下單」台積恐面臨庫存修正",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1TLVU3eThvZ2JBODgwOUJDSzBNWmNTejhQRmdBWjhnUmhxak5BMmxlSjZJcUhOQXRBd3ZkRGhkN1czdS11dGo2QTltZG1IUkk2dEw0?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T06:14:39+08:00",
+     "outlets": 1,
+     "codes": [
+      "2330"
+     ]
+    },
+    {
+     "title": "蘋果也吞了！傳同意三星行動DRAM漲價30% 明年Q1記憶體市況兩極化",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBiY2tIdzBmbzZ5bnI2SXV1Qkx5UVNBSWdzdWZNenl2NmFiOS1lQzVNaE1VMTc0WVlnQTB6LXFYYkswOTY4ZXFyb2RXaTVVeE0?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T07:11:32+08:00",
+     "outlets": 2,
+     "codes": [
+      "AAPL"
+     ]
+    },
+    {
+     "title": "AI下一個戰場是CPU？SemiAnalysis看好超微2027年稱霸 力壓輝達、英特爾",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05TzR0R0kzYUk4Um0tekVQd3QzdzZ1R080Y1RBN2p2S3NQajY3UzdUOVJ6R3FRWFRoTjRYNWhRX2M3cndjUUl5WWNQTDV0cEE?oc=5",
+     "source": "鉅亨網",
+     "at": "2027-01-01T06:00:29+08:00",
+     "outlets": 1,
+     "codes": [
+      "AMD",
+      "NVDA",
+      "INTC"
+     ]
+    },
+    {
+     "title": "神山法說行情到供應鏈點火",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95aTcxam1GV3pLeWpLV3ZFellxekd1OFRtNjMxRmVWaGQ1YjVMSWE2d3o3Y2kwNGRsODNiYllKa0JjUW9TQnFXcDY1Y0doNFFhcHlBVDFrSi1ZNzFkTnJN?oc=5",
+     "source": "工商時報",
+     "at": "2027-01-01T03:00:00+08:00",
+     "outlets": 1,
+     "codes": []
+    },
+    {
+     "title": "馬斯克衝高階算力 宣布已部署120萬顆Blackwell晶片 台鏈嗨",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE02N0k2SWdackFVMTJ0OFF2OGdhN3ZjZ1RKMkwyNmFMS1VfUUJnSEdVUGVrWHdPcmxKeDBIUDVjRGZpTFJxMjBtS0J6c3lhRUtfSnVOTDg4MjJmVVp0emYySG9IZWVaM1F1bmY0czE0V2RZcGt1Vnk0?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T03:38:31+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "AI帶旺ABF載板商機！它握5年長約、新廠產能全數獲預訂 法人估EPS增近8成",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qbE9fWldqanIxUC16S0poWmtpcEFQcWtrLUNIM0xkTkJJcGRGYmRrbktKSHpVcHlIVmJVNVFPemVacF9MNGNxZUN0WVNCYmFtUkxqY2RGaDNqUdIBX0FVX3lxTE5Bejc1bXlZVFBZNDZoX2ZkbTRza1ZzQW15c2FpU3ZjV0U3YUY2NTlvMElZYlpId2ZXbC1QUllwa3V1OTdObnpCaEJxTy1vMzh6YnozREdtbFhGT0Y2OE9j?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T00:18:38+08:00",
+     "outlets": 1,
+     "codes": []
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "label": "個股消息",
+   "items": [
+    {
+     "title": "〈2026封關〉台積電獲利創高 股價先攻後守年漲38.7% 市值增約15.6兆元",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tTXJBa1NQYmdNNFJ1WjBVcXhJSHVHX2dtV09scmdmVU51MVhpMTE5ZG1KUXhXMG9Qemk1U2JJQUpEOUtfZ1Y0M1hHQ1FsNWM?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T16:30:03+08:00",
+     "outlets": 2,
+     "codes": [
+      "2330"
+     ]
+    },
+    {
+     "title": "美光慘吞八連跌！創逾11年最長連跌紀錄 股價跌破700美元",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81aVU0VmxHc0xtV3hydWFLdUhzR2FNMW96bGdqdmNfVjMxR0x1T09KVzRyUktmRERXTGJzX0s2QVg4WGIyeHZCdEktUWtMejQ?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T11:50:30+08:00",
+     "outlets": 1,
+     "codes": [
+      "MU"
+     ]
+    },
+    {
+     "title": "〈2026年封關〉鴻海漲逾3成後回落全年收跌 明年營運續戰新高",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1Jc3hrY21SN1Z0LUZCUjk1SlFVcFJZZDRxd3VqS2VsSjR6bzNYV2s1Q0NKSXJpWDV6bHVPRnF1WEpTRmVwanBjeXNLd1RfZXMzVnpV?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T17:54:32+08:00",
+     "outlets": 2,
+     "codes": [
+      "2317"
+     ]
+    },
+    {
+     "title": "〈2026封關〉AI ASIC需求爆發 創意飆逾220%登股后 聯發科大漲逾1.6倍",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1IWHpkS0hVMmY4SF90eGZUa0tmRFZ6RnRDXzhFZGhBRmVEX1psM1V0cU1fbnN3TVp5ZXZWT3NrbG9VZlh1TV9uTm84ZFBTc1k?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T18:50:02+08:00",
+     "outlets": 2,
+     "codes": [
+      "2454"
+     ]
+    },
+    {
+     "title": "〈2026封關〉網通廠AI、低軌、資安三大引擎齊發 智邦漲停封關年漲58.2% 啟碁飆190.9%",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uRFJXbVhQWVE0NXpTOHhTaHVOaldJd1lBdTNTcDYwU2VjbU81ZnRnRGxJNmxRU2MwY3IyQkNwRkFueVhGbjNCSVFsSWJUNlU?oc=5",
+     "source": "鉅亨網",
+     "at": "2026-12-31T18:10:04+08:00",
+     "outlets": 1,
+     "codes": [
+      "2345",
+      "6285"
+     ]
+    },
+    {
+     "title": "仲恩生醫1/12 上市 掛牌價每股135.98元",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE16c2EyUG93X3RiczlUdUdwZUlaY1RlU1MwTFEtQ24tSkhxX0g1LXpRQU5OakVfd0d6NHA2dUdmajJPNlRMLUdVQ1g3dkQxYVNFU1NQNjR3Qzk2LXh0b2xj?oc=5",
+     "source": "工商時報",
+     "at": "2027-01-01T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "史上新高！2026聯貸總額衝破800億美元",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zN0FVU2J1MWN0ODNhM2hIUFluQ1BWbXowUVlicG9WZVJ5VjlSM3pIb0FhUWdQQktXQlgxLVFZTTVxX2ZPRklDYzVIRjluQU0yM1lHYXBiX2xla2dvbE9R?oc=5",
+     "source": "工商時報",
+     "at": "2027-01-01T03:00:00+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "AI伺服器需求旺！大綜訂單看到2027年底 已洽談2028年需求",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZQ1d1M2VVRU1rR2phYW5OdFdfN25MaXdmQXozVHJvemlMWDZ2RDVaYk9NOGttZ1RRTzhIelUyM1JfSHBJaS1sb0NGWnlsRW53UnA0TzNzb3NEQdIBX0FVX3lxTE0ybEtkbmNTMmZhMXQ5S2xtNlR2MExwWTE5TV9UbzFrdGxTdVdTNnNRNzZ1bkpMNi1PbUgwWC1teHVTLWZZRnNJYXM2R0lZaHRGYlltZFMwYTJvNVRUQ2pR?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T00:12:06+08:00",
+     "outlets": 1,
+     "codes": [
+      "3147"
+     ]
+    },
+    {
+     "title": "AI資安掀防火牆換機潮！它拿下美系大廠9億元長約 2027年迎三利多",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1rdWU1Z2hlOWpRcFRodkZNUUxIODZVZDRCVXlHNGlpaktrQWNtMGFlWGxsVEtBUUFETGQ3bzJHc0o3OGl5aTlNQUJoRkFrY2Jhd2hIWkdJSVVNQdIBX0FVX3lxTE1nN1NvNGFGYkVJNm8xNHVXNUZPWUdfYVdxX1FzUGdjbVJtR2UtbHZwaGdXTWNIQXoybXNPMTluWEwzOFhkemEwdldhQUdLai02aEhZZzJzWWU0LWxxeXpn?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T00:16:43+08:00",
+     "outlets": 2,
+     "codes": []
+    },
+    {
+     "title": "長榮年終獎金大放送！平均18個月 法人估全年EPS突破50元",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1BLW40Y0RqYXhoY3RNVlJfa0F5VlZfRXE4WXplTzBnQTR3WFJGNkhUUWRpNmRLMXlnRHNYTzkxZTBxZWExNDVHNDlhallpYzlmc0U3dmVCbW9pLTNqb242WdIBYEFVX3lxTE1BLW40Y0RqYXhoY3RNVlJfa0F5VlZfRXE4WXplTzBnQTR3WFJGNkhUUWRpNmRLMXlnRHNYTzkxZTBxZWExNDVHNDlhallpYzlmc0U3dmVCbW9pLTNqb242WQ?oc=5",
+     "source": "經濟日報",
+     "at": "2027-01-01T03:33:31+08:00",
+     "outlets": 3,
+     "codes": [
+      "2603"
+     ]
+    }
+   ]
+  }
+ ],
+ "stocks": {
+  "2317": {
+   "name": "鴻海",
+   "change": -0.44
+  },
+  "2330": {
+   "name": "台積電",
+   "change": -1.15
+  },
+  "2345": {
+   "name": "智邦",
+   "change": 9.97
+  },
+  "2454": {
+   "name": "聯發科",
+   "change": 0.54
+  },
+  "2603": {
+   "name": "長榮",
+   "change": 0.56
+  },
+  "3147": {
+   "name": "大綜",
+   "change": 5.05
+  },
+  "6285": {
+   "name": "啟碁",
+   "change": 6.08
+  },
+  "AAPL": {
+   "name": "蘋果",
+   "change": -0.78
+  },
+  "AMD": {
+   "name": "超微",
+   "change": -1.41
+  },
+  "INTC": {
+   "name": "英特爾",
+   "change": -1.86
+  },
+  "MSFT": {
+   "name": "微軟",
+   "change": -1.05
+  },
+  "MU": {
+   "name": "美光",
+   "change": -2.61
+  },
+  "NVDA": {
+   "name": "輝達",
+   "change": -1.33
+  }
+ },
+ "health": {
+  "feedsOk": 29,
+  "feedsTotal": 32
+ }
+}

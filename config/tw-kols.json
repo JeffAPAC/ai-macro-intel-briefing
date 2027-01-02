@@ -68,7 +68,12 @@
           ]
         }
       ],
-      "stanceDate": "2026-12-22"
+      "stanceDate": "2026-12-22",
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "unsure",
+        "seenTo": "2026-12-24 09:08"
+      }
     },
     {
       "id": "macromicro",
@@ -114,7 +119,12 @@
           ]
         }
       ],
-      "stanceDate": "2026-12-21"
+      "stanceDate": "2026-12-21",
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "no-video",
+        "seenTo": ""
+      }
     },
     {
       "id": "gooaye",
@@ -125,23 +135,39 @@
       "category": "semis",
       "categoryLabel": "AI 與半導體實戰",
       "signalTier": "每日必追",
-      "stance": "bullish",
-      "stanceLabel": "長多控倉（逢回分批佈局）",
+      "stance": "cautious",
+      "stanceLabel": "降槓桿控部位",
       "stanceMap": {
-        "group": "bullish",
+        "group": "cautious",
         "name": "股癌",
-        "why": "AI 長線趨勢沒變，拉回分批買"
+        "why": "市場不確定性大且籌碼不穩"
       },
       "style": "台灣收聽率最高的股市實戰型頻道，以第一線台美股半導體／AI 伺服器供應鏈消息、部位進出邏輯與反人性心理建設見長。",
       "worthWatching": "最貼近台灣科技業供應鏈與大戶資金真實體感的聲音，擅長在市場劇烈震盪時區分「短期預期修正」與「基本面趨勢反轉」。",
       "watchOut": "節目節奏隨性且常不直接報明牌，聽眾需自行消化其產業脈絡並搭配財報驗證，切忌斷章取義追高殺低。",
       "topicStances": {
-        "aiSemis": "長線算力趨勢不變，關注供應鏈規格切換與庫存",
-        "taiwanStock": "以歷史回檔為鏡，重點在倉位與風險控管",
+        "aiSemis": "長線看好AI發展，但須留意美中科技戰禁令升級衝擊。",
+        "taiwanStock": "盤面弱勢呈鳥盤出飆股，資金過度集中切忌追高。",
         "ratesBonds": "尊重總經波動但不因單一數據全面清倉",
         "housingEtf": "重視資金效率與高勝率科技成長部位"
       },
       "featuredVideos": [
+        {
+          "date": "2026-12-26",
+          "title": "EP726 | 🎄",
+          "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg",
+          "highlights": [
+            "分享跑步復原與羅馬選酒見聞；分析美國最新出口管制法案對半導體設備與成熟製程的衝擊，提醒貿易戰升溫且不確定性放大時，應降低槓桿並控管部位。"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "title": "EP725 | 🍰",
+          "url": "https://www.youtube.com/watch?v=7eP65rtRN_8",
+          "highlights": [
+            "評論 Anthropic 爭議與開源封閉之爭；指出當前盤勢偏弱形成鳥盤，資金集中於少數網通與資安飆股，籌碼不穩切勿躁進追價，並分享 Grok 使用體驗。"
+          ]
+        },
         {
           "date": "2026-12-19",
           "title": "EP724 | 🌧（年末震盪與台積電歷史回檔心法）",
@@ -150,17 +176,41 @@
             "以 2022 年台積電因 2023 年 EPS 預期下修一度腰斬、但隨技術領先地位兌現終究全數漲回並創高的案例，提醒投資人在年末估值劇烈震盪時辨別「短期預期修正」與「結構衰退」。",
             "分享在美台 AI 權值股急殺急彈環境下的實戰倉位調節節奏，強調保留彈性比猜測單日底部更重要。"
           ]
-        },
-        {
-          "date": "2026-12-16",
-          "title": "EP723 | 🦴（AI 供應鏈雜訊整理與部位檢視）",
-          "url": "https://www.youtube.com/watch?v=AsiyspX1-YI",
-          "highlights": [
-            "梳理 12 月中旬美股科技股回檔與供應鏈傳聞，提醒避免在恐慌情緒最高點砍在阿呆谷，應回歸企業長期競爭力與出貨能見度。"
-          ]
         }
       ],
-      "stanceDate": "2026-12-19"
+      "stanceDate": "2026-12-26",
+      "stanceEvidence": [
+        {
+          "title": "EP726 | 🎄",
+          "date": "2026-12-26",
+          "said": "市場波動或不確定性放大時，不要上槓桿且部位不要打太滿，基本上就能解決問題。",
+          "at": "23:05",
+          "url": "https://www.youtube.com/watch?v=WmJdcyST3Kg&t=1385s"
+        },
+        {
+          "title": "EP725 | 🍰",
+          "date": "2026-12-23",
+          "said": "反應很快的東西可能只是市場沒得選才進來，籌碼不穩定，要注意套牢風險。",
+          "at": "16:21",
+          "url": "https://www.youtube.com/watch?v=7eP65rtRN_8&t=981s"
+        }
+      ],
+      "topicDates": {
+        "aiSemis": "2026-12-26",
+        "taiwanStock": "2026-12-26",
+        "ratesBonds": "2026-12-19",
+        "housingEtf": "2026-12-19"
+      },
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "updated",
+        "seenTo": "2026-12-26 17:00"
+      },
+      "stanceChange": {
+        "from": "bullish",
+        "to": "cautious",
+        "on": "2026-12-27"
+      }
     },
     {
       "id": "miula",
@@ -214,7 +264,12 @@
           ]
         }
       ],
-      "stanceDate": "2026-12-21"
+      "stanceDate": "2026-12-21",
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "unclear",
+        "seenTo": "2026-12-27 22:56"
+      }
     },
     {
       "id": "jcinsight",
@@ -226,22 +281,38 @@
       "categoryLabel": "每日美股與半導體追蹤",
       "signalTier": "每日必追",
       "stance": "cautious",
-      "stanceLabel": "選股分化（緊盯財報與監管）",
+      "stanceLabel": "擇優佈局控管風險",
       "stanceMap": {
         "group": "cautious",
         "name": "財女珍妮",
-        "why": "半導體走勢分歧，要挑著買"
+        "why": "大盤多頭訊號仍存，宜挑低估值優質股"
       },
       "style": "每個交易日早上 08:30 準時解析隔夜美股財報、半導體族群（NVDA、MU、SOX、光通訊、資安）與最新華府政策影響。",
       "worthWatching": "更新頻率極高且緊扣美股科技財報與政策聽證會，能即時掌握美光財報、商務部長盧特尼克聽證會與半導體分歧的第一手脈動。",
       "watchOut": "偏向美股成長股與短中期波段框架，個股波動度高，建議搭配總經部位上限與分批策略使用。",
       "topicStances": {
-        "aiSemis": "晶片出口法案通過使半導體股走勢劇烈分歧，重質不重量",
+        "aiSemis": "科技股不需只壓硬體，軟硬通吃與低估值半導體可關注。",
         "taiwanStock": "連動美股費半、光通訊與 AI 伺服器指標觀察",
-        "ratesBonds": "追蹤 Fed 購債與利率政策對估值倍數的影響",
+        "ratesBonds": "聯準會降息預期降溫，但市場已反映利率區間，衝擊有限。",
         "housingEtf": "專注美股成長股與主題投資策略"
       },
       "featuredVideos": [
+        {
+          "date": "2026-12-24",
+          "title": "2026/12/24(四) 中美休戰延長，SpaceX下大單力挺輝達(NVDA)",
+          "url": "https://www.youtube.com/watch?v=76a7tjQ8hRU",
+          "highlights": [
+            "中美達成延長六個月貿易休戰協議；SpaceX 傳出將向輝達下達 2500 億美元晶片大單，大舉提升輝達中長期營收能見度與 AI 算力護城河。"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "title": "2026/12/23(三) 費半再崩，輝達被降評，CUDA 護城河鬆動了嗎？",
+          "url": "https://www.youtube.com/watch?v=LsgJdlzlk8U",
+          "highlights": [
+            "美晶片出口管制升級致費半重挫，輝達評級遭降與 OpenAI 新模型降低對 CUDA 依賴引發疑慮，但市場廣度尚佳，宜著重基本面與控管風險。"
+          ]
+        },
         {
           "date": "2026-12-22",
           "title": "2026/12/22(二) 晶片出口法案通過，AI監管更嚴？半導體股走勢開始分歧",
@@ -249,25 +320,36 @@
           "highlights": [
             "剖析晶片出口法案與 AI 監管收緊對半導體次產業的差異化衝擊，指出資金已不再齊買費半，而是快速向不受出口禁令拖累的領先股集中。"
           ]
-        },
-        {
-          "date": "2026-12-21",
-          "title": "2026/12/21(一) 科技股大反彈，Anthropic (ANT) 創新高，現在還能追嗎？",
-          "url": "https://www.youtube.com/watch?v=CZP9LjnCTKE",
-          "highlights": [
-            "評估科技股連三紅反彈與 Anthropic 創高後的追價風險報酬比，提醒檢查手中輝達與 AI 部位的修正幅度與基本面驗證點。"
-          ]
-        },
-        {
-          "date": "2026-12-18",
-          "title": "2026/12/18(五) 盧特尼克力戰群雄，費半暴漲。盤後美光財報吐回漲幅？",
-          "url": "https://www.youtube.com/watch?v=5UnTjyVl_a4",
-          "highlights": [
-            "對照參院聽證會引爆費半大漲與美光財報後卻遭市場殺估值的劇烈反差，點出高毛利硬體股一旦增速放緩即面臨估值重算。"
-          ]
         }
       ],
-      "stanceDate": "2026-12-22"
+      "stanceDate": "2026-12-24",
+      "stanceEvidence": [
+        {
+          "title": "2026/12/24(四) 中美休戰延長，SpaceX下大單力挺輝達(NVDA)",
+          "date": "2026-12-24",
+          "said": "S&P 500 站上 200 日線多頭訊號較強，可把握反彈，應按基本面與技術面訊號執行策略。",
+          "at": "17:20",
+          "url": "https://www.youtube.com/watch?v=76a7tjQ8hRU&t=1040s"
+        },
+        {
+          "title": "2026/12/23(三) 費半再崩，輝達被降評，CUDA 護城河鬆動了嗎？",
+          "date": "2026-12-23",
+          "said": "震盪時應挑選有基本面且估值便宜的公司抱著，做好資金配置與風險控管。",
+          "at": "14:52",
+          "url": "https://www.youtube.com/watch?v=LsgJdlzlk8U&t=892s"
+        }
+      ],
+      "topicDates": {
+        "aiSemis": "2026-12-24",
+        "taiwanStock": "2026-12-22",
+        "ratesBonds": "2026-12-24",
+        "housingEtf": "2026-12-22"
+      },
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "updated",
+        "seenTo": "2026-12-24 09:03"
+      }
     },
     {
       "id": "stockhermit",
@@ -313,7 +395,12 @@
           ]
         }
       ],
-      "stanceDate": "2026-12-22"
+      "stanceDate": "2026-12-22",
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "unsure",
+        "seenTo": "2026-12-24 18:00"
+      }
     },
     {
       "id": "mrwaterdrop",
@@ -361,8 +448,8 @@
       ],
       "stanceDate": "2026-12-22",
       "stanceCheck": {
-        "on": "2026-12-26",
-        "status": "failed",
+        "on": "2026-12-27",
+        "status": "no-video",
         "seenTo": ""
       }
     },
@@ -404,7 +491,7 @@
       ],
       "stanceDate": "2026-12-06",
       "stanceCheck": {
-        "on": "2026-12-23",
+        "on": "2026-12-27",
         "status": "no-video",
         "seenTo": ""
       }
@@ -418,23 +505,39 @@
       "category": "strategy",
       "categoryLabel": "台股技術面與籌碼",
       "signalTier": "籌碼參考",
-      "stance": "bearish",
-      "stanceLabel": "技術面謹慎偏空（重均線與外資期貨）",
+      "stance": "cautious",
+      "stanceLabel": "空頭盤搶反彈嚴控部位",
       "stanceMap": {
-        "group": "bearish",
+        "group": "cautious",
         "name": "老王愛說笑",
-        "why": "外資空單還沒補，別急著抄底"
+        "why": "盤勢震盪破線，搶反彈難度高需降倉"
       },
       "style": "61 萬訂閱的台股技術分析與籌碼實戰頻道，嚴守均線紀律、外資期現貨籌碼與族群強弱輪動判讀。",
       "worthWatching": "在多頭樂觀氛圍下提供難得的「技術面與籌碼面潑冷水視角」，特別適合用來檢查外資台指期十萬口空單與弱勢族群反壓。",
       "watchOut": "偏向短線技術面與右側交易紀律，對長期基本面估值較不敏感；且須留意投顧商業導流內容，只取其免費公開的盤勢紀律框架即可。",
       "topicStances": {
         "aiSemis": "提醒記憶體、ABF 與被動元件（國巨）弱勢反壓，別迷信本益比",
-        "taiwanStock": "外資期貨空單未補且中長期均線下彎，維持戒備",
+        "taiwanStock": "反彈行情操作難度高，持股水位上限五成並設好停損。",
         "ratesBonds": "以資金量能與外資動向作為實質反映指標",
         "housingEtf": "以技術位階檢視 0050 與熱門網通／低軌衛星輪動"
       },
       "featuredVideos": [
+        {
+          "date": "2026-12-24",
+          "title": "IC設計被下修?｜【浦男搜股】EP.449",
+          "url": "https://www.youtube.com/watch?v=KWi_7T_Zjos",
+          "highlights": [
+            "主持人與分析師討論CoWoS需求下修報告與IC設計影響，並探討資安ETF等具防禦性的長線題材。"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "title": "我要RICH！【王老先聲】第249封快遞",
+          "url": "https://www.youtube.com/watch?v=kgPf4OiuRW0",
+          "highlights": [
+            "董哥邀請Rich討論法人超盤邏輯，強調目前處於空頭或弱勢震盪盤，搶反彈倉位最多五成，破線應嚴格停損。"
+          ]
+        },
         {
           "date": "2026-12-22",
           "title": "ABF還有救？0050要賣嗎？啟碁網通還能買？2026/12/22【老王不只三分鐘】",
@@ -442,17 +545,41 @@
           "highlights": [
             "即時拆解台股 12/21 大漲後 12/22 回檔的聖誕行情節奏，檢驗 0050 支撐位階、近期強勢的網通族群（啟碁等）與反彈無力的 ABF 族群。"
           ]
-        },
-        {
-          "date": "2026-12-18",
-          "title": "台股趕快買？記憶體能抱嗎？國巨目標價大砍！2026/12/18【老王不只三分鐘】",
-          "url": "https://www.youtube.com/watch?v=sqAQinPCTl4",
-          "highlights": [
-            "針對台股反彈保持高度戒心，指出外資尚未連續大買超、台指期空單在前低附近未大量回補反倒加空，疊加季線與半年線壓力，示警切勿單憑本益比偏低就貿然抄底記憶體與弱勢電子股。"
-          ]
         }
       ],
-      "stanceDate": "2026-12-22"
+      "stanceDate": "2026-12-23",
+      "stanceChange": {
+        "from": "bearish",
+        "to": "cautious",
+        "on": "2026-12-27"
+      },
+      "stanceEvidence": [
+        {
+          "title": "我要RICH！【王老先聲】第249封快遞",
+          "date": "2026-12-23",
+          "said": "這波反彈帶會員進場部位最高五成，不能全部壓滿，要嚴格控制資金。",
+          "at": "19:56",
+          "url": "https://www.youtube.com/watch?v=kgPf4OiuRW0&t=1196s"
+        },
+        {
+          "title": "我要RICH！【王老先聲】第249封快遞",
+          "date": "2026-12-23",
+          "said": "現在盤勢很難做，兩萬點或逢高要有減碼與防禦動作，不能一路死抱。",
+          "at": "15:15",
+          "url": "https://www.youtube.com/watch?v=kgPf4OiuRW0&t=915s"
+        }
+      ],
+      "topicDates": {
+        "aiSemis": "2026-12-22",
+        "taiwanStock": "2026-12-23",
+        "ratesBonds": "2026-12-22",
+        "housingEtf": "2026-12-22"
+      },
+      "stanceCheck": {
+        "on": "2026-12-27",
+        "status": "updated",
+        "seenTo": "2026-12-24 14:46"
+      }
     },
     {
       "id": "upright",
@@ -522,13 +649,13 @@
         "housingEtf": "2026-12-21"
       },
       "stanceCheck": {
-        "on": "2026-12-23",
-        "status": "updated",
+        "on": "2026-12-27",
+        "status": "no-video",
         "seenTo": "2026-12-21 18:00"
       }
     }
   ],
   "stanceReview": {
-    "on": "2026-12-23"
+    "on": "2026-12-27"
   }
 }

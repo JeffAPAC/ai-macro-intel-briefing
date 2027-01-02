@@ -8,6 +8,7 @@
   }
 
   const KIND = { primary: "本人貼文", statement: "發言", coverage: "相關報導" };
+  const outletCount = (item) => (Array.isArray(item.outlets) ? item.outlets.length : item.outlets || 1);
   const ZONE = { timeZone: "Asia/Taipei" };
   const clock = (iso) => new Date(iso).toLocaleTimeString("zh-TW", { ...ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const dateText = (iso) => new Date(iso).toLocaleDateString("zh-TW", { ...ZONE, month: "numeric", day: "numeric" });
@@ -26,6 +27,14 @@
   }
   const link = (url, text) =>
     /^https?:\/\//i.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text) : document.createTextNode(text);
+  const safeHref = (url, text) => {
+    if (/^https?:\/\//i.test(url || "")) return link(url, text);
+    if (typeof url === "string" && url && !url.startsWith("/") && !url.startsWith(".") && !url.split("/").includes("..")
+      && /^(?:[a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]*(?:#[a-zA-Z0-9._-]+)?$/.test(url)) {
+      return el("a", { href: url }, text);
+    }
+    return document.createTextNode(text);
+  };
 
   function remember(key, value) {
     try { localStorage.setItem(key, value); } catch { /* private mode */ }
@@ -45,6 +54,13 @@
 
   function renderLead() {
     const built = new Date(day.generatedAt);
+    const hours = Math.floor((Date.now() - built) / 36e5);
+    if (hours >= 26) {
+      $("stale").hidden = false;
+      $("stale").textContent = `這份晨報是 ${Math.floor(hours / 24)} 天前產生的，今天的還沒更新。`;
+    }
+    const lead = document.querySelector(".lead");
+    if (lead?.dataset.ssr && lead.dataset.ssr === day.generatedAt) return;
     const full = built.toLocaleDateString("zh-TW", { ...ZONE, year: "numeric", month: "long", day: "numeric", weekday: "long" });
     $("stamp").textContent = `${full}，${clock(day.generatedAt)} 更新`;
     $("headline").replaceChildren(day.headlineUrl ? link(day.headlineUrl, day.headline) : day.headline);
@@ -52,11 +68,6 @@
     if (day.writtenBy !== "rules") {
       $("by").hidden = false;
       $("by").textContent = "總結與翻譯由 AI 根據新聞標題整理，可能有誤，請以原文為準。";
-    }
-    const hours = Math.floor((Date.now() - built) / 36e5);
-    if (hours >= 26) {
-      $("stale").hidden = false;
-      $("stale").textContent = `這份晨報是 ${Math.floor(hours / 24)} 天前產生的，今天的還沒更新。`;
     }
     renderShare();
     const tiles = day.tiles || [];
@@ -160,7 +171,8 @@
       el("h3", {}, voice.name), el("span", { class: "role" }, voice.role),
       voice.note ? el("p", { class: "note-line" }, voice.note) : null,
       el("ul", {}, ...voice.items.map((item) => {
-        const more = item.outlets.length > 1 ? `，另有 ${item.outlets.length - 1} 家報導` : "";
+        const count = outletCount(item);
+        const more = count > 1 ? `，另有 ${count - 1} 家報導` : "";
         const kind = item.kind === "coverage" ? KIND.coverage : el("b", {}, KIND[item.kind]);
         return el("li", {}, ...headlineOf(item), el("span", { class: "meta" }, kind, ` ${when(item.publishedAt)}，${item.source}${more}`));
       })));
@@ -229,30 +241,42 @@
       if (!stories.length) return "";
       return el("section", {}, el("h3", {}, topic.label), el("ul", {}, ...stories.map((s) => el("li", {},
         link(s.url, s.titleZh || s.title), s.titleZh ? el("span", { class: "orig", lang: "en" }, s.title) : null,
-        el("span", { class: "meta" }, `${when(s.publishedAt)}，${s.source}${s.outlets.length > 1 ? `等 ${s.outlets.length} 家` : ""}`)))));
+        el("span", { class: "meta" }, `${when(s.publishedAt)}，${s.source}${outletCount(s) > 1 ? `等 ${outletCount(s)} 家` : ""}`)))));
     }).filter(Boolean));
   }
 
-  // The housing data has its own schedule, so it is read from its own file instead of daily.js.
+  // The housing data has its own schedule; build-site.py pre-renders it so normal loads skip the extra fetch and avoid hero CLS.
   async function renderHouse() {
+    const section = $("house");
+    if (section?.dataset.ssr) {
+      const lead = section.dataset.lead;
+      if (lead && !$("brief")?.querySelector('a[href="#house"]')) {
+        $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, lead))));
+      }
+      return;
+    }
     const response = await fetch("house/data/home.json", { cache: "no-cache" });
     if (!response.ok) return;
     const house = await response.json();
     $("house-stamp").textContent = `${when(house.updated)} 更新`;
     $("house-facts").replaceChildren(...house.facts.map((fact) => el("div", {}, el("dt", {}, fact.label),
-      el("dd", { class: "value" }, el("a", { href: fact.href }, fact.value)), el("dd", { class: "text" }, fact.text))));
+      el("dd", { class: "value" }, safeHref(fact.href, fact.value)), el("dd", { class: "text" }, fact.text))));
     $("house-news").replaceChildren(...house.news.map((item) => el("li", {}, link(item.link, item.title),
       el("span", { class: "meta" }, `${when(item.published)}，${item.source}`))));
-    $("house").hidden = false;
-    if (house.lead) $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, house.lead))));
+    section.hidden = false;
+    if (house.lead && !$("brief")?.querySelector('a[href="#house"]')) {
+      $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, house.lead))));
+    }
   }
 
   function renderWeekly() {
     const edition = day.weekly;
     if (!edition) return;
-    $("weekly").hidden = false;
-    $("weekly").append(
-      el("img", { src: edition.image, alt: "", loading: "lazy", width: 1344, height: 756 }),
+    const section = $("weekly");
+    if (section?.dataset.ssr === `${edition.period}|${edition.title}`) return;
+    section.hidden = false;
+    section.replaceChildren(
+      el("img", { src: edition.image, alt: "", loading: "lazy", decoding: "async", width: 1344, height: 756 }),
       el("div", {}, el("p", { class: "meta" }, `每週深度，${edition.period}`), el("h2", {}, edition.title),
         el("p", {}, edition.subtitle), el("a", { class: "go", href: "weekly.html" }, "讀這一期")));
   }
@@ -264,7 +288,15 @@
   renderNight();
   renderTabs();
   renderVoices();
-  $("more").addEventListener("click", () => renderVoices("all", true));
+  $("more").addEventListener("click", () => {
+    const firstNew = $("voices").children.length;
+    renderVoices("all", true);
+    const next = $("voices").children[firstNew];
+    if (next) {
+      next.tabIndex = -1;
+      next.focus();
+    }
+  });
   renderBoard();
   renderNews();
   renderWeekly();

@@ -1,0 +1,68 @@
+<article id="agent-verification" aria-labelledby="agent-title" style="max-width:44rem;margin:3rem auto;line-height:1.85;scroll-margin-top:6rem">
+  <p class="stamp">實作指南　／　2026 年 12 月 30 日　／　約 4 分鐘</p>
+  <h2 id="agent-title">睡醒後，AI 已經把程式合併了。你敢放心嗎？</h2>
+  <p>想像你請 AI 修好手機版的選單。它說「好了」，你拿起手機，點了還是沒反應。你截圖、貼錯誤訊息、等它改完，再點一次。寫程式的人換了，負責測試的人還是你。</p>
+  <p>Lauren Tan 在 Maven 的一場工作坊裡，談到她如何走出這個循環。她說，有天醒來，約 20 個程式變更請求（PR）已自動合併。她事後在主分支上檢查，結果令她滿意。這是她的個人經驗，不能用來推算其他專案的成功率。</p>
+  <p><strong>先問一個問題。如果 AI 把功能改壞了，它能靠什麼發現？</strong> 以手機選單來說，要讓它開啟網頁、點開選單、選一個項目，再確認目的頁的標題。只檢查程式語法，抓不到按鈕被其他元素擋住的問題。</p>
+  <figure style="margin:1.6rem auto;max-width:28rem">
+    <svg viewBox="0 0 340 314" role="img" aria-label="重現問題後修改，用同一案例重測。失敗就根據證據修正，兩次仍失敗則交人處理。通過後做回歸測試及上線驗收。" style="display:block;width:100%;height:auto">
+      <rect width="340" height="314" rx="18" fill="#10283a"/>
+      <g fill="#20465a">
+        <rect x="18" y="19" width="202" height="44" rx="9"/>
+        <rect x="18" y="85" width="202" height="44" rx="9"/>
+        <rect x="18" y="151" width="202" height="44" rx="9"/>
+      </g>
+      <path d="M119 63v21m0 45v21m0 45v40" stroke="#8ce4cc" stroke-width="2"/>
+      <path d="M113 77l6 7 6-7m-12 66 6 7 6-7m-12 85 6 7 6-7" fill="none" stroke="#8ce4cc" stroke-width="2"/>
+      <path d="M220 173H278V107H221l7-6m-7 6 7 6" fill="none" stroke="#ffca83" stroke-width="2"/>
+      <rect x="18" y="236" width="304" height="44" rx="9" fill="#91e4cb"/>
+      <g text-anchor="middle" font-size="15" fill="#fff">
+        <text x="119" y="46">先讓問題出現一次</text>
+        <text x="119" y="112">根據錯誤紀錄修正</text>
+        <text x="119" y="178">用同一個案例重測</text>
+        <text x="274" y="94" fill="#ffca83">未通過</text>
+        <text x="149" y="220" fill="#91e4cb">通過</text>
+        <text x="170" y="263" fill="#10283a">回歸測試 → 依規則發布 → 正式站複查</text>
+        <text x="170" y="302" fill="#ffca83" font-size="13">本站建議上限：同一問題修兩次仍失敗就停</text>
+      </g>
+    </svg>
+    <figcaption class="meta">圖一　修正前後用同一把尺，才知道問題真的消失了。</figcaption>
+  </figure>
+  <h3>從「這次修好了」到「下次也能自己修」</h3>
+  <p><strong>第一步，把驗收方法寫成技能（Skill）。</strong> Tan 在課程中介紹 pstack，把常用的開發步驟整理成可重用的工作流程。實作時，先列出功能在哪裡、怎麼啟動、如何製造錯誤，以及完成時要留下什麼證據。下一個接手的 AI 就知道從哪裡開始。</p>
+  <p><strong>第二步，給 AI 一個能動手的環境。</strong> OpenAI 分享過如何讓 Codex 為每份修改啟動獨立的應用程式，讀取網頁結構、操作瀏覽器並截圖。Cursor 也讓雲端代理在獨立虛擬機裡操作軟體，留下影片、截圖與執行紀錄。畫面可以證明選單打開，網址和標題則能證明它帶你去對的地方。</p>
+  <p><strong>第三步，連驗收方法本身也要測（Evals）。</strong> 假設 AI 每次都回報成功，故意給它一個點了沒反應的測試版本，看看它能否抓出錯誤。再給它正常版本，確認它不會亂報。保留這兩個案例，日後換模型或改提示詞時重跑。</p>
+  <p><strong>第四步，讓自動檢查決定哪些變更能合併。</strong> 把修改拆小，讓持續整合（CI）檢查每次變更。先確認必要項目真的執行過，再依授權合併。沒有跑到的測試要標成「未驗證」。遇到必須由人決定的內容方向，先停下來。</p>
+  <h3>拿財經晨報做一次實驗</h3>
+  <p>假設今天報價抓取失敗，網站沿用昨天的數字。頁面照樣打得開，數字也很合理。真正的錯誤可能藏在一句話裡，例如把昨天的行情寫成今天上漲的理由。</p>
+  <figure style="margin:1.5rem 0">
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+      <div style="flex:1 1 13rem;padding:1rem;border-radius:12px;background:#dcf6ed;color:#103c34">
+        <strong>案例 A　當日資料</strong><br/>測試報價 101，前收 100<br/>↓<br/>可計算當日漲幅 1%<br/>↓<br/>檢查摘要的日期和數字
+      </div>
+      <div style="flex:1 1 13rem;padding:1rem;border-radius:12px;background:#ffedd6;color:#623818">
+        <strong>案例 B　只有舊資料</strong><br/>沿用舊報價 101<br/>↓<br/>標明資料日期與狀態<br/>↓<br/>不得據此推論今天漲跌
+      </div>
+    </div>
+    <figcaption class="meta">圖二　虛構測試資料。同樣顯示 101，允許寫進摘要的結論卻不同。</figcaption>
+  </figure>
+  <p>怎麼驗收？用模擬資料切換兩種情境，攔截準備送給模型的內容，確認舊行情已排除。再檢查最後產生的頁面，避免其他程式把舊行情補回摘要。這套做法也能用來檢查新聞來源限制，測試時只放虛構標題，無須呼叫真實模型。</p>
+  <h3>只有 15 分鐘，先看這三段</h3>
+  <p><a href="https://maven.com/p/e23d9c/how-cursor-turned-ai-agents-into-better-engineers">Maven 原版工作坊（60 分鐘）</a> · Lauren Tan 與 Colin Matthews，2026 年 8 月。下列時間以原版章節為準。</p>
+  <ul>
+    <li><strong>08:35–13:35</strong>　哪些步驟還需要你親自打開程式檢查？</li>
+    <li><strong>20:04–25:04</strong>　修改技能後，怎麼知道它更可靠？</li>
+    <li><strong>41:00–46:00</strong>　自動合併之前，哪些規則應交給 CI？</li>
+  </ul>
+  <p>想從頭看她為何敢自動合併，可從 03:58 開始。偏好中文，可看<a href="https://www.youtube.com/watch?v=ixZwbGo9xIA">第三方國語配音、繁體字幕版</a>。技術用語以原版為準。</p>
+  <h3>可以直接試的提示詞</h3>
+  <p class="meta">以下由本站依工作流程整理。把影片交給模型盤點工作的點子來自轉貼者，這段文字並非 Tan 在課程中的示範。</p>
+  <blockquote style="margin:1rem 0;padding:0 1rem;border-inline-start:4px solid #368c80">
+    請檢查我目前的工作流程，找出每次都得由我開畫面、貼錯誤訊息、確認結果或要求重做的步驟。先挑出最常發生且風險最低的一項。寫下可觀察的成功條件，提供一個應通過和一個應失敗的案例。在授權的測試環境中實際執行，留下修正前後的結果，再跑回歸測試。無法執行時列為未驗證。同一問題修兩次仍失敗就停止，回報證據與需要我決定的事。未獲授權不得發布或更改權限。
+  </blockquote>
+  <p>一週後，回頭數兩件事。你還得親自重測幾次？有多少次 AI 回報成功，你卻發現功能仍然壞著？兩個數字一起看，才知道省下的時間有沒有換來更多漏網的錯誤。</p>
+  <p class="meta">延伸閱讀　<a href="https://openai.com/index/harness-engineering/">OpenAI 如何讓 Codex 自行操作應用程式</a> ·
+    <a href="https://cursor.com/en-US/blog/agent-computer-use">Cursor 雲端代理的測試環境</a> ·
+    <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic 的代理評估方法</a></p>
+  <a href="#main">回到今日 AI 新技術</a>
+</article>

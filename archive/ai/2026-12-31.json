@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-31",
+ "generatedAt": "2026-12-31T06:07:56+08:00",
+ "summary": "今天英文圈熱烈討論 AI 實務應用與前沿研究！包含如何關閉 Google Docs 擾人的 AI 彈窗、用語音控制 3D 列印，以及 Agent 自我改進與修改模型權重的實證分析。無論想提升辦公效率或研究最新模型架構，都有值得嘗試的內容！",
+ "items": [
+  {
+   "title": "關閉 Google Docs 寫作彈窗：消除 Write with Gemini 干擾",
+   "what": "說明如何關閉 Google Docs 中頻繁出現的 Write with Gemini 寫作提示彈出視窗。",
+   "why": "工作時出現的 AI 寫作彈窗會打斷思考，關閉設定能提升日常文書處理的專注度。",
+   "try": "參考文章教學步驟，進入 Google Docs 設定選單將 AI 寫作輔助提示關閉。",
+   "audience": "上班族",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "title": "How to get the AI pop-ups in your Google Docs to go away",
+     "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+     "at": "2026-12-30T23:27:00+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "關閉 AI 寫作提示對照",
+    "left": {
+     "label": "預設設定",
+     "items": [
+      "編輯文件時跳出彈窗",
+      "寫作思路容易中斷"
+     ]
+    },
+    "right": {
+     "label": "關閉提示",
+     "items": [
+      "隱藏 Gemini 彈窗",
+      "保持專注文書處理"
+     ]
+    }
+   }
+  },
+  {
+   "title": "口述需求即時建模：用語音控制 AI 進行 3D 列印",
+   "what": "展示結合 OpenAI Skydive 語音控制與 Bambu Studio，直接口述描述簡單物件並送至 3D 列印機。",
+   "why": "呈現用語音與 AI 互動生成實體物件的操作流程，為自動化與硬體控制提供靈感。",
+   "try": "在 Mac 上結合 OpenAI 語音工具與 Bambu Studio 軟體，嘗試口述生成 3D 模型。",
+   "audience": "都適合",
+   "tag": "做法",
+   "sources": [
+    {
+     "name": "Simon Willison",
+     "title": "Jarvis",
+     "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+     "at": "2026-12-30T09:28:11+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "語音控制 3D 列印流程",
+    "nodes": [
+     {
+      "label": "使用者口述需求",
+      "note": "描述簡單 3D 物件"
+     },
+     {
+      "label": "OpenAI Skydive",
+      "note": "接收語音控制指令"
+     },
+     {
+      "label": "Bambu Studio",
+      "note": "建模並傳送至列印機"
+     },
+     {
+      "label": "3D 列印機",
+      "note": "印出實體物件"
+     }
+    ]
+   }
+  },
+  {
+   "title": "YiMu v1：用文字指令即時控制數位人影音生成",
+   "what": "YiMu v1 為互動影片生成模型，能透過文字指令即時控制並生成聲音與畫面同步的數位人。",
+   "why": "實現透過文字指令即時控制數位人，達到同步聲音與影像生成。",
+   "try": "可至 Hugging Face 論文頁面查看 YiMu v1 的模型說明與文字控制成果。",
+   "audience": "上班族",
+   "tag": "模型",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+     "url": "https://huggingface.co/papers/2612.45409",
+     "at": "2026-12-28T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 87 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "YiMu 即時影音生成流程",
+    "nodes": [
+     {
+      "label": "輸入文字指令",
+      "note": "指定說話與動作指令"
+     },
+     {
+      "label": "YiMu v1 模型",
+      "note": "即時處理並生成影音"
+     },
+     {
+      "label": "同步聲影 Avatar",
+      "note": "輸出聲影同步影片"
+     }
+    ]
+   }
+  },
+  {
+   "title": "解密 Claude 文字浮水印：Token 採樣與檢測拆解",
+   "what": "透過 48 分鐘影片解析 Claude 如何在 AI 生成文字中注入浮水印，以及檢測與移除步驟。",
+   "why": "深入了解 Token 採樣原理，對 AI 文字辨識、內容驗證與版權追蹤有重要參考價值。",
+   "try": "觀看 48 分鐘技術解說影片，學習 Token 採樣演算法與浮水印檢測、移除法。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Ahead of AI（Sebastian Raschka）",
+     "title": "How Claude Watermarks AI-Generated Text",
+     "url": "https://magazine.sebastianraschka.com/p/claude-watermarking",
+     "at": "2026-08-22T19:11:39+08:00",
+     "heat": "",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "AI 文字浮水印架構",
+    "nodes": [
+     {
+      "label": "生成文字輸出",
+      "note": "包含隱形標記的文本"
+     },
+     {
+      "label": "浮水印檢測移除",
+      "note": "辨識或清除採樣特徵"
+     },
+     {
+      "label": "Token 採樣層",
+      "note": "生成時注入浮水印"
+     }
+    ]
+   }
+  },
+  {
+   "title": "AI Agent 能修改模型權重嗎？研究揭示真實效能",
+   "what": "研究測試無梯度的 Coding Agent 能否直接修改模型權重提升效能，發現提升推理難度高。",
+   "why": "釐清 Agent 直接修改權重的真實能力，指出先前得分提升主要源自修復重複 Bug。",
+   "try": "閱讀 Hugging Face 論文《When Agents Can Rewrite Model Weights》深入研究。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "When Agents Can Rewrite Model Weights",
+     "url": "https://huggingface.co/papers/2612.44245",
+     "at": "2026-12-28T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 84 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Agent 權重修改實驗",
+    "nodes": [
+     {
+      "label": "Coding Agent",
+      "note": "嘗試無梯度修改權重"
+     },
+     {
+      "label": "修復重複 Bug",
+      "note": "佔據先前主要增益"
+     },
+     {
+      "label": "推理能力評估",
+      "note": "直接改善推理非常困難"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Ruler-SI：降低評估噪訊的 Agent 自我改進驗證法",
+   "what": "提出 Ruler-SI 驗證機制，透過噪訊校準與自適應驗證，準確評估 Agent 的真實改進。",
+   "why": "解決評估噪訊導致難以區分 Agent 是真有所提升還是僅為隨機波動的痛點。",
+   "try": "可在 Hugging Face 研讀 Ruler-SI 論文，學習如何建立噪訊校準驗證機制。",
+   "audience": "工程師",
+   "tag": "研究",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+     "url": "https://huggingface.co/papers/2612.43788",
+     "at": "2026-12-27T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 45 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "傳統驗證與 Ruler-SI 對照",
+    "left": {
+     "label": "傳統驗證",
+     "items": [
+      "易受評估噪訊干擾",
+      "難分辨隨機波動"
+     ]
+    },
+    "right": {
+     "label": "Ruler-SI",
+     "items": [
+      "噪訊校準自適應驗證",
+      "精準識別真實改進"
+     ]
+    }
+   }
+  },
+  {
+   "title": "GWM-Elysium-v1：Agent 驅動的即時全方位世界模型",
+   "what": "結合 Agent 智慧規劃與影音渲染的世界模型，可在即時互動中保持畫面與音訊一致性。",
+   "why": "彌合智慧規劃與即時串流互動渲染間的差距，實現具備細節的全方位世界模型。",
+   "try": "前往 Hugging Face 查看 GWM-Elysium-v1 論文，了解其即時互動與渲染細節。",
+   "audience": "工程師",
+   "tag": "模型",
+   "sources": [
+    {
+     "name": "Hugging Face 每日論文",
+     "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction",
+     "url": "https://huggingface.co/papers/2612.45408",
+     "at": "2026-12-28T03:00:00+08:00",
+     "heat": "Hugging Face 每日論文 139 票",
+     "discuss": ""
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "GWM-Elysium-v1 架構",
+    "nodes": [
+     {
+      "label": "即時全方位串流",
+      "note": "輸出畫面與音訊細節"
+     },
+     {
+      "label": "一致性渲染層",
+      "note": "維繫互動變化的連續"
+     },
+     {
+      "label": "Agent 智慧規劃",
+      "note": "推導世界演變邏輯"
+     }
+    ]
+   }
+  }
+ ],
+ "tip": 0,
+ "writtenBy": "gemini-3.6-flash",
+ "health": {
+  "sourcesOk": 11,
+  "sourcesTotal": 11,
+  "candidates": 82,
+  "shortlist": 32
+ }
+}

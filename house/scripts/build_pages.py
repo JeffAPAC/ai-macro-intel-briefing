@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import html
 import json
+import math
+import re
 import shutil
 from collections import defaultdict
 from urllib.parse import quote
@@ -17,7 +19,7 @@ from urllib.parse import quote
 from common import OUT, SITE, load_config, read_json, write_json
 
 ROOMS = {"1": "1 房", "2": "2 房", "3": "3 房", "4": "4 房以上"}
-VERSION = "20261223"
+VERSION = "20261231b"
 CITY_ORDER = ["臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "苗栗縣", "臺中市", "彰化縣", "南投縣", "雲林縣",
               "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣", "澎湖縣", "金門縣", "連江縣"]
 
@@ -64,13 +66,89 @@ def share_bar(text: str, url: str) -> str:
             f'<a class="btn ghost" href="{e(fb)}" target="_blank" rel="noopener">Facebook</a></div>')
 
 
-def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, scripts: str = "", active: str = "") -> str:
-    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": name, "item": base + p} for i, (name, p) in enumerate(crumbs)]}
+def shell(
+    base: str,
+    path: str,
+    title: str,
+    desc: str,
+    body: str,
+    crumbs: list,
+    scripts: str = "",
+    active: str = "",
+    page_type: str = "WebPage",
+    modified: str = "",
+    published: str = "",
+) -> str:
+    page_url = base + path
+    site_root = base.removesuffix("house/")
+    image_url = f"{base}og.png"
+    image = {"@type": "ImageObject", "url": image_url, "width": 1200, "height": 630}
+    ld_crumbs = ([("醒來就知道", site_root)] if site_root != base else []) + [
+        ("台灣房價真相" if name == "首頁" and p == "" else name, base + p) for name, p in crumbs
+    ]
+    node = {
+        "@type": page_type,
+        "@id": f"{page_url}#page",
+        "url": page_url,
+        "name": title,
+        "description": desc,
+        "inLanguage": "zh-Hant-TW",
+        "isPartOf": {"@id": f"{site_root}#website"},
+        "publisher": {"@id": f"{site_root}#org"},
+    }
+    if modified:
+        node["dateModified"] = modified
+    article_meta = ""
+    if page_type == "Article":
+        pub = published or modified
+        if pub:
+            node["datePublished"] = pub
+            article_meta += f'<meta property="article:published_time" content="{e(pub)}">\n'
+        if modified:
+            article_meta += f'<meta property="article:modified_time" content="{e(modified)}">\n'
+        node["headline"] = title[:110]
+        node["mainEntityOfPage"] = page_url
+        node["author"] = {"@id": f"{site_root}#org"}
+        node["image"] = image
+    else:
+        node["breadcrumb"] = {"@id": f"{page_url}#breadcrumb"}
+        node["primaryImageOfPage"] = image
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            node,
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{page_url}#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": name, "item": item_url}
+                    for i, (name, item_url) in enumerate(ld_crumbs)
+                ],
+            },
+            {"@type": "WebSite", "@id": f"{site_root}#website", "url": site_root, "name": "醒來就知道"},
+            {
+                "@type": "Organization",
+                "@id": f"{site_root}#org",
+                "name": "醒來就知道 WakeBriefing",
+                "url": site_root,
+                "sameAs": ["https://github.com/JeffAPAC/ai-macro-intel-briefing"],
+            },
+        ],
+    }
+    og_type = "article" if page_type == "Article" else "website"
     nav = [("../index.html#overview", "首頁", ""), ("../index.html#budget", "預算找房", ""), ("../index.html#rank", "建案排行", ""),
            ("../area/index.html", "各區房價", "area"), ("../insight/index.html", "買房真相", "insight"),
            ("../index.html#rates", "利率・政策", ""), ("../index.html#news", "新聞", "")]
-    links = "".join(f'<a href="{h}"{" class=active" if k and k == active else ""}>{t}</a>' for h, t, k in nav)
+    def nav_link(href: str, label: str, key: str) -> str:
+        attrs = []
+        if key and key == active:
+            attrs.append('class="active"')
+        if href == f"../{path}":
+            attrs.append('aria-current="page"')
+        extra = (" " + " ".join(attrs)) if attrs else ""
+        return f'<a href="{href}"{extra}>{label}</a>'
+
+    links = "".join(nav_link(h, t, k) for h, t, k in nav)
     trail = " › ".join(f'<a href="{e(base + p)}">{e(name)}</a>' for name, p in crumbs[:-1])
     ld_json = json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<!doctype html>
@@ -80,30 +158,35 @@ def shell(base: str, path: str, title: str, desc: str, body: str, crumbs: list, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(base + path)}">
-<meta property="og:type" content="article">
+<link rel="canonical" href="{e(page_url)}">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="台灣房價真相">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(base + path)}">
-<meta property="og:image" content="{e(base)}og.png">
+<meta property="og:url" content="{e(page_url)}">
+<meta property="og:image" content="{e(image_url)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg">
+{article_meta}<link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../style.css?v={VERSION}">
 <script type="application/ld+json">{ld_json}</script>
 <script src="../share.js?v={VERSION}" defer></script>
 {scripts}</head>
 <body>
+<a class="skip" href="#main">跳到主要內容</a>
 <header class="topbar"><div class="topbar-inner">
 <div class="brand"><a class="home-link" href="../../">← 醒來就知道</a><a class="brand-name" href="../index.html">台灣房價真相</a><span class="sub">用實價登錄，把行情講清楚</span></div>
 <nav class="tabs" aria-label="主選單">{links}</nav>
 </div></header>
-<main class="static">
-<p class="crumbs">{trail}</p>
+<main id="main" class="static" tabindex="-1">
+<nav class="crumbs" aria-label="麵包屑">{trail}</nav>
 {body}
 </main>
 <footer>資料來源：內政部實價登錄開放資料、中央銀行。單價已扣除車位，排除特殊交易與已解約案件。僅供參考，不構成投資建議。<a href="../../about.html">關於我們</a></footer>
@@ -133,9 +216,109 @@ def bars(rows: list, unit: str, digits=1, signed=False) -> str:
 
 
 def table(head: list, rows: list) -> str:
-    th = "".join(f'<th{" class=n" if num else ""}>{e(h)}</th>' for h, num in head)
+    th = "".join(f'<th scope="col"{" class=n" if num else ""}>{e(h)}</th>' for h, num in head)
     body = "".join("<tr>" + "".join(f'<td{" class=n" if head[i][1] else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
     return f'<div class="tbl-wrap"><table class="plain"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def _fmt_tick(v: float) -> str:
+    return f"{v:.0f}" if abs(v - round(v)) < 1e-6 else f"{v:.1f}"
+
+
+def trend_svg(name: str, labels: list[str], series: list[dict]) -> str:
+    """以純 inline SVG 繪製行政區每季單價走勢，取代 205 KB 的 Chart.js，首繪即顯示且支援無障礙。"""
+    vals = [v for s in series for v in s["data"] if v is not None]
+    if not labels or not vals:
+        return ""
+    width, height = 680, 260
+    left, right, top, bottom = 48.0, 18.0, 16.0, 34.0
+    plot_w, plot_h = width - left - right, height - top - bottom
+
+    lo, hi = min(vals), max(vals)
+    if hi == lo:
+        pad = max(1.0, abs(lo) * 0.1)
+        lo, hi = max(0.0, lo - pad), hi + pad
+    raw_step = (hi - lo) / 4
+    mag = 10 ** math.floor(math.log10(raw_step))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw_step)
+    y_min = max(0.0, math.floor(lo / step) * step)
+    y_max = math.ceil(hi / step) * step
+    if y_max <= y_min:
+        y_max = y_min + step
+
+    y_ticks = []
+    k = 0
+    while y_min + k * step <= y_max + step * 1e-6:
+        y_ticks.append(round(y_min + k * step, 4))
+        k += 1
+
+    n = len(labels)
+    if n <= 7:
+        x_ticks = list(range(n))
+    else:
+        step_x = max(1, math.ceil((n - 1) / 6))
+        x_ticks = list(range(0, n, step_x))
+        if x_ticks[-1] != n - 1:
+            if (n - 1) - x_ticks[-1] < step_x / 2:
+                x_ticks[-1] = n - 1
+            else:
+                x_ticks.append(n - 1)
+
+    def x_at(idx: int) -> float:
+        return left + (plot_w / 2 if n == 1 else idx / (n - 1) * plot_w)
+
+    def y_at(v: float) -> float:
+        return top + (1.0 - (v - y_min) / (y_max - y_min)) * plot_h
+
+    parts: list[str] = []
+    for tick in y_ticks:
+        yp = y_at(tick)
+        parts.append(f'<line class="trend-grid" x1="{left:.0f}" y1="{yp:.1f}" x2="{width - right:.0f}" y2="{yp:.1f}" />')
+        parts.append(f'<text class="trend-y" x="{left - 8:.0f}" y="{yp + 4:.1f}" text-anchor="end">{e(_fmt_tick(tick))}</text>')
+    for idx in x_ticks:
+        xp = x_at(idx)
+        anchor = "start" if idx == 0 else "end" if idx == n - 1 else "middle"
+        parts.append(f'<text class="trend-x" x="{xp:.1f}" y="{height - 10:.0f}" text-anchor="{anchor}">{e(labels[idx])}</text>')
+
+    parts.append(f'<line class="trend-guide" x1="{left:.0f}" y1="{top:.0f}" x2="{left:.0f}" y2="{height - bottom:.0f}" />')
+
+    cls_for = {"預售屋": "s-pre", "中古大樓": "s-used"}
+    summaries: list[str] = []
+    for s_idx, s in enumerate(series):
+        cls = cls_for.get(s["label"], "s-pre" if s_idx == 0 else "s-used")
+        pts = [(i, v) for i, v in enumerate(s["data"]) if v is not None]
+        if not pts:
+            continue
+        d_path = " ".join(f'{"M" if j == 0 else "L"}{x_at(i):.1f} {y_at(v):.1f}' for j, (i, v) in enumerate(pts))
+        if len(pts) >= 2:
+            parts.append(f'<path class="trend-line {cls}" d="{d_path}" />')
+        for i, v in pts:
+            parts.append(f'<circle class="trend-dot {cls}" cx="{x_at(i):.1f}" cy="{y_at(v):.1f}" r="3.2" data-i="{i}" />')
+        s_vals = [v for _, v in pts]
+        last_i, last_v = pts[-1]
+        summaries.append(f'{s["label"]} {n1(min(s_vals))}–{n1(max(s_vals))} 萬/坪（最新 {labels[last_i]} 為 {n1(last_v)} 萬/坪）')
+
+    aria = f'{name}每季單價走勢（{labels[0]} 至 {labels[-1]}）：{"；".join(summaries)}'
+    last_idx = max((i for s in series for i, v in enumerate(s["data"]) if v is not None), default=n - 1)
+    latest_bits = [f'{s["label"]} {n1(s["data"][last_idx])} 萬/坪' for s in series if s["data"][last_idx] is not None]
+    default_readout = f'{labels[last_idx]}：{" · ".join(latest_bits)}'
+    legend = (
+        '<ul class="trend-legend" aria-hidden="true">'
+        + "".join(f'<li><i class="{cls_for.get(s["label"], "s-pre" if idx == 0 else "s-used")}"></i>{e(s["label"])}</li>' for idx, s in enumerate(series))
+        + "</ul>"
+        if len(series) > 1
+        else ""
+    )
+    svg = (
+        f'<svg id="trend-svg" class="trend-svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        f'role="img" tabindex="0" aria-label="{e(aria)}" data-plot="{left:.0f},{width - right:.0f}" '
+        f'xmlns="http://www.w3.org/2000/svg"><title>{e(aria)}</title>{"".join(parts)}</svg>'
+    )
+    return (
+        f'<div class="trend-chart" id="trend">'
+        f'<p class="trend-readout" id="trend-readout" aria-live="polite" data-default="{e(default_readout)}">{e(default_readout)}</p>'
+        f'{svg}{legend}</div>'
+    )
 
 
 # ---------------------------------------------------------------- 行政區頁
@@ -174,10 +357,10 @@ def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
     if series:
         payload = json.dumps({"labels": x["quarters"], "series": series}, ensure_ascii=False).replace("<", "\\u003c")
         rows = [[q, *(n1(s["data"][i]) for s in series)] for i, q in enumerate(x["quarters"])]
-        body.append(f'<section class="card mt"><h2>單價走勢 <small>每季中位數，萬/坪</small></h2><div class="chart-box"><canvas id="trend"></canvas></div>'
+        body.append(f'<section class="card mt"><h2>單價走勢 <small>每季中位數，萬/坪</small></h2>{trend_svg(name, x["quarters"], series)}'
                     f'<script type="application/json" id="trend-data">{payload}</script>'
                     f'<details class="data-table"><summary>看數字表</summary>{table([("季", 0), *((s["label"], 1) for s in series)], rows[::-1])}</details>'
-                    f'<p class="note">單季不足 5 筆不顯示，最近一季尚未申報完整。</p></section>')
+                    f'<p class="note">單季不足 5 筆不顯示，最近一季尚未申報完整。滑鼠移過或聚焦圖表後按左右方向鍵可檢視各季數字。</p></section>')
 
     rows = []
     for lbl, k in (("預售屋", p), ("中古大樓", u)):
@@ -203,9 +386,9 @@ def area_page(t: dict, x: dict, base: str) -> tuple[str, str]:
                     + bars([(q["d"], q[kind]["m"], q["id"] == t["id"], f"{q['id']}.html") for q in peers], " 萬") + "</section>")
     path = f"area/{t['id']}.html"
     body.append(share_bar(f"{name}房價：{'、'.join(parts)}", base + path))
-    scripts = f'<script src="../vendor/chart-4.4.4.umd.js" defer></script>\n<script src="../area.js?v={VERSION}" defer></script>\n' if series else ""
+    scripts = f'<script src="../area.js?v={VERSION}" defer></script>\n' if series else ""
     crumbs = [("首頁", ""), ("各區房價", "area/index.html"), (name, path)]
-    return path, shell(base, path, title, desc, "\n".join(body), crumbs, scripts, "area")
+    return path, shell(base, path, title, desc, "\n".join(body), crumbs, scripts, "area", modified=x["latest"])
 
 
 def area_index(x: dict, base: str) -> tuple[str, str]:
@@ -223,7 +406,7 @@ def area_index(x: dict, base: str) -> tuple[str, str]:
     path = "area/index.html"
     return path, shell(base, path, "全台各行政區房價查詢｜預售屋、中古大樓實價登錄行情",
                        f"查詢全台 {len(x['towns'])} 個行政區的預售屋與中古大樓每坪單價、總價與熱銷建案，依內政部實價登錄計算。",
-                       "\n".join(body), [("首頁", ""), ("各區房價", path)], active="area")
+                       "\n".join(body), [("首頁", ""), ("各區房價", path)], active="area", page_type="CollectionPage", modified=x["latest"])
 
 
 # ---------------------------------------------------------------- 買房真相
@@ -319,14 +502,14 @@ def insights(x: dict, rates: dict | None) -> list[dict]:
     return out
 
 
-def insight_page(i: dict, items: list, base: str) -> tuple[str, str]:
+def insight_page(i: dict, items: list, base: str, modified: str = "") -> tuple[str, str]:
     path = f"insight/{i['slug']}.html"
     more = "".join(card(o, "") for o in items if o is not i)
     body = (f'<article class="article"><span class="tag teal">{e(i["tag"])}</span><h1>{e(i["title"])}</h1><p class="lede">{e(i["lead"])}</p>'
             f'{i["html"]}<div class="method-box"><b>怎麼算的</b><p>{e(i["method"])}</p></div>{share_bar(i["title"], base + path)}</article>'
             f'<h2 class="mt">繼續看</h2><div class="ins-grid">{more}</div>')
     return path, shell(base, path, i["title"] + "｜台灣房價真相", i["lead"], body,
-                       [("首頁", ""), ("買房真相", "insight/index.html"), (i["tag"], path)], active="insight")
+                       [("首頁", ""), ("買房真相", "insight/index.html"), (i["tag"], path)], active="insight", page_type="Article", modified=modified)
 
 
 def card(i: dict, prefix: str) -> str:
@@ -334,23 +517,78 @@ def card(i: dict, prefix: str) -> str:
             f'<strong>{e(i["title"])}</strong><span class="ins-stat">{e(i["stat"])}<small>{e(i["stat_label"])}</small></span></a>')
 
 
+def overview_data(
+    x: dict,
+    items: list,
+    thermometer: dict | None = None,
+    project: dict | None = None,
+    news: dict | None = None,
+) -> dict:
+    """精簡首頁載入資料，免在首頁下載完整 explore.json、news.json 與 project.json。"""
+    towns_by_id = {t["id"]: full_name(t) for t in x.get("towns", [])}
+    movers = {}
+    for kind in ("u", "p"):
+        eligible = [t for t in x.get("towns", []) if (t.get(kind) or {}).get("y") is not None and t[kind].get("n", 0) >= 100]
+        up = sorted((t for t in eligible if t[kind]["y"] > 0), key=lambda t: t[kind]["y"], reverse=True)[:7]
+        down = sorted((t for t in eligible if t[kind]["y"] < 0), key=lambda t: t[kind]["y"])[:7]
+        movers[kind] = {
+            "up": [{"id": t["id"], "l": full_name(t), "v": t[kind]["y"]} for t in up],
+            "down": [{"id": t["id"], "l": full_name(t), "v": t[kind]["y"]} for t in down],
+        }
+    hot = [
+        {"s": p["s"], "t": p["t"], "town": towns_by_id.get(p["t"], ""), "r": p["r"], "m": p["m"]}
+        for p in sorted(x.get("projects", []), key=lambda p: p["r"], reverse=True)[:8]
+    ]
+    seen: set[str] = set()
+    top_news: list[dict] = []
+    if isinstance(news, dict):
+        for item in [*(news.get("全台房市") or [])[:14], *(news.get("政策利率") or [])[:10]]:
+            key = re.sub(r"\s+", "", item.get("title") or "")
+            if key and key not in seen:
+                seen.add(key)
+                top_news.append({k: item[k] for k in ("title", "link", "source", "published", "first_seen") if k in item})
+        top_news.sort(key=lambda i: i.get("published") or "", reverse=True)
+    pj = {"ref_price": project.get("ref_price"), "sold": project.get("sold")} if isinstance(project, dict) else None
+    return {
+        "window": x.get("window", []),
+        "latest": x.get("latest", ""),
+        "mix": ((x.get("lab") or {}).get("mix") or {}).get("national", {}),
+        "insights": [{k: i[k] for k in ("slug", "tag", "title", "stat", "stat_label")} for i in items],
+        "movers": movers,
+        "hot": hot,
+        "thermometer": thermometer,
+        "project": pj,
+        "news": top_news[:8],
+    }
+
+
 def main() -> None:
     base = load_config()["site_url"]
     x = read_json(OUT / "explore.json")
     items = insights(x, read_json(OUT / "rates.json"))
-    pages = [area_index(x, base), *(area_page(t, x, base) for t in x["towns"]), *(insight_page(i, items, base) for i in items)]
+    pages = [area_index(x, base), *(area_page(t, x, base) for t in x["towns"]), *(insight_page(i, items, base, x["latest"]) for i in items)]
     path = "insight/index.html"
     pages.append((path, shell(base, path, "買房真相｜用全台實價登錄破解房價迷思",
                               "四樓真的比較便宜？高樓層貴多少？預售屋漲幅是真的嗎？用全台實價登錄逐題計算。",
                               '<h1>買房真相</h1><p class="lede">大家常說的買房經驗，用全台實價登錄算一次。</p>'
                               f'<div class="ins-grid">{"".join(card(i, "") for i in items)}</div>',
-                              [("首頁", ""), ("買房真相", path)], active="insight")))
+                              [("首頁", ""), ("買房真相", path)], active="insight", page_type="CollectionPage", modified=x["latest"])))
     for d in ("area", "insight"):
         shutil.rmtree(SITE / d, ignore_errors=True)
         (SITE / d).mkdir(parents=True)
     for p, text in pages:
         (SITE / p).write_text(text, encoding="utf-8")
     write_json(SITE / "insight" / "list.json", [{k: i[k] for k in ("slug", "tag", "title", "stat", "stat_label")} for i in items])
+    write_json(
+        SITE / "insight" / "overview.json",
+        overview_data(
+            x,
+            items,
+            read_json(OUT / "thermometer.json"),
+            read_json(OUT / "project.json"),
+            read_json(OUT / "news.json"),
+        ),
+    )
     urls = "".join(f"<url><loc>{e(base + p)}</loc><lastmod>{x['latest']}</lastmod></url>" for p in ["", *(p for p, _ in pages)])
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")

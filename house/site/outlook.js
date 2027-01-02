@@ -25,7 +25,7 @@
   }
 
   function renderTable() {
-    const head = `<tr><th>誰說的</th><th>一句話</th>${TABLE_COLS.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr>`;
+    const head = `<tr><th scope="col">誰說的</th><th scope="col">一句話</th>${TABLE_COLS.map(([, t]) => `<th scope="col">${esc(t)}</th>`).join("")}</tr>`;
     const rows = data.brokers.map((b) => `<tr>
         <td><a href="#outlook" data-jump="ol-${esc(b.id)}"><b>${esc(b.name)}</b></a><br><span class="tag ${esc(b.tone)}">${esc(b.stance)}</span></td>
         <td>${esc(b.summary2027)}</td>
@@ -38,7 +38,7 @@
     const sc = data.scorecard;
     if (!sc) return;
     $("#ol-score").innerHTML = `
-      <table class="plain ol-table"><thead><tr><th>誰</th><th>事前怎麼看 2026</th><th>實際</th><th>對照</th></tr></thead>
+      <table class="plain ol-table"><thead><tr><th scope="col">誰</th><th scope="col">事前怎麼看 2026</th><th scope="col">實際</th><th scope="col">對照</th></tr></thead>
       <tbody>${sc.rows.map((r) => `<tr><td><b>${esc(r.who)}</b></td><td>${esc(r.said)}</td><td>${esc(r.actual)}</td><td>${esc(r.verdict)}</td></tr>`).join("")}</tbody></table>
       <p class="note">${esc(sc.note)} 數字來源：${sc.sources.map((s) => link(s.url, s.src)).join("、")}</p>`;
   }
@@ -65,7 +65,11 @@
       const b = e.target.closest("button[data-v]");
       if (!b) return;
       year = b.dataset.v;
-      [...$("#ol-year").children].forEach((x) => x.classList.toggle("on", x === b));
+      [...$("#ol-year").children].forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
       renderCards();
     });
     $("#ol-table")?.addEventListener("click", (e) => {

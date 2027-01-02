@@ -6,6 +6,7 @@ on:
   workflow_run:
     workflows: [Morning brief]
     types: [completed]
+    branches: [main]
   schedule:
     # A second chance. GitHub starts scheduled jobs 4 to 8 hours late here, so do not rely on the time.
     - cron: "37 22 * * 5,6" # Saturday and Sunday 06:37 Taiwan
@@ -22,6 +23,7 @@ concurrency:
 
 jobs:
   clock:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -31,33 +33,61 @@ jobs:
         env:
           BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
           TZ: Asia/Taipei
+        shell: python
         run: |
-          if [ "$BY_HAND" = true ] || { [ "$(date +%u)" -ge 6 ] && [ "$(date +%-H)" -ge 6 ] && [ "$(date +%-H)" -lt 15 ]; }; then
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Not a weekend morning in Taiwan."
-          fi
+          import os
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone(timedelta(hours=8)))
+          weekend = now.weekday() >= 5 and (6, 0) <= (now.hour, now.minute) < (14, 45)
+          if os.environ["BY_HAND"] == "true" or weekend:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("go=true", file=out)
 
   update-data:
     needs: clock
     if: needs.clock.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      published: ${{ steps.push.outputs.published }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Check for today's brief before spending the remaining quota
+        id: edition
+        env:
+          TZ: Asia/Taipei
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: python
+        run: |
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          now = datetime.now(timezone(timedelta(hours=8)))
+          raw = Path("src/data/daily.js").read_text(encoding="utf-8")
+          brief, _ = json.JSONDecoder().raw_decode(raw.partition("=")[2].lstrip())
+          if os.environ["BY_HAND"] == "true" or brief.get("date") == now.date().isoformat():
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("ready=true", file=out)
+          else:
+              print("Wait for today's brief before using the remaining quota.")
       - name: Review the stances
+        if: steps.edition.outputs.ready == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 scripts/update-stances.py
       - name: Check the result
+        if: steps.edition.outputs.ready == 'true'
         run: python3 -m unittest discover -s scripts
       - name: Commit
+        id: push
+        if: steps.edition.outputs.ready == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -68,11 +98,15 @@ jobs:
           fi
           git commit -m "chore(stances): weekly YouTuber stances $(TZ=Asia/Taipei date +%F)"
           for attempt in 1 2 3; do # the brief or the housing data may push at the same moment
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             sleep 5
           done
           exit 1
 
   deploy:
     needs: update-data
+    if: needs.update-data.outputs.published == 'true'
     uses: ./.github/workflows/deploy.yml

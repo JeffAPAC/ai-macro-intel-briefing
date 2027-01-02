@@ -43,69 +43,145 @@ window.ExploreView = (() => {
       </div>`).join("")}</div>`;
   }
 
-  function renderHome(insights) {
-    const m = X.lab.mix.national;
-    const lead = (insights || []).find((i) => i.slug === "price-truth");
-    if (lead && m.raw != null && m.fixed != null && m.same != null) {
-      $("#hm-title").textContent = lead.title;
-      $("#hm-lead").textContent = "中位數上漲，可能只是今年賣的房子比較貴，不代表同樣的房子變貴。我們用全台實價登錄，把兩件事分開算。";
-      $("#hm-fig").innerHTML = `<div class="fig-cap">全國預售大樓單價，一年變動</div>${bars([
-        { l: "全部成交中位數", v: m.raw }, { l: "同一行政區相比", v: m.fixed }, { l: "同一建案相比", v: m.same, hot: true },
-      ], "%")}<div class="fig-note">${X.window[0]} 至 ${X.window[1]} 對比前一年，同建案 ${K.int(m.n_same)} 案</div>`;
-      const share = $("#hm-share");
-      share.dataset.share = lead.title;
-      share.dataset.url = new URL("insight/price-truth.html", location.href.split("#")[0]).href;
-    }
-    $("#hm-latest").textContent = `預售成交資料到 ${X.latest}，每月 1、11、21 日更新`;
-    $("#hm-insights").innerHTML = (insights || []).filter((i) => i.slug !== "price-truth").map((i) => `
-      <a class="ins-card" href="insight/${i.slug}.html"><span class="tag teal">${K.esc(i.tag)}</span>
-        <strong>${K.esc(i.title)}</strong><span class="ins-stat">${K.esc(i.stat)}<small>${K.esc(i.stat_label)}</small></span></a>`).join("");
-    setupSearch($("#hm-q"), $("#hm-results"));
-
+  function renderHome(ov, kit, ensureExplore, ssr = false) {
+    if (kit) K = kit;
+    setupSearch($("#hm-q"), $("#hm-results"), ensureExplore);
     const drawMovers = (kind) => {
-      const list = X.towns.filter((t) => t[kind]?.y != null && t[kind].n >= 100).sort((a, b) => b[kind].y - a[kind].y);
-      const row = (t) => ({ l: townName(t), v: t[kind].y, href: areaUrl(t.id) });
-      $("#hm-up").innerHTML = bars(list.filter((t) => t[kind].y > 0).slice(0, 7).map(row), "%");
-      $("#hm-down").innerHTML = bars(list.filter((t) => t[kind].y < 0).slice(-7).reverse().map(row), "%");
+      const mv = ov.movers?.[kind] || { up: [], down: [] };
+      const row = (t) => ({ l: t.l, v: t.v, href: areaUrl(t.id) });
+      $("#hm-up").innerHTML = bars(mv.up.map(row), "%");
+      $("#hm-down").innerHTML = bars(mv.down.map(row), "%");
       $("#hm-mv-note").textContent = kind === "u"
         ? "中古大樓單價中位數，近 12 月與前 12 月相比，只列成交 100 筆以上的行政區。"
         : "預售中位數很容易被單一新案拉高或拉低，請點進行政區看同建案變動。只列成交 100 筆以上的行政區。";
     };
     segment($("#hm-mv-kind"), "u", drawMovers);
+    if (ssr) return;
+
+    const insights = ov.insights || [];
+    const m = ov.mix || {};
+    const lead = insights.find((i) => i.slug === "price-truth");
+    if (lead && m.raw != null && m.fixed != null && m.same != null) {
+      $("#hm-title").textContent = lead.title;
+      $("#hm-lead").textContent = "中位數上漲，可能只是今年賣的房子比較貴，不代表同樣的房子變貴。我們用全台實價登錄，把兩件事分開算。";
+      $("#hm-fig").innerHTML = `<div class="fig-cap">全國預售大樓單價，一年變動</div>${bars([
+        { l: "全部成交中位數", v: m.raw }, { l: "同一行政區相比", v: m.fixed }, { l: "同一建案相比", v: m.same, hot: true },
+      ], "%")}<div class="fig-note">${ov.window[0]} 至 ${ov.window[1]} 對比前一年，同建案 ${K.int(m.n_same)} 案</div>`;
+      const share = $("#hm-share");
+      share.dataset.share = lead.title;
+      share.dataset.url = new URL("insight/price-truth.html", location.href.split("#")[0]).href;
+    }
+    $("#hm-latest").textContent = `預售成交資料到 ${ov.latest}，每月 1、11、21 日更新`;
+    $("#hm-insights").innerHTML = insights.filter((i) => i.slug !== "price-truth").map((i) => `
+      <a class="ins-card" href="insight/${i.slug}.html"><span class="tag teal">${K.esc(i.tag)}</span>
+        <strong>${K.esc(i.title)}</strong><span class="ins-stat">${K.esc(i.stat)}<small>${K.esc(i.stat_label)}</small></span></a>`).join("");
     drawMovers("u");
 
-    const hot = [...X.projects].sort((a, b) => b.r - a.r).slice(0, 8);
-    $("#hm-hot").innerHTML = hot.map((p, i) => {
-      const t = towns.get(p.t);
-      return `<li><span class="rk">${i + 1}</span><div><b>${K.esc(p.s)}</b><a href="${areaUrl(p.t)}">${K.esc(townName(t))}</a></div>
-        <div class="hot-n"><b>${K.int(p.r)} 戶</b><span>${K.num(p.m, 1)} 萬/坪</span></div></li>`;
-    }).join("");
+    const hot = ov.hot || [];
+    $("#hm-hot").innerHTML = hot.map((p, i) => `<li><span class="rk">${i + 1}</span><div><b>${K.esc(p.s)}</b><a href="${areaUrl(p.t)}">${K.esc(p.town)}</a></div>
+      <div class="hot-n"><b>${K.int(p.r)} 戶</b><span>${K.num(p.m, 1)} 萬/坪</span></div></li>`).join("");
   }
 
-  function setupSearch(input, box) {
+  function setupSearch(input, box, ensureExplore) {
     if (input.dataset.ready) return;
     input.dataset.ready = "1";
-    const draw = () => {
+    const status = $("#hm-search-status");
+    const setStatus = (text) => { if (status) status.textContent = text; };
+    const options = () => $$('a[role="option"]', box);
+    let active = -1;
+
+    const close = () => {
+      box.hidden = true;
+      active = -1;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    };
+    const highlight = (index) => {
+      const opts = options();
+      if (!opts.length) {
+        active = -1;
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+      active = ((index % opts.length) + opts.length) % opts.length;
+      opts.forEach((a, i) => a.setAttribute("aria-selected", String(i === active)));
+      const cur = opts[active];
+      input.setAttribute("aria-activedescendant", cur.id);
+      cur.scrollIntoView?.({ block: "nearest" });
+    };
+    const draw = async () => {
       const q = norm(input.value);
-      if (!q) { box.hidden = true; return; }
+      if (!q) { close(); setStatus(""); return; }
+      if (!X && ensureExplore) {
+        box.innerHTML = `<p>載入搜尋資料中…</p>`;
+        box.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        input.removeAttribute("aria-activedescendant");
+        setStatus("載入搜尋資料中…");
+        try { await ensureExplore(); } catch {
+          box.innerHTML = `<p>搜尋資料載入失敗，請稍後再試。</p>`;
+          setStatus("搜尋資料載入失敗，請稍後再試。");
+          return;
+        }
+        if (norm(input.value) !== q) return;
+      }
+      if (!X) return;
       const ts = X.towns.filter((t) => norm(townName(t)).includes(q)).slice(0, 6);
       const ps = X.projects.filter((p) => norm(p.s).includes(q)).slice(0, 6);
-      box.innerHTML = [
+      const items = [
         ...ts.map((t) => {
           const k = t.p ? "p" : "u";
-          return `<a href="${areaUrl(t.id)}"><b>${K.esc(townName(t))}</b><span>${KIND[k]} ${K.num(t[k].m, 1)} 萬/坪</span></a>`;
+          return { href: areaUrl(t.id), label: townName(t), meta: `${KIND[k]} ${K.num(t[k].m, 1)} 萬/坪` };
         }),
-        ...ps.map((p) => `<a href="#rank?q=${encodeURIComponent(p.s)}"><b>${K.esc(p.s)}</b><span>${K.esc(townName(towns.get(p.t)))}，${K.num(p.m, 1)} 萬/坪</span></a>`),
-      ].join("") || `<p>找不到「${K.esc(input.value)}」。近一年成交太少的行政區與建案沒有列入。</p>`;
-      box.hidden = false;
+        ...ps.map((p) => {
+          const town = towns.get(p.t);
+          return { href: `#rank?q=${encodeURIComponent(p.s)}`, label: p.s, meta: `${town ? `${townName(town)}，` : ""}${K.num(p.m, 1)} 萬/坪` };
+        }),
+      ];
+      if (items.length) {
+        box.innerHTML = items.map((item, i) =>
+          `<a id="hm-opt-${i}" role="option" aria-selected="false" href="${item.href}"><b>${K.esc(item.label)}</b><span>${K.esc(item.meta)}</span></a>`
+        ).join("");
+        box.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        highlight(0);
+        setStatus(`找到 ${items.length} 筆符合的行政區或建案，可用上下方向鍵選擇。`);
+      } else {
+        box.innerHTML = `<p>找不到「${K.esc(input.value)}」。近一年成交太少的行政區與建案沒有列入。</p>`;
+        box.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        active = -1;
+        input.removeAttribute("aria-activedescendant");
+        setStatus(`找不到「${input.value}」。`);
+      }
     };
-    input.addEventListener("input", draw);
+    input.addEventListener("focus", () => { if (!X && ensureExplore) ensureExplore().catch(() => {}); });
+    input.addEventListener("input", (ev) => { if (!ev.isComposing) draw(); });
+    input.addEventListener("compositionend", draw);
     input.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter") { const a = $("a", box); if (a && !box.hidden) a.click(); }
-      if (ev.key === "Escape") box.hidden = true;
+      if (ev.isComposing || ev.keyCode === 229) return;
+      if (ev.key === "Escape") { if (!box.hidden) { ev.preventDefault(); close(); } return; }
+      if (box.hidden) {
+        if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && norm(input.value)) { ev.preventDefault(); draw(); }
+        return;
+      }
+      const opts = options();
+      if (!opts.length) return;
+      if (ev.key === "ArrowDown") { ev.preventDefault(); highlight(active < 0 ? 0 : active + 1); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); highlight(active < 0 ? opts.length - 1 : active - 1); }
+      else if (ev.key === "Home") { ev.preventDefault(); highlight(0); }
+      else if (ev.key === "End") { ev.preventDefault(); highlight(opts.length - 1); }
+      else if (ev.key === "Enter") { ev.preventDefault(); (opts[active] || opts[0]).click(); }
     });
-    box.addEventListener("click", (ev) => { if (ev.target.closest("a")) box.hidden = true; });
-    document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) box.hidden = true; });
+    box.addEventListener("mousemove", (ev) => {
+      const a = ev.target.closest('a[role="option"]');
+      if (!a) return;
+      const idx = options().indexOf(a);
+      if (idx >= 0 && idx !== active) highlight(idx);
+    });
+    box.addEventListener("click", (ev) => { if (ev.target.closest("a")) close(); });
+    input.closest(".search")?.addEventListener("focusout", (ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) close(); });
+    document.addEventListener("click", (ev) => { if (!ev.target.closest(".search")) close(); });
   }
 
   // ---------- 預算找房 ----------
