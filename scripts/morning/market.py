@@ -8,6 +8,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .net import http_get
 from .store import TST, parse_time
@@ -61,13 +62,34 @@ def fetch_yahoo(spec: dict[str, str]) -> dict[str, Any] | None:
     try:
         result = json.loads(http_get(url))["chart"]["result"][0]
         meta = result.get("meta", {})
-        closes = [c for c in result["indicators"]["quote"][0].get("close", []) if c is not None]
+        values = result["indicators"]["quote"][0].get("close", [])
+        stamps = result.get("timestamp") or []
+        closes = [c for c in values if c is not None]
         if not closes:
             return None
+        tick = meta.get("regularMarketTime")
         price = float(meta.get("regularMarketPrice") or closes[-1])
+        session = None
+        # A live price can arrive before its daily bar. Align by exchange day, never by price.
+        if tick and meta.get("regularMarketPrice") is not None:
+            try:
+                zone = ZoneInfo(meta["exchangeTimezoneName"])
+                session = datetime.fromtimestamp(tick, zone).date()
+                bars = {datetime.fromtimestamp(t, zone).date(): c for t, c in zip(stamps, values, strict=True)
+                        if t and c is not None}
+                if not bars or max(bars) > session:
+                    raise ValueError("inconsistent daily bars")
+                bars[session] = price
+                closes = [bars[d] for d in sorted(bars)]
+            except (KeyError, TypeError, ValueError, ZoneInfoNotFoundError):
+                # Keep the quote but do not invent a comparison period.
+                closes = [price]
         day = change(price, closes[-2] if len(closes) > 1 else None, spec["fmt"])
         week = change(price, closes[-6] if len(closes) > 5 else None, spec["fmt"])
-        return build_quote(spec, price, day, week, source_stamp(meta.get("regularMarketTime")), closes[-20:])
+        quote = build_quote(spec, price, day, week, source_stamp(tick), closes[-20:])
+        if session:
+            quote["sessionDate"] = session.isoformat()
+        return quote
     except Exception as exc:  # one bad symbol must not stop the brief
         print(f"  [warn] Yahoo {spec['symbol']}: {exc}", file=sys.stderr)
         return None
@@ -97,6 +119,10 @@ def merge_quote(quote: dict[str, Any] | None, previous: dict[str, Any] | None) -
     old_at = parse_time((previous or {}).get("quoteAsOf"))
     if quote and new_at and (old_at is None or new_at > old_at):
         return {**quote, "status": "fetched"}
+    if (quote and previous and new_at and new_at == old_at and quote.get("price") == previous.get("price")
+            and quote.get("sessionDate") and quote.get("change1d") is not None):
+        # The same tick can be paired with corrected history on the next fetch.
+        return {**previous, **quote, "status": "unchanged"}
     if quote and new_at and old_at:
         # The source answered with nothing newer. Yahoo sometimes moves a closing stamp back (05:43 to 05:00),
         # so an older stamp is not a failed fetch. Keep the saved price, but take the refreshed close history that came with it.
