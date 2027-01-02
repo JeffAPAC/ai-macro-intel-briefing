@@ -43,8 +43,21 @@ window.ExploreView = (() => {
       </div>`).join("")}</div>`;
   }
 
-  function renderHome(ov, kit, ensureExplore) {
+  function renderHome(ov, kit, ensureExplore, ssr = false) {
     if (kit) K = kit;
+    setupSearch($("#hm-q"), $("#hm-results"), ensureExplore);
+    const drawMovers = (kind) => {
+      const mv = ov.movers?.[kind] || { up: [], down: [] };
+      const row = (t) => ({ l: t.l, v: t.v, href: areaUrl(t.id) });
+      $("#hm-up").innerHTML = bars(mv.up.map(row), "%");
+      $("#hm-down").innerHTML = bars(mv.down.map(row), "%");
+      $("#hm-mv-note").textContent = kind === "u"
+        ? "中古大樓單價中位數，近 12 月與前 12 月相比，只列成交 100 筆以上的行政區。"
+        : "預售中位數很容易被單一新案拉高或拉低，請點進行政區看同建案變動。只列成交 100 筆以上的行政區。";
+    };
+    segment($("#hm-mv-kind"), "u", drawMovers);
+    if (ssr) return;
+
     const insights = ov.insights || [];
     const m = ov.mix || {};
     const lead = insights.find((i) => i.slug === "price-truth");
@@ -62,18 +75,6 @@ window.ExploreView = (() => {
     $("#hm-insights").innerHTML = insights.filter((i) => i.slug !== "price-truth").map((i) => `
       <a class="ins-card" href="insight/${i.slug}.html"><span class="tag teal">${K.esc(i.tag)}</span>
         <strong>${K.esc(i.title)}</strong><span class="ins-stat">${K.esc(i.stat)}<small>${K.esc(i.stat_label)}</small></span></a>`).join("");
-    setupSearch($("#hm-q"), $("#hm-results"), ensureExplore);
-
-    const drawMovers = (kind) => {
-      const mv = ov.movers?.[kind] || { up: [], down: [] };
-      const row = (t) => ({ l: t.l, v: t.v, href: areaUrl(t.id) });
-      $("#hm-up").innerHTML = bars(mv.up.map(row), "%");
-      $("#hm-down").innerHTML = bars(mv.down.map(row), "%");
-      $("#hm-mv-note").textContent = kind === "u"
-        ? "中古大樓單價中位數，近 12 月與前 12 月相比，只列成交 100 筆以上的行政區。"
-        : "預售中位數很容易被單一新案拉高或拉低，請點進行政區看同建案變動。只列成交 100 筆以上的行政區。";
-    };
-    segment($("#hm-mv-kind"), "u", drawMovers);
     drawMovers("u");
 
     const hot = ov.hot || [];

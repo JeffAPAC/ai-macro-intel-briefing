@@ -77,6 +77,7 @@ def shell(
     active: str = "",
     page_type: str = "WebPage",
     modified: str = "",
+    published: str = "",
 ) -> str:
     page_url = base + path
     site_root = base.removesuffix("house/")
@@ -97,7 +98,14 @@ def shell(
     }
     if modified:
         node["dateModified"] = modified
+    article_meta = ""
     if page_type == "Article":
+        pub = published or modified
+        if pub:
+            node["datePublished"] = pub
+            article_meta += f'<meta property="article:published_time" content="{e(pub)}">\n'
+        if modified:
+            article_meta += f'<meta property="article:modified_time" content="{e(modified)}">\n'
         node["headline"] = title[:110]
         node["mainEntityOfPage"] = page_url
         node["author"] = {"@id": f"{site_root}#org"}
@@ -162,7 +170,7 @@ def shell(
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg">
+{article_meta}<link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" media="print" onload="this.media='all'">

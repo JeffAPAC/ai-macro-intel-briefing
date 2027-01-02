@@ -209,12 +209,13 @@ class SiteTests(unittest.TestCase):
             expected = ("CollectionPage" if rel in ("house/area/index.html", "house/insight/index.html")
                         else "Article" if rel.startswith("house/insight/") else "WebPage")
             self.assertLessEqual({expected, "BreadcrumbList", "WebSite", "Organization"}, set(by_type), rel)
-            if rel != "house/index.html":
-                self.assertTrue(by_type[expected].get("dateModified"), rel)
+            self.assertTrue(by_type[expected].get("dateModified"), rel)
             if expected == "Article":
                 self.assertTrue(by_type["Article"].get("headline"), rel)
+                self.assertTrue(by_type["Article"].get("datePublished"), rel)
                 self.assertNotIn("breadcrumb", by_type["Article"], rel)
                 self.assertIn('<meta property="og:type" content="article"', page, rel)
+                self.assertIn('<meta property="article:published_time"', page, rel)
             else:
                 self.assertIn('<meta property="og:type" content="website"', page, rel)
 
@@ -871,6 +872,50 @@ class SiteTests(unittest.TestCase):
         for page in self.out.rglob("*.html"):
             for anchor in re.findall(r'href="https://github\.com/JeffAPAC/ai-macro-intel-briefing#([^"]+)"', page.read_text(encoding="utf-8")):
                 self.assertIn(unquote(anchor), headings, f"{page.relative_to(self.out)} links to missing README anchor #{anchor}")
+
+    def test_housing_home_pre_renders_overview_and_guards_untrusted_news_links(self):
+        house_home = (self.out / "house" / "index.html").read_text(encoding="utf-8")
+        overview = json.loads((self.out / "house" / "insight" / "overview.json").read_text(encoding="utf-8"))
+        meta = json.loads((self.out / "house" / "data" / "meta.json").read_text(encoding="utf-8"))
+        lead = next(i for i in overview["insights"] if i["slug"] == "price-truth")
+
+        self.assertIn(f'data-ssr="{meta["updated"]}|{overview["latest"]}"', house_home)
+        self.assertIn(f'<h1 id="hm-title">{lead["title"]}</h1>', house_home)
+        self.assertIn('data-url="https://example.com/house/insight/price-truth.html"', house_home)
+        self.assertIn('<div class="fig-cap">全國預售大樓單價，一年變動</div>', house_home)
+        self.assertIn(f'預售成交資料到 {overview["latest"]}', house_home)
+        self.assertNotIn('id="hm-insights"></div>', house_home)
+        self.assertNotIn('id="hm-up"></div>', house_home)
+        self.assertNotIn('id="hm-down"></div>', house_home)
+        self.assertNotIn('id="hm-hot"></ol>', house_home)
+        self.assertNotIn('id="ov-news"></div>', house_home)
+        self.assertIn("全台房市溫度計", house_home)
+        self.assertIn("南港房市溫度計", house_home)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', house_home, re.DOTALL)[1])
+        webpage = next(n for n in ld["@graph"] if n["@type"] == "WebPage")
+        self.assertRegex(webpage["dateModified"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$")
+
+        app_js = (self.out / "house" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("dataset.ssr === ssrKey", app_js)
+        self.assertIn("const safeUrl =", app_js)
+        explore_js = (self.out / "house" / "explore.js").read_text(encoding="utf-8")
+        self.assertIn("if (ssr) return;", explore_js)
+
+        template = (ROOT / "house" / "site" / "index.html").read_text(encoding="utf-8")
+        rendered = build_site.pages.fill_house_home(
+            template,
+            {
+                **overview,
+                "news": [
+                    {"title": "安全連結", "link": "https://example.com/a", "source": "來源", "published": "2027-01-02T05:00+08:00", "first_seen": "2027-01-02T05:40+08:00"},
+                    {"title": "壞連結", "link": "javascript:alert(1)", "source": "來源", "published": "2027-01-02T04:00+08:00"},
+                ],
+            },
+            {"updated": "2027-01-02T05:40+08:00"},
+        )
+        self.assertNotIn("javascript:", rendered)
+        self.assertIn('<span class="new">NEW</span><a href="https://example.com/a" target="_blank" rel="noopener noreferrer">安全連結</a>', rendered)
+        self.assertIn("<div>壞連結</div>", rendered)
 
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")

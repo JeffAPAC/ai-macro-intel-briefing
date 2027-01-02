@@ -25,6 +25,7 @@
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
   const num = (v, d = 1) => (v == null || Number.isNaN(v) ? "—" : Number(v).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d }));
   const int = (v) => (v == null || Number.isNaN(v) ? "—" : Math.round(v).toLocaleString("zh-TW"));
   const fmtPct = (v, showPlus = true) => {
@@ -116,8 +117,10 @@
     }
     el.innerHTML = items.map((i) => {
       const isNew = todayStr && i.first_seen && i.first_seen.slice(0, 10) === todayStr;
+      const href = safeUrl(i.link);
+      const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a>` : esc(i.title);
       return `<div class="news-item">
-        <div>${isNew ? `<span class="new">NEW</span>` : ""}<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+        <div>${isNew ? `<span class="new">NEW</span>` : ""}${title}</div>
         <div class="src">${esc(i.source || "")}<br>${esc(fmtPub(i.published))}</div>
       </div>`;
     }).join("");
@@ -253,7 +256,10 @@
   function renderOverview() {
     const { meta, overview: ov } = state.data;
     if (!ov) return;
-    ExploreView.renderHome(ov, kit, () => load("explore"));
+    const ssrKey = `${meta.updated || ""}|${ov.latest || ""}`;
+    const ssr = $("#view-overview")?.dataset.ssr === ssrKey;
+    ExploreView.renderHome(ov, kit, () => load("explore"), ssr);
+    if (ssr) return;
     if (ov.thermometer) {
       renderThermoCard($("#thermo-nat"), "全台房市溫度計", ov.thermometer.national);
       renderThermoCard($("#thermo-ng"), "南港房市溫度計", ov.thermometer.nangang);

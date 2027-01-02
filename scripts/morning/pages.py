@@ -408,10 +408,12 @@ def _kpi_cards(items: list[dict[str, Any]]) -> str:
 
 
 def _iso_timestamp(value: str | None) -> str:
-    """Convert dates like '2027-01-02 06:00 TST' or '2026-12-20' into ISO 8601 for JSON-LD dateModified."""
+    """Convert dates like '2027-01-02 06:00 TST' or '2027-01-02T05:40+08:00' into ISO 8601 for JSON-LD dateModified."""
     text = str(value or "").strip()
     if m := re.match(r"^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(?::(\d{2}))?(?:\s*TST)?$", text):
         return f"{m[1]}T{m[2]}:{m[3] or '00'}+08:00"
+    if m := re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})([+-]\d{2}:\d{2}|Z)$", text):
+        return f"{m[1]}:00{m[2]}"
     if re.match(r"^\d{4}-\d{2}-\d{2}(?:T|$)", text):
         return text
     return ""
@@ -558,6 +560,144 @@ def fill_tw_kols(page: str, data: dict[str, Any]) -> str:
         def enrich_ld(ld: dict[str, Any]) -> None:
             for node in ld.get("@graph") or []:
                 if node.get("@type") == "CollectionPage":
+                    node["dateModified"] = modified
+                    break
+
+        page = _update_ld(page, enrich_ld)
+    return page
+
+
+def _house_bars(rows: list[dict[str, Any]], unit: str, digits: int = 1) -> str:
+    top = max((abs(float(r["v"])) for r in rows), default=0.1) or 0.1
+    parts = []
+    for r in rows:
+        v = float(r["v"])
+        width = max(0.6, abs(v) / top * 100)
+        label = f'<a href="{html.escape(str(r["href"]))}">{html.escape(str(r["l"]))}</a>' if r.get("href") else html.escape(str(r["l"]))
+        sign = "+" if v > 0 else ""
+        hot = " hot" if r.get("hot") else ""
+        parts.append(
+            f'<div class="hb{hot}"><span class="hb-l">{label}</span>'
+            f'<span class="hb-t"><i style="width:{width:.2f}%"></i></span>'
+            f'<span class="hb-v">{sign}{v:,.{digits}f}{html.escape(unit)}</span></div>'
+        )
+    return f'<div class="hbars">{"".join(parts)}</div>'
+
+
+def _house_thermo(title: str, t: dict[str, Any] | None) -> str:
+    if not t:
+        return ""
+    lamps = "".join(
+        f'<span class="lamp-{lamp}{" on" if lamp == t.get("lamp") else ""}"></span>'
+        for lamp in ("blue", "yellow-blue", "green", "yellow-red", "red")
+    )
+    factors = "".join(
+        f'<div class="factor"><span>{html.escape(str(f.get("name") or ""))}</span>'
+        f'<span class="fv">{html.escape(str(f.get("val") or ""))}（{round(float(f.get("score") or 0)):,}分）</span>'
+        f'<div class="bar"><i style="width:{max(4, float(f.get("score") or 0)):g}%"></i></div></div>'
+        for f in (t.get("factors") or [])
+    )
+    return (
+        f'<div class="thermo-head"><div><h3 style="margin:0">{html.escape(title)} <small>0–100 綜合燈號</small></h3>'
+        f'<div class="note" style="margin:2px 0 0">{html.escape(str(t.get("desc") or ""))}</div></div>'
+        f'<div class="thermo-score"><span class="num">{round(float(t.get("score") or 0)):,}</span>'
+        f'<span class="lbl {html.escape(str(t.get("lamp") or ""))}">{html.escape(str(t.get("label") or ""))}</span>'
+        f'<div class="lamps" title="藍(冷卻) → 黃藍(偏冷) → 綠(盤整) → 黃紅(偏熱) → 紅(過熱)">{lamps}</div></div></div>'
+        f'<div class="factors">{factors}</div>'
+    )
+
+
+def fill_house_home(page: str, overview: dict[str, Any], meta: dict[str, Any] | None = None) -> str:
+    """Pre-render /house/ landing view (#view-overview) and JSON-LD dateModified for instant first paint, zero CLS and crawlability."""
+    if not overview:
+        return page
+    meta = meta or {}
+    updated = str(meta.get("updated") or "")
+    latest = str(overview.get("latest") or "")
+    ssr_key = f"{updated}|{latest}"
+    updated_text = f"更新於 {updated[:16].replace('T', ' ')}{'，實價登錄沿用前次資料' if meta.get('lvr_stale') else ''}" if updated else ""
+
+    insights = overview.get("insights") or []
+    mix = overview.get("mix") or {}
+    lead = next((i for i in insights if i.get("slug") == "price-truth"), None)
+    window = overview.get("window") or ["", ""]
+
+    replacements: list[tuple[str, str]] = [
+        (r'(<span class="updated" id="updated">)[^<]*', html.escape(updated_text)),
+        (r'(<section class="view active" id="view-overview")>', f' data-ssr="{html.escape(ssr_key)}">'),
+    ]
+    if lead and all(mix.get(k) is not None for k in ("raw", "fixed", "same")):
+        fig_bars = _house_bars([
+            {"l": "全部成交中位數", "v": mix["raw"]},
+            {"l": "同一行政區相比", "v": mix["fixed"]},
+            {"l": "同一建案相比", "v": mix["same"], "hot": True},
+        ], "%")
+        fig_html = (
+            f'<div class="fig-cap">全國預售大樓單價，一年變動</div>{fig_bars}'
+            f'<div class="fig-note">{html.escape(str(window[0]))} 至 {html.escape(str(window[1]))} 對比前一年，'
+            f'同建案 {round(float(mix.get("n_same") or 0)):,} 案</div>'
+        )
+        replacements += [
+            (r'(<h1 id="hm-title">)[^<]*', html.escape(str(lead["title"]))),
+            (r'(<p class="hm-lead" id="hm-lead">)[^<]*', "中位數上漲，可能只是今年賣的房子比較貴，不代表同樣的房子變貴。我們用全台實價登錄，把兩件事分開算。"),
+            (r'(<button type="button" class="btn outline" id="hm-share" data-share=")[^"]*"',
+             f'{html.escape(str(lead["title"]))}" data-url="{SITE_URL}house/insight/price-truth.html"'),
+            (r'(<div class="hm-fig" id="hm-fig">)[^<]*', fig_html),
+        ]
+
+    ins_html = "".join(
+        f'<a class="ins-card" href="insight/{html.escape(str(i["slug"]))}.html"><span class="tag teal">{html.escape(str(i["tag"]))}</span>'
+        f'<strong>{html.escape(str(i["title"]))}</strong><span class="ins-stat">{html.escape(str(i["stat"]))}'
+        f'<small>{html.escape(str(i["stat_label"]))}</small></span></a>'
+        for i in insights if i.get("slug") != "price-truth"
+    )
+    mv_u = (overview.get("movers") or {}).get("u") or {}
+    up_html = _house_bars([{"l": t["l"], "v": t["v"], "href": f'area/{t["id"]}.html'} for t in (mv_u.get("up") or [])], "%")
+    down_html = _house_bars([{"l": t["l"], "v": t["v"], "href": f'area/{t["id"]}.html'} for t in (mv_u.get("down") or [])], "%")
+    hot_html = "".join(
+        f'<li><span class="rk">{idx}</span><div><b>{html.escape(str(p["s"]))}</b>'
+        f'<a href="area/{html.escape(str(p["t"]))}.html">{html.escape(str(p.get("town") or ""))}</a></div>'
+        f'<div class="hot-n"><b>{round(float(p["r"])):,} 戶</b><span>{float(p["m"]):,.1f} 萬/坪</span></div></li>'
+        for idx, p in enumerate(overview.get("hot") or [], 1)
+    )
+    today_str = updated[:10]
+    news_items = []
+    for item in overview.get("news") or []:
+        badge = '<span class="new">NEW</span>' if today_str and str(item.get("first_seen") or "")[:10] == today_str else ""
+        pub = str(item.get("published") or "")[:16].replace("T", " ")
+        news_items.append(
+            f'<div class="news-item"><div>{badge}{_safe_link(item.get("link"), str(item.get("title") or ""))}</div>'
+            f'<div class="src">{html.escape(str(item.get("source") or ""))}<br>{html.escape(pub)}</div></div>'
+        )
+    news_html = "".join(news_items) or '<div class="skeleton">目前無此類別新聞</div>'
+    thermo = overview.get("thermometer") or {}
+
+    replacements += [
+        (r'(<p class="note" id="hm-latest">)[^<]*', html.escape(f"預售成交資料到 {latest}，每月 1、11、21 日更新" if latest else "")),
+        (r'(<div class="ins-grid" id="hm-insights">)[^<]*', ins_html),
+        (r'(<div id="hm-up">)[^<]*', up_html),
+        (r'(<div id="hm-down">)[^<]*', down_html),
+        (r'(<p class="note" id="hm-mv-note">)[^<]*', "中古大樓單價中位數，近 12 月與前 12 月相比，只列成交 100 筆以上的行政區。"),
+        (r'(<ol class="hot" id="hm-hot">)[^<]*', hot_html),
+        (r'(<div class="news-list" id="ov-news">)[^<]*', news_html),
+        (r'(<div class="card" id="thermo-nat">)[^<]*', _house_thermo("全台房市溫度計", thermo.get("national"))),
+        (r'(<div class="card" id="thermo-ng">)[^<]*', _house_thermo("南港房市溫度計", thermo.get("nangang"))),
+    ]
+    pj = overview.get("project") or {}
+    if pj.get("ref_price") is not None:
+        pj_text = f"參考價 {float(pj['ref_price']):,.1f} 萬/坪，已揭露 {round(float(pj.get('sold') or 0)):,} 戶。逐戶銷控表、樓層價差、鑑價壓力試算。"
+        replacements.append((r'(<p id="hm-project">)[^<]*', html.escape(pj_text)))
+
+    for pattern, value in replacements:
+        page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
+        if not count:
+            raise ValueError(f"house/index.html no longer has {pattern}")
+
+    modified = _iso_timestamp(updated) or latest
+    if modified:
+        def enrich_ld(ld: dict[str, Any]) -> None:
+            for node in ld.get("@graph") or []:
+                if node.get("@type") == "WebPage":
                     node["dateModified"] = modified
                     break
 

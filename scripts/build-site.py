@@ -340,6 +340,12 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
     shard_stocks(out)
     shutil.copytree(ROOT / "house" / "site", out / "house")
     (out / "house" / "robots.txt").unlink(missing_ok=True)  # only the one at the root counts
+    house_home, house_overview_path = out / "house" / "index.html", out / "house" / "insight" / "overview.json"
+    if house_home.is_file() and house_overview_path.is_file():
+        house_meta_path = out / "house" / "data" / "meta.json"
+        house_meta = json.loads(house_meta_path.read_text(encoding="utf-8")) if house_meta_path.is_file() else {}
+        house_overview = json.loads(house_overview_path.read_text(encoding="utf-8"))
+        house_home.write_text(pages.fill_house_home(house_home.read_text(encoding="utf-8"), house_overview, house_meta), encoding="utf-8")
 
     history = load_history()
     known = {h["date"]: h for h in history}
