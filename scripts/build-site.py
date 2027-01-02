@@ -364,7 +364,9 @@ def build(url: str, out: Path = OUT, cards: bool = False) -> None:
         kols_path.write_text(pages.fill_tw_kols(kols_path.read_text(encoding="utf-8"), kols_data), encoding="utf-8")
     editions = premarket_page.write(out)
     adr = adr_page.write(out)
-    text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known))
+    home_house_path = out / "house" / "data" / "home.json"
+    home_house = json.loads(home_house_path.read_text(encoding="utf-8")) if home_house_path.is_file() else None
+    text = pages.fill_home(home.read_text(encoding="utf-8"), day, pages.card_url(day["date"], drawn, known), house=home_house)
     events = calendar_page.write(out, datetime.now(TST).replace(tzinfo=None))
     text = calendar_page.fill_home(text, events)
     glossary_page.write(out)

@@ -27,6 +27,14 @@
   }
   const link = (url, text) =>
     /^https?:\/\//i.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text) : document.createTextNode(text);
+  const safeHref = (url, text) => {
+    if (/^https?:\/\//i.test(url || "")) return link(url, text);
+    if (typeof url === "string" && url && !url.startsWith("/") && !url.startsWith(".") && !url.split("/").includes("..")
+      && /^(?:[a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]*(?:#[a-zA-Z0-9._-]+)?$/.test(url)) {
+      return el("a", { href: url }, text);
+    }
+    return document.createTextNode(text);
+  };
 
   function remember(key, value) {
     try { localStorage.setItem(key, value); } catch { /* private mode */ }
@@ -237,26 +245,38 @@
     }).filter(Boolean));
   }
 
-  // The housing data has its own schedule, so it is read from its own file instead of daily.js.
+  // The housing data has its own schedule; build-site.py pre-renders it so normal loads skip the extra fetch and avoid hero CLS.
   async function renderHouse() {
+    const section = $("house");
+    if (section?.dataset.ssr) {
+      const lead = section.dataset.lead;
+      if (lead && !$("brief")?.querySelector('a[href="#house"]')) {
+        $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, lead))));
+      }
+      return;
+    }
     const response = await fetch("house/data/home.json", { cache: "no-cache" });
     if (!response.ok) return;
     const house = await response.json();
     $("house-stamp").textContent = `${when(house.updated)} 更新`;
     $("house-facts").replaceChildren(...house.facts.map((fact) => el("div", {}, el("dt", {}, fact.label),
-      el("dd", { class: "value" }, el("a", { href: fact.href }, fact.value)), el("dd", { class: "text" }, fact.text))));
+      el("dd", { class: "value" }, safeHref(fact.href, fact.value)), el("dd", { class: "text" }, fact.text))));
     $("house-news").replaceChildren(...house.news.map((item) => el("li", {}, link(item.link, item.title),
       el("span", { class: "meta" }, `${when(item.published)}，${item.source}`))));
-    $("house").hidden = false;
-    if (house.lead) $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, house.lead))));
+    section.hidden = false;
+    if (house.lead && !$("brief")?.querySelector('a[href="#house"]')) {
+      $("brief").append(el("div", {}, el("dt", {}, "房市"), el("dd", {}, el("a", { href: "#house" }, house.lead))));
+    }
   }
 
   function renderWeekly() {
     const edition = day.weekly;
     if (!edition) return;
-    $("weekly").hidden = false;
-    $("weekly").append(
-      el("img", { src: edition.image, alt: "", loading: "lazy", width: 1344, height: 756 }),
+    const section = $("weekly");
+    if (section?.dataset.ssr === `${edition.period}|${edition.title}`) return;
+    section.hidden = false;
+    section.replaceChildren(
+      el("img", { src: edition.image, alt: "", loading: "lazy", decoding: "async", width: 1344, height: 756 }),
       el("div", {}, el("p", { class: "meta" }, `每週深度，${edition.period}`), el("h2", {}, edition.title),
         el("p", {}, edition.subtitle), el("a", { class: "go", href: "weekly.html" }, "讀這一期")));
   }

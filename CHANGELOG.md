@@ -18,6 +18,7 @@
 - RSS 加上 self 連結與更新時間，訂閱器和驗證工具都讀得懂。
 
 ### 變更
+- 建置網站時同步預先輸出首頁的「房市重點」區塊、首屏摘要內的房市摘要列、每週深度預告卡與紅綠切換按鈕預設文字，腳本載入後依 `data-ssr` 跳過重複抓取 `house/data/home.json` 與重繪，消除首屏非同步版面跳動（CLS）、減少首頁網路請求並補上房市連結安全檢查。
 - 建置網站時同步預先輸出台灣房價真相首頁（`/house/`）的英雄區漲幅拆解圖、買房真相卡片、行政區漲跌榜、近 90 天熱銷建案、最新新聞與房市溫度計，腳本載入後依 `data-ssr` 跳過重複重繪以消除首屏載入版面跳動（CLS）並補上新聞連結協定檢查；同時替 `/house/` 與買房真相專文（`house/insight/*.html`）補齊結構化資料 `dateModified`／`datePublished` 與 `article:published_time`。
 - 建置網站時同步預先輸出每週深度（`weekly.html`）最新一期標題、副標、執行摘要與 KPI 指標及台灣財經 YT（`tw-kols.html`）最新更新時間與影片數，並替首頁、每週深度、台灣財經 YT 結構化資料（JSON-LD）補上 `dateModified`／`hasPart` 與 `sitemap.xml` 真實更新日期，同時修正首頁頁尾連往 README 的失效錨點。
 - 建置網站時自動精簡發布版樣式表（`brief.css`、`weekly.css`、`tw-kols.css`、`house/style.css`）並壓縮每週深度、台灣財經 YT、財經小辭典與房市 JSON 資料檔的空白縮排，不改動原始碼即可降低首頁 `home_kb`（約省 2.8 KB）及全站各頁傳輸體積（每週深度省約 13 KB、台灣財經 YT 省約 15 KB、台灣房價各頁省約 6 KB）。

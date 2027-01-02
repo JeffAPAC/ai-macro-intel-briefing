@@ -917,6 +917,67 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<span class="new">NEW</span><a href="https://example.com/a" target="_blank" rel="noopener noreferrer">安全連結</a>', rendered)
         self.assertIn("<div>壞連結</div>", rendered)
 
+    def test_home_pre_renders_house_weekly_and_updown_without_extra_fetch(self):
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        house = json.loads((self.out / "house" / "data" / "home.json").read_text(encoding="utf-8"))
+        day = read_js(self.out / "src" / "data" / "daily.js")
+
+        self.assertIn('<button type="button" class="plain" id="updown">改成綠漲紅跌</button>', home)
+        self.assertIn(f'<section class="wrap block" id="house" aria-labelledby="house-title" data-ssr="{house["updated"]}"', home)
+        self.assertNotIn('id="house-facts"></dl>', home)
+        self.assertNotIn('id="house-news"></ul>', home)
+        if house.get("lead"):
+            self.assertIn(f'<div><dt>房市</dt><dd><a href="#house">{house["lead"]}</a></dd></div>', home)
+        if day.get("weekly"):
+            weekly = day["weekly"]
+            self.assertIn(f'<section class="wrap block weekly" id="weekly" data-ssr="{weekly["period"]}|{weekly["title"]}">', home)
+            self.assertIn('loading="lazy" decoding="async" width="1344" height="756"', home)
+            self.assertIn(weekly["title"], home)
+
+        brief_js = (self.out / "src" / "brief.js").read_text(encoding="utf-8")
+        self.assertIn("if (section?.dataset.ssr)", brief_js)
+        self.assertIn("const safeHref =", brief_js)
+        self.assertIn("section?.dataset.ssr === `${edition.period}|${edition.title}`", brief_js)
+
+        # No visible button in any published page may be empty.
+        for path in sorted(self.out.rglob("*.html")):
+            text = path.read_text(encoding="utf-8")
+            empty = [m[0] for m in re.finditer(r"<button\b[^>]*>\s*</button>", text) if "hidden" not in m[0]]
+            self.assertEqual(empty, [], f"{path.relative_to(self.out)} has empty visible button: {empty}")
+
+        # fill_home guards untrusted href/link/image values in housing and weekly data.
+        template = (ROOT / "index.html").read_text(encoding="utf-8")
+        sample_day = {
+            "date": "2027-01-02", "generatedAt": "2027-01-02T06:00:00+08:00",
+            "headline": "測試", "summary": "摘要", "tiles": [], "night": {}, "brief": [],
+            "weekly": {"period": "1/1", "title": "週報標題", "subtitle": "副標", "image": "javascript:alert(1)"},
+        }
+        sample_house = {
+            "updated": "2027-01-02T15:50+08:00",
+            "lead": "同建案漲 0.8%。",
+            "facts": [
+                {"label": "安全相對", "value": "看房價", "text": "說明", "href": "house/insight/price-truth.html"},
+                {"label": "安全錨點", "value": "看利率", "text": "說明", "href": "house/#rates"},
+                {"label": "壞協定", "value": "只留文字", "text": "說明", "href": "javascript:alert(1)"},
+                {"label": "壞路徑", "value": "只留文字二", "text": "說明", "href": "../escape"},
+            ],
+            "news": [
+                {"title": "合法新聞", "link": "https://example.com/news", "source": "來源", "published": "2027-01-02T11:30+08:00"},
+                {"title": "惡意新聞", "link": "javascript:void(0)", "source": "來源", "published": "2027-01-02T10:30+08:00"},
+            ],
+        }
+        rendered = build_site.pages.fill_home(template, sample_day, "https://wakebriefing.com/assets/social-card.png", house=sample_house)
+        self.assertNotIn("javascript:", rendered)
+        self.assertNotIn("../escape", rendered)
+        self.assertIn('<dd class="value"><a href="house/insight/price-truth.html">看房價</a></dd>', rendered)
+        self.assertIn('<dd class="value"><a href="house/#rates">看利率</a></dd>', rendered)
+        self.assertIn('<dd class="value">只留文字</dd>', rendered)
+        self.assertIn('<dd class="value">只留文字二</dd>', rendered)
+        self.assertIn('<a href="https://example.com/news" target="_blank" rel="noopener noreferrer">合法新聞</a>', rendered)
+        self.assertIn('<li>惡意新聞<span class="meta">1/2 10:30，來源</span></li>', rendered)
+        self.assertIn('<p class="stamp" id="house-stamp">1/2 15:50 更新</p>', rendered)
+        self.assertNotIn("<img ", rendered)  # unsafe weekly image was omitted
+
     def test_address_is_normalised(self):
         self.assertEqual(build_site.normalise("http://wakebriefing.com"), "https://wakebriefing.com/")
 

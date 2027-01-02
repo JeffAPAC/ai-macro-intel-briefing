@@ -377,10 +377,27 @@ def draw_cards(out: Path, history: list[dict[str, Any]]) -> set[str]:
     return drawn
 
 
+_SAFE_REL = re.compile(r"^(?:[a-zA-Z0-9._-]+/)*[a-zA-Z0-9._-]*(?:#[a-zA-Z0-9._-]+)?$")
+
+
 def _safe_link(url: str | None, text: str) -> str:
     if isinstance(url, str) and re.match(r"^https?://", url, re.IGNORECASE):
         return f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(text)}</a>'
     return html.escape(text)
+
+
+def _safe_href(url: str | None, text: str) -> str:
+    if isinstance(url, str):
+        if re.match(r"^https?://", url, re.IGNORECASE):
+            return f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{html.escape(text)}</a>'
+        if url and not url.startswith(("/", ".")) and ".." not in url.split("/") and _SAFE_REL.fullmatch(url):
+            return f'<a href="{html.escape(url)}">{html.escape(text)}</a>'
+    return html.escape(text)
+
+
+def _short_when(value: str | None) -> str:
+    moment = parse_time(value)
+    return f"{moment.month}/{moment.day} {moment:%H:%M}" if moment else ""
 
 
 _LD_SCRIPT = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.DOTALL)
@@ -419,8 +436,8 @@ def _iso_timestamp(value: str | None) -> str:
     return ""
 
 
-def fill_home(page: str, day: dict[str, Any], image: str) -> str:
-    """Pre-render the entire above-the-fold lead block into index.html for instant first paint, zero CLS, search engines and link previews.
+def fill_home(page: str, day: dict[str, Any], image: str, house: dict[str, Any] | None = None) -> str:
+    """Pre-render the above-the-fold lead, housing highlight and weekly teaser into index.html for instant first paint, zero CLS, search engines and link previews.
 
     The search description stays the one written in index.html: it says what the site is, which earns more clicks
     from a results page than one day's news, and each day's news has its own page with its own description."""
@@ -437,14 +454,19 @@ def fill_home(page: str, day: dict[str, Any], image: str) -> str:
     lines = [line for line in (day.get("brief") or []) if line.get("label") not in covered]
     if day.get("watch"):
         lines.append({"label": "今天留意", "text": day["watch"]})
-    brief_html = "".join(
+    brief_parts = [
         f'<div><dt>{html.escape(line["label"])}</dt><dd>{_safe_link(line.get("url"), line["text"])}</dd></div>'
         for line in lines
-    )
+    ]
+    has_house = isinstance(house, dict) and bool(house.get("facts") or house.get("news"))
+    house_lead = str(house.get("lead") or "").strip() if has_house else ""
+    if house_lead:
+        brief_parts.append(f'<div><dt>房市</dt><dd><a href="#house">{html.escape(house_lead)}</a></dd></div>')
+    brief_html = "".join(brief_parts)
     ssr_attr = f' data-ssr="{html.escape(generated_at)}">' if generated_at else ">"
     day_url = f"{SITE_URL}daily/{day['date']}.html"
     modified = generated_at or f"{day['date']}T06:00:00+08:00"
-    for pattern, value in (
+    replacements: list[tuple[str, str]] = [
         (r'(<meta property="og:title" content=")[^"]*', f"{headline}｜醒來就知道"),
         (r'(<meta property="og:description" content=")[^"]*', html.escape(short(day["summary"]))),
         (r'(<meta property="og:image" content=")[^"]*', image),
@@ -456,7 +478,46 @@ def fill_home(page: str, day: dict[str, Any], image: str) -> str:
         (r'(<p class="share" id="share">)[^<]*', share_buttons(day_url, day["headline"])),
         (r'(<ul class="tiles" id="tiles" aria-label="昨晚行情")></ul>', tiles_html),
         (r'(<dl class="brief" id="brief" aria-label="數字與重點">)[^<]*', brief_html),
-    ):
+    ]
+    if has_house:
+        house_updated = str(house.get("updated") or "")
+        house_stamp = f"{_short_when(house_updated)} 更新" if _short_when(house_updated) else ""
+        facts_html = "".join(
+            f'<div><dt>{html.escape(str(f.get("label") or ""))}</dt>'
+            f'<dd class="value">{_safe_href(f.get("href"), str(f.get("value") or ""))}</dd>'
+            f'<dd class="text">{html.escape(str(f.get("text") or ""))}</dd></div>'
+            for f in (house.get("facts") or [])
+        )
+        news_html = "".join(
+            f'<li>{_safe_link(item.get("link"), str(item.get("title") or ""))}'
+            f'<span class="meta">{html.escape(_short_when(item.get("published")))}，{html.escape(str(item.get("source") or ""))}</span></li>'
+            for item in (house.get("news") or [])
+        )
+        lead_attr = f' data-lead="{html.escape(house_lead)}"' if house_lead else ""
+        replacements += [
+            (r'(<section class="wrap block" id="house" aria-labelledby="house-title") hidden>', f' data-ssr="{html.escape(house_updated or "1")}"{lead_attr}>'),
+            (r'(<p class="stamp" id="house-stamp">)[^<]*', html.escape(house_stamp)),
+            (r'(<dl class="facts" id="house-facts">)[^<]*', facts_html),
+            (r'(<ul class="house-news" id="house-news">)[^<]*', news_html),
+        ]
+    weekly = day.get("weekly")
+    if isinstance(weekly, dict) and weekly.get("title"):
+        period = str(weekly.get("period") or "")
+        title = str(weekly.get("title") or "")
+        subtitle = str(weekly.get("subtitle") or "")
+        img = str(weekly.get("image") or "")
+        img_tag = (
+            f'<img src="{html.escape(img)}" alt="" loading="lazy" decoding="async" width="1344" height="756" />'
+            if img and (re.match(r"^https?://", img, re.IGNORECASE) or (not img.startswith(("/", ".")) and ".." not in img.split("/") and _SAFE_REL.fullmatch(img)))
+            else ""
+        )
+        weekly_html = (
+            f' data-ssr="{html.escape(f"{period}|{title}")}">{img_tag}'
+            f'<div><p class="meta">每週深度，{html.escape(period)}</p><h2>{html.escape(title)}</h2>'
+            f'<p>{html.escape(subtitle)}</p><a class="go" href="weekly.html">讀這一期</a></div></section>'
+        )
+        replacements.append((r'(<section class="wrap block weekly" id="weekly") hidden></section>', weekly_html))
+    for pattern, value in replacements:
         page, count = re.subn(pattern, lambda m, v=value: m[1] + v, page, count=1)
         if not count:
             raise ValueError(f"index.html no longer has {pattern}")
